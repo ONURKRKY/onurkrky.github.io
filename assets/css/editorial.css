@@ -1334,3 +1334,24 @@ main {
     padding: 6px 2px;
   }
 }
+
+/* LANGUAGE SWITCH PILL */
+.lang-switch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px !important;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.55) !important;
+  background: rgba(212, 175, 55, 0.12);
+  color: var(--gold-light) !important;
+  font-size: 0.84rem !important;
+  font-weight: 700 !important;
+  white-space: nowrap;
+}
+
+.lang-switch-pill:hover {
+  background: rgba(212, 175, 55, 0.25);
+  border-color: var(--gold-light) !important;
+  color: #FFF !important;
+}

@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backgammon Hit Probability, Bar Entry &amp; Pip Calculator | Darkrock Studio</title>
+  <meta name="description" content="Interactive Backgammon Odds Calculator: compute exact 36-roll hit percentages from 1–12 pips away with intermediate blockers, 6×6 visual dice matrix, bar entry odds, and pip race analysis.">
+  <link rel="canonical" href="https://darkrockstudio.net/en/tools/backgammon-odds.html">
+  <link rel="alternate" hreflang="en" href="https://darkrockstudio.net/en/tools/backgammon-odds.html">
+  <link rel="alternate" hreflang="tr" href="https://darkrockstudio.net/araclar/tavla-olasilik.html">
+  <link rel="alternate" hreflang="x-default" href="https://darkrockstudio.net/araclar/tavla-olasilik.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://darkrockstudio.net/en/tools/backgammon-odds.html">
+  <meta property="og:title" content="Backgammon Hit Probability &amp; Pip Calculator | Darkrock Studio">
+  <meta property="og:description" content="Calculate exact backgammon blot hit odds, blocker effects, 6×6 dice matrix, and pip race leads.">
+  <meta property="og:image" content="https://darkrockstudio.net/assets/images/tavla_banner.png">
+
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+
+  <meta name="google-adsense-account" content="ca-pub-5059706166608811">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5059706166608811" crossorigin="anonymous"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/editorial.css?v=2">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Backgammon Hit Probability & Pip Calculator",
+        "url": "https://darkrockstudio.net/en/tools/backgammon-odds.html",
+        "inLanguage": "en",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "Web",
+        "description": "Exact 36-combination backgammon blot hit probability calculator with intermediate blockers, 6×6 visual dice matrix, bar entry odds, and pip race evaluation.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://darkrockstudio.net/en/" },
+          { "@type": "ListItem", "position": 2, "name": "Backgammon Odds Calculator", "item": "https://darkrockstudio.net/en/tools/backgammon-odds.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LPSH1RSVVZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LPSH1RSVVZ');
+  </script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/en/" class="brand-logo">
+        <div class="brand-emblem"><img src="/assets/images/dr_logo.webp" alt="Darkrock Studio Logo" width="40" height="40" decoding="async"></div>
+        <div>
+          <div class="brand-title font-cinzel">DARKROCK</div>
+          <div class="brand-subtitle">GAMES STUDIO</div>
+        </div>
+      </a>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/guides/">Guides</a>
+        <a href="/en/tools/backgammon-odds.html" class="active">Odds Calc</a>
+        <a href="/en/tools/scorekeeper.html">Scorekeeper</a>
+        <a href="/en/about.html">About</a>
+        <a href="/en/contact.html">Contact</a>
+        <a href="/araclar/tavla-olasilik.html" class="lang-switch-pill" hreflang="tr">🇹🇷 TR</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/en/">Home</a> <span>›</span> <span>Backgammon Odds &amp; Pip Calculator</span>
+      </nav>
+
+      <div class="article-hero" style="max-width: 920px;">
+        <span class="article-tag">INTERACTIVE BACKGAMMON MATH</span>
+        <h1>Backgammon Hit Probability, Bar Entry &amp; Pip Calculator</h1>
+        <p style="color: var(--text-muted); font-size: 1.02rem;">
+          Calculate exact 36-combination blot hit percentages across distances 1–12 with intermediate blockers, inspect the full 6×6 dice matrix, and evaluate bar re-entry odds and pip race leads.
+        </p>
+      </div>
+
+      <!-- CALCULATOR 1: HIT PROBABILITY -->
+      <section class="tool-panel" aria-label="Blot Hit Probability Calculator">
+        <h2 style="font-size:1.38rem; color:var(--gold-light); margin-bottom:10px;">1. Blot Hit Probability Calculator</h2>
+        <p style="font-size:0.92rem; color:var(--text-muted); margin-bottom:16px;">
+          Select how many pips away the opponent's checker sits from your exposed blot, and tap any intermediate points you have made to block indirect rolls:
+        </p>
+
+        <div style="margin-bottom:16px;">
+          <div style="font-size:0.84rem; color:var(--gold-light); font-weight:600; margin-bottom:8px;">Distance (1–12 Pips):</div>
+          <div class="pill-toggle" id="distButtons"></div>
+        </div>
+
+        <div id="blockerWrap" style="margin-bottom:14px;">
+          <div style="font-size:0.84rem; color:var(--gold-light); font-weight:600; margin-bottom:8px;">Intermediate Blocked Points (Optional):</div>
+          <div class="pill-toggle" id="blockerButtons"></div>
+        </div>
+
+        <div class="board-track-wrap" aria-label="Visual Point &amp; Blocker Strip">
+          <div class="board-track-head">
+            <span>Visual Board Strip (Tap intermediate points to toggle blockers)</span>
+            <span id="boardTrackSummary" style="color:var(--text-subtle); font-weight:500;">Distance: 6 pips</span>
+          </div>
+          <div class="board-track-strip" id="boardTrack"></div>
+        </div>
+
+        <div class="stat-highlight-row">
+          <div class="stat-box">
+            <div class="stat-value" id="hitPct">47.2%</div>
+            <div class="stat-label">Hit Probability</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="hitCount">17 / 36</div>
+            <div class="stat-label">Hitting Combinations</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="safePct">52.8%</div>
+            <div class="stat-label">Safe Chance</div>
+          </div>
+        </div>
+
+        <div class="dice-matrix-wrap">
+          <div class="dice-matrix-header">
+            <span style="font-size:0.86rem; color:var(--gold-light); font-weight:700;">6×6 Full Dice Combination Matrix (36 Outcomes)</span>
+            <div class="dm-legend">
+              <span><span class="dm-dot hit"></span>Hits Blot</span>
+              <span><span class="dm-dot miss"></span>Misses</span>
+            </div>
+          </div>
+          <div class="dice-matrix" id="diceMatrix"></div>
+        </div>
+
+        <div style="font-size:0.86rem; color:var(--text-subtle); margin-top:16px;">All Hitting Rolls (out of 36 ordered dice outcomes):</div>
+        <div class="dice-chip-grid" id="hitRollsGrid"></div>
+      </section>
+
+      <!-- CALCULATOR 2: BAR ENTRY & PIP RACE -->
+      <section class="tool-panel" aria-label="Bar Entry and Pip Race Calculator">
+        <div class="score-board-grid" style="margin-bottom:0;">
+          <div class="score-card">
+            <h2 style="font-size:1.25rem; color:var(--gold-light); margin:0;">2. Bar Re-Entry Odds</h2>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin:0;">Select how many points your opponent has closed in their home board:</p>
+            <div class="pill-toggle" id="barButtons"></div>
+            <div class="stat-highlight-row" style="grid-template-columns:1fr 1fr; margin:10px 0 0;">
+              <div class="stat-box">
+                <div class="stat-value" id="barEnterPct">55.6%</div>
+                <div class="stat-label">Enter Chance</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-value" id="barMissPct">44.4%</div>
+                <div class="stat-label">Dance (Stay on Bar)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="score-card">
+            <h2 style="font-size:1.25rem; color:var(--gold-light); margin:0;">3. Pip Lead &amp; Race Verdict</h2>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin:0;">Enter both players' total pip count (starting position = 167 pips):</p>
+            <div class="tool-input-group">
+              <label for="myPip" style="font-size:0.82rem; color:var(--text-muted);">Your Pips:</label>
+              <input id="myPip" type="number" min="0" max="400" value="84" class="tool-input" style="width:86px;" oninput="calcPip()">
+              <label for="oppPip" style="font-size:0.82rem; color:var(--text-muted);">Opponent:</label>
+              <input id="oppPip" type="number" min="0" max="400" value="96" class="tool-input" style="width:86px;" oninput="calcPip()">
+            </div>
+            <div id="pipVerdict" class="tip-box" style="margin:6px 0 0; font-size:0.88rem;"></div>
+          </div>
+        </div>
+      </section>
+
+      <article class="article-card" style="max-width: 920px;">
+        <h2>How to Interpret Backgammon Hit Odds</h2>
+        <p>
+          Two six-sided dice produce <strong>36 equally likely ordered outcomes</strong>. When the path is open, blot danger peaks at 6 pips away (17/36 = 47.2%) because both direct sixes and sums like 5–1, 4–2, and 3–3 reach the target. Step just one pip further back to 7 pips away and direct hits vanish, dropping risk dramatically to 6/36 (16.7%).
+        </p>
+
+        <div class="cta-game-box">
+          <div class="cta-game-text">
+            <h3>Put Probability Into Practice</h3>
+            <p>Challenge our smart Backgammon AI or invite a friend live with unbiased cryptographic dice.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="/tavla/?lang=en" class="btn-gold">Play Backgammon →</a>
+            <a href="/en/guides/backgammon-opening-moves-and-odds.html" class="btn-outline">Read Backgammon Guide</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom: 10px;">
+            <div class="brand-emblem"><img src="/assets/images/dr_logo.webp" alt="DR Logo" width="40" height="40" decoding="async"></div>
+            <div>
+              <div class="brand-title font-cinzel">DARKROCK</div>
+              <div class="brand-subtitle">GAMES STUDIO</div>
+            </div>
+          </div>
+          <p class="footer-brand-desc">Traditional board &amp; card games crafted with walnut &amp; gold aesthetics, fair rules, and cross-platform multiplayer.</p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Games &amp; Tools</h4>
+          <ul class="footer-links">
+            <li><a href="/tavla/?lang=en">Backgammon (Web)</a></li>
+            <li><a href="/pisti/?lang=en">Pishti (Web)</a></li>
+            <li><a href="/konken/?lang=en">Konken Rummy (Web)</a></li>
+            <li><a href="/solitaire/?lang=en">Klondike Solitaire (Web)</a></li>
+            <li><a href="/en/tools/scorekeeper.html">Online Scorekeeper</a></li>
+            <li><a href="/en/tools/backgammon-odds.html">Backgammon Odds Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Guides &amp; Studio</h4>
+          <ul class="footer-links">
+            <li><a href="/en/guides/">Strategy Guides (EN)</a></li>
+            <li><a href="/en/about.html">About Studio</a></li>
+            <li><a href="/en/contact.html">Contact &amp; Support</a></li>
+            <li><a href="/en/terms.html">Terms of Use</a></li>
+            <li><a href="/en/privacy.html">Privacy Policy</a></li>
+            <li><a href="/?lang=tr" hreflang="tr">Türkçe (TR)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Darkrock Games Studio. All rights reserved.</div>
+        <div>darkrockstudio.net • support@darkrockstudio.net</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let selectedDist = 6;
+    let blockers = new Set();
+    let closedBarPoints = 4;
+
+    function selectDistance(d) {
+      selectedDist = d;
+      blockers = new Set([...blockers].filter(function (b) { return b < d; }));
+      renderDistanceUI();
+      calcHits();
+    }
+
+    function toggleBlocker(b) {
+      if (blockers.has(b)) blockers.delete(b);
+      else blockers.add(b);
+      renderBlockerUI();
+      calcHits();
+    }
+
+    function canHitRoll(a, b, d, blockedSet) {
+      if (a !== b) {
+        if (a === d || b === d) return true;
+        if (a + b === d) {
+          return !blockedSet.has(a) || !blockedSet.has(b);
+        }
+        return false;
+      } else {
+        for (let k = 1; k <= 4; k++) {
+          if (k * a === d) {
+            for (let step = 1; step < k; step++) {
+              if (blockedSet.has(step * a)) return false;
+            }
+            return true;
+          }
+        }
+        return false;
+      }
+    }
+
+    function renderBoardTrack() {
+      const track = document.getElementById('boardTrack');
+      const summary = document.getElementById('boardTrackSummary');
+      if (!track) return;
+      const totalCols = selectedDist + 1;
+      track.style.gridTemplateColumns = 'repeat(' + totalCols + ', minmax(38px, 1fr))';
+      track.innerHTML = '';
+
+      for (let i = 0; i <= selectedDist; i++) {
+        const isAttacker = i === 0;
+        const isTarget = i === selectedDist;
+        const isBlocker = blockers.has(i);
+        const btn = document.createElement(isAttacker || isTarget ? 'div' : 'button');
+        if (!isAttacker && !isTarget) {
+          btn.type = 'button';
+          btn.onclick = (function (val) { return function () { toggleBlocker(val); }; })(i);
+          btn.title = 'Toggle blocker at +' + i;
+        }
+        let cls = 'bt-point ' + (i % 2 === 0 ? 'bt-even' : 'bt-odd');
+        if (isAttacker) cls += ' bt-attacker bt-static';
+        else if (isTarget) cls += ' bt-target bt-static';
+        else if (isBlocker) cls += ' bt-blocker';
+        btn.className = cls;
+
+        let checkersHtml = '';
+        if (isAttacker) checkersHtml = '<span class="bt-checker-black"></span>';
+        else if (isTarget) checkersHtml = '<span class="bt-checker-white bt-checker-target"></span>';
+        else if (isBlocker) checkersHtml = '<span class="bt-checker-white"></span><span class="bt-checker-white"></span>';
+
+        const numTxt = isAttacker ? '0' : ('+' + i);
+        const tagTxt = isAttacker ? 'Opp' : (isTarget ? 'Blot' : (isBlocker ? 'Blocked' : 'Open'));
+        btn.innerHTML =
+          '<span class="bt-num">' + numTxt + '</span>' +
+          '<span class="bt-checkers">' + checkersHtml + '</span>' +
+          '<span class="bt-tag">' + tagTxt + '</span>';
+        track.appendChild(btn);
+      }
+      if (summary) {
+        summary.textContent = 'Distance: ' + selectedDist + ' pips • Blockers: ' + blockers.size;
+      }
+    }
+
+    function renderDiceMatrix() {
+      const matrix = document.getElementById('diceMatrix');
+      if (!matrix) return;
+      let html = '<div class="dm-head" title="Die 1 / Die 2">🎲</div>';
+      for (let b = 1; b <= 6; b++) html += '<div class="dm-head">' + b + '</div>';
+      for (let a = 1; a <= 6; a++) {
+        html += '<div class="dm-head">' + a + '</div>';
+        for (let b = 1; b <= 6; b++) {
+          const hit = canHitRoll(a, b, selectedDist, blockers);
+          html += '<div class="dm-cell ' + (hit ? 'dm-hit' : 'dm-miss') + '">' + a + '–' + b + '</div>';
+        }
+      }
+      matrix.innerHTML = html;
+    }
+
+    function calcHits() {
+      const hits = [];
+      for (let a = 1; a <= 6; a++) {
+        for (let b = 1; b <= 6; b++) {
+          if (canHitRoll(a, b, selectedDist, blockers)) hits.push(a + '–' + b);
+        }
+      }
+      const pct = (hits.length / 36) * 100;
+      const safe = 100 - pct;
+      document.getElementById('hitPct').textContent = pct.toFixed(1) + '%';
+      document.getElementById('hitCount').textContent = hits.length + ' / 36';
+      document.getElementById('safePct').textContent = safe.toFixed(1) + '%';
+      const grid = document.getElementById('hitRollsGrid');
+      if (!hits.length) {
+        grid.innerHTML = '<span style="color:var(--text-subtle); font-size:0.88rem;">With these blockers, zero dice combinations can reach the blot (0%).</span>';
+      } else {
+        grid.innerHTML = hits.map(function (r) {
+          return '<span class="dice-chip">' + r + '</span>';
+        }).join('');
+      }
+      renderBoardTrack();
+      renderDiceMatrix();
+    }
+
+    function renderDistanceUI() {
+      const wrap = document.getElementById('distButtons');
+      wrap.innerHTML = '';
+      for (let d = 1; d <= 12; d++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pill-btn' + (d === selectedDist ? ' active' : '');
+        btn.textContent = d + (d === 1 ? ' Pip' : ' Pips');
+        btn.onclick = (function (val) { return function () { selectDistance(val); }; })(d);
+        wrap.appendChild(btn);
+      }
+      renderBlockerUI();
+    }
+
+    function renderBlockerUI() {
+      const container = document.getElementById('blockerWrap');
+      const wrap = document.getElementById('blockerButtons');
+      if (selectedDist <= 1) {
+        container.style.display = 'none';
+        return;
+      }
+      container.style.display = 'block';
+      wrap.innerHTML = '';
+      for (let b = 1; b < selectedDist; b++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pill-btn' + (blockers.has(b) ? ' active' : '');
+        btn.textContent = '+' + b + ' Blocked';
+        btn.onclick = (function (val) { return function () { toggleBlocker(val); }; })(b);
+        wrap.appendChild(btn);
+      }
+    }
+
+    function selectBarPoints(n) {
+      closedBarPoints = n;
+      const barWrap = document.getElementById('barButtons');
+      barWrap.innerHTML = '';
+      for (let i = 0; i <= 6; i++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pill-btn' + (i === closedBarPoints ? ' active' : '');
+        btn.textContent = i + (i === 1 ? ' Pt' : ' Pts');
+        btn.onclick = (function (val) { return function () { selectBarPoints(val); }; })(i);
+        barWrap.appendChild(btn);
+      }
+      const missPct = ((n * n) / 36) * 100;
+      const enterPct = 100 - missPct;
+      document.getElementById('barEnterPct').textContent = enterPct.toFixed(1) + '%';
+      document.getElementById('barMissPct').textContent = missPct.toFixed(1) + '%';
+    }
+
+    function calcPip() {
+      const myPip = parseInt(document.getElementById('myPip').value, 10) || 0;
+      const oppPip = parseInt(document.getElementById('oppPip').value, 10) || 0;
+      const diff = oppPip - myPip;
+      const myTurns = (myPip / 8.17).toFixed(1);
+      const box = document.getElementById('pipVerdict');
+      if (diff >= 10) {
+        box.innerHTML = '<strong>Ahead by +' + diff + ' pips!</strong> (~' + myTurns + ' rolls left) — Break contact cleanly and focus on a straight bearing-off race.';
+      } else if (diff <= -12) {
+        box.innerHTML = '<strong>Behind by ' + Math.abs(diff) + ' pips!</strong> — Winning a pure race is unlikely; hold an anchor and wait for a shot.';
+      } else {
+        box.innerHTML = '<strong>Close Race (Diff: ' + (diff >= 0 ? '+' + diff : diff) + ' pips)</strong> — Home-board strength and prime quality will decide the game (~' + myTurns + ' rolls left).';
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', function () {
+      renderDistanceUI();
+      calcHits();
+      selectBarPoints(4);
+      calcPip();
+    });
+  </script>
+</body>
+
+</html>

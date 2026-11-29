@@ -3559,7 +3559,45 @@
       ar: 'AR'
     };
 
+    function setDynamicTrackLinks(lang) {
+      const isTr = lang === 'tr';
+      const guideMap = [
+        ['/rehber/tavla-acilis-stratejisi.html', '/en/guides/backgammon-opening-moves-and-odds.html'],
+        ['/rehber/tavla-mars-ve-risk-analizi.html', '/en/guides/backgammon-opening-moves-and-odds.html'],
+        ['/rehber/pisti-kart-sayma-stratejisi.html', '/en/guides/how-to-play-turkish-pishti.html'],
+        ['/rehber/pisti-vale-zamanlamasi.html', '/en/guides/how-to-play-turkish-pishti.html'],
+        ['/rehber/tavla-tarihcesi-ve-terimleri.html', '/en/guides/backgammon-opening-moves-and-odds.html'],
+        ['/rehber/solitaire-kazanma-stratejileri.html', '/en/guides/klondike-solitaire-winning-strategy.html'],
+        ['/rehber/tavla-olasilik-ve-pip-hesabi.html', '/en/guides/backgammon-opening-moves-and-odds.html'],
+        ['/rehber/konken-per-kurma-taktikleri.html', '/en/guides/konken-rummy-rules-and-tactics.html']
+      ];
+      document.querySelectorAll('.strategy-grid .strategy-card').forEach((card, idx) => {
+        if (guideMap[idx]) card.setAttribute('href', isTr ? guideMap[idx][0] : guideMap[idx][1]);
+      });
+
+      const swap = (sel, trHref, otherHref) => {
+        document.querySelectorAll(sel).forEach(el => el.setAttribute('href', isTr ? trHref : otherHref));
+      };
+      swap('[data-i18n="nav_guides"], [data-i18n="strat_nav"], [data-i18n="strat_all_btn"]', '/rehber/', '/en/guides/');
+      swap('[data-i18n="nav_tools"]', '/araclar/yazboz.html', '/en/tools/scorekeeper.html');
+      swap('[data-i18n="nav_about"]', '/hakkimizda.html', '/en/about.html');
+      swap('[data-i18n="nav_contact"]', '/iletisim.html', '/en/contact.html');
+      swap('[data-i18n="nav_terms"]', '/kullanim-kosullari.html', '/en/terms.html');
+      swap('[data-i18n="nav_privacy"]', '/privacy.html', '/en/privacy.html');
+
+      ['tavla', 'pisti', 'konken', 'solitaire'].forEach(game => {
+        document.querySelectorAll('a[href^="/' + game + '/"]').forEach(el => {
+          el.setAttribute('href', '/' + game + '/?lang=' + lang);
+        });
+      });
+    }
+
     function changeLanguage(lang) {
+      if (lang === 'en') {
+        localStorage.setItem('onur_games_lang', 'en');
+        window.location.href = '/en/';
+        return;
+      }
       if (!translations[lang]) return;
 
       localStorage.setItem('onur_games_lang', lang);
@@ -3584,9 +3622,11 @@
         }
       });
 
+      setDynamicTrackLinks(lang);
+
       // Update active option in menu
       document.querySelectorAll('.lang-option').forEach(opt => {
-        if (opt.getAttribute('onclick').includes(lang)) {
+        if (opt.getAttribute('onclick').includes("'" + lang + "'")) {
           opt.classList.add('selected');
         } else {
           opt.classList.remove('selected');
@@ -3657,18 +3697,27 @@
       });
     }
 
-    // Initialize from storage or browser language
+    // Initialize strictly from explicit URL param or non-EN stored language; default / to Turkish
     window.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const urlLang = (urlParams.get('lang') || '').toLowerCase();
+      if (urlLang === 'en') {
+        localStorage.setItem('onur_games_lang', 'en');
+        window.location.replace('/en/');
+        return;
+      }
+      if (urlLang && translations[urlLang]) {
+        changeLanguage(urlLang);
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
+        }
+        return;
+      }
       const savedLang = localStorage.getItem('onur_games_lang');
-      if (savedLang && translations[savedLang]) {
+      if (savedLang && savedLang !== 'en' && translations[savedLang]) {
         changeLanguage(savedLang);
       } else {
-        const browserLang = (navigator.language || 'en').slice(0, 2).toLowerCase();
-        if (translations[browserLang]) {
-          changeLanguage(browserLang);
-        } else {
-          changeLanguage('en');
-        }
+        changeLanguage('tr');
       }
     });
   </script>

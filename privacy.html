@@ -69,11 +69,32 @@
     }
 
     .nav-container {
-      max-width: 1000px;
+      max-width: 1080px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent-gold);
     }
 
     .brand {
@@ -234,9 +255,14 @@
         <img src="/assets/images/dr_logo.png" alt="Darkrock Studio Logo">
         <span class="brand-title">DARKROCK STUDIO</span>
       </a>
-      <a href="https://darkrockstudio.net" class="back-link">
-        <span>◆</span> Ana Sayfaya Dön
-      </a>
+      <nav class="nav-links" aria-label="Ana Menü">
+        <a href="/">Ana Sayfa</a>
+        <a href="/rehber/">Rehberler</a>
+        <a href="/hakkimizda.html">Hakkımızda</a>
+        <a href="/iletisim.html">İletişim</a>
+        <a href="/kullanim-kosullari.html">Kullanım Koşulları</a>
+        <a href="/privacy.html" class="active">Gizlilik</a>
+      </nav>
     </div>
   </header>
 
@@ -249,7 +275,7 @@
       <section>
         <h2>1. Genel Bilgilendirme ve Kapsam</h2>
         <p>
-          Bu Gizlilik Politikası, <strong>Darkrock Studio</strong> ("Stüdyo", "biz") tarafından geliştirilen, yayımlanan ve işletilen tüm masa, zeka ve iskambil oyunları (Tavla, Pişti, Konken, Türk Daması ve gelecekteki tüm dijital servisler) ile <strong>darkrockstudio.net</strong> web sitesi için geçerlidir.
+          Bu Gizlilik Politikası, <strong>Darkrock Studio</strong> ("Stüdyo", "biz") tarafından geliştirilen, yayımlanan ve işletilen tüm masa, zeka ve iskambil oyunları (Tavla, Pişti, Konken, Solitaire ve gelecekteki tüm dijital servisler) ile <strong>darkrockstudio.net</strong> web sitesi için geçerlidir.
         </p>
         <p>
           Kullanıcılarımızın gizliliğine, kişisel verilerinin güvenliğine ve şeffaflık ilkelerine en üst düzeyde önem vermekteyiz. Hizmetlerimizi kullanarak bu metinde belirtilen uygulamaları kabul etmiş sayılırsınız.
@@ -318,6 +344,13 @@
 
   <footer>
     <div class="container">
+      <p style="margin-bottom:8px;">
+        <a href="/">Ana Sayfa</a> •
+        <a href="/rehber/">Strateji Akademisi</a> •
+        <a href="/hakkimizda.html">Hakkımızda</a> •
+        <a href="/iletisim.html">İletişim</a> •
+        <a href="/kullanim-kosullari.html">Kullanım Koşulları</a>
+      </p>
       <p>&copy; 2026 Darkrock Studio. Tüm hakları saklıdır.</p>
     </div>
   </footer>

@@ -3563,13 +3563,13 @@
       const isTr = lang === 'tr';
       const guideMap = [
         ['/rehber/tavla-acilis-stratejisi.html', '/en/guides/backgammon-opening-moves-and-odds.html'],
-        ['/rehber/tavla-mars-ve-risk-analizi.html', '/en/guides/backgammon-opening-moves-and-odds.html'],
-        ['/rehber/pisti-kart-sayma-stratejisi.html', '/en/guides/how-to-play-turkish-pishti.html'],
-        ['/rehber/pisti-vale-zamanlamasi.html', '/en/guides/how-to-play-turkish-pishti.html'],
-        ['/rehber/tavla-tarihcesi-ve-terimleri.html', '/en/guides/backgammon-opening-moves-and-odds.html'],
+        ['/rehber/tavla-mars-ve-risk-analizi.html', '/en/guides/backgammon-gammon-and-risk-analysis.html'],
+        ['/rehber/pisti-kart-sayma-stratejisi.html', '/en/guides/pishti-card-counting-strategy.html'],
+        ['/rehber/pisti-vale-zamanlamasi.html', '/en/guides/pishti-jack-timing-strategy.html'],
+        ['/rehber/tavla-tarihcesi-ve-terimleri.html', '/en/guides/backgammon-history-and-dice-terms.html'],
         ['/rehber/solitaire-kazanma-stratejileri.html', '/en/guides/klondike-solitaire-winning-strategy.html'],
-        ['/rehber/tavla-olasilik-ve-pip-hesabi.html', '/en/guides/backgammon-opening-moves-and-odds.html'],
-        ['/rehber/konken-per-kurma-taktikleri.html', '/en/guides/konken-rummy-rules-and-tactics.html']
+        ['/rehber/tavla-olasilik-ve-pip-hesabi.html', '/en/guides/backgammon-dice-probabilities-and-pip-count.html'],
+        ['/rehber/konken-per-kurma-taktikleri.html', '/en/guides/konken-rummy-meld-tactics.html']
       ];
       document.querySelectorAll('.strategy-grid .strategy-card').forEach((card, idx) => {
         if (guideMap[idx]) card.setAttribute('href', isTr ? guideMap[idx][0] : guideMap[idx][1]);
@@ -3584,6 +3584,11 @@
       swap('[data-i18n="nav_contact"]', '/iletisim.html', '/en/contact.html');
       swap('[data-i18n="nav_terms"]', '/kullanim-kosullari.html', '/en/terms.html');
       swap('[data-i18n="nav_privacy"]', '/privacy.html', '/en/privacy.html');
+      swap('a[href="/tavla-oyna.html"], a[href="/en/play-backgammon.html"]', '/tavla-oyna.html', '/en/play-backgammon.html');
+      swap('a[href="/pisti-oyna.html"], a[href="/en/play-pishti.html"]', '/pisti-oyna.html', '/en/play-pishti.html');
+      swap('a[href="/konken-oyna.html"], a[href="/en/play-konken.html"]', '/konken-oyna.html', '/en/play-konken.html');
+      swap('a[href="/solitaire-oyna.html"], a[href="/en/play-solitaire.html"]', '/solitaire-oyna.html', '/en/play-solitaire.html');
+      swap('a[href="/araclar/tavla-olasilik.html"], a[href="/en/tools/backgammon-odds.html"]', '/araclar/tavla-olasilik.html', '/en/tools/backgammon-odds.html');
 
       ['tavla', 'pisti', 'konken', 'solitaire'].forEach(game => {
         document.querySelectorAll('a[href^="/' + game + '/"]').forEach(el => {

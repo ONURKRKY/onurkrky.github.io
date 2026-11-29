@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backgammon Dice Probabilities Table &amp; Pip Count Guide | Darkrock Studio</title>
+  <meta name="description" content="Backgammon mathematics: exact 36-combination hit probability table from 1 to 12 pips away, 167-pip starting count formula, bar entry odds, and race vs holding game strategy.">
+  <link rel="canonical" href="https://darkrockstudio.net/en/guides/backgammon-dice-probabilities-and-pip-count.html">
+  <link rel="alternate" hreflang="tr" href="https://darkrockstudio.net/rehber/tavla-olasilik-ve-pip-hesabi.html">
+  <link rel="alternate" hreflang="en" href="https://darkrockstudio.net/en/guides/backgammon-dice-probabilities-and-pip-count.html">
+  <link rel="alternate" hreflang="x-default" href="https://darkrockstudio.net/rehber/tavla-olasilik-ve-pip-hesabi.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://darkrockstudio.net/en/guides/backgammon-dice-probabilities-and-pip-count.html">
+  <meta property="og:title" content="Backgammon Dice Probabilities Table &amp; Pip Count Guide">
+  <meta property="og:description" content="Complete 36-roll hit percentages (1–12 pips), 8.17 average pips per roll, bar entry odds, and race vs holding decisions.">
+  <meta property="og:image" content="https://darkrockstudio.net/assets/images/tavla_banner.png">
+
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+
+  <meta name="google-adsense-account" content="ca-pub-5059706166608811">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5059706166608811" crossorigin="anonymous"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/editorial.css?v=3">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Backgammon Dice Probabilities Table & Pip Count Guide",
+        "description": "Exact hit probabilities across all 36 two-dice combinations, starting 167-pip calculation, bar entry percentages, and race strategy.",
+        "inLanguage": "en",
+        "author": { "@type": "Organization", "name": "Darkrock Games Studio" },
+        "publisher": { "@type": "Organization", "name": "Darkrock Studio", "url": "https://darkrockstudio.net/" },
+        "datePublished": "2026-11-29",
+        "dateModified": "2026-11-29",
+        "mainEntityOfPage": "https://darkrockstudio.net/en/guides/backgammon-dice-probabilities-and-pip-count.html"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://darkrockstudio.net/en/" },
+          { "@type": "ListItem", "position": 2, "name": "Strategy Guides", "item": "https://darkrockstudio.net/en/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "Dice Probabilities & Pip Count", "item": "https://darkrockstudio.net/en/guides/backgammon-dice-probabilities-and-pip-count.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LPSH1RSVVZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LPSH1RSVVZ');
+  </script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/en/" class="brand-logo">
+        <div class="brand-emblem"><img src="/assets/images/dr_logo.webp" alt="Darkrock Studio Logo" width="40" height="40" decoding="async"></div>
+        <div>
+          <div class="brand-title font-cinzel">DARKROCK</div>
+          <div class="brand-subtitle">GAMES STUDIO</div>
+        </div>
+      </a>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/guides/" class="active">Guides</a>
+        <a href="/en/tools/backgammon-odds.html">Odds Calc</a>
+        <a href="/en/tools/scorekeeper.html">Scorekeeper</a>
+        <a href="/en/about.html">About</a>
+        <a href="/en/contact.html">Contact</a>
+        <details class="lang-selector-wrap">
+          <summary class="lang-dropdown-btn" aria-label="Language">
+            <span>🇬🇧</span><span>EN</span>
+            <svg viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+          </summary>
+          <div class="lang-dropdown-menu">
+            <a href="/rehber/tavla-olasilik-ve-pip-hesabi.html" class="lang-option" hreflang="tr">🇹🇷 Türkçe (TR)</a>
+            <a href="/en/guides/backgammon-dice-probabilities-and-pip-count.html" class="lang-option selected" aria-current="page">🇬🇧 English (EN)</a>
+            <a href="/?lang=de" class="lang-option" hreflang="de">🇩🇪 Deutsch (DE)</a>
+            <a href="/?lang=ru" class="lang-option" hreflang="ru">🇷🇺 Русский (RU)</a>
+            <a href="/?lang=ar" class="lang-option" hreflang="ar">🇸🇦 العربية (AR)</a>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/en/">Home</a> <span>›</span>
+        <a href="/en/guides/">Guides</a> <span>›</span>
+        <span>Dice Probabilities &amp; Pip Count</span>
+      </nav>
+
+      <div class="article-hero">
+        <span class="article-tag">BACKGAMMON MATHEMATICS</span>
+        <h1>Backgammon Dice Probabilities Table &amp; Pip Count Guide</h1>
+        <div class="article-meta-bar">
+          <span class="article-game-pill"><img src="/assets/images/tavla_icon.webp" alt="" width="24" height="24" decoding="async"><span>Backgammon</span></span>
+          <span>By Darkrock Strategy Team</span>
+          <span>7 min read</span>
+          <span>Level: Intermediate – Advanced</span>
+        </div>
+      </div>
+
+      <article class="article-card">
+        <p>
+          True mastery in Backgammon is not waiting for lucky doubles—it is quantifying the exact risk of leaving a lone checker ("blot") exposed and knowing precisely where you stand in the race. Every throw of two six-sided dice produces <strong>6 × 6 = 36 fixed outcomes</strong>. Players who understand these percentages know immediately when leaving a blot is safe and when pulling back is the mathematically superior play.
+        </p>
+
+        <h2>1. Exact Blot Hit Probabilities by Distance (1–12 Pips)</h2>
+        <p>
+          Knowing how many combinations out of 36 can hit an exposed checker from 1 to 12 pips away (assuming an open path without blocked intermediate points) is one of the highest-ROI skills in Backgammon:
+        </p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Distance (Pips)</th>
+                <th>Hitting Rolls (/36)</th>
+                <th>Hit Probability (%)</th>
+                <th>Strategic Takeaway</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1 Pip</strong></td><td>11 / 36</td><td>30.6%</td><td>Direct 1s only; no multi-die sum can equal 1.</td></tr>
+              <tr><td><strong>2 Pips</strong></td><td>12 / 36</td><td>33.3%</td><td>Direct 2s plus 1–1 (Snake Eyes).</td></tr>
+              <tr><td><strong>3 Pips</strong></td><td>14 / 36</td><td>38.9%</td><td>Direct 3s, 2–1 / 1–2, and 1–1.</td></tr>
+              <tr><td><strong>4 Pips</strong></td><td>15 / 36</td><td>41.7%</td><td>Direct 4s, 3–1 / 1–3, 2–2, and 1–1.</td></tr>
+              <tr><td><strong>5 Pips</strong></td><td>15 / 36</td><td>41.7%</td><td>Direct 5s, 4–1 / 1–4, and 3–2 / 2–3 (plus 1–1 if open).</td></tr>
+              <tr><td><strong>6 Pips</strong></td><td>17 / 36</td><td><strong>47.2%</strong></td><td><strong>Peak Danger Zone!</strong> Nearly a 50/50 shot to be hit.</td></tr>
+              <tr><td><strong>7 Pips</strong></td><td>6 / 36</td><td><strong>16.7%</strong></td><td>Drops sharply since no single die equals 7 (6–1, 5–2, 4–3).</td></tr>
+              <tr><td><strong>8 Pips</strong></td><td>6 / 36</td><td>16.7%</td><td>6–2, 5–3, 4–4, and 2–2.</td></tr>
+              <tr><td><strong>9 Pips</strong></td><td>5 / 36</td><td>13.9%</td><td>6–3, 5–4, and 3–3.</td></tr>
+              <tr><td><strong>10 Pips</strong></td><td>3 / 36</td><td>8.3%</td><td>6–4, 4–6, and 5–5 — fairly safe distance.</td></tr>
+              <tr><td><strong>11 Pips</strong></td><td>2 / 36</td><td>5.6%</td><td>Hit only by 6–5 or 5–6.</td></tr>
+              <tr><td><strong>12 Pips</strong></td><td>3 / 36</td><td>8.3%</td><td>6–6, 4–4, and 3–3 doubles.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tip-box">
+          <strong>The Crucial 6-vs-7 Drop-Off:</strong> A blot 6 pips away gets hit <strong>47.2%</strong> of the time, whereas stepping just one point farther back to 7 pips cuts the danger to <strong>16.7%</strong>. Whenever you must leave a temporary blot, parking 7 or 8 pips away nearly triples your odds of surviving untouched.
+        </div>
+
+        <figure class="diagram-figure">
+          <svg viewBox="0 0 760 250" role="img" aria-label="Backgammon Hit Probability Chart from 1 to 12 Pips Away">
+  <title>Backgammon Hit Probability Chart from 1 to 12 Pips Away</title>
+  <rect x="8" y="8" width="744" height="234" rx="14" fill="#131924" stroke="#D4AF37" stroke-width="1.6"/>
+  <text x="380" y="30" text-anchor="middle" fill="#FFE082" font-size="14" font-weight="800">HIT RISK BY DISTANCE (PEAKS AT 6 PIPS • DROPS SHARPLY AT 7 PIPS)</text>
+  <line x1="42" y1="185" x2="722" y2="185" stroke="rgba(212,175,55,0.4)" stroke-width="1.2"/>
+  <rect x="56" y="97" width="38" height="88" rx="6" fill="#D4AF37" opacity="0.92"/><text x="75" y="91" text-anchor="middle" fill="#F8FAFC" font-size="11" font-weight="700">30.6%</text><text x="75" y="203" text-anchor="middle" fill="#FFE082" font-size="12" font-weight="700">1</text><text x="75" y="218" text-anchor="middle" fill="#94A3B8" font-size="10">11/36</text>
+  <rect x="112" y="89" width="38" height="96" rx="6" fill="#D4AF37" opacity="0.92"/><text x="131" y="83" text-anchor="middle" fill="#F8FAFC" font-size="11" font-weight="700">33.3%</text><text x="131" y="203" text-anchor="middle" fill="#FFE082" font-size="12" font-weight="700">2</text><text x="131" y="218" text-anchor="middle" fill="#94A3B8" font-size="10">12/36</text>
+  <rect x="168" y="73" width="38" height="112" rx="6" fill="#D4AF37" opacity="0.92"/><text x="187" y="67" text-anchor="middle" fill="#F8FAFC" font-size="11" font-weight="700">38.9%</text><text x="187" y="203" text-anchor="middle" fill="#FFE082" font-size="12" font-weight="700">3</text><text x="187" y="218" text-anchor="middle" fill="#94A3B8" font-size="10">14/36</text>
+  <rect x="224" y="65" width="38" height="120" rx="6" fill="#D4AF37" opacity="0.92"/><text x="243" y="59" text-anchor="middle" fill="#F8FAFC" font-size="11" font-weight="700">41.7%</text><text x="243" y="203" text-anchor="middle" fill="#FFE082" font-size="12" font-weight="700">4</text><text x="243" y="218" text-anchor="middle" fill="#94A3B8" font-size="10">15/36</text>
+  <rect x="280" y="65" width="38" height="120" rx="6" fill="#D4AF37" opacity="0.92"/><text x="299" y="59" text-anchor="middle" fill="#F8FAFC" font-size="11" font-weight="700">41.7%</text><text x="299" y="203" text-anchor="middle" fill="#FFE082" font-size="12" font-weight="700">5</text><text x="299" y="218" text-anchor="middle" fill="#94A3B8" font-size="10">15/36</text>
+  <rect x="336" y="49" width="38" height="136" rx="6" fill="#F59E0B" opacity="0.92"/><text x="355" y="43" text-anchor="middle" fill="#F8FAFC" font-size="11" font-weight="700">47.2%</text><text x="355" y="203" text-anchor="middle" fill="#FFE082" font-size="12" font-weight="700">6</text><text x="355" y="218" text-anchor="middle" fill="#94A3B8" font-size="10">17/36</text>
+  <rect x="392" y="137" width="38" height="48" rx="6" fill="#10B981" opacity="0.92"/><text x="411" y="131" text-anchor="middle" fill="#F8FAFC" font-size="11" font-weight="700">16.7%</text><text x="411" y="203" text-anchor="middle" fill="#FFE082" font-size="12" font-weight="700">7</text><text x="411" y="218" text-anchor="middle" fill="#94A3B8" font-size="10">6/36</text>
+  <rect x="448" y="137" width="38" height="48" rx="6" fill="#64748B" opacity="0.92"/><text x="467" y="131" text-anchor="middle" fill="#F8FAFC" font-size="11" font-weight="700">16.7%</text><text x="467" y="203" text-anchor="middle" fill="#FFE082" font-size="12" font-weight="700">8</text><text x="467" y="218" text-anchor="middle" fill="#94A3B8" font-size="10">6/36</text>
+  <rect x="504" y="145" width="38" height="40" rx="6" fill="#64748B" opacity="0.92"/><text x="523" y="139" text-anchor="middle" fill="#F8FAFC" font-size="11" font-weight="700">13.9%</text><text x="523" y="203" text-anchor="middle" fill="#FFE082" font-size="12" font-weight="700">9</text><text x="523" y="218" text-anchor="middle" fill="#94A3B8" font-size="10">5/36</text>
+  <rect x="560" y="161" width="38" height="24" rx="6" fill="#64748B" opacity="0.92"/><text x="579" y="155" text-anchor="middle" fill="#F8FAFC" font-size="11" font-weight="700">8.3%</text><text x="579" y="203" text-anchor="middle" fill="#FFE082" font-size="12" font-weight="700">10</text><text x="579" y="218" text-anchor="middle" fill="#94A3B8" font-size="10">3/36</text>
+  <rect x="616" y="169" width="38" height="16" rx="6" fill="#64748B" opacity="0.92"/><text x="635" y="163" text-anchor="middle" fill="#F8FAFC" font-size="11" font-weight="700">5.6%</text><text x="635" y="203" text-anchor="middle" fill="#FFE082" font-size="12" font-weight="700">11</text><text x="635" y="218" text-anchor="middle" fill="#94A3B8" font-size="10">2/36</text>
+  <rect x="672" y="161" width="38" height="24" rx="6" fill="#64748B" opacity="0.92"/><text x="691" y="155" text-anchor="middle" fill="#F8FAFC" font-size="11" font-weight="700">8.3%</text><text x="691" y="203" text-anchor="middle" fill="#FFE082" font-size="12" font-weight="700">12</text><text x="691" y="218" text-anchor="middle" fill="#94A3B8" font-size="10">3/36</text>
+  <rect x="372" y="42" width="156" height="22" rx="11" fill="rgba(245,158,11,0.2)" stroke="#F59E0B"/>
+  <text x="450" y="57" text-anchor="middle" fill="#FFE082" font-size="11" font-weight="700">6-Pip Peak: 47.2%</text>
+  <rect x="538" y="42" width="178" height="22" rx="11" fill="rgba(16,185,129,0.2)" stroke="#10B981"/>
+  <text x="627" y="57" text-anchor="middle" fill="#A7F3D0" font-size="11" font-weight="700">7-Pip Threshold: 16.7%</text>
+  <text x="380" y="236" text-anchor="middle" fill="#A8B5C7" font-size="11">Distance (Points / Pips) and Hitting Dice Combinations (/36)</text>
+</svg>
+          <figcaption class="diagram-caption"><strong>Hit Probability Distribution:</strong> Direct numbers and two-die sums combine to peak at 47.2% at 6 pips, then plunge nearly threefold to 16.7% once you step back to 7 pips.</figcaption>
+        </figure>
+
+        <h2>2. Average Roll Value &amp; How Pip Count Works</h2>
+        <p>
+          In the standard Backgammon starting position, every player's 15 checkers sit exactly <strong>167 pips</strong> away from bearing off:
+        </p>
+        <ul>
+          <li>2 checkers on the 24-point: 2 × 24 = 48</li>
+          <li>5 checkers on the 13-point: 5 × 13 = 65</li>
+          <li>3 checkers on the 8-point: 3 × 8 = 24</li>
+          <li>5 checkers on the 6-point: 5 × 6 = 30</li>
+          <li><strong>Total Starting Pip Count:</strong> 48 + 65 + 24 + 30 = <strong>167 pips</strong></li>
+        </ul>
+        <p>
+          Factoring in doubles (which play four times instead of twice), the <strong>average roll in Backgammon advances 8.17 pips</strong>. That means a pure non-contact race takes roughly 20–21 turns from start to finish. Multiplying each point's number by the checkers sitting on it gives your current <strong>Pip Count</strong>.
+        </p>
+
+        <h2>3. Racing vs. Holding Strategy Based on Pip Lead</h2>
+        <p>
+          In the mid-game and late-game, the <strong>pip difference</strong>—not guesswork—tells you which strategic posture wins:
+        </p>
+        <ul>
+          <li><strong>Ahead by 10+ Pips (Racing Mode):</strong> You do not need risky hits or fancy points. Break contact cleanly, run your back checkers out as fast as possible, and bring every checker straight into your home board.</li>
+          <li><strong>Even Pip Count (~50/50 Race):</strong> Whoever owns the stronger home board holds the edge. Here, tactical hits and keeping the opponent on the bar decide the winner.</li>
+          <li><strong>Behind by 15+ Pips (Holding / Back Game):</strong> You cannot win a pure race from 15+ pips behind! Keep a two-checker anchor deep on your opponent's 18- or 20-point and wait patiently for them to leave a late blot while clearing their outer points.</li>
+        </ul>
+
+        <h2>4. Bar Re-Entry Odds Against Home-Board Points</h2>
+        <p>
+          Whenever your checker is hit onto the bar, the number of closed points inside your opponent's home board dictates your exact chance of re-entering on the next roll:
+        </p>
+        <ul>
+          <li>Opponent has <strong>1 point</strong> closed → Re-entry chance: <strong>97.2%</strong> (35/36)</li>
+          <li>Opponent has <strong>2 points</strong> closed → Re-entry chance: <strong>88.9%</strong> (32/36)</li>
+          <li>Opponent has <strong>3 points</strong> closed → Re-entry chance: <strong>75.0%</strong> (27/36)</li>
+          <li>Opponent has <strong>4 points</strong> closed → Re-entry chance: <strong>55.6%</strong> (20/36)</li>
+          <li>Opponent has <strong>5 points</strong> closed → Re-entry chance: <strong>30.6%</strong> (11/36)</li>
+        </ul>
+        <p>
+          This breakdown proves why hitting recklessly with an empty home board backfires: attacking while you own 3 or 4 home-board points puts intense pressure on the opponent, whereas hitting loose with 0–1 home points lets them re-enter effortlessly and counter-attack your blots.
+        </p>
+
+        <div class="cta-game-box">
+          <div class="cta-game-text">
+            <h3>Put Pip Math Into Action</h3>
+            <p>Test your racing and hit-risk intuition live in Darkrock Backgammon or explore our interactive 36-roll Odds Calculator.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="/tavla/?lang=en" class="btn-gold">Play Backgammon →</a>
+            <a href="/en/tools/backgammon-odds.html" class="btn-outline">Open Odds Calculator</a>
+          </div>
+        </div>
+      </article>
+
+      <section class="related-section">
+        <h2 class="related-heading">Related Backgammon Guides</h2>
+        <div class="related-grid">
+          <a href="/en/guides/backgammon-opening-moves-and-odds.html" class="guide-link-card">
+            <div>
+              <div class="guide-card-meta"><span class="guide-card-badge">Openings</span></div>
+              <h3>Opening Rolls &amp; Golden 5-Point</h3>
+              <p>Complete table of all 15 opening rolls and 6-point prime theory.</p>
+            </div>
+            <span class="guide-read-more">Read Guide →</span>
+          </a>
+          <a href="/en/guides/backgammon-gammon-and-risk-analysis.html" class="guide-link-card">
+            <div>
+              <div class="guide-card-meta"><span class="guide-card-badge">Risk Analysis</span></div>
+              <h3>Gammon &amp; Backgammon Guide</h3>
+              <p>When to blitz for 2x/3x points and how to save a gammon.</p>
+            </div>
+            <span class="guide-read-more">Read Guide →</span>
+          </a>
+          <a href="/en/guides/backgammon-history-and-dice-terms.html" class="guide-link-card">
+            <div>
+              <div class="guide-card-meta"><span class="guide-card-badge">History</span></div>
+              <h3>Backgammon History &amp; Dice Terms</h3>
+              <p>5,000-year origins and traditional Persian dice calls (Yek to Shesh).</p>
+            </div>
+            <span class="guide-read-more">Read Guide →</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom: 10px;">
+            <div class="brand-emblem"><img src="/assets/images/dr_logo.webp" alt="DR Logo" width="40" height="40" decoding="async"></div>
+            <div>
+              <div class="brand-title font-cinzel">DARKROCK</div>
+              <div class="brand-subtitle">GAMES STUDIO</div>
+            </div>
+          </div>
+          <p class="footer-brand-desc">Traditional board &amp; card games crafted with walnut &amp; gold aesthetics, fair rules, and cross-platform multiplayer.</p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Games &amp; Tools</h4>
+          <ul class="footer-links">
+            <li><a href="/en/play-backgammon.html">Play Backgammon</a></li>
+            <li><a href="/en/play-pishti.html">Play Pishti</a></li>
+            <li><a href="/en/play-konken.html">Play Konken Rummy</a></li>
+            <li><a href="/en/play-solitaire.html">Play Solitaire</a></li>
+            <li><a href="/en/tools/scorekeeper.html">Online Scorekeeper</a></li>
+            <li><a href="/en/tools/backgammon-odds.html">Backgammon Odds Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Guides &amp; Studio</h4>
+          <ul class="footer-links">
+            <li><a href="/en/guides/">Strategy Guides (EN)</a></li>
+            <li><a href="/en/about.html">About Studio</a></li>
+            <li><a href="/en/contact.html">Contact &amp; Support</a></li>
+            <li><a href="/en/terms.html">Terms of Use</a></li>
+            <li><a href="/en/privacy.html">Privacy Policy</a></li>
+            <li><a href="/?lang=tr" hreflang="tr">Türkçe (TR)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Darkrock Games Studio. All rights reserved.</div>
+        <div>darkrockstudio.net • support@darkrockstudio.net</div>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

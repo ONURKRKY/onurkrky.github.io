@@ -108,9 +108,17 @@
           <div class="pill-toggle" id="distButtons"></div>
         </div>
 
-        <div id="blockerWrap" style="margin-bottom:18px;">
+        <div id="blockerWrap" style="margin-bottom:14px;">
           <div style="font-size:0.84rem; color:var(--gold-light); font-weight:600; margin-bottom:8px;">Aradaki Kapalı Kapılar (İsterseniz Engel İşaretleyin):</div>
           <div class="pill-toggle" id="blockerButtons"></div>
+        </div>
+
+        <div class="board-track-wrap" aria-label="Görsel Kapı ve Engel Şeridi">
+          <div class="board-track-head">
+            <span>Görsel Tahta Şeridi (Ara kapılara dokunarak engel ekleyip kaldırabilirsiniz)</span>
+            <span id="boardTrackSummary" style="color:var(--text-subtle); font-weight:500;">Mesafe: 6 hane</span>
+          </div>
+          <div class="board-track-strip" id="boardTrack"></div>
         </div>
 
         <div class="stat-highlight-row">
@@ -128,7 +136,18 @@
           </div>
         </div>
 
-        <div style="font-size:0.86rem; color:var(--text-subtle);">Vuran Tüm Zarlar (36 olasılık içinden):</div>
+        <div class="dice-matrix-wrap">
+          <div class="dice-matrix-header">
+            <span style="font-size:0.86rem; color:var(--gold-light); font-weight:700;">6×6 Tüm Zar Kombinasyonları Matrisi (36 Olasılık)</span>
+            <div class="dm-legend">
+              <span><span class="dm-dot hit"></span>Vuran Zar</span>
+              <span><span class="dm-dot miss"></span>Vurmayan</span>
+            </div>
+          </div>
+          <div class="dice-matrix" id="diceMatrix"></div>
+        </div>
+
+        <div style="font-size:0.86rem; color:var(--text-subtle); margin-top:16px;">Vuran Tüm Zarlar (36 olasılık içinden):</div>
         <div class="dice-chip-grid" id="hitRollsGrid"></div>
       </section>
 
@@ -270,6 +289,70 @@
       }
     }
 
+    function renderBoardTrack() {
+      const track = document.getElementById('boardTrack');
+      const summary = document.getElementById('boardTrackSummary');
+      if (!track) return;
+      const totalCols = selectedDist + 1;
+      track.style.gridTemplateColumns = 'repeat(' + totalCols + ', minmax(38px, 1fr))';
+      track.innerHTML = '';
+
+      for (let i = 0; i <= selectedDist; i++) {
+        const isAttacker = i === 0;
+        const isTarget = i === selectedDist;
+        const isBlocker = blockers.has(i);
+        const btn = document.createElement(isAttacker || isTarget ? 'div' : 'button');
+        if (!isAttacker && !isTarget) {
+          btn.type = 'button';
+          btn.onclick = (function (val) { return function () { toggleBlocker(val); }; })(i);
+          btn.title = '+' + i + ' kapısını aç/kapat';
+        }
+        let cls = 'bt-point ' + (i % 2 === 0 ? 'bt-even' : 'bt-odd');
+        if (isAttacker) cls += ' bt-attacker bt-static';
+        else if (isTarget) cls += ' bt-target bt-static';
+        else if (isBlocker) cls += ' bt-blocker';
+        btn.className = cls;
+
+        let checkersHtml = '';
+        if (isAttacker) {
+          checkersHtml = '<span class="bt-checker-black"></span>';
+        } else if (isTarget) {
+          checkersHtml = '<span class="bt-checker-white bt-checker-target"></span>';
+        } else if (isBlocker) {
+          checkersHtml = '<span class="bt-checker-white"></span><span class="bt-checker-white"></span>';
+        }
+
+        const numTxt = isAttacker ? '0' : ('+' + i);
+        const tagTxt = isAttacker ? 'Rakip' : (isTarget ? 'Açık' : (isBlocker ? 'Kapalı' : 'Boş'));
+        btn.innerHTML =
+          '<span class="bt-num">' + numTxt + '</span>' +
+          '<span class="bt-checkers">' + checkersHtml + '</span>' +
+          '<span class="bt-tag">' + tagTxt + '</span>';
+        track.appendChild(btn);
+      }
+
+      if (summary) {
+        summary.textContent = 'Mesafe: ' + selectedDist + ' hane • Engel: ' + blockers.size + ' kapı';
+      }
+    }
+
+    function renderDiceMatrix() {
+      const matrix = document.getElementById('diceMatrix');
+      if (!matrix) return;
+      let html = '<div class="dm-head" title="1. Zar / 2. Zar">🎲</div>';
+      for (let b = 1; b <= 6; b++) {
+        html += '<div class="dm-head">' + b + '</div>';
+      }
+      for (let a = 1; a <= 6; a++) {
+        html += '<div class="dm-head">' + a + '</div>';
+        for (let b = 1; b <= 6; b++) {
+          const hit = canHitRoll(a, b, selectedDist, blockers);
+          html += '<div class="dm-cell ' + (hit ? 'dm-hit' : 'dm-miss') + '">' + a + '–' + b + '</div>';
+        }
+      }
+      matrix.innerHTML = html;
+    }
+
     function calcHits() {
       const hits = [];
       for (let a = 1; a <= 6; a++) {
@@ -292,6 +375,8 @@
           return '<span class="dice-chip">' + r + '</span>';
         }).join('');
       }
+      renderBoardTrack();
+      renderDiceMatrix();
     }
 
     function renderDistanceUI() {

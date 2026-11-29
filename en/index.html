@@ -4,81 +4,1631 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Darkrock Games | Free Online Backgammon, Pishti, Konken Rummy &amp; Solitaire</title>
-  <meta name="description" content="Play classic Backgammon, Pishti, Konken Rummy, and Klondike Solitaire directly in your browser or on Android and iOS. No sign-up required, 1v1 invite links, fair RNG dice &amp; cards, and smart offline AI.">
+  <title>Darkrock Games | Classic Backgammon, Pishti, Konken &amp; Solitaire</title>
+
+  <!-- SEO & Social Meta Tags -->
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="description"
+    content="Play classic Backgammon, Pishti, Konken Rummy, and Klondike Solitaire directly in your browser or mobile apps. Luxury walnut &amp; gold theme, fair cryptographic RNG, smart offline AI, and live 1v1 invite duels.">
+  <meta name="keywords"
+    content="backgammon online, play backgammon, turkish pishti, pishti card game, konken rummy, klondike solitaire, free board games, card games, 1v1 multiplayer, darkrock games">
+  <meta name="author" content="Darkrock Games">
+  <meta name="theme-color" content="#232A36">
   <link rel="canonical" href="https://darkrockstudio.net/en/">
-  <link rel="alternate" hreflang="en" href="https://darkrockstudio.net/en/">
   <link rel="alternate" hreflang="tr" href="https://darkrockstudio.net/">
+  <link rel="alternate" hreflang="en" href="https://darkrockstudio.net/en/">
   <link rel="alternate" hreflang="x-default" href="https://darkrockstudio.net/">
-
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://darkrockstudio.net/en/">
-  <meta property="og:title" content="Darkrock Games | Classic Backgammon, Pishti, Konken &amp; Solitaire">
-  <meta property="og:description" content="Luxury walnut &amp; gold board and card games with 60 FPS animations, instant 1v1 friend invite links, and offline smart AI.">
-  <meta property="og:image" content="https://darkrockstudio.net/assets/images/tavla_banner.png">
-
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/images/favicon-48x48.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
-
   <meta name="google-adsense-account" content="ca-pub-5059706166608811">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5059706166608811" crossorigin="anonymous"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5059706166608811"
+    crossorigin="anonymous"></script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/editorial.css?v=3">
-
+  <!-- Schema.org Structured Data for Google Rich Results -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "WebSite",
-        "name": "Darkrock Games Studio (English)",
+        "name": "Darkrock Games",
         "url": "https://darkrockstudio.net/en/",
-        "inLanguage": "en",
-        "publisher": {
-          "@type": "Organization",
-          "name": "Darkrock Studio",
-          "url": "https://darkrockstudio.net/",
-          "email": "support@darkrockstudio.net"
+        "inLanguage": "en"
+      },
+      {
+        "@type": "Organization",
+        "name": "Darkrock Studio",
+        "url": "https://darkrockstudio.net/en/",
+        "logo": "https://darkrockstudio.net/assets/images/dr_logo.png",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "email": "support@darkrockstudio.net",
+          "contactType": "customer support",
+          "availableLanguage": ["English", "Turkish", "German", "Russian", "Arabic"]
         }
+      },
+      {
+        "@type": "ItemList",
+        "name": "Darkrock Games Online Collection",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Backgammon", "url": "https://darkrockstudio.net/tavla/?lang=en" },
+          { "@type": "ListItem", "position": 2, "name": "Pishti", "url": "https://darkrockstudio.net/pisti/?lang=en" },
+          { "@type": "ListItem", "position": 3, "name": "Konken Rummy", "url": "https://darkrockstudio.net/konken/?lang=en" },
+          { "@type": "ListItem", "position": 4, "name": "Klondike Solitaire", "url": "https://darkrockstudio.net/solitaire/?lang=en" }
+        ]
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Can I play Darkrock games without creating an account?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Backgammon, Pishti, Konken Rummy, and Klondike Solitaire run directly in your browser with zero registration, passwords, or real-money deposits."
-            }
+            "name": "Can I play without signing up or downloading an app?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes! You can play Backgammon, Pishti, Konken, and Solitaire directly in your web browser with zero registration or installation required." }
           },
           {
             "@type": "Question",
-            "name": "Do Web, iOS, and Android players play together?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Our cross-platform WebSocket engine lets a desktop browser player invite a friend on iPhone or Android via a single link and duel live at the same table."
-            }
+            "name": "Can a desktop browser player duel someone on Android or iOS?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes! Our cross-platform WebSocket engine lets a player in a desktop browser invite a friend on Android or iOS via a single link and play live 1v1 at the same table." }
           },
           {
             "@type": "Question",
-            "name": "Are dice rolls and card shuffles fair?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Every dice roll and 52-card shuffle uses an unbiased cryptographic random number generator (RNG). Neither players nor AI bots receive preferential rolls."
-            }
+            "name": "Are dice rolls and card shuffles completely fair?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Absolutely. Every dice roll and 52-card shuffle uses an unbiased cryptographic random number generator (RNG). Neither players nor AI receive preferential odds." }
           }
         ]
       }
     ]
   }
   </script>
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://darkrockstudio.net/en/">
+  <meta property="og:title" content="Darkrock Games | Classic Backgammon, Pishti, Konken &amp; Solitaire">
+  <meta property="og:description"
+    content="Luxury walnut &amp; gold board and card games with smooth 60 FPS animations, smart AI, and real-time 1v1 friend invite duels!">
+  <meta property="og:image" content="https://darkrockstudio.net/assets/images/konken_banner.png">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:title" content="Darkrock Games | Classic Backgammon, Pishti, Konken &amp; Solitaire">
+  <meta property="twitter:description" content="Play Backgammon, Pishti, Konken &amp; Solitaire on Web, Google Play, and App Store!">
+  <meta property="twitter:image" content="https://darkrockstudio.net/assets/images/konken_banner.png">
+
+  <!-- Google Fonts: Outfit & Cinzel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Outfit:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #232A36;
+      --bg-surface: #2B3342;
+      --bg-card: #323C4E;
+      --bg-elevated: #3C475C;
+      --gold-primary: #D4AF37;
+      --gold-light: #FFE082;
+      --gold-bright: #F59E0B;
+      --gold-glow: rgba(212, 175, 55, 0.25);
+      --text-main: #F8FAFC;
+      --text-muted: #DAE2ED;
+      --text-subtle: #A8B5C7;
+      --border-gold: rgba(212, 175, 55, 0.35);
+      --border-gold-hover: rgba(255, 224, 130, 0.75);
+      --accent-green: #10B981;
+      --accent-blue: #3B82F6;
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Outfit', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.15) 0%, transparent 65%),
+        radial-gradient(circle at 85% 40%, rgba(100, 116, 139, 0.22) 0%, transparent 55%),
+        radial-gradient(circle at 15% 80%, rgba(212, 175, 55, 0.10) 0%, transparent 60%);
+      background-attachment: fixed;
+    }
+
+
+    /* LANGUAGE SELECTOR */
+    .lang-selector-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .lang-dropdown-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: rgba(50, 60, 78, 0.92);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-sm);
+      color: var(--gold-light);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .lang-dropdown-btn:hover {
+      border-color: var(--gold-light);
+      background: #3C475C;
+    }
+
+    .lang-dropdown-btn svg {
+      width: 14px;
+      height: 14px;
+      fill: var(--gold-light);
+      transition: transform 0.2s;
+    }
+
+    .lang-dropdown-btn.active svg {
+      transform: rotate(180deg);
+    }
+
+    .lang-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      background: #2B3342;
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-sm);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      min-width: 150px;
+      display: none;
+      flex-direction: column;
+      z-index: 1001;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+    }
+
+    .lang-dropdown-menu.show {
+      display: flex;
+    }
+
+    .lang-option {
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-main);
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+    }
+
+    .lang-option:hover {
+      background: rgba(212, 175, 55, 0.15);
+      color: var(--gold-light);
+    }
+
+    .lang-option.selected {
+      background: rgba(212, 175, 55, 0.25);
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    [dir="rtl"] {
+      text-align: right;
+    }
+
+    [dir="rtl"] .brand-logo {
+      flex-direction: row-reverse;
+    }
+
+    [dir="rtl"] .lang-dropdown-menu {
+      right: auto;
+      left: 0;
+    }
+
+    [dir="rtl"] .store-badge-text {
+      text-align: right;
+    }
+
+    [dir="rtl"] .lang-option {
+      text-align: right;
+    }
+
+    /* TYPOGRAPHY */
+    h1,
+    h2,
+    h3,
+    .font-cinzel {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.5px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(22, 11, 4, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+      padding: 14px 0;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-emblem {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, #5A3118, #220E04);
+      border: 1.5px solid var(--gold-primary);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 15px var(--gold-glow);
+      font-size: 20px;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1.1;
+    }
+
+    .brand-subtitle {
+      font-size: 0.72rem;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .nav-link {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      position: relative;
+    }
+
+    .nav-link:hover {
+      color: var(--gold-light);
+    }
+
+    .nav-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #EAB308, #D97706);
+      color: #120803;
+      font-weight: 700;
+      font-size: 0.88rem;
+      box-shadow: 0 4px 15px rgba(234, 179, 8, 0.35);
+      border: none;
+      cursor: pointer;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(234, 179, 8, 0.5);
+    }
+
+    /* HERO SECTION */
+    .hero {
+      padding: 80px 0 60px;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 18px;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--border-gold);
+      border-radius: 999px;
+      color: var(--gold-light);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      animation: pulseGlow 3s infinite;
+    }
+
+    @keyframes pulseGlow {
+
+      0%,
+      100% {
+        box-shadow: 0 0 10px rgba(212, 175, 55, 0.15);
+      }
+
+      50% {
+        box-shadow: 0 0 20px rgba(212, 175, 55, 0.35);
+      }
+    }
+
+    .hero-title {
+      font-size: 3.2rem;
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      background: linear-gradient(180deg, #FFFFFF 20%, #FFE082 70%, #D4AF37 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      max-width: 720px;
+      margin: 0 auto 36px;
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-game-btn {
+      min-width: 196px;
+      height: 52px;
+      padding: 12px 28px;
+      border-radius: var(--radius-md);
+      background: rgba(30, 16, 7, 0.72);
+      border: 1.5px solid rgba(212, 175, 55, 0.4);
+      color: #FFF8E7;
+      font-weight: 600;
+      font-size: 1.05rem;
+      letter-spacing: 0.8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      text-decoration: none;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 224, 130, 0.12);
+      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hero-game-btn:hover {
+      background: linear-gradient(135deg, #F59E0B, #D97706);
+      border-color: #FFE082;
+      color: #120803;
+      font-weight: 700;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(245, 158, 11, 0.45);
+    }
+
+    .btn-gold {
+      padding: 14px 28px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #F59E0B, #D97706);
+      color: #120803;
+      font-weight: 700;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 25px rgba(245, 158, 11, 0.35);
+      border: 1px solid #FFE082;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(245, 158, 11, 0.55);
+      color: #000;
+    }
+
+    .btn-outline {
+      padding: 14px 28px;
+      border-radius: var(--radius-md);
+      background: rgba(34, 41, 54, 0.85);
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--border-gold);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold-light);
+      background: #2A3342;
+      transform: translateY(-3px);
+      color: var(--gold-light);
+    }
+
+    /* 2-BADGE TRUST & TECH STRIP */
+    .trust-strip {
+      margin-top: 44px;
+      margin-left: auto;
+      margin-right: auto;
+      max-width: 720px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      background: rgba(50, 60, 78, 0.72);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(10px);
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      padding: 6px 10px;
+      border-right: 1px solid rgba(212, 175, 55, 0.18);
+    }
+
+    .trust-item:last-child {
+      border-right: none;
+    }
+
+    [dir="rtl"] .trust-item {
+      text-align: right;
+      border-right: none;
+      border-left: 1px solid rgba(212, 175, 55, 0.18);
+    }
+
+    [dir="rtl"] .trust-item:last-child {
+      border-left: none;
+    }
+
+    .trust-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(35, 42, 54, 0.9));
+      border: 1px solid var(--gold-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .trust-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1.2;
+    }
+
+    .trust-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* 3-STEP HOW TO PLAY WORKFLOW */
+    .steps-section {
+      padding: 30px 0 70px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .step-card {
+      background: linear-gradient(145deg, var(--bg-card), var(--bg-surface));
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 28px 26px;
+      position: relative;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+      transition: var(--transition);
+    }
+
+    .step-card:hover {
+      border-color: var(--border-gold-hover);
+      transform: translateY(-4px);
+    }
+
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid var(--gold-primary);
+      color: var(--gold-light);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+    }
+
+    .step-title {
+      font-size: 1.2rem;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .step-desc {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      line-height: 1.6;
+    }
+
+    /* FAQ SECTION */
+    .faq-section {
+      padding: 60px 0 30px;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .faq-card {
+      background: linear-gradient(145deg, var(--bg-card), var(--bg-surface));
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 26px 28px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
+      transition: var(--transition);
+    }
+
+    .faq-card:hover {
+      border-color: var(--border-gold-hover);
+    }
+
+    .faq-q {
+      font-size: 1.08rem;
+      color: var(--gold-light);
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .faq-a {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      line-height: 1.6;
+    }
+
+    /* SECTION HEADERS */
+    .section-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-tag {
+      color: var(--gold-primary);
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      color: var(--gold-light);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+      font-size: 1rem;
+    }
+
+    /* GAMES SHOWCASE */
+    .games-section {
+      padding: 40px 0 90px;
+    }
+
+    .games-showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-bottom: 48px;
+      align-items: stretch;
+    }
+
+    .games-showcase-grid .game-content {
+      padding: 22px 22px;
+    }
+
+    .games-showcase-grid .game-title {
+      font-size: 1.48rem;
+    }
+
+    .games-showcase-grid .game-features-list {
+      grid-template-columns: 1fr;
+      gap: 9px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 1180px) {
+      .games-showcase-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .game-card-large {
+      background: linear-gradient(145deg, var(--bg-card), var(--bg-surface));
+      border: 1.5px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 0;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      transition: var(--transition);
+    }
+
+    .game-card-large:hover {
+      border-color: var(--border-gold-hover);
+      box-shadow: 0 25px 50px rgba(212, 175, 55, 0.15);
+      transform: translateY(-4px);
+    }
+
+    .game-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0D0704;
+      overflow: hidden;
+      position: relative;
+      border-bottom: 1.5px solid var(--border-gold);
+    }
+
+    .game-banner-img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      object-position: center;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .game-card-large:hover .game-banner-img {
+      transform: scale(1.02);
+    }
+
+    .game-content {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      width: 100%;
+      padding: 28px 30px;
+      box-sizing: border-box;
+    }
+
+    .game-header-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .game-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      border: 2px solid var(--gold-primary);
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .game-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .status-live {
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      color: var(--gold-light);
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.08);
+    }
+
+    .status-pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold-primary);
+      box-shadow: 0 0 8px rgba(212, 175, 55, 0.9);
+      display: inline-block;
+      animation: goldDotPulse 2s infinite ease-in-out;
+      margin-right: 4px;
+    }
+
+    @keyframes goldDotPulse {
+      0%, 100% { opacity: 0.6; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.2); box-shadow: 0 0 12px rgba(255, 215, 0, 0.95); }
+    }
+
+    .feature-bullet {
+      color: var(--gold-primary);
+      font-size: 0.7rem;
+      margin-right: 6px;
+      display: inline-block;
+      vertical-align: middle;
+      filter: drop-shadow(0 0 3px rgba(212, 175, 55, 0.5));
+    }
+
+    .status-soon {
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid var(--gold-bright);
+      color: #FBBF24;
+    }
+
+    .game-title {
+      font-size: 1.8rem;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+
+    .game-tagline {
+      color: var(--gold-primary);
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .game-desc {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .game-features-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+
+    .feature-item span {
+      color: var(--gold-light);
+    }
+
+    .store-badges {
+      margin-top: auto;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .primary-play-cta {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #F59E0B, #D97706);
+      color: #1A0B02;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 13px 22px;
+      border-radius: 12px;
+      border: 1.5px solid #FFE082;
+      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.35);
+      transition: var(--transition);
+      text-decoration: none;
+      margin-bottom: 6px;
+    }
+
+    .primary-play-cta:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, #FBBF24, #F59E0B);
+      box-shadow: 0 12px 28px rgba(245, 158, 11, 0.55);
+      color: #000;
+    }
+
+    .store-badge-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #231308;
+      border: 1.2px solid rgba(212, 175, 55, 0.45);
+      border-radius: var(--radius-sm);
+      padding: 8px 16px;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .store-badge-btn:hover {
+      border-color: #D4AF37;
+      background: #361D0C;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(36, 20, 9, 0.18);
+    }
+
+    .store-badge-btn svg {
+      width: 24px;
+      height: 24px;
+      fill: #FFF8E7;
+    }
+
+    .store-badge-text {
+      text-align: left;
+      line-height: 1.15;
+    }
+
+    .store-badge-sub {
+      font-size: 0.65rem;
+      color: #D6BE9F;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .store-badge-main {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #FFF8E7;
+    }
+
+    .web-play-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(90, 46, 26, 0.4));
+      border: 1.2px solid var(--border-gold);
+      border-radius: var(--radius-sm);
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      transition: var(--transition);
+    }
+
+    .web-play-btn:hover {
+      border-color: var(--gold-light);
+      color: #FFF;
+      background: rgba(212, 175, 55, 0.35);
+      transform: translateY(-2px);
+    }
+
+    /* FUTURE GAMES GRID */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .mini-game-card {
+      background: linear-gradient(145deg, var(--bg-card), var(--bg-surface));
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mini-game-card:hover {
+      border-color: var(--border-gold-hover);
+      transform: translateY(-4px);
+    }
+
+    /* FEATURES GRID */
+    .features-section {
+      padding: 80px 0;
+      background: rgba(43, 51, 66, 0.75);
+      border-top: 1px solid var(--border-gold);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      transition: var(--transition);
+    }
+
+    .feature-card:hover {
+      border-color: var(--gold-primary);
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(212, 175, 55, 0.1);
+    }
+
+    .feature-icon-box {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #3A1E0E, #1F0D04);
+      border: 1px solid var(--gold-primary);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.2);
+    }
+
+    .feature-title {
+      font-size: 1.15rem;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .feature-text {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    /* PRIVACY & COMPLIANCE MODAL / SECTION */
+    .privacy-section {
+      padding: 80px 0;
+    }
+
+    .privacy-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 40px;
+      color: var(--text-muted);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    .privacy-box h3 {
+      color: var(--gold-light);
+      margin: 24px 0 12px;
+      font-size: 1.25rem;
+    }
+
+    .privacy-box h3:first-child {
+      margin-top: 0;
+    }
+
+    .privacy-box p {
+      margin-bottom: 14px;
+    }
+
+    .privacy-box ul {
+      margin-left: 20px;
+      margin-bottom: 16px;
+    }
+
+    .privacy-box li {
+      margin-bottom: 6px;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: #1B212B;
+      border-top: 1px solid var(--border-gold);
+      padding: 60px 0 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand-desc {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      max-width: 380px;
+      margin-top: 14px;
+    }
+
+    .footer-col-title {
+      color: var(--gold-light);
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold-light);
+      padding-left: 4px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(212, 175, 55, 0.12);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text-subtle);
+      font-size: 0.85rem;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 992px) {
+      .games-showcase-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .trust-strip {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .trust-item:nth-child(2) {
+        border-right: none;
+      }
+
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-title {
+        font-size: 2.5rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 8px 0;
+      }
+
+      .nav-container {
+        padding: 0 14px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .brand-logo {
+        gap: 8px;
+      }
+
+      .brand-emblem {
+        width: 36px;
+        height: 36px;
+        font-size: 17px;
+      }
+
+      .brand-title {
+        font-size: 1.12rem;
+      }
+
+      .brand-subtitle {
+        display: none !important;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .nav-link {
+        font-size: 0.84rem;
+      }
+
+      .lang-dropdown-btn {
+        padding: 6px 10px;
+        height: 38px;
+        font-size: 0.8rem;
+      }
+
+      .trust-strip {
+        grid-template-columns: 1fr;
+        padding: 16px;
+      }
+
+      .trust-item {
+        border-right: none !important;
+        border-left: none !important;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+        padding: 10px 4px;
+      }
+
+      .trust-item:last-child {
+        border-bottom: none;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .game-features-list {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-title {
+        font-size: 2rem;
+      }
+
+      .game-content {
+        padding: 24px;
+      }
+
+      .hero-game-btn {
+        width: 100%;
+        max-width: 260px;
+      }
+    }
+
+    /* CONTACT & SUPPORT MODAL */
+    .contact-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 5, 2, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      padding: 20px;
+    }
+
+    .contact-modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .contact-modal-card {
+      background: linear-gradient(145deg, #241409, #1b0e06);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 20px;
+      max-width: 520px;
+      width: 100%;
+      padding: 32px 28px;
+      position: relative;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(212, 175, 55, 0.15);
+      transform: translateY(20px) scale(0.96);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .contact-modal-overlay.active .contact-modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .contact-modal-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-muted);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.2rem;
+      line-height: 1;
+      transition: all 0.2s ease;
+    }
+
+    .contact-modal-close:hover {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #fff;
+    }
+
+    .contact-modal-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .contact-modal-icon {
+      font-size: 2.5rem;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+
+    .contact-modal-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .contact-modal-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .contact-channel-card {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      transition: border-color 0.2s ease;
+    }
+
+    .contact-channel-card:hover {
+      border-color: rgba(212, 175, 55, 0.45);
+    }
+
+    .contact-channel-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-primary);
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .contact-email-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .contact-email-link {
+      color: var(--text-light);
+      font-family: monospace;
+      font-size: 1.05rem;
+      text-decoration: none;
+      word-break: break-all;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .contact-email-link:hover {
+      color: var(--gold-primary);
+    }
+
+    .contact-copy-btn {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(212, 175, 55, 0.05));
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .contact-copy-btn:hover {
+      background: var(--gold-primary);
+      color: #1a0d04;
+    }
+
+    .contact-store-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .contact-store-tag {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 8px 12px;
+      color: var(--text-light);
+      font-size: 0.85rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      flex: 1;
+      justify-content: center;
+      min-width: 140px;
+    }
+
+    .contact-store-tag:hover {
+      border-color: var(--gold-primary);
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    .contact-response-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-subtle);
+      margin-top: 18px;
+      text-align: center;
+    }
+
+    .contact-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+    }
+
+    /* STRATEGY ACADEMY CARDS */
+    .strategy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      margin-top: 36px;
+    }
+
+    .strategy-card {
+      background: linear-gradient(145deg, rgba(36, 20, 9, 0.8), rgba(27, 14, 6, 0.95));
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: 16px;
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      cursor: pointer;
+    }
+
+    .strategy-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-gold);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.7), 0 0 24px rgba(212, 175, 55, 0.16);
+    }
+
+    .strategy-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+    }
+
+    .strategy-tag {
+      color: var(--gold-primary);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .strategy-read-time {
+      color: var(--text-subtle);
+    }
+
+    .strategy-card-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.25rem;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .strategy-card-excerpt {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+
+    .strategy-read-btn {
+      color: var(--gold-primary);
+      font-weight: 600;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: gap 0.2s ease;
+    }
+
+    .strategy-card:hover .strategy-read-btn {
+      gap: 10px;
+      color: #fff;
+    }
+
+    /* ARTICLE READER MODAL */
+    .article-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 5, 2, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      padding: 20px;
+    }
+
+    .article-modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .article-modal-card {
+      background: linear-gradient(150deg, #241409, #180c05);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 20px;
+      max-width: 760px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 36px 32px;
+      position: relative;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.9), 0 0 35px rgba(212, 175, 55, 0.2);
+      transform: translateY(24px) scale(0.96);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .article-modal-overlay.active .article-modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .article-modal-body h4 {
+      font-family: 'Cinzel', serif;
+      color: var(--gold-light);
+      margin: 24px 0 10px;
+      font-size: 1.18rem;
+    }
+
+    .article-modal-body p {
+      color: var(--text-light);
+      font-size: 0.98rem;
+      line-height: 1.75;
+      margin-bottom: 14px;
+    }
+
+    .article-modal-body ul {
+      margin: 10px 0 18px 20px;
+      color: var(--text-light);
+      line-height: 1.7;
+    }
+
+    .article-modal-body li {
+      margin-bottom: 8px;
+    }
+
+    .article-tip-box {
+      background: rgba(212, 175, 55, 0.08);
+      border-left: 3px solid var(--gold-primary);
+      padding: 14px 18px;
+      border-radius: 0 10px 10px 0;
+      margin: 20px 0;
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+  </style>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-LPSH1RSVVZ"></script>
   <script>
@@ -90,235 +1640,806 @@
 </head>
 
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container nav-container">
       <a href="/en/" class="brand-logo">
-        <div class="brand-emblem"><img src="/assets/images/dr_logo.webp" alt="Darkrock Studio Logo" width="40" height="40" decoding="async"></div>
+        <div class="brand-emblem"><img src="/assets/images/dr_logo.webp" alt="DR Logo" width="40" height="40" decoding="async" style="width: 100%; height: 100%; object-fit: cover; border-radius: inherit;"></div>
         <div>
           <div class="brand-title font-cinzel">DARKROCK</div>
           <div class="brand-subtitle">GAMES STUDIO</div>
         </div>
       </a>
-      <nav class="site-nav" aria-label="Main Navigation">
-        <a href="/en/" class="active">Home</a>
-        <a href="/en/guides/">Guides</a>
-        <a href="/en/tools/backgammon-odds.html">Odds Calc</a>
-        <a href="/en/tools/scorekeeper.html">Scorekeeper</a>
-        <a href="/en/about.html">About</a>
-        <a href="/en/contact.html">Contact</a>
-        <details class="lang-selector-wrap">
-          <summary class="lang-dropdown-btn" aria-label="Language">
-            <span>🇬🇧</span><span>EN</span>
-            <svg viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
-          </summary>
-          <div class="lang-dropdown-menu">
-            <a href="/?lang=tr" class="lang-option" hreflang="tr">🇹🇷 Türkçe (TR)</a>
-            <a href="/en/" class="lang-option selected" aria-current="page">🇬🇧 English (EN)</a>
-            <a href="/?lang=de" class="lang-option" hreflang="de">🇩🇪 Deutsch (DE)</a>
-            <a href="/?lang=ru" class="lang-option" hreflang="ru">🇷🇺 Русский (RU)</a>
-            <a href="/?lang=ar" class="lang-option" hreflang="ar">🇸🇦 العربية (AR)</a>
+      <div class="nav-links">
+        <a href="#games" class="nav-link" data-i18n="nav_games">Our Games</a>
+        <a href="/en/guides/" class="nav-link" data-i18n="nav_guides">Guides</a>
+        <a href="/en/tools/scorekeeper.html" class="nav-link" data-i18n="nav_tools">Scorekeeper</a>
+        <a href="/en/about.html" class="nav-link" data-i18n="nav_about">About Us</a>
+        <a href="/en/contact.html" class="nav-link" data-i18n="nav_contact">Contact & Support</a>
+        <!-- LANGUAGE SELECTOR -->
+        <div class="lang-selector-wrap">
+          <button id="langBtn" class="lang-dropdown-btn" aria-label="Language Selector">
+            <span id="currentLangFlag">🇬🇧</span>
+            <span id="currentLangLabel">EN</span>
+            <svg viewBox="0 0 20 20">
+              <path
+                d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" />
+            </svg>
+          </button>
+          <div id="langMenu" class="lang-dropdown-menu">
+            <button class="lang-option" onclick="switchLanguage('tr')">🇹🇷 Türkçe (TR)</button>
+            <button class="lang-option selected" onclick="switchLanguage('en')">🇬🇧 English (EN)</button>
+            <button class="lang-option" onclick="switchLanguage('de')">🇩🇪 Deutsch (DE)</button>
+            <button class="lang-option" onclick="switchLanguage('ru')">🇷🇺 Русский (RU)</button>
+            <button class="lang-option" onclick="switchLanguage('ar')">🇸🇦 العربية (AR)</button>
           </div>
-        </details>
-      </nav>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-badge" data-i18n="hero_badge">TRADITIONAL BOARD & CARD GAMES ENGINE</div>
+      <h1 class="hero-title" data-i18n="hero_title">Traditional Board Games,<br>Modern Live Duels</h1>
+      <p class="hero-desc" data-i18n="hero_desc">Beloved traditional board and card games; solid walnut & gold craftsmanship, 60 FPS smooth 2.5D animations, advanced AI, and real-time 1v1 online duels at your fingertips.</p>
+      <div class="hero-actions">
+        <a href="/tavla/?lang=en" class="hero-game-btn"><span data-i18n="tavla_title">Backgammon</span></a>
+        <a href="/pisti/?lang=en" class="hero-game-btn"><span data-i18n="pisti_title">Pishti</span></a>
+        <a href="/konken/?lang=en" class="hero-game-btn"><span data-i18n="konken_title">Rummy (Konken)</span></a>
+        <a href="/solitaire/?lang=en" class="hero-game-btn"><span data-i18n="solitaire_title">Solitaire (Klondike)</span></a>
+      </div>
+
+      <!-- 2-BADGE TRUST & TECH STRIP -->
+      <div class="trust-strip">
+        <div class="trust-item">
+          <div class="trust-icon" style="color: var(--gold-primary); font-size: 1.25rem;">◆</div>
+          <div>
+            <div class="trust-title" data-i18n="trust2_title">Cross-Platform Play</div>
+            <div class="trust-sub" data-i18n="trust2_sub">Web, Android & iOS Together</div>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon" style="color: var(--gold-primary); font-size: 1.25rem;">◆</div>
+          <div>
+            <div class="trust-title" data-i18n="trust3_title">No Sign-Up Needed</div>
+            <div class="trust-sub" data-i18n="trust3_sub">Instant 1-Click Private Table</div>
+          </div>
+        </div>
+      </div>
     </div>
   </header>
 
-  <main>
+  <!-- MAIN GAMES SHOWCASE -->
+  <section id="games" class="games-section">
     <div class="container">
-      <div class="article-hero" style="max-width: 1060px;">
-        <span class="article-tag">LUXURY WALNUT &amp; GOLD EDITION</span>
-        <h1>Classic Backgammon, Pishti, Konken &amp; Solitaire Online</h1>
-        <p style="color: var(--text-muted); max-width: 820px; font-size: 1.05rem;">
-          Darkrock Games Studio crafts traditional board and card games with handcrafted walnut &amp; mother-of-pearl visuals, smooth 60 FPS animations, instant 1v1 invite links across Web, iOS, and Android, and zero real-money gambling. Play directly in your browser or install our mobile apps for offline matches anytime.
-        </p>
+      <div class="section-header">
+        <span class="section-tag" data-i18n="sec_games_tag">OUR PORTFOLIO</span>
+        <h2 class="section-title" data-i18n="sec_games_title">Featured Games</h2>
+        <p class="section-desc" data-i18n="sec_games_desc">Timeless traditional games brought to life with premium craftsmanship, cutting-edge engineering, and luxury design.</p>
       </div>
 
-      <!-- 4 GAMES IN ENGLISH -->
-      <section class="hub-grid" style="margin-bottom: 44px;">
-        <div class="guide-link-card">
-          <div>
-            <img src="/assets/images/tavla_banner.webp" alt="Classic Backgammon" width="960" height="469" fetchpriority="high" decoding="async" style="width:100%; height:auto; border-radius:10px; margin-bottom:14px; border:1px solid rgba(212,175,55,0.3);">
-            <div class="guide-card-meta"><span class="guide-card-badge">WEB &amp; GOOGLE PLAY</span><span>1v1 &amp; AI</span></div>
-            <h3>Classic Backgammon (Tavla)</h3>
-            <p style="margin-top:8px;">Marquetry walnut cabinet with 5 club felt themes (Cashmere Amber, Turquoise, Emerald, Burgundy, Sapphire), mandatory max-move rules, and fair cryptographic dice.</p>
+      <div class="games-showcase-grid">
+        <!-- GAME 1: TAVLA -->
+        <div class="game-card-large">
+          <div class="game-visual">
+            <img src="/assets/images/tavla_banner.webp" alt="Backgammon Banner" class="game-banner-img" width="960" height="469" fetchpriority="high" decoding="async">
           </div>
-          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;">
-            <a href="/tavla/?lang=en" class="btn-gold">Play Backgammon →</a>
-            <a href="https://play.google.com/store/apps/details?id=com.darkrock.tavla" target="_blank" rel="noopener" class="btn-outline">Google Play</a>
-          </div>
-        </div>
-
-        <div class="guide-link-card">
-          <div>
-            <img src="/assets/images/pisti_banner.webp" alt="Classic Pishti Card Game" width="960" height="535" decoding="async" style="width:100%; height:auto; border-radius:10px; margin-bottom:14px; border:1px solid rgba(212,175,55,0.3);">
-            <div class="guide-card-meta"><span class="guide-card-badge">WEB, APP STORE &amp; PLAY</span><span>101 Points</span></div>
-            <h3>Classic Pishti Online</h3>
-            <p style="margin-top:8px;">Beloved 52-card capture game! Track key cards (10 of Diamonds = 3 pts, 2 of Clubs = 2 pts, Aces &amp; Jacks = 1 pt), score Pishti (+10) &amp; Double Pishti (+20), and settle ties in Overtime.</p>
-          </div>
-          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;">
-            <a href="/pisti/?lang=en" class="btn-gold">Play Pishti →</a>
-            <a href="https://apps.apple.com/app/klasik-pi%C5%9Fti-online/id6835895552" target="_blank" rel="noopener" class="btn-outline">App Store</a>
-            <a href="https://play.google.com/store/apps/details?id=com.darkrock.pisti" target="_blank" rel="noopener" class="btn-outline">Google Play</a>
-          </div>
-        </div>
-
-        <div class="guide-link-card">
-          <div>
-            <img src="/assets/images/konken_banner.webp" alt="Konken Rummy 10-Card" width="960" height="536" loading="lazy" decoding="async" style="width:100%; height:auto; border-radius:10px; margin-bottom:14px; border:1px solid rgba(212,175,55,0.3);">
-            <div class="guide-card-meta"><span class="guide-card-badge">LIVE ON WEB</span><span>×2 Hand-Out</span></div>
-            <h3>Konken Rummy (10-Card)</h3>
-            <p style="margin-top:8px;">Form Sets and Runs, lay off single cards onto open table melds, use the one-tap Meld Finder helper, or hold everything for a double-point Hand-Out Konken (×2) finish!</p>
-          </div>
-          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;">
-            <a href="/konken/?lang=en" class="btn-gold">Play Konken →</a>
-            <a href="/en/guides/konken-rummy-rules-and-tactics.html" class="btn-outline">Rules Guide</a>
-          </div>
-        </div>
-
-        <div class="guide-link-card">
-          <div>
-            <img src="/assets/images/solitaire_banner.webp" alt="Klondike Solitaire" width="960" height="536" loading="lazy" decoding="async" style="width:100%; height:auto; border-radius:10px; margin-bottom:14px; border:1px solid rgba(212,175,55,0.3);">
-            <div class="guide-card-meta"><span class="guide-card-badge">100% OFFLINE READY</span><span>Solvable Deals</span></div>
-            <h3>Klondike Solitaire</h3>
-            <p style="margin-top:8px;">Includes Draw 1 &amp; Draw 3 modes, pre-verified Solvable Deals alongside classic Random Shuffles, Smart Hints, Unlimited Undo, and the classic victory card cascade.</p>
-          </div>
-          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;">
-            <a href="/solitaire/?lang=en" class="btn-gold">Play Solitaire →</a>
-            <a href="/en/guides/klondike-solitaire-winning-strategy.html" class="btn-outline">Strategy Tips</a>
-          </div>
-        </div>
-      </section>
-
-      <article class="article-card" style="max-width: 1060px;">
-        <h2>Why Players Choose Darkrock Games</h2>
-        <ul>
-          <li><strong>Instant Cross-Play Invite Links:</strong> No lobbies to wait in and no account passwords to remember. Generate a private match URL in one tap and share it over WhatsApp, Telegram, SMS, or email—Web, iOS, and Android players join the exact same table.</li>
-          <li><strong>Zero Real-Money Gambling:</strong> All four games are strictly skill and entertainment titles with no betting, deposits, or cash prizes.</li>
-          <li><strong>Mutual Pause &amp; Resume:</strong> Need to step away during an online duel? Request a mutual pause with your opponent, save your board state locally, and pick up right where you left off.</li>
-          <li><strong>Fair Cryptographic RNG &amp; Offline Smart AI:</strong> Every dice roll and deck shuffle is generated without bias, and offline AI matches never alter your competitive online career record.</li>
-        </ul>
-
-        <h2>Quick Strategy Essentials Across All 4 Games</h2>
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Game</th>
-                <th>Key Winning Concept</th>
-                <th>Quick Tip</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>Backgammon</strong></td><td>5-Point (Golden Point) &amp; Primes</td><td>Open with 3–1 directly on your 5-point (8/5, 6/5) and avoid leaving blots 6 pips away (47.2% hit risk).</td></tr>
-              <tr><td><strong>Pishti</strong></td><td>16-Point Deck Tracking</td><td>Track ♦10 (3 pts), ♣2 (2 pts), Aces, Jacks, and hold a Jack for 5+ cards or valuable point piles.</td></tr>
-              <tr><td><strong>Konken Rummy</strong></td><td>Middle-Card Flexibility</td><td>Discard unmatched high deadwood (A=11, K/Q/J/10=10) early and monitor which discards your opponent picks up.</td></tr>
-              <tr><td><strong>Klondike Solitaire</strong></td><td>Hidden Card Priority</td><td>Uncover deep face-down tableau stacks first and reserve empty columns strictly for Kings that balance your open Queens.</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h2>Frequently Asked Questions</h2>
-        <div class="faq-list">
-          <div class="faq-item">
-            <h3>Can I play without signing up or installing software?</h3>
-            <p>Yes. Click any Play button above to launch Backgammon, Pishti, Konken, or Solitaire instantly in Chrome, Safari, Edge, or Firefox on desktop or mobile.</p>
-          </div>
-          <div class="faq-item">
-            <h3>How does online friend matchmaking work?</h3>
-            <p>Inside the game lobby, enter your nickname and tap <em>Invite a Friend</em>. Send the link to your friend; once they accept, the live 1v1 table opens in real time.</p>
-          </div>
-          <div class="faq-item">
-            <h3>Where can I contact support or read your privacy policy?</h3>
-            <p>Visit our <a href="/en/contact.html" class="inline-link">Support Page</a> (or email <strong>support@darkrockstudio.net</strong>) and review our <a href="/en/privacy.html" class="inline-link">Privacy Policy</a> and <a href="/en/terms.html" class="inline-link">Terms of Use</a>.</p>
-          </div>
-        </div>
-      </article>
-
-      <section class="related-section" style="max-width: 1060px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
-          <h2 class="related-heading" style="margin:0;">Strategy Academy &amp; Official Guides</h2>
-          <a href="/en/guides/" class="btn-outline">View All English Guides →</a>
-        </div>
-        <div class="hub-grid">
-          <a href="/en/guides/backgammon-opening-moves-and-odds.html" class="guide-link-card">
-            <div>
-              <div class="guide-card-meta"><span class="guide-card-badge">Backgammon</span><span>7 min</span></div>
-              <h3>Backgammon Opening Moves &amp; 36-Roll Hit Odds</h3>
-              <p>Complete 15 opening rolls table, Golden 5-Point theory, and exact 1–12 pip hit probabilities.</p>
+          <div class="game-content">
+            <div class="game-header-row">
+              <img src="/assets/images/tavla_icon.webp" alt="Backgammon Logo" class="game-avatar" width="64" height="64" decoding="async">
+              <div>
+                <span class="game-status-badge status-live">
+                  <span class="status-pulse-dot"></span>
+                  <span data-i18n="tavla_status">LIVE ON WEB & GOOGLE PLAY</span>
+                </span>
+                <h3 class="game-title" data-i18n="tavla_title">Backgammon</h3>
+                <p class="game-tagline" data-i18n="tavla_tagline">Traditional Marquetry Walnut Cabinet & 5 Club Felt Tables</p>
+              </div>
             </div>
-            <span class="guide-read-more">Read Guide →</span>
-          </a>
-          <a href="/en/guides/how-to-play-turkish-pishti.html" class="guide-link-card">
-            <div>
-              <div class="guide-card-meta"><span class="guide-card-badge">Pishti</span><span>6 min</span></div>
-              <h3>How to Play Turkish Pishti (101 Scoring)</h3>
-              <p>Capture rules, Double Pishti (+20), card counting, and Jack timing discipline.</p>
+            <p class="game-desc" data-i18n="tavla_desc">Handcrafted marquetry walnut board with mother-of-pearl & ebony inlays, 8-pointed star medallions, and 5 luxury club felt themes (Cashmere Amber, Royal Turquoise, Emerald, Burgundy, Sapphire). Cross-platform 1v1 duels between Web and Mobile, instant friend invite, and offline smart AI.</p>
+            <div class="game-features-list">
+              <div class="feature-item"><span class="feature-bullet">◆</span> <span data-i18n="tavla_f1">620ms Deceleration Dice Feel</span></div>
+              <div class="feature-item"><span class="feature-bullet">◆</span> <span data-i18n="tavla_f2">2.5D Curved Checker Flight</span></div>
+              <div class="feature-item"><span class="feature-bullet">◆</span> <span data-i18n="tavla_f3">Marquetry Inlay & 5 Felt Themes</span></div>
+              <div class="feature-item"><span class="feature-bullet">◆</span> <span data-i18n="tavla_f4">Web & Mobile Cross-Play 1v1</span></div>
+              <div class="feature-item"><span class="feature-bullet">◆</span> <span data-i18n="tavla_f5">Fast Chat & Marquee Banner</span></div>
+              <div class="feature-item"><span class="feature-bullet">◆</span> <span data-i18n="tavla_f6">100% Fair Random Dice Guarantee</span></div>
             </div>
-            <span class="guide-read-more">Read Guide →</span>
-          </a>
-          <a href="/en/guides/klondike-solitaire-winning-strategy.html" class="guide-link-card">
-            <div>
-              <div class="guide-card-meta"><span class="guide-card-badge">Solitaire</span><span>6 min</span></div>
-              <h3>Klondike Solitaire Winning Strategy</h3>
-              <p>Draw 1 vs Draw 3 control, Solvable Deal guarantee, and balanced King placement.</p>
+            <div class="store-badges">
+              <a href="/tavla/?lang=en" class="primary-play-cta">
+                <span style="font-size: 0.8rem; margin-right: 4px;">◆</span> <span data-i18n="tavla_web_play">Play in Browser</span>
+              </a>
+              <a href="https://play.google.com/store/apps/details?id=com.darkrock.tavla" target="_blank" rel="noopener"
+                class="store-badge-btn">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M3.609 1.814L13.792 12 3.61 22.186a2.38 2.38 0 0 1-.22-.986V2.8a2.38 2.38 0 0 1 .219-.986zm11.233 11.234l2.42 2.42-11.75 6.643 9.33-9.063zm0-2.096L5.512 1.89l11.75 6.642-2.42 2.42zm1.485 1.048l3.414 1.929c.954.54.954 1.419 0 1.958l-3.414 1.93-2.148-2.148 2.148-2.148z" />
+                </svg>
+                <div class="store-badge-text">
+                  <div class="store-badge-sub">GET IT ON</div>
+                  <div class="store-badge-main">Google Play</div>
+                </div>
+              </a>
+              <div class="store-badge-btn" style="border-color: rgba(212, 175, 55, 0.4);">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.62-.75 1.04-1.8 0.92-2.85-.9.04-1.99.6-2.63 1.35-.57.65-1.07 1.72-.94 2.74 1 .08 2.03-.49 2.65-1.24z" />
+                </svg>
+                <div class="store-badge-text">
+                  <div class="store-badge-sub">App Store (iOS)</div>
+                  <div class="store-badge-main" style="color: #FFE082;" data-i18n="store_soon">Coming Soon</div>
+                </div>
+              </div>
+              <a href="/en/guides/backgammon-opening-moves-and-odds.html" class="web-play-btn" data-i18n="game_rules_link">Rules &amp; Details →</a>
             </div>
-            <span class="guide-read-more">Read Guide →</span>
-          </a>
-          <a href="/en/guides/konken-rummy-rules-and-tactics.html" class="guide-link-card">
-            <div>
-              <div class="guide-card-meta"><span class="guide-card-badge">Konken Rummy</span><span>6 min</span></div>
-              <h3>Konken Rummy Rules &amp; Hand-Out ×2 Tactics</h3>
-              <p>10-card Sets &amp; Runs, deadwood table (A=11, Face=10), and reading pickups.</p>
-            </div>
-            <span class="guide-read-more">Read Guide →</span>
-          </a>
+          </div>
         </div>
-      </section>
+
+        <!-- GAME 2: PİŞTİ -->
+        <div class="game-card-large">
+          <div class="game-visual">
+            <img src="/assets/images/pisti_banner.webp" alt="Pishti Banner" class="game-banner-img" width="960" height="535" loading="lazy" decoding="async">
+          </div>
+          <div class="game-content">
+            <div class="game-header-row">
+              <img src="/assets/images/pisti_icon.webp" alt="Pishti Logo" class="game-avatar" width="64" height="64" loading="lazy" decoding="async">
+              <div>
+                <span class="game-status-badge status-live">
+                  <span class="status-pulse-dot"></span>
+                  <span data-i18n="pisti_status">LIVE ON WEB, APP STORE & GOOGLE PLAY</span>
+                </span>
+                <h3 class="game-title" data-i18n="pisti_title">Pishti</h3>
+                <p class="game-tagline" data-i18n="pisti_tagline">Real-time 1v1 Traditional Card Duels on Luxury Emerald Felt</p>
+              </div>
+            </div>
+            <p class="game-desc" data-i18n="pisti_desc">The beloved traditional card game Pishti! Invite friends via WhatsApp or Telegram with a single click for Web & Mobile cross-platform live duels, or challenge smart strategic AI offline. Emerald felt and walnut tables, 2.5D curved card physics, and double Pishti excitement!</p>
+            <div class="game-features-list">
+              <div class="feature-item"><span class="feature-bullet">◆</span> <span data-i18n="pisti_f1">Web & Mobile Cross-Play 1v1</span></div>
+              <div class="feature-item"><span class="feature-bullet">◆</span> <span data-i18n="pisti_f2">Offline Smart AI</span></div>
+              <div class="feature-item"><span class="feature-bullet">◆</span> <span data-i18n="pisti_f3">WhatsApp & Link Invite</span></div>
+              <div class="feature-item"><span class="feature-bullet">◆</span> <span data-i18n="pisti_f4">Career & Score Tracking</span></div>
+              <div class="feature-item"><span class="feature-bullet">◆</span> <span data-i18n="pisti_f5">Luxury Wood & Felt Themes</span></div>
+              <div class="feature-item"><span class="feature-bullet">◆</span> <span data-i18n="pisti_f6">Mutual Pause & Resume</span></div>
+            </div>
+            <div class="store-badges">
+              <a href="/pisti/?lang=en" class="primary-play-cta">
+                <span style="font-size: 0.8rem; margin-right: 4px;">◆</span> <span data-i18n="pisti_web_play">Play in Browser</span>
+              </a>
+              <a href="https://play.google.com/store/apps/details?id=com.darkrock.pisti" target="_blank" rel="noopener"
+                class="store-badge-btn">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M3.609 1.814L13.792 12 3.61 22.186a2.38 2.38 0 0 1-.22-.986V2.8a2.38 2.38 0 0 1 .219-.986zm11.233 11.234l2.42 2.42-11.75 6.643 9.33-9.063zm0-2.096L5.512 1.89l11.75 6.642-2.42 2.42zm1.485 1.048l3.414 1.929c.954.54.954 1.419 0 1.958l-3.414 1.93-2.148-2.148 2.148-2.148z" />
+                </svg>
+                <div class="store-badge-text">
+                  <div class="store-badge-sub">GET IT ON</div>
+                  <div class="store-badge-main">Google Play</div>
+                </div>
+              </a>
+              <a href="https://apps.apple.com/app/klasik-pi%C5%9Fti-online/id6835895552" target="_blank" rel="noopener"
+                class="store-badge-btn">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.62-.75 1.04-1.8 0.92-2.85-.9.04-1.99.6-2.63 1.35-.57.65-1.07 1.72-.94 2.74 1 .08 2.03-.49 2.65-1.24z" />
+                </svg>
+                <div class="store-badge-text">
+                  <div class="store-badge-sub">Download on the</div>
+                  <div class="store-badge-main">App Store</div>
+                </div>
+              </a>
+              <a href="/en/guides/how-to-play-turkish-pishti.html" class="web-play-btn" data-i18n="game_rules_link">Rules &amp; Details →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- GAME 3: KONKEN -->
+        <div class="game-card-large">
+          <div class="game-visual">
+            <img src="/assets/images/konken_banner.webp" alt="Konken Rummy Banner" class="game-banner-img" width="960" height="536" loading="lazy" decoding="async">
+          </div>
+          <div class="game-content">
+            <div class="game-header-row">
+              <img src="/assets/images/konken_icon.webp" alt="Konken Rummy Logo" class="game-avatar" width="64" height="64" loading="lazy" decoding="async">
+              <div>
+                <span class="game-status-badge status-live">
+                  <span class="status-pulse-dot"></span>
+                  <span data-i18n="konken_status">LIVE ON WEB • MOBILE COMING SOON</span>
+                </span>
+                <h3 class="game-title" data-i18n="konken_title">Rummy (Konken)</h3>
+                <p class="game-tagline" data-i18n="konken_tagline">10-Card Strategic Rummy & Hand-Out ×2 Duels</p>
+              </div>
+            </div>
+            <p class="game-desc" data-i18n="konken_desc">Traditional 10-card Turkish Konken Rummy! Form valid Sets and Runs, lay off cards onto table melds, and win double points with Hand-Out Konken (×2). Cross-platform 1v1 live duels, one-tap friend invites, and offline smart AI!</p>
+            <div class="game-features-list">
+              <div class="feature-item"><span class="feature-bullet">◆</span> <span data-i18n="konken_f1">Web & Mobile Cross-Play 1v1</span></div>
+              <div class="feature-item"><span class="feature-bullet">◆</span> <span data-i18n="konken_f2">Hand-Out Konken ×2 Bonus</span></div>
+              <div class="feature-item"><span class="feature-bullet">◆</span> <span data-i18n="konken_f3">Offline Smart AI</span></div>
+              <div class="feature-item"><span class="feature-bullet">◆</span> <span data-i18n="konken_f4">Free Card Dragging & Lay Off</span></div>
+              <div class="feature-item"><span class="feature-bullet">◆</span> <span data-i18n="konken_f5">4 Luxury Felt Table Themes</span></div>
+              <div class="feature-item"><span class="feature-bullet">◆</span> <span data-i18n="konken_f6">Mutual Pause & Resume</span></div>
+            </div>
+            <div class="store-badges">
+              <a href="/konken/?lang=en" class="primary-play-cta">
+                <span style="font-size: 0.8rem; margin-right: 4px;">◆</span> <span data-i18n="konken_web_play">Play in Browser</span>
+              </a>
+              <a href="/en/guides/konken-rummy-rules-and-tactics.html" class="web-play-btn" data-i18n="game_rules_link">Rules &amp; Details →</a>
+              <div class="store-badge-btn" style="border-color: rgba(212, 175, 55, 0.4);">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M3.609 1.814L13.792 12 3.61 22.186a2.38 2.38 0 0 1-.22-.986V2.8a2.38 2.38 0 0 1 .219-.986zm11.233 11.234l2.42 2.42-11.75 6.643 9.33-9.063zm0-2.096L5.512 1.89l11.75 6.642-2.42 2.42zm1.485 1.048l3.414 1.929c.954.54.954 1.419 0 1.958l-3.414 1.93-2.148-2.148 2.148-2.148z" />
+                </svg>
+                <div class="store-badge-text">
+                  <div class="store-badge-sub">Google Play</div>
+                  <div class="store-badge-main" style="color: #FFE082;" data-i18n="store_soon">Coming Soon</div>
+                </div>
+              </div>
+              <div class="store-badge-btn" style="border-color: rgba(212, 175, 55, 0.4);">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.62-.75 1.04-1.8 0.92-2.85-.9.04-1.99.6-2.63 1.35-.57.65-1.07 1.72-.94 2.74 1 .08 2.03-.49 2.65-1.24z" />
+                </svg>
+                <div class="store-badge-text">
+                  <div class="store-badge-sub">App Store (iOS)</div>
+                  <div class="store-badge-main" style="color: #FFE082;" data-i18n="store_soon">Coming Soon</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- GAME 4: SOLITAIRE -->
+        <div class="game-card-large">
+          <div class="game-visual">
+            <img src="/assets/images/solitaire_banner.webp" alt="Klondike Solitaire Banner" class="game-banner-img" width="960" height="536" loading="lazy" decoding="async">
+          </div>
+          <div class="game-content">
+            <div class="game-header-row">
+              <img src="/assets/images/solitaire_icon.webp" alt="Klondike Solitaire Logo" class="game-avatar" width="64" height="64" loading="lazy" decoding="async">
+              <div>
+                <span class="game-status-badge status-live">
+                  <span class="status-pulse-dot"></span>
+                  <span data-i18n="solitaire_status">LIVE ON WEB • MOBILE COMING SOON</span>
+                </span>
+                <h3 class="game-title" data-i18n="solitaire_title">Solitaire (Klondike)</h3>
+                <p class="game-tagline" data-i18n="solitaire_tagline">Classic Klondike Solitaire on Luxury Casino Felt</p>
+              </div>
+            </div>
+            <p class="game-desc" data-i18n="solitaire_desc">Timeless Klondike Solitaire crafted with Darkrock Games luxury felt and gold foil styling! Features Draw 1 & Draw 3 modes, Solvable Deal guarantee, Smart Hints, Unlimited Undo, one-tap auto-move, and the classic bouncing card cascade on victory.</p>
+            <div class="game-features-list">
+              <div class="feature-item"><span class="feature-bullet">◆</span> <span data-i18n="solitaire_f1">Draw 1 & Draw 3 Modes</span></div>
+              <div class="feature-item"><span class="feature-bullet">◆</span> <span data-i18n="solitaire_f2">Solvable Deal Guarantee</span></div>
+              <div class="feature-item"><span class="feature-bullet">◆</span> <span data-i18n="solitaire_f3">Smart Hint & Unlimited Undo</span></div>
+              <div class="feature-item"><span class="feature-bullet">◆</span> <span data-i18n="solitaire_f4">Auto-Complete & Victory Cascade</span></div>
+              <div class="feature-item"><span class="feature-bullet">◆</span> <span data-i18n="solitaire_f5">4 Felt & 3 Card Back Themes</span></div>
+              <div class="feature-item"><span class="feature-bullet">◆</span> <span data-i18n="solitaire_f6">100% Offline & Instant Save</span></div>
+            </div>
+            <div class="store-badges">
+              <a href="/solitaire/?lang=en" class="primary-play-cta">
+                <span style="font-size: 0.8rem; margin-right: 4px;">◆</span> <span data-i18n="solitaire_web_play">Play in Browser</span>
+              </a>
+              <a href="/en/guides/klondike-solitaire-winning-strategy.html" class="web-play-btn" data-i18n="game_rules_link">Rules &amp; Details →</a>
+              <div class="store-badge-btn" style="border-color: rgba(212, 175, 55, 0.4);">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M3.609 1.814L13.792 12 3.61 22.186a2.38 2.38 0 0 1-.22-.986V2.8a2.38 2.38 0 0 1 .219-.986zm11.233 11.234l2.42 2.42-11.75 6.643 9.33-9.063zm0-2.096L5.512 1.89l11.75 6.642-2.42 2.42zm1.485 1.048l3.414 1.929c.954.54.954 1.419 0 1.958l-3.414 1.93-2.148-2.148 2.148-2.148z" />
+                </svg>
+                <div class="store-badge-text">
+                  <div class="store-badge-sub">Google Play</div>
+                  <div class="store-badge-main" style="color: #FFE082;" data-i18n="store_soon">Coming Soon</div>
+                </div>
+              </div>
+              <div class="store-badge-btn" style="border-color: rgba(212, 175, 55, 0.4);">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.62-.75 1.04-1.8 0.92-2.85-.9.04-1.99.6-2.63 1.35-.57.65-1.07 1.72-.94 2.74 1 .08 2.03-.49 2.65-1.24z" />
+                </svg>
+                <div class="store-badge-text">
+                  <div class="store-badge-sub">App Store (iOS)</div>
+                  <div class="store-badge-main" style="color: #FFE082;" data-i18n="store_soon">Coming Soon</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-  </main>
+  </section>
 
-  <footer class="site-footer">
+  <!-- 3-STEP HOW TO PLAY WITH A FRIEND -->
+  <section id="how-to-play" class="steps-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="steps_tag">NO REGISTRATION • INSTANT DUEL</span>
+        <h2 class="section-title" data-i18n="steps_title">How to Play With a Friend?</h2>
+        <p class="section-desc" data-i18n="steps_desc">No accounts, passwords, or lobby hunting. Set up your private table in just 3 simple steps.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-number" data-i18n="step1_badge">STEP 1</span>
+          <h3 class="step-title" data-i18n="step1_title">Pick a Game & Create Table</h3>
+          <p class="step-desc" data-i18n="step1_desc">Open Backgammon, Pishti, or Konken in your browser or mobile app, enter your nickname, and tap "Invite a Friend".</p>
+        </div>
+
+        <div class="step-card">
+          <span class="step-number" data-i18n="step2_badge">STEP 2</span>
+          <h3 class="step-title" data-i18n="step2_title">Share Your Invite Link</h3>
+          <p class="step-desc" data-i18n="step2_desc">Copy your private table URL with one click or share it directly with your friend via WhatsApp, Telegram, or Email.</p>
+        </div>
+
+        <div class="step-card">
+          <span class="step-number" data-i18n="step3_badge">STEP 3</span>
+          <h3 class="step-title" data-i18n="step3_title">Cross-Platform Live Duel</h3>
+          <p class="step-desc" data-i18n="step3_desc">As soon as your friend opens the link, the match begins! One player can play on PC/Mac web browser while the other plays on an Android or iOS phone.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES & TECH HIGHLIGHTS -->
+  <section id="features" class="features-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="sec_why_tag">WHY US?</span>
+        <h2 class="section-title" data-i18n="sec_why_title">Superior Gaming Experience</h2>
+        <p class="section-desc" data-i18n="sec_why_desc">Every detail is engineered for player comfort, fair play, and visual luxury.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon-box" style="color: var(--gold-primary); font-size: 1.25rem;">◆</div>
+          <h3 class="feature-title" data-i18n="feat1_title">Real-time 1v1</h3>
+          <p class="feature-text" data-i18n="feat1_desc">Optimized server architecture ensuring smooth and seamless live 1v1 matches worldwide.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-box" style="color: var(--gold-primary); font-size: 1.25rem;">◆</div>
+          <h3 class="feature-title" data-i18n="feat2_title">Offline Smart AI</h3>
+          <p class="feature-text" data-i18n="feat2_desc">A fair, challenging, and uncheated AI engine playable on subways, flights, or off-grid travels without internet.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-box" style="color: var(--gold-primary); font-size: 1.25rem;">◆</div>
+          <h3 class="feature-title" data-i18n="feat3_title">Luxury Wood & Gold</h3>
+          <p class="feature-text" data-i18n="feat3_desc">Gentle on the eyes: solid walnut, pearl inlays, brass hinges, and 60 FPS 2.5D parabolic checker/card animations.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-box" style="color: var(--gold-primary); font-size: 1.25rem;">◆</div>
+          <h3 class="feature-title" data-i18n="feat4_title">Pause & Resume</h3>
+          <p class="feature-text" data-i18n="feat4_desc">Request a mutual pause when real life calls; resume your match anytime with a single tap.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAME GUIDES & RULES (SEO & EDITORIAL CONTENT) -->
+  <section id="guides" style="padding: 80px 0 20px;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="guides_tag">GAME GUIDES & RULES</span>
+        <h2 class="section-title" data-i18n="guides_title">How to Play Backgammon, Pishti, Konken & Solitaire?</h2>
+        <p class="section-desc" data-i18n="guides_desc">Official tournament rules, scoring systems, and strategy tips for our traditional board and card games.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-game-card">
+          <div>
+            <h3 class="game-title" style="font-size: 1.35rem; margin-bottom: 12px;" data-i18n="guide_tavla_title">Backgammon Rules & Strategy</h3>
+            <p class="game-desc" style="margin-bottom: 14px;" data-i18n="guide_tavla_p1">Backgammon is a millennia-old game of strategy and probability played by two players on a traditional 24-point marquetry wooden board with 15 checkers each and a pair of dice. The goal is to bring all checkers into your home board (final 6 points) and bear them off before your opponent.</p>
+            <p class="game-desc" style="margin-bottom: 14px;" data-i18n="guide_tavla_p2"><strong>Core Rules:</strong> Doubles grant four moves. Under international rules, if both dice can be played you must play both (mandatory maximum move); if only one can be played, you must play the higher die. A single vulnerable opponent checker ("blot") hit on a point is placed on the center bar and must re-enter before any other move.</p>
+            <p class="game-desc" style="margin-bottom: 0;" data-i18n="guide_tavla_p3"><strong>Gammon (Mars):</strong> Bearing off all 15 checkers before your opponent bears off even a single checker awards a <strong>Gammon</strong> (double win). The <strong>Online Career</strong> score in the lobby strictly tracks 1v1 live matches against real opponents.</p>
+          </div>
+        </div>
+
+        <div class="mini-game-card">
+          <div>
+            <h3 class="game-title" style="font-size: 1.35rem; margin-bottom: 12px;" data-i18n="guide_pisti_title">Pishti Rules & Scoring</h3>
+            <p class="game-desc" style="margin-bottom: 14px;" data-i18n="guide_pisti_p1">Pishti is a fast-paced traditional card game of memory, probability tracking, and quick decisions played with a standard 52-card deck. At the start, 3 face-down cards and 1 face-up card are placed on the table, and each player is dealt 4 cards.</p>
+            <p class="game-desc" style="margin-bottom: 14px;" data-i18n="guide_pisti_p2"><strong>Pishti & Jack (J) Rule:</strong> Playing a card matching the rank of the top card on the table captures the entire pile. A Jack (J) captures the pile regardless of the top card. If there is only a <strong>single card</strong> on the table and you match its rank, you score a <strong>Pishti (+10 Points)</strong>, or a <strong>Double Pishti (+20 Points)</strong> with Jack-on-Jack.</p>
+            <p class="game-desc" style="margin-bottom: 0;" data-i18n="guide_pisti_p3"><strong>Official Scoring (101 Target):</strong> 10 of Diamonds is <strong>3 Points</strong>, 2 of Clubs is <strong>2 Points</strong>, each Ace (A) and Jack (J) is <strong>1 Point</strong>, and collecting the most cards in a deck earns <strong>+3 Card Majority Points</strong>. First player to reach 101 points wins. The <strong>Online Career</strong> score tracks live 1v1 multiplayer matches against real players.</p>
+          </div>
+        </div>
+
+        <div class="mini-game-card">
+          <div>
+            <h3 class="game-title" style="font-size: 1.35rem; margin-bottom: 12px;" data-i18n="guide_konken_title">Konken Rules & Scoring</h3>
+            <p class="game-desc" style="margin-bottom: 14px;" data-i18n="guide_konken_p1">Konken is a traditional 10-card Rummy game played between two players with a standard 52-card deck. On each turn, draw 1 card from either the stock or discard pile, optionally open Sets (3–4 same rank, distinct suits) or Runs (3+ consecutive same suit), and discard 1 card.</p>
+            <p class="game-desc" style="margin-bottom: 14px;" data-i18n="guide_konken_p2"><strong>Laying Off & Hand-Out Konken:</strong> Once you have opened at least one meld, you may lay off single cards onto any meld on the table. Going out on your very first opening turn scores a <strong>Hand-Out Konken (×2)</strong> bonus!</p>
+            <p class="game-desc" style="margin-bottom: 0;" data-i18n="guide_konken_p3"><strong>Official Scoring (101 Target):</strong> The winner collects the total deadwood points left in the opponent's hand (Ace = <strong>11 Pts</strong>, K/Q/J/10 = <strong>10 Pts</strong>, 2–9 = face value). First to 101 points wins the match.</p>
+          </div>
+        </div>
+
+        <div class="mini-game-card">
+          <div>
+            <h3 class="game-title" style="font-size: 1.35rem; margin-bottom: 12px;" data-i18n="guide_solitaire_title">Solitaire Rules & Scoring</h3>
+            <p class="game-desc" style="margin-bottom: 14px;" data-i18n="guide_solitaire_p1">Klondike Solitaire is the world's most beloved single-player card strategy game played with a standard 52-card deck across 7 tableau columns. Build all 4 top-right Foundation piles by suit from Ace to King (A → K).</p>
+            <p class="game-desc" style="margin-bottom: 14px;" data-i18n="guide_solitaire_p2"><strong>Tableau Rules:</strong> Stack cards in descending order with alternating colors (Red on Black); empty columns may only be filled by a King (K) or a face-up sequence starting with a King. Draw from the stock in Draw 1 or Draw 3 mode.</p>
+            <p class="game-desc" style="margin-bottom: 0;" data-i18n="guide_solitaire_p3"><strong>Solvable Deal & Scoring:</strong> Roughly 20% of random shuffles are unsolvable; <strong>Solvable Deal</strong> pre-verifies a guaranteed winning path before dealing (classic Random Shuffle is also available). Foundations award <strong>+10 Pts</strong>, revealing a card <strong>+5 Pts</strong>, waste to tableau <strong>+5 Pts</strong>, plus a fast-finish <strong>Time Bonus</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRATEGY ACADEMY & MASTER GUIDES -->
+  <section id="strategy-academy" style="padding: 60px 0 30px;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="strat_tag">STRATEGY ACADEMY & MASTER GUIDES</span>
+        <h2 class="section-title" data-i18n="strat_title">Master-Level Backgammon & Pisti Tactics</h2>
+        <p class="section-desc" data-i18n="strat_desc">Opening moves, card counting techniques, risk-reward balance, and 5,000-year traditional board game heritage.</p>
+      </div>
+
+      <div class="strategy-grid">
+        <!-- Article 1: Tavla Açılış Stratejisi -->
+        <a href="/en/guides/backgammon-opening-moves-and-odds.html" class="strategy-card">
+          <div>
+            <div class="strategy-meta">
+              <span class="strategy-tag" data-i18n="art1_tag">Backgammon Strategy</span>
+              <span class="strategy-read-time" data-i18n="art1_time">5 min read</span>
+            </div>
+            <h3 class="strategy-card-title" data-i18n="art1_title">Strategic Openings & Point Making in Backgammon</h3>
+            <p class="strategy-card-excerpt" data-i18n="art1_excerpt">Why the 5-point (golden point) defines the match. Ideal moves for 3-1, 4-2, 6-1 rolls, building primes, and advancing checkers safely.</p>
+          </div>
+          <div class="strategy-read-btn">
+            <span data-i18n="strat_read_more">Read Guide</span> <span>→</span>
+          </div>
+        </a>
+
+        <!-- Article 2: Mars ve Katmerli Mars -->
+        <a href="/en/guides/backgammon-opening-moves-and-odds.html" class="strategy-card">
+          <div>
+            <div class="strategy-meta">
+              <span class="strategy-tag" data-i18n="art2_tag">Scoring & Risk Analysis</span>
+              <span class="strategy-read-time" data-i18n="art2_time">4 min read</span>
+            </div>
+            <h3 class="strategy-card-title" data-i18n="art2_title">Gammon and Backgammon Explained</h3>
+            <p class="strategy-card-excerpt" data-i18n="art2_excerpt">The thin line between a single win and a gammon. When should you gamble before the opponent enters the home board? Avoiding backgammons and timing.</p>
+          </div>
+          <div class="strategy-read-btn">
+            <span data-i18n="strat_read_more">Read Guide</span> <span>→</span>
+          </div>
+        </a>
+
+        <!-- Article 3: Piştide Kart Sayma -->
+        <a href="/en/guides/how-to-play-turkish-pishti.html" class="strategy-card">
+          <div>
+            <div class="strategy-meta">
+              <span class="strategy-tag" data-i18n="art3_tag">Pisti Strategy</span>
+              <span class="strategy-read-time" data-i18n="art3_time">5 min read</span>
+            </div>
+            <h3 class="strategy-card-title" data-i18n="art3_title">Card Counting & Memory Strategy in Pisti</h3>
+            <p class="strategy-card-excerpt" data-i18n="art3_excerpt">Tracking high-value scoring cards (10 of Diamonds, 2 of Clubs, Aces) across the 52-card deck to read your opponent's final cards.</p>
+          </div>
+          <div class="strategy-read-btn">
+            <span data-i18n="strat_read_more">Read Guide</span> <span>→</span>
+          </div>
+        </a>
+
+        <!-- Article 4: Piştide Vale Zamanlaması -->
+        <a href="/en/guides/how-to-play-turkish-pishti.html" class="strategy-card">
+          <div>
+            <div class="strategy-meta">
+              <span class="strategy-tag" data-i18n="art4_tag">Tactical Timing</span>
+              <span class="strategy-read-time" data-i18n="art4_time">4 min read</span>
+            </div>
+            <h3 class="strategy-card-title" data-i18n="art4_title">When to Play the Jack (Joker) in Pisti</h3>
+            <p class="strategy-card-excerpt" data-i18n="art4_excerpt">The most common beginner mistake is wasting the Jack too early. Storing Jacks for card majorities, double pisti traps, and late-game sweeps.</p>
+          </div>
+          <div class="strategy-read-btn">
+            <span data-i18n="strat_read_more">Read Guide</span> <span>→</span>
+          </div>
+        </a>
+
+        <!-- Article 5: Tavla Tarihçesi -->
+        <a href="/en/guides/backgammon-opening-moves-and-odds.html" class="strategy-card">
+          <div>
+            <div class="strategy-meta">
+              <span class="strategy-tag" data-i18n="art5_tag">📜 History & Heritage</span>
+              <span class="strategy-read-time" data-i18n="art5_time">6 min read</span>
+            </div>
+            <h3 class="strategy-card-title" data-i18n="art5_title">5,000-Year Backgammon History & Culture</h3>
+            <p class="strategy-card-excerpt" data-i18n="art5_excerpt">From the Royal Game of Ur (3000 BC) to Sasanian palaces and Mediterranean cafes: cosmic symbolism of 24 points, 12 months, and dice rolls.</p>
+          </div>
+          <div class="strategy-read-btn">
+            <span data-i18n="strat_read_more">Read Guide</span> <span>→</span>
+          </div>
+        </a>
+
+        <!-- Article 6: Solitaire Kazanma Stratejisi -->
+        <a href="/en/guides/klondike-solitaire-winning-strategy.html" class="strategy-card">
+          <div>
+            <div class="strategy-meta">
+              <span class="strategy-tag" data-i18n="art6_tag">Solitaire Strategy</span>
+              <span class="strategy-read-time" data-i18n="art6_time">5 min read</span>
+            </div>
+            <h3 class="strategy-card-title" data-i18n="art6_title">Winning Tactics in Klondike Solitaire</h3>
+            <p class="strategy-card-excerpt" data-i18n="art6_excerpt">Prioritizing hidden cards, reserving empty columns for Kings, Draw 1 vs Draw 3 discipline, and safe foundation timing.</p>
+          </div>
+          <div class="strategy-read-btn">
+            <span data-i18n="strat_read_more">Read Guide</span> <span>→</span>
+          </div>
+        </a>
+
+        <!-- Article 7: Tavla Olasılıkları ve Pip Hesabı -->
+        <a href="/en/guides/backgammon-opening-moves-and-odds.html" class="strategy-card">
+          <div>
+            <div class="strategy-meta">
+              <span class="strategy-tag" data-i18n="art7_tag">Backgammon Math</span>
+              <span class="strategy-read-time" data-i18n="art7_time">7 min read</span>
+            </div>
+            <h3 class="strategy-card-title" data-i18n="art7_title">Dice Probabilities & Pip Count Guide in Backgammon</h3>
+            <p class="strategy-card-excerpt" data-i18n="art7_excerpt">Hit percentages across 36 dice rolls from 1–12 points away, fast pip counting method, and race vs holding game decisions.</p>
+          </div>
+          <div class="strategy-read-btn">
+            <span data-i18n="strat_read_more">Read Guide</span> <span>→</span>
+          </div>
+        </a>
+
+        <!-- Article 8: Konken Per Kurma Taktikleri -->
+        <a href="/en/guides/konken-rummy-rules-and-tactics.html" class="strategy-card">
+          <div>
+            <div class="strategy-meta">
+              <span class="strategy-tag" data-i18n="art8_tag">Konken Strategy</span>
+              <span class="strategy-read-time" data-i18n="art8_time">6 min read</span>
+            </div>
+            <h3 class="strategy-card-title" data-i18n="art8_title">Meld Building & Opponent Hand Reading in Konken</h3>
+            <p class="strategy-card-excerpt" data-i18n="art8_excerpt">Middle-card flexibility, discarding high deadwood early, tracking discard pickups, and when to chase Hand-Out Konken (×2).</p>
+          </div>
+          <div class="strategy-read-btn">
+            <span data-i18n="strat_read_more">Read Guide</span> <span>→</span>
+          </div>
+        </a>
+      </div>
+
+      <div style="text-align: center; margin-top: 34px;">
+        <a href="/en/guides/" class="btn-gold" data-i18n="strat_all_btn">Browse All 10 Strategy Guides →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FREQUENTLY ASKED QUESTIONS (FAQ) -->
+  <section id="faq" class="faq-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="faq_tag">FAQ</span>
+        <h2 class="section-title" data-i18n="faq_title">Frequently Asked Questions</h2>
+        <p class="section-desc" data-i18n="faq_desc">Common questions about cross-platform matchmaking, fair RNG algorithms, and offline AI mode.</p>
+      </div>
+
+      <div class="faq-grid">
+        <div class="faq-card">
+          <h3 class="faq-q"><span style="color: var(--gold-primary); font-size: 0.8rem; margin-right: 6px;">◆</span> <span data-i18n="faq1_q">Can I play without registering or downloading an app?</span></h3>
+          <p class="faq-a" data-i18n="faq1_a">Yes! You can play Backgammon, Pishti, Konken, and Solitaire directly in your web browser (PC, Mac, Tablet, or Mobile) with a single click—completely free and without any registration or personal data.</p>
+        </div>
+
+        <div class="faq-card">
+          <h3 class="faq-q"><span style="color: var(--gold-primary); font-size: 0.8rem; margin-right: 6px;">◆</span> <span data-i18n="faq2_q">Can a player on a PC play against a friend on a smartphone?</span></h3>
+          <p class="faq-a" data-i18n="faq2_a">Yes! Thanks to our cross-platform WebSocket architecture, one player can join from a computer web browser while their friend joins the exact same table from an Android or iOS mobile device.</p>
+        </div>
+
+        <div class="faq-card">
+          <h3 class="faq-q"><span style="color: var(--gold-primary); font-size: 0.8rem; margin-right: 6px;">◆</span> <span data-i18n="faq3_q">Are the dice rolls and card shuffles 100% fair?</span></h3>
+          <p class="faq-a" data-i18n="faq3_a">Absolutely. Every dice roll and 52-card deck shuffle is generated independently via a cryptographic random number generator (RNG). Neither human players nor the AI ever receive biased rolls.</p>
+        </div>
+
+        <div class="faq-card">
+          <h3 class="faq-q"><span style="color: var(--gold-primary); font-size: 0.8rem; margin-right: 6px;">◆</span> <span data-i18n="faq4_q">Can I play offline without an internet connection?</span></h3>
+          <p class="faq-a" data-i18n="faq4_a">Yes. All of our games feature an advanced on-device Offline Smart AI mode. You can play against the computer anytime without internet and resume unfinished matches whenever you return.</p>
+        </div>
+
+        <div class="faq-card">
+          <h3 class="faq-q"><span style="color: var(--gold-primary); font-size: 0.8rem; margin-right: 6px;">◆</span> <span data-i18n="faq5_q">How is the online career score (Wins / Losses) calculated?</span></h3>
+          <p class="faq-a" data-i18n="faq5_a">To preserve competitive fairness, your Online Career record only logs live 1v1 matches played against real opponents. Matches against the offline Computer (Bot) are for practice and never alter your competitive record.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVACY POLICY & COMPLIANCE -->
+  <section id="privacy" class="privacy-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="privacy_tag">LEGAL & COMPLIANCE</span>
+        <h2 class="section-title" data-i18n="privacy_title">Privacy Policy</h2>
+        <p class="section-desc" data-i18n="privacy_desc">100% compliance statement with Google Play Store & Apple App Store developer policies.</p>
+      </div>
+
+      <div class="privacy-box">
+        <h3 data-i18n="privacy_sec1_title">1. General Information</h3>
+        <p data-i18n="privacy_sec1_p">This Privacy Policy applies to mobile and web games developed and published by Darkrock Games ("Studio"). We take user privacy and personal data protection very seriously.</p>
+
+        <h3 data-i18n="privacy_sec2_title">2. Data Collected & Purpose</h3>
+        <p data-i18n="privacy_sec2_p">We never collect sensitive personal information. Only anonymous device identifiers and local match statistics are processed to deliver multiplayer and persistence features.</p>
+
+        <h3 data-i18n="privacy_sec3_title">3. Security & Data Protection</h3>
+        <p data-i18n="privacy_sec3_p">Your data is never sold, rented, or shared with unauthorized third parties. Industry-standard security practices are implemented.</p>
+
+        <h3 data-i18n="privacy_sec4_title">4. Children's Privacy</h3>
+        <p data-i18n="privacy_sec4_p">Our games are safe strategic games suitable for all ages. We do not knowingly collect personal data from children under 13.</p>
+
+        <h3 data-i18n="privacy_sec5_title">5. Cookies & Advertising Technologies (Google AdSense)</h3>
+        <p data-i18n="privacy_sec5_p">Cookies are used on our website and web games to improve user experience, analyze site traffic, and support our operations. We use Google AdSense as a third-party advertising partner. Third-party vendors, including Google, use cookies (including the DART cookie) to serve ads based on prior visits to our website or other sites on the Internet. Google's use of advertising cookies enables it and its partners to serve personalized ads based on users' visits to sites on the Internet. Users may opt out of personalized advertising by visiting <a href='https://www.google.com/settings/ads' target='_blank' rel='noopener' style='color: var(--gold-primary);'>Google Ads Settings</a> or manage third-party vendor cookies via <a href='https://www.aboutads.info' target='_blank' rel='noopener' style='color: var(--gold-primary);'>aboutads.info</a>.</p>
+
+        <h3 data-i18n="privacy_sec6_title">6. Contact & Support</h3>
+        <p data-i18n="privacy_sec6_p">For questions regarding our games, privacy policy, or technical support, please contact us via our official email address or our store pages on Google Play and Apple App Store.</p>
+        <div style="margin-top: 14px;">
+          <button type="button" class="btn-outline" style="padding: 9px 20px; font-size: 0.9rem; cursor: pointer; gap: 8px; border-radius: 10px;" onclick="openContactModal()">
+            <span>📩</span> <span data-i18n="privacy_contact_btn">Open Contact & Support Channels</span>
+          </button>
+        </div>
+
+        <p style="font-size: 0.85rem; color: var(--text-subtle); margin-top: 20px;">
+          Darkrock Games Studio • <a href="https://darkrockstudio.net"
+            style="color: var(--gold-primary);">darkrockstudio.net</a> • 2026
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
     <div class="container">
       <div class="footer-grid">
         <div>
-          <div class="brand-logo" style="margin-bottom: 10px;">
-            <div class="brand-emblem"><img src="/assets/images/dr_logo.webp" alt="DR Logo" width="40" height="40" decoding="async"></div>
+          <div class="brand-logo" style="margin-bottom: 12px;">
+            <div class="brand-emblem"><img src="/assets/images/dr_logo.webp" alt="DR Logo" width="40" height="40" decoding="async" style="width: 100%; height: 100%; object-fit: cover; border-radius: inherit;"></div>
             <div>
               <div class="brand-title font-cinzel">DARKROCK</div>
               <div class="brand-subtitle">GAMES STUDIO</div>
             </div>
           </div>
-          <p class="footer-brand-desc">Traditional board &amp; card games crafted with walnut &amp; gold aesthetics, fair rules, and cross-platform multiplayer.</p>
+          <p class="footer-brand-desc" data-i18n="footer_desc">Delivering traditional board and card games to players worldwide with exquisite craftsmanship, luxury design, and modern multiplayer tech.</p>
         </div>
+
         <div>
-          <h4 class="footer-col-title">Games &amp; Tools</h4>
+          <h4 class="footer-col-title" data-i18n="footer_games">Our Games</h4>
           <ul class="footer-links">
-            <li><a href="/tavla/?lang=en">Backgammon (Web)</a></li>
-            <li><a href="/pisti/?lang=en">Pishti (Web)</a></li>
+            <li><a href="/tavla/?lang=en">Backgammon (Web &amp; Android)</a></li>
+            <li><a href="/pisti/?lang=en">Pishti (Web, iOS &amp; Android)</a></li>
             <li><a href="/konken/?lang=en">Konken Rummy (Web)</a></li>
             <li><a href="/solitaire/?lang=en">Klondike Solitaire (Web)</a></li>
             <li><a href="/en/tools/scorekeeper.html">Online Scorekeeper</a></li>
             <li><a href="/en/tools/backgammon-odds.html">Backgammon Odds Calculator</a></li>
           </ul>
         </div>
+
         <div>
-          <h4 class="footer-col-title">Guides &amp; Studio</h4>
+          <h4 class="footer-col-title" data-i18n="footer_legal">Links & Legal</h4>
           <ul class="footer-links">
-            <li><a href="/en/guides/">Strategy Guides (EN)</a></li>
+            <li><a href="/en/guides/">Strategy Academy</a></li>
             <li><a href="/en/about.html">About Studio</a></li>
             <li><a href="/en/contact.html">Contact &amp; Support</a></li>
             <li><a href="/en/terms.html">Terms of Use</a></li>
             <li><a href="/en/privacy.html">Privacy Policy</a></li>
-            <li><a href="/?lang=tr" hreflang="tr">Türkçe (TR)</a></li>
+            <li><a href="/?lang=tr" hreflang="tr">Türkçe Portal (TR)</a></li>
           </ul>
         </div>
       </div>
+
       <div class="footer-bottom">
-        <div>© 2026 Darkrock Games Studio. All rights reserved.</div>
-        <div>darkrockstudio.net • support@darkrockstudio.net</div>
+        <div data-i18n="footer_rights">© 2026 Darkrock Games. All rights reserved.</div>
+        <div>Designed with Walnut & Gold Luxury Theme for Board Game Masters.</div>
       </div>
     </div>
   </footer>
+
+
+  <script>
+    function switchLanguage(lang) {
+      if (lang === 'en') {
+        document.getElementById('langMenu').classList.remove('show');
+        document.getElementById('langBtn').classList.remove('active');
+        return;
+      }
+      localStorage.setItem('onur_games_lang', lang);
+      window.location.href = '/?lang=' + encodeURIComponent(lang);
+    }
+
+    document.getElementById('langBtn').addEventListener('click', function (e) {
+      e.stopPropagation();
+      document.getElementById('langMenu').classList.toggle('show');
+      this.classList.toggle('active');
+    });
+
+    document.addEventListener('click', function () {
+      const menu = document.getElementById('langMenu');
+      if (menu) menu.classList.remove('show');
+      const btn = document.getElementById('langBtn');
+      if (btn) btn.classList.remove('active');
+    });
+
+    function openContactModal() {
+      const modal = document.getElementById('contactModal');
+      if (modal) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeContactModal() {
+      const modal = document.getElementById('contactModal');
+      if (modal) {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function handleModalOverlayClick(e) {
+      if (e.target && e.target.id === 'contactModal') {
+        closeContactModal();
+      }
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeContactModal();
+    });
+
+    function copySupportEmail(btn) {
+      const email = 'support@darkrockstudio.net';
+      navigator.clipboard.writeText(email).then(() => {
+        const textSpan = btn.querySelector('#copyBtnText') || btn;
+        const origText = textSpan.innerText;
+        textSpan.innerText = '✓ Copied!';
+        setTimeout(() => { textSpan.innerText = origText; }, 2000);
+      }).catch(() => {
+        prompt('Email:', email);
+      });
+    }
+  </script>
+
+  <!-- CONTACT & SUPPORT MODAL -->
+  <div id="contactModal" class="contact-modal-overlay" onclick="handleModalOverlayClick(event)" role="dialog" aria-modal="true" aria-labelledby="modalContactTitle">
+    <div class="contact-modal-card">
+      <button type="button" class="contact-modal-close" onclick="closeContactModal()" aria-label="Close">&times;</button>
+      
+      <div class="contact-modal-header">
+        <div class="contact-modal-icon"><img src="/assets/images/dr_logo.webp" alt="DR Logo" width="56" height="56" decoding="async" style="width: 56px; height: 56px; border-radius: 12px; box-shadow: 0 4px 15px rgba(212,175,55,0.35);"></div>
+        <h3 id="modalContactTitle" class="contact-modal-title" data-i18n="modal_contact_title">Contact & Support</h3>
+        <p class="contact-modal-sub" data-i18n="modal_contact_sub">Reach out to the official Darkrock Games Studio support team anytime.</p>
+      </div>
+
+      <!-- Official Email Channel -->
+      <div class="contact-channel-card">
+        <div class="contact-channel-label">
+          <span>✉️</span> <span data-i18n="modal_email_label">Official Support & Developer Email</span>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px;" data-i18n="modal_email_desc">For technical support, partnerships, and user feedback:</p>
+        <div class="contact-email-row">
+          <a href="mailto:support@darkrockstudio.net" class="contact-email-link">support@darkrockstudio.net</a>
+          <button type="button" class="contact-copy-btn" onclick="copySupportEmail(this)">
+            <span id="copyBtnIcon">📋</span> <span id="copyBtnText" data-i18n="modal_copy_email">Copy</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- App Stores Channel -->
+      <div class="contact-channel-card">
+        <div class="contact-channel-label">
+          <span style="color:var(--accent-gold);">◆</span> <span data-i18n="modal_stores_label">Store Community & Reviews</span>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px;" data-i18n="modal_stores_desc">Direct contact through game updates and app store reviews:</p>
+        <div class="contact-store-tags">
+          <a href="https://play.google.com/store/apps/details?id=com.darkrock.pisti" target="_blank" rel="noopener" class="contact-store-tag">
+            <span>▶️</span> <span>Google Play Support</span>
+          </a>
+          <a href="https://apps.apple.com/app/klasik-pi%C5%9Fti-online/id6835895552" target="_blank" rel="noopener" class="contact-store-tag">
+            <span>🍏</span> <span>App Store Support</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Response Time Badge -->
+      <div class="contact-response-badge">
+        <span class="contact-status-dot"></span>
+        <span data-i18n="modal_response_time">Average response time: 24 - 48 hours</span>
+      </div>
+    </div>
+  </div>
 </body>
 
 </html>

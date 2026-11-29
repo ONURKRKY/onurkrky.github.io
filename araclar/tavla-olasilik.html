@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tavla Zar Olasılığı, Bardan Giriş ve Pip Hesaplayıcı | Darkrock Studio</title>
+  <meta name="description" content="İnteraktif Tavla Zar Olasılığı Hesaplayıcı: 1–12 kapı mesafesine göre kırma yüzdesi, ara engel kapılarının etkisi, bardan giriş şansı ve Pip farkı yarış analizi.">
+  <link rel="canonical" href="https://darkrockstudio.net/araclar/tavla-olasilik.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://darkrockstudio.net/araclar/tavla-olasilik.html">
+  <meta property="og:title" content="Tavla Zar Olasılığı &amp; Pip Hesaplayıcı | Darkrock Studio">
+  <meta property="og:description" content="Tavlada açık pul kırma olasılıklarını, ara kapı engellerini ve pip farkınızı anında hesaplayın.">
+  <meta property="og:image" content="https://darkrockstudio.net/assets/images/tavla_banner.png">
+
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+
+  <meta name="google-adsense-account" content="ca-pub-5059706166608811">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5059706166608811" crossorigin="anonymous"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/editorial.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Tavla Zar Olasılığı ve Pip Hesaplayıcı",
+        "url": "https://darkrockstudio.net/araclar/tavla-olasilik.html",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "Web",
+        "description": "36 zar kombinasyonunda pul kırma ihtimali, ara kapı engelleri, bardan giriş şansı ve pip farkı analiz aracı.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://darkrockstudio.net/" },
+          { "@type": "ListItem", "position": 2, "name": "Tavla Olasılık Hesaplayıcı", "item": "https://darkrockstudio.net/araclar/tavla-olasilik.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-logo">
+        <div class="brand-emblem"><img src="/assets/images/dr_logo.png" alt="Darkrock Studio Logo"></div>
+        <div>
+          <div class="brand-title font-cinzel">DARKROCK</div>
+          <div class="brand-subtitle">GAMES STUDIO</div>
+        </div>
+      </a>
+      <nav class="site-nav" aria-label="Ana Menü">
+        <a href="/">Ana Sayfa</a>
+        <a href="/tavla-oyna.html">Tavla</a>
+        <a href="/pisti-oyna.html">Pişti</a>
+        <a href="/rehber/">Rehberler</a>
+        <a href="/araclar/yazboz.html">Yazboz</a>
+        <a href="/araclar/tavla-olasilik.html" class="active">Olasılık</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="İçerik Haritası">
+        <a href="/">Ana Sayfa</a> <span>›</span> <span>Tavla Zar Olasılığı &amp; Pip Hesaplayıcı</span>
+      </nav>
+
+      <div class="article-hero" style="max-width: 920px;">
+        <span class="article-tag">İNTERAKTİF TAVLA MATEMATİĞİ</span>
+        <h1>Tavla Zar Olasılığı, Bardan Giriş ve Pip Hesaplayıcı</h1>
+        <p style="color: var(--text-muted); font-size: 1.02rem;">
+          Masada açık bıraktığınız bir pulun kırılma yüzdesini ara engel kapılarıyla birlikte tam 36 zar kombinasyonu üzerinden hesaplayın; bardan oyuna giriş ihtimalinizi ve pip yarış avantajınızı ölçün.
+        </p>
+      </div>
+
+      <!-- CALCULATOR 1: HIT PROBABILITY -->
+      <section class="tool-panel" aria-label="Kırma Olasılığı Hesaplayıcı">
+        <h2 style="font-size:1.38rem; color:var(--gold-light); margin-bottom:10px;">1. Pul Kırma (Hit) Olasılığı Hesaplayıcı</h2>
+        <p style="font-size:0.92rem; color:var(--text-muted); margin-bottom:16px;">
+          Rakibin pulunun sizin açığınızdan kaç hane (kapı) uzakta olduğunu seçin; varsa aradaki sizin kapattığınız engel haneleri işaretleyin:
+        </p>
+
+        <div style="margin-bottom:16px;">
+          <div style="font-size:0.84rem; color:var(--gold-light); font-weight:600; margin-bottom:8px;">Mesafe (1–12 Hane):</div>
+          <div class="pill-toggle" id="distButtons"></div>
+        </div>
+
+        <div id="blockerWrap" style="margin-bottom:18px;">
+          <div style="font-size:0.84rem; color:var(--gold-light); font-weight:600; margin-bottom:8px;">Aradaki Kapalı Kapılar (İsterseniz Engel İşaretleyin):</div>
+          <div class="pill-toggle" id="blockerButtons"></div>
+        </div>
+
+        <div class="stat-highlight-row">
+          <div class="stat-box">
+            <div class="stat-value" id="hitPct">%47.2</div>
+            <div class="stat-label">Kırılma Olasılığı</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="hitCount">17 / 36</div>
+            <div class="stat-label">Vuran Zar Kombinasyonu</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="safePct">%52.8</div>
+            <div class="stat-label">Güvende Kalma İhtimali</div>
+          </div>
+        </div>
+
+        <div style="font-size:0.86rem; color:var(--text-subtle);">Vuran Tüm Zarlar (36 olasılık içinden):</div>
+        <div class="dice-chip-grid" id="hitRollsGrid"></div>
+      </section>
+
+      <!-- CALCULATOR 2: BAR ENTRY & PIP RACE -->
+      <section class="tool-panel" aria-label="Bardan Giriş ve Pip Analizi">
+        <div class="score-board-grid" style="margin-bottom:0;">
+          <div class="score-card">
+            <h2 style="font-size:1.25rem; color:var(--gold-light); margin:0;">2. Bardan Giriş İhtimali</h2>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin:0;">Rakibin kendi evinde kaç kapıyı kapatmış olduğunu seçin:</p>
+            <div class="pill-toggle" id="barButtons"></div>
+            <div class="stat-highlight-row" style="grid-template-columns:1fr 1fr; margin:10px 0 0;">
+              <div class="stat-box">
+                <div class="stat-value" id="barEnterPct">%55.6</div>
+                <div class="stat-label">İçeri Girme Şansı</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-value" id="barMissPct">%44.4</div>
+                <div class="stat-label">Barda Kalma (Gele)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="score-card">
+            <h2 style="font-size:1.25rem; color:var(--gold-light); margin:0;">3. Pip Farkı &amp; Yarış Analizi</h2>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin:0;">Kendi ve rakibinizin toplam pip sayısını girin (Başlangıç: 167):</p>
+            <div class="tool-input-group">
+              <label for="myPip" style="font-size:0.82rem; color:var(--text-muted);">Senin Pip:</label>
+              <input id="myPip" type="number" min="0" max="400" value="84" class="tool-input" style="width:86px;" oninput="calcPip()">
+              <label for="oppPip" style="font-size:0.82rem; color:var(--text-muted);">Rakip Pip:</label>
+              <input id="oppPip" type="number" min="0" max="400" value="96" class="tool-input" style="width:86px;" oninput="calcPip()">
+            </div>
+            <div id="pipVerdict" class="tip-box" style="margin:6px 0 0; font-size:0.88rem;"></div>
+          </div>
+        </div>
+      </section>
+
+      <article class="article-card" style="max-width: 920px;">
+        <h2>Tavla Olasılık Hesaplayıcı Nasıl Yorumlanır?</h2>
+        <p>
+          Tavlada her turda 2 altı yüzlü zar atıldığı için <strong>36 eşit olasılıklı sıralı sonuç</strong> oluşur. Aradaki kapılar açıkken bir pulun 6 hane mesafeden vurulma ihtimali 17/36 (%47.2) ile zirve yapar; buna karşılık sadece 1 adım geriye (7 hane mesafeye) çekildiğinde tek zarla erişilemediği için risk aniden 6/36'ya (%16.7) düşer.
+        </p>
+        <h3>Ara Engel Kapıların Etkisi Neden Önemlidir?</h3>
+        <p>
+          Diyelim ki rakibinizin tek bir pulu sizden 8 hane uzakta bekliyor (örneğin 13 numarada, sizin açığınız 5 numarada). Normalde 6–2 ve 5–3 toplamları 8 ettiği için iki farklı rota vardır: <em>13 → 7 → 5</em> veya <em>13 → 11 → 5</em>. Eğer sizin 7 numaralı bar kapınız kapalıysa rakip 6–2 zarıyla 7'ye basamaz; ancak 2 ile 11'e konup sonra 6 ile 5'e sıçrayabilir. Fakat hem 7 hem de 11 numaralı kapıları kapatırsanız rakip 6–2 zarıyla bile hedefinize ulaşamaz! Yukarıdaki hesaplayıcı bu çoklu ara yolları ve çift zarların ardışık basamaklarını tek tek test ederek gerçek yüzdeleri sunar.
+        </p>
+
+        <div class="cta-game-box">
+          <div class="cta-game-text">
+            <h3>Olasılık Bilginizi Masada Test Edin</h3>
+            <p>Darkrock Tavla ile akıllı yapay zekaya veya arkadaşlarınıza karşı 620ms gerçekçi zarlarla oynayın.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="/tavla/" class="btn-gold">Web'de Tavla Oyna →</a>
+            <a href="/rehber/tavla-olasilik-ve-pip-hesabi.html" class="btn-outline">Pip Rehberini Oku</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom: 10px;">
+            <div class="brand-emblem"><img src="/assets/images/dr_logo.png" alt="DR Logo"></div>
+            <div>
+              <div class="brand-title font-cinzel">DARKROCK</div>
+              <div class="brand-subtitle">GAMES STUDIO</div>
+            </div>
+          </div>
+          <p class="footer-brand-desc">Geleneksel masa ve iskambil oyunlarını lüks tasarım, adil kurallar ve çapraz platform teknolojisiyle oyuncularla buluşturuyoruz.</p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Oyunlar &amp; Araçlar</h4>
+          <ul class="footer-links">
+            <li><a href="/tavla-oyna.html">Tavla Oyna</a></li>
+            <li><a href="/pisti-oyna.html">Pişti Oyna</a></li>
+            <li><a href="/konken-oyna.html">Konken Oyna</a></li>
+            <li><a href="/solitaire-oyna.html">Solitaire Oyna</a></li>
+            <li><a href="/araclar/yazboz.html">Online Yazboz Aracı</a></li>
+            <li><a href="/araclar/tavla-olasilik.html">Tavla Olasılık Hesaplayıcı</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Rehber &amp; Kurumsal</h4>
+          <ul class="footer-links">
+            <li><a href="/rehber/">Strateji Akademisi</a></li>
+            <li><a href="/hakkimizda.html">Hakkımızda</a></li>
+            <li><a href="/iletisim.html">İletişim &amp; Destek</a></li>
+            <li><a href="/kullanim-kosullari.html">Kullanım Koşulları</a></li>
+            <li><a href="/privacy.html">Gizlilik Politikası</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Darkrock Games Studio. Tüm hakları saklıdır.</div>
+        <div>darkrockstudio.net • support@darkrockstudio.net</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let selectedDist = 6;
+    let blockers = new Set();
+    let closedBarPoints = 4;
+
+    function selectDistance(d) {
+      selectedDist = d;
+      blockers = new Set([...blockers].filter(function (b) { return b < d; }));
+      renderDistanceUI();
+      calcHits();
+    }
+
+    function toggleBlocker(b) {
+      if (blockers.has(b)) blockers.delete(b);
+      else blockers.add(b);
+      renderBlockerUI();
+      calcHits();
+    }
+
+    function canHitRoll(a, b, d, blockedSet) {
+      if (a !== b) {
+        if (a === d || b === d) return true;
+        if (a + b === d) {
+          return !blockedSet.has(a) || !blockedSet.has(b);
+        }
+        return false;
+      } else {
+        for (let k = 1; k <= 4; k++) {
+          if (k * a === d) {
+            for (let step = 1; step < k; step++) {
+              if (blockedSet.has(step * a)) return false;
+            }
+            return true;
+          }
+        }
+        return false;
+      }
+    }
+
+    function calcHits() {
+      const hits = [];
+      for (let a = 1; a <= 6; a++) {
+        for (let b = 1; b <= 6; b++) {
+          if (canHitRoll(a, b, selectedDist, blockers)) {
+            hits.push(a + '–' + b);
+          }
+        }
+      }
+      const pct = (hits.length / 36) * 100;
+      const safe = 100 - pct;
+      document.getElementById('hitPct').textContent = '%' + pct.toFixed(1);
+      document.getElementById('hitCount').textContent = hits.length + ' / 36';
+      document.getElementById('safePct').textContent = '%' + safe.toFixed(1);
+      const grid = document.getElementById('hitRollsGrid');
+      if (!hits.length) {
+        grid.innerHTML = '<span style="color:var(--text-subtle); font-size:0.88rem;">Bu engellerle hiçbir zar kombinasyonu bu haneye ulaşamaz (%0).</span>';
+      } else {
+        grid.innerHTML = hits.map(function (r) {
+          return '<span class="dice-chip">' + r + '</span>';
+        }).join('');
+      }
+    }
+
+    function renderDistanceUI() {
+      const wrap = document.getElementById('distButtons');
+      wrap.innerHTML = '';
+      for (let d = 1; d <= 12; d++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pill-btn' + (d === selectedDist ? ' active' : '');
+        btn.textContent = d + ' Hane';
+        btn.onclick = (function (val) { return function () { selectDistance(val); }; })(d);
+        wrap.appendChild(btn);
+      }
+      renderBlockerUI();
+    }
+
+    function renderBlockerUI() {
+      const container = document.getElementById('blockerWrap');
+      const wrap = document.getElementById('blockerButtons');
+      if (selectedDist <= 1) {
+        container.style.display = 'none';
+        return;
+      }
+      container.style.display = 'block';
+      wrap.innerHTML = '';
+      for (let b = 1; b < selectedDist; b++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pill-btn' + (blockers.has(b) ? ' active' : '');
+        btn.textContent = '+' + b + ' Kapalı';
+        btn.onclick = (function (val) { return function () { toggleBlocker(val); }; })(b);
+        wrap.appendChild(btn);
+      }
+    }
+
+    function selectBarPoints(n) {
+      closedBarPoints = n;
+      const barWrap = document.getElementById('barButtons');
+      barWrap.innerHTML = '';
+      for (let i = 0; i <= 6; i++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pill-btn' + (i === closedBarPoints ? ' active' : '');
+        btn.textContent = i + ' Kapı';
+        btn.onclick = (function (val) { return function () { selectBarPoints(val); }; })(i);
+        barWrap.appendChild(btn);
+      }
+      const missPct = ((n * n) / 36) * 100;
+      const enterPct = 100 - missPct;
+      document.getElementById('barEnterPct').textContent = '%' + enterPct.toFixed(1);
+      document.getElementById('barMissPct').textContent = '%' + missPct.toFixed(1);
+    }
+
+    function calcPip() {
+      const myPip = parseInt(document.getElementById('myPip').value, 10) || 0;
+      const oppPip = parseInt(document.getElementById('oppPip').value, 10) || 0;
+      const diff = oppPip - myPip;
+      const myTurns = (myPip / 8.17).toFixed(1);
+      const box = document.getElementById('pipVerdict');
+      if (diff >= 10) {
+        box.innerHTML = '<strong>+' + diff + ' Pip Öndesiniz!</strong> (Tahmini ' + myTurns + ' tur) — Temastan kaçınıp yarış moduna geçmek ve arka pulları güvenle eve çekmek en doğru karardır.';
+      } else if (diff <= -12) {
+        box.innerHTML = '<strong>' + Math.abs(diff) + ' Pip Geridesiniz!</strong> — Temas olmadan yarışı kazanmak zordur; rakibin evinde veya bar kapısında çapa (anchor) tutarak açık kovalamalısınız.';
+      } else {
+        box.innerHTML = '<strong>Dengeli Yarış (Fark: ' + (diff >= 0 ? '+' + diff : diff) + ' Pip)</strong> — Ev gücü ve kapı kalitesi belirleyici olacaktır (ortalama kalan tur: ' + myTurns + ').';
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', function () {
+      renderDistanceUI();
+      calcHits();
+      selectBarPoints(4);
+      calcPip();
+    });
+  </script>
+</body>
+
+</html>

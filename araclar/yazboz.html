@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Yazboz (Skor Tablosu) | Pişti, Konken &amp; Tavla Puan Hesaplayıcı</title>
+  <meta name="description" content="Kâğıt kalemsiz ücretsiz Online Yazboz! Gerçek masada Pişti (101), Konken (101) ve Tavla oynarken el puanlarını tek dokunuşla kaydedin. Otomatik tarayıcı hafızalı dijital skor tahtası.">
+  <link rel="canonical" href="https://darkrockstudio.net/araclar/yazboz.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://darkrockstudio.net/araclar/yazboz.html">
+  <meta property="og:title" content="Online Yazboz | Pişti, Konken &amp; Tavla Skor Hesaplayıcı">
+  <meta property="og:description" content="Gerçek masada kâğıt kalem aramayın: Pişti, Konken ve Tavla puanlarınızı otomatik kaydeden ücretsiz dijital Yazboz.">
+  <meta property="og:image" content="https://darkrockstudio.net/assets/images/pisti_banner.png">
+
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+
+  <meta name="google-adsense-account" content="ca-pub-5059706166608811">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5059706166608811" crossorigin="anonymous"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/editorial.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Darkrock Online Yazboz",
+        "url": "https://darkrockstudio.net/araclar/yazboz.html",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "Web",
+        "description": "Pişti, Konken ve Tavla oyunları için hızlı puan ekleme, geri alma ve otomatik hafızalı dijital yazboz tahtası.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://darkrockstudio.net/" },
+          { "@type": "ListItem", "position": 2, "name": "Yazboz Aracı", "item": "https://darkrockstudio.net/araclar/yazboz.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-logo">
+        <div class="brand-emblem"><img src="/assets/images/dr_logo.png" alt="Darkrock Studio Logo"></div>
+        <div>
+          <div class="brand-title font-cinzel">DARKROCK</div>
+          <div class="brand-subtitle">GAMES STUDIO</div>
+        </div>
+      </a>
+      <nav class="site-nav" aria-label="Ana Menü">
+        <a href="/">Ana Sayfa</a>
+        <a href="/tavla-oyna.html">Tavla</a>
+        <a href="/pisti-oyna.html">Pişti</a>
+        <a href="/konken-oyna.html">Konken</a>
+        <a href="/rehber/">Rehberler</a>
+        <a href="/araclar/yazboz.html" class="active">Yazboz</a>
+        <a href="/araclar/tavla-olasilik.html">Olasılık</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="İçerik Haritası">
+        <a href="/">Ana Sayfa</a> <span>›</span> <span>Online Yazboz (Skor Tablosu)</span>
+      </nav>
+
+      <div class="article-hero" style="max-width: 920px;">
+        <span class="article-tag">ÜCRETSİZ DİJİTAL SKOR ARACI</span>
+        <h1>Online Pişti, Konken &amp; Tavla Yazboz</h1>
+        <p style="color: var(--text-muted); font-size: 1.02rem;">
+          Gerçek iskambil veya tavla masasında kâğıt kalem aramayın. Modunuzu seçin, oyuncu isimlerini yazın ve el sonunda tek dokunuşla puanları kaydedin. Sayfayı yenileseniz bile skorunuz cihazınızda güvenle saklanır.
+        </p>
+      </div>
+
+      <section class="tool-panel" aria-label="Dijital Yazboz Aracı">
+        <div class="tool-controls">
+          <div class="pill-toggle" id="modeToggle">
+            <button type="button" class="pill-btn active" data-mode="pisti" onclick="setMode('pisti')">Pişti (101)</button>
+            <button type="button" class="pill-btn" data-mode="konken" onclick="setMode('konken')">Konken (101)</button>
+            <button type="button" class="pill-btn" data-mode="tavla" onclick="setMode('tavla')">Tavla (5)</button>
+            <button type="button" class="pill-btn" data-mode="ozel" onclick="setMode('ozel')">Özel Hedef</button>
+          </div>
+          <div class="tool-input-group">
+            <label for="targetInput" style="font-size:0.88rem; color:var(--text-muted);">Hedef Puan:</label>
+            <input id="targetInput" type="number" min="1" max="9999" value="101" class="tool-input" style="width:90px;" onchange="updateTarget(this.value)">
+          </div>
+        </div>
+
+        <div id="statusBanner" class="tip-box" style="display:none; margin-top:0; margin-bottom:20px;"></div>
+
+        <div class="score-board-grid">
+          <div class="score-card" id="cardP1">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+              <input id="nameP1" type="text" class="tool-input" value="1. Oyuncu" aria-label="1. Oyuncu Adı" style="font-weight:700; width:100%;" oninput="saveNames()">
+              <span id="badgeP1" style="font-size:0.78rem; color:var(--gold-light); white-space:nowrap;"></span>
+            </div>
+            <div class="score-total" id="totalP1">0</div>
+            <div class="progress-track"><div id="barP1" class="progress-fill" style="width:0%;"></div></div>
+            <div id="quickP1" class="quick-actions"></div>
+            <div class="tool-input-group" style="margin-top:6px;">
+              <input id="customP1" type="number" class="tool-input" placeholder="El puanı" style="width:110px;">
+              <button type="button" class="btn-outline" style="padding:8px 14px;" onclick="addCustomScore(1)">+ Puan Ekle</button>
+            </div>
+          </div>
+
+          <div class="score-card" id="cardP2">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+              <input id="nameP2" type="text" class="tool-input" value="2. Oyuncu" aria-label="2. Oyuncu Adı" style="font-weight:700; width:100%;" oninput="saveNames()">
+              <span id="badgeP2" style="font-size:0.78rem; color:var(--gold-light); white-space:nowrap;"></span>
+            </div>
+            <div class="score-total" id="totalP2">0</div>
+            <div class="progress-track"><div id="barP2" class="progress-fill" style="width:0%;"></div></div>
+            <div id="quickP2" class="quick-actions"></div>
+            <div class="tool-input-group" style="margin-top:6px;">
+              <input id="customP2" type="number" class="tool-input" placeholder="El puanı" style="width:110px;">
+              <button type="button" class="btn-outline" style="padding:8px 14px;" onclick="addCustomScore(2)">+ Puan Ekle</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center;">
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn-outline" onclick="undoLast()">↩ Son Hamleyi Geri Al</button>
+            <button type="button" class="btn-outline" onclick="resetMatch()">🔄 Yeni Maç Başlat</button>
+          </div>
+          <span id="roundSummary" style="font-size:0.86rem; color:var(--text-subtle);">Toplam 0 kayıt</span>
+        </div>
+
+        <div class="history-list" id="historyBox">
+          <div style="font-size:0.85rem; color:var(--text-subtle);">Henüz puan eklenmedi. Hızlı puan düğmelerini veya el puanı kutusunu kullanabilirsiniz.</div>
+        </div>
+      </section>
+
+      <article class="article-card" style="max-width: 920px;">
+        <h2>Online Yazboz Nasıl Kullanılır?</h2>
+        <p>
+          Dostlarınızla kıraathanede, evde veya tatilde gerçek iskambil destesi ya da ahşap tavla takımıyla oynarken kâğıt kalem bulmak her zaman kolay olmaz. <strong>Darkrock Online Yazboz</strong>, özellikle telefon ve tablet ekranlarında tek elle kolayca kullanılmak üzere tasarlanmıştır ve hiçbir internet yüklemesi veya üyelik gerektirmeden tarayıcınızda anında çalışır.
+        </p>
+        <ul>
+          <li><strong>Pişti (101) Modu:</strong> Pişti (+10), Çift Pişti (+20), Karo 10'lu (+3), Sinek 2'li (+2), Kart Çoğunluğu (+3) ve As/Vale (+1) için tek dokunuşlu kısayol butonları hazır gelir. Her iki oyuncu 101 barajını aynı anda geçip berabere kalırsa sistem otomatik olarak <strong>Eşitlik Bozma Uzatma Eli</strong> uyarısı verir.</li>
+          <li><strong>Konken (101) Modu:</strong> Rakipte kalan ceza puanlarını el sonu kutusuna doğrudan yazabileceğiniz gibi (+10, +20, +30) hızlı ekleme düğmelerini de kullanabilirsiniz.</li>
+          <li><strong>Tavla (5) Modu:</strong> 5'te biten geleneksel setlerde Düz Oyun (+1), Mars (+2) ve Katmerli Mars (+3) puanlarını tek dokunuşla yazabilirsiniz.</li>
+          <li><strong>Otomatik Kayıt ve Hata Düzeltme:</strong> Yanlışlıkla fazla puan eklerseniz <em>Son Hamleyi Geri Al</em> butonu son kaydı temizler. Tüm maç verileri telefonunuzun yerel tarayıcı hafızasında saklandığı için ekran kilitlense bile skorunuz sıfırlanmaz.</li>
+        </ul>
+
+        <div class="cta-game-box">
+          <div class="cta-game-text">
+            <h3>İsterseniz Doğrudan Tarayıcıda Oynayın</h3>
+            <p>Arkadaşınız yanınızda değilse WhatsApp davet linkiyle anında 1v1 Pişti, Konken veya Tavla masası kurun.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="/pisti/" class="btn-gold">Pişti Oyna</a>
+            <a href="/tavla/" class="btn-outline">Tavla Oyna</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom: 10px;">
+            <div class="brand-emblem"><img src="/assets/images/dr_logo.png" alt="DR Logo"></div>
+            <div>
+              <div class="brand-title font-cinzel">DARKROCK</div>
+              <div class="brand-subtitle">GAMES STUDIO</div>
+            </div>
+          </div>
+          <p class="footer-brand-desc">Geleneksel masa ve iskambil oyunlarını lüks tasarım, adil kurallar ve çapraz platform teknolojisiyle oyuncularla buluşturuyoruz.</p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Oyunlar &amp; Araçlar</h4>
+          <ul class="footer-links">
+            <li><a href="/tavla-oyna.html">Tavla Oyna</a></li>
+            <li><a href="/pisti-oyna.html">Pişti Oyna</a></li>
+            <li><a href="/konken-oyna.html">Konken Oyna</a></li>
+            <li><a href="/solitaire-oyna.html">Solitaire Oyna</a></li>
+            <li><a href="/araclar/yazboz.html">Online Yazboz Aracı</a></li>
+            <li><a href="/araclar/tavla-olasilik.html">Tavla Olasılık Hesaplayıcı</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Rehber &amp; Kurumsal</h4>
+          <ul class="footer-links">
+            <li><a href="/rehber/">Strateji Akademisi</a></li>
+            <li><a href="/hakkimizda.html">Hakkımızda</a></li>
+            <li><a href="/iletisim.html">İletişim &amp; Destek</a></li>
+            <li><a href="/kullanim-kosullari.html">Kullanım Koşulları</a></li>
+            <li><a href="/privacy.html">Gizlilik Politikası</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Darkrock Games Studio. Tüm hakları saklıdır.</div>
+        <div>darkrockstudio.net • support@darkrockstudio.net</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'darkrock_yazboz_v1';
+    const MODE_CONFIG = {
+      pisti: {
+        target: 101,
+        chips: [
+          { label: '+10 Pişti', pts: 10 },
+          { label: '+20 Çift Pişti', pts: 20 },
+          { label: '+3 Karo 10', pts: 3 },
+          { label: '+2 Sinek 2', pts: 2 },
+          { label: '+3 Çoğunluk', pts: 3 },
+          { label: '+1 As/Vale', pts: 1 }
+        ]
+      },
+      konken: {
+        target: 101,
+        chips: [
+          { label: '+5', pts: 5 },
+          { label: '+10', pts: 10 },
+          { label: '+20', pts: 20 },
+          { label: '+30', pts: 30 },
+          { label: '+50', pts: 50 }
+        ]
+      },
+      tavla: {
+        target: 5,
+        chips: [
+          { label: '+1 Düz', pts: 1 },
+          { label: '+2 Mars', pts: 2 },
+          { label: '+3 Katmerli', pts: 3 }
+        ]
+      },
+      ozel: {
+        target: 151,
+        chips: [
+          { label: '+1', pts: 1 },
+          { label: '+5', pts: 5 },
+          { label: '+10', pts: 10 },
+          { label: '+25', pts: 25 }
+        ]
+      }
+    };
+
+    let state = {
+      mode: 'pisti',
+      target: 101,
+      name1: '1. Oyuncu',
+      name2: '2. Oyuncu',
+      score1: 0,
+      score2: 0,
+      history: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && MODE_CONFIG[parsed.mode]) {
+            state = Object.assign(state, parsed);
+          }
+        }
+      } catch (_) {}
+      document.getElementById('nameP1').value = state.name1;
+      document.getElementById('nameP2').value = state.name2;
+      document.getElementById('targetInput').value = state.target;
+      renderAll();
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {}
+    }
+
+    function setMode(mode) {
+      if (!MODE_CONFIG[mode]) return;
+      state.mode = mode;
+      state.target = MODE_CONFIG[mode].target;
+      document.getElementById('targetInput').value = state.target;
+      persistState();
+      renderAll();
+    }
+
+    function updateTarget(val) {
+      const n = parseInt(val, 10);
+      if (!isNaN(n) && n > 0 && n <= 9999) {
+        state.target = n;
+        persistState();
+        renderAll();
+      }
+    }
+
+    function saveNames() {
+      state.name1 = document.getElementById('nameP1').value.trim() || '1. Oyuncu';
+      state.name2 = document.getElementById('nameP2').value.trim() || '2. Oyuncu';
+      persistState();
+      renderBannerAndHistory();
+    }
+
+    function addPoints(player, pts, note) {
+      if (isNaN(pts) || pts === 0) return;
+      if (player === 1) state.score1 += pts;
+      else state.score2 += pts;
+      state.history.unshift({
+        player: player,
+        pts: pts,
+        note: note || (pts > 0 ? '+' + pts : String(pts)),
+        t1: state.score1,
+        t2: state.score2
+      });
+      persistState();
+      renderAll();
+    }
+
+    function addCustomScore(player) {
+      const inp = document.getElementById(player === 1 ? 'customP1' : 'customP2');
+      const val = parseInt(inp.value, 10);
+      if (isNaN(val) || val === 0) return;
+      addPoints(player, val, 'El Skoru (' + (val > 0 ? '+' + val : val) + ')');
+      inp.value = '';
+    }
+
+    function undoLast() {
+      if (!state.history.length) return;
+      const last = state.history.shift();
+      if (last.player === 1) state.score1 -= last.pts;
+      else state.score2 -= last.pts;
+      persistState();
+      renderAll();
+    }
+
+    function resetMatch() {
+      state.score1 = 0;
+      state.score2 = 0;
+      state.history = [];
+      persistState();
+      renderAll();
+    }
+
+    function renderChips(player) {
+      const container = document.getElementById(player === 1 ? 'quickP1' : 'quickP2');
+      const chips = MODE_CONFIG[state.mode].chips;
+      container.innerHTML = '';
+      chips.forEach(function (ch) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'quick-chip';
+        btn.textContent = ch.label;
+        btn.onclick = function () { addPoints(player, ch.pts, ch.label); };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderBannerAndHistory() {
+      const n1 = state.name1 || '1. Oyuncu';
+      const n2 = state.name2 || '2. Oyuncu';
+      const banner = document.getElementById('statusBanner');
+      if (state.score1 >= state.target && state.score2 >= state.target && state.score1 === state.score2) {
+        banner.style.display = 'block';
+        banner.innerHTML = '<strong>Eşitlik! (' + state.score1 + ' – ' + state.score2 + ')</strong> Her iki oyuncu da hedefi eşit puanda geçti; kazanan belirlenene kadar uzatma eli oynanır.';
+      } else if (state.score1 >= state.target && state.score1 > state.score2) {
+        banner.style.display = 'block';
+        banner.innerHTML = '<strong>Tebrikler ' + n1 + '!</strong> Hedef puanı (' + state.target + ') geçerek ' + state.score1 + ' – ' + state.score2 + ' ile maçı önde tamamladı.';
+      } else if (state.score2 >= state.target && state.score2 > state.score1) {
+        banner.style.display = 'block';
+        banner.innerHTML = '<strong>Tebrikler ' + n2 + '!</strong> Hedef puanı (' + state.target + ') geçerek ' + state.score2 + ' – ' + state.score1 + ' ile maçı önde tamamladı.';
+      } else {
+        banner.style.display = 'none';
+      }
+
+      document.getElementById('roundSummary').textContent = 'Toplam ' + state.history.length + ' kayıt';
+      const box = document.getElementById('historyBox');
+      if (!state.history.length) {
+        box.innerHTML = '<div style="font-size:0.85rem; color:var(--text-subtle);">Henüz puan eklenmedi. Hızlı puan düğmelerini veya el puanı kutusunu kullanabilirsiniz.</div>';
+        return;
+      }
+      box.innerHTML = state.history.map(function (item, idx) {
+        const who = item.player === 1 ? n1 : n2;
+        const sign = item.pts > 0 ? '+' + item.pts : item.pts;
+        return '<div style="display:flex; justify-content:space-between; gap:12px; padding:7px 4px; border-bottom:1px solid rgba(255,255,255,0.06); font-size:0.88rem;">' +
+          '<span><strong>' + who + '</strong> • ' + item.note + '</span>' +
+          '<span style="color:var(--gold-light); white-space:nowrap;">' + sign + ' (Skor: ' + item.t1 + ' - ' + item.t2 + ')</span>' +
+          '</div>';
+      }).join('');
+    }
+
+    function renderAll() {
+      document.querySelectorAll('#modeToggle .pill-btn').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-mode') === state.mode);
+      });
+      document.getElementById('totalP1').textContent = state.score1;
+      document.getElementById('totalP2').textContent = state.score2;
+      const pct1 = Math.max(0, Math.min(100, (state.score1 / state.target) * 100));
+      const pct2 = Math.max(0, Math.min(100, (state.score2 / state.target) * 100));
+      document.getElementById('barP1').style.width = pct1 + '%';
+      document.getElementById('barP2').style.width = pct2 + '%';
+      document.getElementById('cardP1').classList.toggle('leader', state.score1 > state.score2);
+      document.getElementById('cardP2').classList.toggle('leader', state.score2 > state.score1);
+      document.getElementById('badgeP1').textContent = state.score1 > state.score2 ? 'Önde' : '';
+      document.getElementById('badgeP2').textContent = state.score2 > state.score1 ? 'Önde' : '';
+      renderChips(1);
+      renderChips(2);
+      renderBannerAndHistory();
+    }
+
+    window.addEventListener('DOMContentLoaded', loadState);
+  </script>
+</body>
+
+</html>

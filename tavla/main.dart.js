@@ -89273,11 +89273,11 @@ if(b){s=$.dk()
 r=s.u2(2,s.x)
 s.x=r
 r=B.O6[r]
-q=s.nT(0.85)
+q=s.nT(0.6)
 s.dM(r,0.97+s.d.ix()*0.06,q)}else if(c===99){s=$.dk()
-r=s.nT(0.78)
+r=s.nT(0.52)
 s.dM("bear_off.wav",0.97+s.d.ix()*0.06,r)}else if(a===-1){s=$.dk()
-r=s.nT(0.78)
+r=s.nT(0.52)
 s.dM("bar_enter.wav",0.97+s.d.ix()*0.06,r)}else{s=c>=0
 r=!1
 if(s)if(c<24){r=this.ay.a
@@ -89286,7 +89286,7 @@ r=r[c].a===2}if(r){s=$.dk()
 r=s.u2(2,s.y)
 s.y=r
 r=B.Oq[r]
-q=s.nT(0.78)
+q=s.nT(0.52)
 s.dM(r,0.97+s.d.ix()*0.06,q)}else{r=!1
 if(s)if(c<24){s=this.ay.a
 s===$&&A.a()
@@ -89296,12 +89296,12 @@ if(s){s=$.dk()
 r=s.u2(2,s.z)
 s.z=r
 r=B.OK[r]
-q=s.nT(0.72)
+q=s.nT(0.45)
 s.dM(r,0.97+s.d.ix()*0.06,q)}else{s=$.dk()
 r=s.u2(5,s.w)
 s.w=r
 r=B.PO[r]
-q=s.nT(0.72)
+q=s.nT(0.45)
 s.dM(r,0.97+s.d.ix()*0.06,q)}}}},
 S5(a,b,c){return this.Gf(a,b,c,!1)},
 nR(a){return this.abg(a)},
@@ -91423,7 +91423,7 @@ var $async$wi=A.z(function(a,b){if(a===1)return A.v(b,r)
 for(;;)switch(s){case 0:p=!q.a.a
 s=2
 return A.q(q.rW(p),$async$wi)
-case 2:if(p)q.dM("wood_tap_1.wav",1,0.65)
+case 2:if(p)q.dM("wood_tap_1.wav",1,0.45)
 return A.w(null,r)}})
 return A.x($async$wi,r)},
 u2(a,b){var s,r
@@ -99634,11 +99634,11 @@ B.a_M=new A.k(!0,B.k8,null,null,null,null,10,null,null,null,null,null,null,null,
 B.Ce=new A.lA(" - ",null,B.a_M,null,null,null,null,null,null,null)
 B.a1D=new A.k(!0,B.cP,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
 B.a36=new A.lA(" \u2022 ",null,B.a1D,null,null,null,null,null,null,null)
-B.a0T=new A.k(!0,null,null,null,null,null,10,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.Cf=new A.lA("\ud83c\udfc6 ",null,B.a0T,null,null,null,null,null,null,null)
 B.GL=new A.i(0.3333333333333333,0.7686274509803922,0.6588235294117647,0.5098039215686274,B.d)
 B.a0r=new A.k(!0,B.GL,null,null,null,null,11,null,null,0.5,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.a37=new A.lA("v1.0.42 (Build 43)",null,B.a0r,null,null,null,null,null,null,null)
+B.a37=new A.lA("v1.0.43 (Build 44)",null,B.a0r,null,null,null,null,null,null,null)
+B.a0T=new A.k(!0,null,null,null,null,null,10,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
+B.Cf=new A.lA("\ud83c\udfc6 ",null,B.a0T,null,null,null,null,null,null,null)
 B.a6C=new A.ai4(0,"system")
 B.Tt=new A.e(0.056,0.024)
 B.TJ=new A.e(0.108,0.3085)

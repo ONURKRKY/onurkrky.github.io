@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "storeUrls": {
+    "android": "https://play.google.com/store/apps/developer?id=DarkRock",
+    "ios": "https://apps.apple.com/developer/id6835437606",
+    "web": "https://darkrockstudio.net/"
+  },
+  "games": [
+    {
+      "id": "tavla",
+      "icon": "casino",
+      "colors": ["#5A3118", "#2B1306"],
+      "titles": {
+        "tr": "Klasik Tavla",
+        "en": "Classic Backgammon",
+        "es": "Backgammon Clásico",
+        "zh": "经典西洋双陆棋",
+        "ar": "طاولة الزهر الكلاسيكية",
+        "ru": "Классические Нарды",
+        "de": "Klassisches Backgammon"
+      },
+      "descs": {
+        "tr": "3D ceviz tahtada online & bilgisayara karşı tavla",
+        "en": "Online & offline backgammon on a 3D walnut board",
+        "es": "Backgammon online y offline en tablero de nogal 3D",
+        "zh": "3D 胡桃木棋盘在线与人机双陆棋对决",
+        "ar": "طاولة زهر أونلاين وضد الكمبيوتر على لوح جوز ثلاثي الأبعاد",
+        "ru": "Нарды онлайн и против компьютера на 3D-доске из ореха",
+        "de": "Backgammon online & offline auf 3D-Walnussbrett"
+      },
+      "urls": {
+        "android": "https://play.google.com/store/apps/details?id=com.darkrock.tavla",
+        "ios": "https://apps.apple.com/app/id6835437604",
+        "web": "https://darkrockstudio.net/tavla/"
+      }
+    },
+    {
+      "id": "pisti",
+      "icon": "style",
+      "colors": ["#14532D", "#0B2E1A"],
+      "titles": {
+        "tr": "Klasik Pişti",
+        "en": "Classic Pishti",
+        "es": "Pishti Clásico",
+        "zh": "经典皮什蒂",
+        "ar": "بيشتي الكلاسيكية",
+        "ru": "Классический Пишти",
+        "de": "Klassisches Pishti"
+      },
+      "descs": {
+        "tr": "2 kişilik online & bilgisayara karşı hızlı kart oyunu",
+        "en": "Fast 2-player online & offline card game",
+        "es": "Juego de cartas rápido para 2 jugadores online y offline",
+        "zh": "双人快速联机与人机纸牌游戏",
+        "ar": "لعبة ورق سريعة للاعبين عبر الإنترنت وضد الكمبيوتر",
+        "ru": "Быстрая карточная игра онлайн и против компьютера",
+        "de": "Schnelles Kartenspiel online & gegen den Computer"
+      },
+      "urls": {
+        "android": "https://darkrockstudio.net/pisti/",
+        "ios": "https://apps.apple.com/app/id6835895552",
+        "web": "https://darkrockstudio.net/pisti/"
+      }
+    },
+    {
+      "id": "konken",
+      "icon": "carousel",
+      "colors": ["#5C1B28", "#2B0B12"],
+      "titles": {
+        "tr": "Konken Rummy",
+        "en": "Konken Rummy",
+        "es": "Konken Rummy",
+        "zh": "康肯拉米纸牌",
+        "ar": "كونكن رومي",
+        "ru": "Конкен Рамми",
+        "de": "Konken Rommé"
+      },
+      "descs": {
+        "tr": "10 kartlık klasik rummy & per açma oyunu",
+        "en": "Classic 10-card rummy & melding strategy game",
+        "es": "Clásico juego de estrategia rummy de 10 cartas",
+        "zh": "经典 10 张牌拉米组合策略游戏",
+        "ar": "لعبة رومي كلاسيكية بـ 10 أوراق واستراتيجية المجموعات",
+        "ru": "Классическая карточная игра рамми на 10 карт",
+        "de": "Klassisches 10-Karten-Rommé-Strategiespiel"
+      },
+      "urls": {
+        "android": "https://darkrockstudio.net/konken/",
+        "ios": null,
+        "web": "https://darkrockstudio.net/konken/"
+      }
+    },
+    {
+      "id": "solitaire",
+      "icon": "layers",
+      "colors": ["#1B4332", "#0B241A"],
+      "titles": {
+        "tr": "Klondike Solitaire",
+        "en": "Klondike Solitaire",
+        "es": "Solitario Klondike",
+        "zh": "经典空当接龙",
+        "ar": "سوليتير كلوندايك",
+        "ru": "Пасьянс Косынка",
+        "de": "Klondike Solitaire"
+      },
+      "descs": {
+        "tr": "Tek oyunculu klasik yeşil çuha sabır oyunu",
+        "en": "Classic single-player green felt card patience game",
+        "es": "Clásico solitario de cartas sobre tapete verde",
+        "zh": "经典单人绿绒牌桌纸牌接龙游戏",
+        "ar": "لعبة السوليتير الكلاسيكية الفردية على الطاولة الخضراء",
+        "ru": "Классический пасьянс на зелёном сукне",
+        "de": "Klassisches Einzelspieler-Kartenspiel auf grünem Filz"
+      },
+      "urls": {
+        "android": "https://darkrockstudio.net/solitaire/",
+        "ios": null,
+        "web": "https://darkrockstudio.net/solitaire/"
+      }
+    }
+  ]
+}

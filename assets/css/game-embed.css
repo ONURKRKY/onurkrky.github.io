@@ -125,29 +125,6 @@
   border: 0;
 }
 
-.ge-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 10px 14px;
-  background: rgba(22, 11, 4, 0.92);
-  border-top: 1px solid rgba(212, 175, 55, 0.3);
-  font-size: 0.84rem;
-  color: var(--text-muted, #CDBFA5);
-}
-
-.ge-bar a {
-  color: var(--gold-light, #FFE082);
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.ge-bar a:hover {
-  text-decoration: underline;
-}
-
 /* Hero variant (homepage) */
 .ge-hero {
   max-width: 980px;

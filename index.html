@@ -787,6 +787,18 @@
       transform: scale(1.04);
     }
 
+    .qp-grid-4 .step-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .qp-grid-4 .step-card .primary-play-cta,
+    .qp-grid-4 .step-card .web-play-btn {
+      margin-top: auto;
+      width: 100%;
+      text-align: center;
+    }
+
     .step-number {
       display: inline-flex;
       align-items: center;
@@ -2057,6 +2069,17 @@
             <div class="store-badges">
               <a href="/pisti/" class="primary-play-cta">
                 <span style="font-size: 0.8rem; margin-right: 4px;">◆</span> <span data-i18n="pisti_web_play">Web'de Hemen Oyna</span>
+              </a>
+              <a href="https://play.google.com/store/apps/details?id=com.darkrock.pisti" target="_blank" rel="noopener"
+                class="store-badge-btn">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M3.609 1.814L13.792 12 3.61 22.186a2.38 2.38 0 0 1-.22-.986V2.8a2.38 2.38 0 0 1 .219-.986zm11.233 11.234l2.42 2.42-11.75 6.643 9.33-9.063zm0-2.096L5.512 1.89l11.75 6.642-2.42 2.42zm1.485 1.048l3.414 1.929c.954.54.954 1.419 0 1.958l-3.414 1.93-2.148-2.148 2.148-2.148z" />
+                </svg>
+                <div class="store-badge-text">
+                  <div class="store-badge-sub">GET IT ON</div>
+                  <div class="store-badge-main">Google Play</div>
+                </div>
               </a>
               <a href="https://apps.apple.com/app/klasik-pi%C5%9Fti-online/id6835895552" target="_blank" rel="noopener"
                 class="store-badge-btn">
@@ -3985,6 +4008,13 @@
       swap('a[href="/konken-oyna.html"], a[href="/en/play-konken.html"]', '/konken-oyna.html', '/en/play-konken.html');
       swap('a[href="/solitaire-oyna.html"], a[href="/en/play-solitaire.html"]', '/solitaire-oyna.html', '/en/play-solitaire.html');
       swap('a[href="/araclar/tavla-olasilik.html"], a[href="/en/tools/backgammon-odds.html"]', '/araclar/tavla-olasilik.html', '/en/tools/backgammon-odds.html');
+      swap('a[href="/araclar/sudoku.html"], a[href="/en/tools/sudoku.html"]', '/araclar/sudoku.html', '/en/tools/sudoku.html');
+      swap('a[href="/araclar/2048.html"], a[href="/en/tools/2048.html"]', '/araclar/2048.html', '/en/tools/2048.html');
+      swap('a[href="/araclar/mayin-tarlasi.html"], a[href="/en/tools/minesweeper.html"]', '/araclar/mayin-tarlasi.html', '/en/tools/minesweeper.html');
+      swap('a[href="/araclar/hafiza-oyunu.html"], a[href="/en/tools/memory-match.html"]', '/araclar/hafiza-oyunu.html', '/en/tools/memory-match.html');
+      swap('a[href="/araclar/strateji-testi.html"], a[href="/en/tools/strategy-quiz.html"]', '/araclar/strateji-testi.html', '/en/tools/strategy-quiz.html');
+      swap('a[href="/araclar/tavla-zari.html"], a[href="/en/tools/backgammon-dice.html"]', '/araclar/tavla-zari.html', '/en/tools/backgammon-dice.html');
+      swap('a[href="/araclar/yazboz.html"], a[href="/en/tools/scorekeeper.html"]', '/araclar/yazboz.html', '/en/tools/scorekeeper.html');
 
       ['tavla', 'pisti', 'konken', 'solitaire'].forEach(game => {
         document.querySelectorAll('a[href^="/' + game + '/"]').forEach(el => {

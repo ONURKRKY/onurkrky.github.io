@@ -625,6 +625,22 @@
       gap: 24px;
     }
 
+    .steps-grid.qp-grid-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    @media (max-width: 1080px) {
+      .steps-grid.qp-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .steps-grid.qp-grid-4 {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .step-card {
       background: linear-gradient(145deg, var(--bg-card), var(--bg-surface));
       border: 1px solid var(--border-gold);
@@ -638,6 +654,28 @@
     .step-card:hover {
       border-color: var(--border-gold-hover);
       transform: translateY(-4px);
+    }
+
+    .qp-thumb {
+      display: block;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      margin-bottom: 16px;
+      background: #120904;
+    }
+
+    .qp-thumb img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .step-card:hover .qp-thumb img {
+      transform: scale(1.04);
     }
 
     .step-number {
@@ -1996,12 +2034,15 @@
     <div class="container">
       <div class="section-header">
         <span class="section-tag">INSTANT BROWSER PUZZLES</span>
-        <h2 class="section-title">Quick Logic Games &amp; Tabletop Tools</h2>
-        <p class="section-desc">Zero downloads, loads in milliseconds. Daily puzzles and probability tools built right into the browser.</p>
+        <h2 class="section-title">Quick Brain &amp; Logic Games</h2>
+        <p class="section-desc">Zero downloads, loads in milliseconds. Daily puzzles and logic games right in your browser.</p>
       </div>
 
-      <div class="steps-grid">
+      <div class="steps-grid qp-grid-4">
         <div class="step-card">
+          <a href="/en/tools/sudoku.html" class="qp-thumb">
+            <img src="/assets/images/tools/sudoku.webp" alt="Daily Sudoku (9×9)" width="640" height="360" loading="lazy" decoding="async">
+          </a>
           <span class="step-number">DAILY PUZZLE</span>
           <h3 class="step-title">Daily Sudoku (9×9)</h3>
           <p class="step-desc" style="margin-bottom: 14px;">Unique-solution daily grid synced worldwide, Easy/Medium/Hard practice, pencil notes, and streak.</p>
@@ -2009,6 +2050,9 @@
         </div>
 
         <div class="step-card">
+          <a href="/en/tools/2048.html" class="qp-thumb">
+            <img src="/assets/images/tools/2048.webp" alt="2048 (4×4 & 5×5)" width="640" height="360" loading="lazy" decoding="async">
+          </a>
           <span class="step-number">NUMBER PUZZLE</span>
           <h3 class="step-title">2048 (4×4 &amp; 5×5)</h3>
           <p class="step-desc" style="margin-bottom: 14px;">Smooth swipe &amp; keyboard 2048 with 15-move undo, 4096 endless play, and local best scores.</p>
@@ -2016,34 +2060,9 @@
         </div>
 
         <div class="step-card">
-          <span class="step-number">12-QUESTION QUIZ</span>
-          <h3 class="step-title">What's the Best Move?</h3>
-          <p class="step-desc" style="margin-bottom: 14px;">Test your Backgammon, Pishti, and Konken decisions with instant probability breakdowns.</p>
-          <a href="/en/tools/strategy-quiz.html" class="primary-play-cta" style="display:inline-block;">Take Quiz →</a>
-        </div>
-
-        <div class="step-card">
-          <span class="step-number">FAIR CRYPTO DICE</span>
-          <h3 class="step-title">Backgammon Dice &amp; 21 Names</h3>
-          <p class="step-desc" style="margin-bottom: 14px;">Roll unbiased dice, inspect 1–6 distribution stats, and explore Hep Yek to Düşeş.</p>
-          <a href="/en/tools/backgammon-dice.html" class="web-play-btn" style="display:inline-block;">Open Dice Roller →</a>
-        </div>
-
-        <div class="step-card">
-          <span class="step-number">BACKGAMMON MATH</span>
-          <h3 class="step-title">Hit Odds &amp; Pip Calculator</h3>
-          <p class="step-desc" style="margin-bottom: 14px;">36-roll hit percentages, intermediate blockers, bar re-entry odds, and pip race lead.</p>
-          <a href="/en/tools/backgammon-odds.html" class="web-play-btn" style="display:inline-block;">Open Calculator →</a>
-        </div>
-
-        <div class="step-card">
-          <span class="step-number">DIGITAL SCOREBOARD</span>
-          <h3 class="step-title">Online Scorekeeper</h3>
-          <p class="step-desc" style="margin-bottom: 14px;">Track physical Pishti, Konken Rummy, and Backgammon sets with one-tap presets and undo.</p>
-          <a href="/en/tools/scorekeeper.html" class="web-play-btn" style="display:inline-block;">Open Scorekeeper →</a>
-        </div>
-
-        <div class="step-card">
+          <a href="/en/tools/minesweeper.html" class="qp-thumb">
+            <img src="/assets/images/tools/mayin_tarlasi.webp" alt="Minesweeper (9×9 – 16×16)" width="640" height="360" loading="lazy" decoding="async">
+          </a>
           <span class="step-number">LOGIC PUZZLE</span>
           <h3 class="step-title">Minesweeper (9×9 – 16×16)</h3>
           <p class="step-desc" style="margin-bottom: 14px;">Safe first click, mobile Flag Mode, Easy/Medium/Hard boards, and local best times.</p>
@@ -2051,10 +2070,66 @@
         </div>
 
         <div class="step-card">
+          <a href="/en/tools/memory-match.html" class="qp-thumb">
+            <img src="/assets/images/tools/hafiza_oyunu.webp" alt="Card Memory Match" width="640" height="360" loading="lazy" decoding="async">
+          </a>
           <span class="step-number">VISUAL MEMORY</span>
           <h3 class="step-title">Card Memory Match</h3>
           <p class="step-desc" style="margin-bottom: 14px;">Match classic playing cards across 4×3, 4×4, and 6×4 felt tables in the fewest moves.</p>
           <a href="/en/tools/memory-match.html" class="primary-play-cta" style="display:inline-block;">Play Memory →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TABLETOP & STRATEGY TOOLS -->
+  <section id="tools" class="steps-section" style="padding-bottom: 10px;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">TABLETOP &amp; STRATEGY TOOLS</span>
+        <h2 class="section-title">Calculators &amp; Tools</h2>
+        <p class="section-desc">Strategy quiz, cryptographic backgammon dice, hit odds calculator, and digital scorekeeper.</p>
+      </div>
+
+      <div class="steps-grid qp-grid-4">
+        <div class="step-card">
+          <a href="/en/tools/strategy-quiz.html" class="qp-thumb">
+            <img src="/assets/images/tools/strateji_testi.webp" alt="What's the Best Move?" width="640" height="360" loading="lazy" decoding="async">
+          </a>
+          <span class="step-number">12-QUESTION QUIZ</span>
+          <h3 class="step-title">What's the Best Move?</h3>
+          <p class="step-desc" style="margin-bottom: 14px;">Test your Backgammon, Pishti, and Konken decisions with instant probability breakdowns.</p>
+          <a href="/en/tools/strategy-quiz.html" class="primary-play-cta" style="display:inline-block;">Take Quiz →</a>
+        </div>
+
+        <div class="step-card">
+          <a href="/en/tools/backgammon-dice.html" class="qp-thumb">
+            <img src="/assets/images/tools/tavla_zari.webp" alt="Backgammon Dice & 21 Names" width="640" height="360" loading="lazy" decoding="async">
+          </a>
+          <span class="step-number">FAIR CRYPTO DICE</span>
+          <h3 class="step-title">Backgammon Dice &amp; 21 Names</h3>
+          <p class="step-desc" style="margin-bottom: 14px;">Roll unbiased dice, inspect 1–6 distribution stats, and explore Hep Yek to Düşeş.</p>
+          <a href="/en/tools/backgammon-dice.html" class="web-play-btn" style="display:inline-block;">Open Dice Roller →</a>
+        </div>
+
+        <div class="step-card">
+          <a href="/en/tools/backgammon-odds.html" class="qp-thumb">
+            <img src="/assets/images/tools/tavla_olasilik.webp" alt="Hit Odds & Pip Calculator" width="640" height="360" loading="lazy" decoding="async">
+          </a>
+          <span class="step-number">BACKGAMMON MATH</span>
+          <h3 class="step-title">Hit Odds &amp; Pip Calculator</h3>
+          <p class="step-desc" style="margin-bottom: 14px;">36-roll hit percentages, intermediate blockers, bar re-entry odds, and pip race lead.</p>
+          <a href="/en/tools/backgammon-odds.html" class="web-play-btn" style="display:inline-block;">Open Calculator →</a>
+        </div>
+
+        <div class="step-card">
+          <a href="/en/tools/scorekeeper.html" class="qp-thumb">
+            <img src="/assets/images/tools/yazboz.webp" alt="Online Scorekeeper" width="640" height="360" loading="lazy" decoding="async">
+          </a>
+          <span class="step-number">DIGITAL SCOREBOARD</span>
+          <h3 class="step-title">Online Scorekeeper</h3>
+          <p class="step-desc" style="margin-bottom: 14px;">Track physical Pishti, Konken Rummy, and Backgammon sets with one-tap presets and undo.</p>
+          <a href="/en/tools/scorekeeper.html" class="web-play-btn" style="display:inline-block;">Open Scorekeeper →</a>
         </div>
       </div>
     </div>

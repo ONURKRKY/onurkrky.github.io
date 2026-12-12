@@ -734,6 +734,22 @@
       gap: 24px;
     }
 
+    .steps-grid.qp-grid-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    @media (max-width: 1080px) {
+      .steps-grid.qp-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .steps-grid.qp-grid-4 {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .step-card {
       background: linear-gradient(145deg, var(--bg-card), var(--bg-surface));
       border: 1px solid var(--border-gold);
@@ -2131,16 +2147,16 @@
     </div>
   </section>
 
-  <!-- INSTANT JS PUZZLES & TOOLS -->
+  <!-- INSTANT JS PUZZLES -->
   <section id="quick-puzzles" class="steps-section" style="padding-bottom: 10px;">
     <div class="container">
       <div class="section-header">
         <span class="section-tag" data-i18n="qp_tag">SANİYEDE AÇILAN HAFİF OYUNLAR</span>
-        <h2 class="section-title" data-i18n="qp_title">Hızlı Zeka Oyunları &amp; Araçlar</h2>
-        <p class="section-desc" data-i18n="qp_desc">İndirme yok, bekleme yok. Tarayıcıda anında açılan günlük bulmacalar ve tavla/kart araçları.</p>
+        <h2 class="section-title" data-i18n="qp_title">Hızlı Zeka Oyunları</h2>
+        <p class="section-desc" data-i18n="qp_desc">İndirme yok, bekleme yok. Tarayıcıda anında açılan günlük bulmaca ve zeka oyunları.</p>
       </div>
 
-      <div class="steps-grid">
+      <div class="steps-grid qp-grid-4">
         <div class="step-card">
           <a href="/araclar/sudoku.html" class="qp-thumb">
             <img src="/assets/images/tools/sudoku.webp" alt="Günlük Sudoku (9×9)" width="640" height="360" loading="lazy" decoding="async">
@@ -2161,6 +2177,39 @@
           <a href="/araclar/2048.html" class="primary-play-cta" style="display:inline-block;" data-i18n="qp_c2_btn">2048 Oyna →</a>
         </div>
 
+        <div class="step-card">
+          <a href="/araclar/mayin-tarlasi.html" class="qp-thumb">
+            <img src="/assets/images/tools/mayin_tarlasi.webp" alt="Mayın Tarlası (9×9 – 16×16)" width="640" height="360" loading="lazy" decoding="async">
+          </a>
+          <span class="step-number" data-i18n="qp_c7_tag">MANTIK BULMACASI</span>
+          <h3 class="step-title" data-i18n="qp_c7_title">Mayın Tarlası (9×9 – 16×16)</h3>
+          <p class="step-desc" style="margin-bottom: 14px;" data-i18n="qp_c7_desc">İlk tıklama güvenliği, mobil bayrak modu, Kolay/Orta/Zor tarlalar ve süre rekorları.</p>
+          <a href="/araclar/mayin-tarlasi.html" class="primary-play-cta" style="display:inline-block;" data-i18n="qp_c7_btn">Mayın Tarlası Oyna →</a>
+        </div>
+
+        <div class="step-card">
+          <a href="/araclar/hafiza-oyunu.html" class="qp-thumb">
+            <img src="/assets/images/tools/hafiza_oyunu.webp" alt="İskambil Hafıza Oyunu" width="640" height="360" loading="lazy" decoding="async">
+          </a>
+          <span class="step-number" data-i18n="qp_c8_tag">GÖRSEL BELLEK</span>
+          <h3 class="step-title" data-i18n="qp_c8_title">İskambil Hafıza Oyunu</h3>
+          <p class="step-desc" style="margin-bottom: 14px;" data-i18n="qp_c8_desc">4×3, 4×4 ve 6×4 çuha masalarda iskambil kartlarını en az hamlede eşleştir.</p>
+          <a href="/araclar/hafiza-oyunu.html" class="primary-play-cta" style="display:inline-block;" data-i18n="qp_c8_btn">Hafıza Oyna →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TABLETOP & CARD TOOLS -->
+  <section id="tools" class="steps-section" style="padding-bottom: 10px;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="tools_tag">MASA &amp; STRATEJİ ARAÇLARI</span>
+        <h2 class="section-title" data-i18n="tools_title">Hesaplayıcılar &amp; Araçlar</h2>
+        <p class="section-desc" data-i18n="tools_desc">Tavla, Pişti ve Konken masaları için strateji testi, kriptografik zar, olasılık hesaplayıcı ve dijital yazboz.</p>
+      </div>
+
+      <div class="steps-grid qp-grid-4">
         <div class="step-card">
           <a href="/araclar/strateji-testi.html" class="qp-thumb">
             <img src="/assets/images/tools/strateji_testi.webp" alt="Ne Oynarsın? Strateji Testi" width="640" height="360" loading="lazy" decoding="async">
@@ -2199,26 +2248,6 @@
           <h3 class="step-title" data-i18n="qp_c6_title">Online Yazboz</h3>
           <p class="step-desc" style="margin-bottom: 14px;" data-i18n="qp_c6_desc">Gerçek masa başında Pişti, Konken ve Tavla oynarken el puanlarını tek dokunuşla tut.</p>
           <a href="/araclar/yazboz.html" class="web-play-btn" style="display:inline-block;" data-i18n="qp_c6_btn">Yazbozu Aç →</a>
-        </div>
-
-        <div class="step-card">
-          <a href="/araclar/mayin-tarlasi.html" class="qp-thumb">
-            <img src="/assets/images/tools/mayin_tarlasi.webp" alt="Mayın Tarlası (9×9 – 16×16)" width="640" height="360" loading="lazy" decoding="async">
-          </a>
-          <span class="step-number" data-i18n="qp_c7_tag">MANTIK BULMACASI</span>
-          <h3 class="step-title" data-i18n="qp_c7_title">Mayın Tarlası (9×9 – 16×16)</h3>
-          <p class="step-desc" style="margin-bottom: 14px;" data-i18n="qp_c7_desc">İlk tıklama güvenliği, mobil bayrak modu, Kolay/Orta/Zor tarlalar ve süre rekorları.</p>
-          <a href="/araclar/mayin-tarlasi.html" class="primary-play-cta" style="display:inline-block;" data-i18n="qp_c7_btn">Mayın Tarlası Oyna →</a>
-        </div>
-
-        <div class="step-card">
-          <a href="/araclar/hafiza-oyunu.html" class="qp-thumb">
-            <img src="/assets/images/tools/hafiza_oyunu.webp" alt="İskambil Hafıza Oyunu" width="640" height="360" loading="lazy" decoding="async">
-          </a>
-          <span class="step-number" data-i18n="qp_c8_tag">GÖRSEL BELLEK</span>
-          <h3 class="step-title" data-i18n="qp_c8_title">İskambil Hafıza Oyunu</h3>
-          <p class="step-desc" style="margin-bottom: 14px;" data-i18n="qp_c8_desc">4×3, 4×4 ve 6×4 çuha masalarda iskambil kartlarını en az hamlede eşleştir.</p>
-          <a href="/araclar/hafiza-oyunu.html" class="primary-play-cta" style="display:inline-block;" data-i18n="qp_c8_btn">Hafıza Oyna →</a>
         </div>
       </div>
     </div>
@@ -2722,8 +2751,11 @@
         "hero_desc": "Tavla, Pişti, Konken ve Solitaire'den Günlük Sudoku ve 2048'e; üyeliksiz, anında tarayıcıda ve mobilde oynayabileceğiniz seçkin oyun koleksiyonu.",
         "ge_play_now": "Hemen Oyna",
         "qp_tag": "SANİYEDE AÇILAN HAFİF OYUNLAR",
-        "qp_title": "Hızlı Zeka Oyunları & Araçlar",
-        "qp_desc": "İndirme yok, bekleme yok. Tarayıcıda anında açılan günlük bulmacalar ve tavla/kart araçları.",
+        "qp_title": "Hızlı Zeka Oyunları",
+        "qp_desc": "İndirme yok, bekleme yok. Tarayıcıda anında açılan günlük bulmaca ve zeka oyunları.",
+        "tools_tag": "MASA & STRATEJİ ARAÇLARI",
+        "tools_title": "Hesaplayıcılar & Araçlar",
+        "tools_desc": "Tavla, Pişti ve Konken masaları için strateji testi, kriptografik zar, olasılık hesaplayıcı ve dijital yazboz.",
         "qp_c1_tag": "GÜNLÜK BULMACA",
         "qp_c1_title": "Günlük Sudoku (9×9)",
         "qp_c1_desc": "Her gün tek çözümlü yeni bulmaca, Kolay/Orta/Zor serbest mod, kalem notları ve günlük seri.",
@@ -2961,8 +2993,11 @@
         "hero_desc": "From Backgammon, Pishti, Konken & Solitaire to instant Daily Sudoku and 2048—zero sign-up, ready to play in your browser or mobile.",
         "ge_play_now": "Play Now",
         "qp_tag": "INSTANT BROWSER PUZZLES",
-        "qp_title": "Quick Logic Games & Tabletop Tools",
-        "qp_desc": "Zero downloads, loads in milliseconds. Daily puzzles and probability tools built right into the browser.",
+        "qp_title": "Quick Brain & Logic Games",
+        "qp_desc": "Zero downloads, loads in milliseconds. Daily puzzles and logic games right in your browser.",
+        "tools_tag": "TABLETOP & STRATEGY TOOLS",
+        "tools_title": "Calculators & Tools",
+        "tools_desc": "Strategy quiz, cryptographic backgammon dice, hit odds calculator, and digital scorekeeper.",
         "qp_c1_tag": "DAILY PUZZLE",
         "qp_c1_title": "Daily Sudoku (9×9)",
         "qp_c1_desc": "Unique-solution daily grid synced worldwide, Easy/Medium/Hard practice, pencil notes, and streak.",
@@ -3198,8 +3233,11 @@
         "hero_desc": "Von Backgammon, Pishti, Konken & Solitaire bis zu täglichem Sudoku und 2048 – sofort ohne Registrierung im Browser oder mobil spielen.",
         "ge_play_now": "Jetzt spielen",
         "qp_tag": "SOFORTIGE BROWSER-RÄTSEL",
-        "qp_title": "Schnelle Logikspiele &amp; Tools",
-        "qp_desc": "Kein Download, blitzschnell geladen. Tägliche Rätsel und Backgammon-Rechner direkt im Browser.",
+        "qp_title": "Schnelle Denk- &amp; Logikspiele",
+        "qp_desc": "Kein Download, blitzschnell geladen. Tägliche Rätsel und Logikspiele direkt im Browser.",
+        "tools_tag": "TISCH- &amp; STRATEGIE-TOOLS",
+        "tools_title": "Rechner &amp; Werkzeuge",
+        "tools_desc": "Strategie-Quiz, kryptografische Würfel, Wahrscheinlichkeitsrechner und digitaler Punkteblock.",
         "qp_c1_tag": "TAGESRÄTSEL",
         "qp_c1_title": "Tägliches Sudoku (9×9)",
         "qp_c1_desc": "Jeden Tag ein eindeutiges Rätsel, Leicht/Mittel/Schwer, Notizen und tägliche Serie.",
@@ -3435,8 +3473,11 @@
         "hero_desc": "От Нард, Пишти, Конкена и Косынки до Судоку и 2048 — играйте мгновенно без регистрации в браузере и на телефоне.",
         "ge_play_now": "Играть сейчас",
         "qp_tag": "БЫСТРЫЕ ИГРЫ В БРАУЗЕРЕ",
-        "qp_title": "Логические игры и инструменты",
-        "qp_desc": "Без скачивания, открываются за секунду. Ежедневные головоломки и калькуляторы для нард.",
+        "qp_title": "Быстрые логические игры",
+        "qp_desc": "Без скачивания, открываются за секунду. Ежедневные головоломки и игры прямо в браузере.",
+        "tools_tag": "ИНСТРУМЕНТЫ ДЛЯ НАРД И КАРТ",
+        "tools_title": "Калькуляторы и инструменты",
+        "tools_desc": "Тест стратегии, честные кости для нард, калькулятор вероятностей и цифровой счётчик.",
         "qp_c1_tag": "ГОЛОВОЛОМКА ДНЯ",
         "qp_c1_title": "Ежедневное Судоку (9×9)",
         "qp_c1_desc": "Новое судоку с одним решением каждый день, заметки, подсказки и серия побед.",
@@ -3672,8 +3713,11 @@
         "hero_desc": "من الطاولة وبيشتي وكونكن وسوليتير إلى سودوكو اليومية و2048 — العب فوراً دون تسجيل عبر المتصفح والهاتف.",
         "ge_play_now": "العب الآن",
         "qp_tag": "ألعاب خفيفة تفتح في ثوانٍ",
-        "qp_title": "ألعاب الذكاء والأدوات السريعة",
-        "qp_desc": "دون تحميل أو انتظار. ألغاز يومية وأدوات احتمالات للطاولة والورق مباشرة في المتصفح.",
+        "qp_title": "ألعاب الذكاء السريعة",
+        "qp_desc": "دون تحميل أو انتظار. ألغاز يومية وألعاب منطق تفتح فوراً في المتصفح.",
+        "tools_tag": "أدوات الطاولة والورق",
+        "tools_title": "الحاسبات والأدوات",
+        "tools_desc": "اختبار الاستراتيجية، نرد طاولة نزيه، حاسبة الاحتمالات ولوحة النتائج الرقمية.",
         "qp_c1_tag": "لغز يومي",
         "qp_c1_title": "سودوكو اليومية (9×9)",
         "qp_c1_desc": "لغز يومي بحل وحيد، مستويات سهل/متوسط/صعب، ملاحظات القلم وسلسلة الإنجاز.",

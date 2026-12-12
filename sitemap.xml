@@ -348,5 +348,53 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://darkrockstudio.net/rehber/sudoku-tarihcesi-faydalari-ve-stratejileri.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://darkrockstudio.net/rehber/2048-tarihcesi-matematigi-ve-kazanma-stratejisi.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://darkrockstudio.net/rehber/mayin-tarlasi-tarihcesi-faydalari-ve-mantik-taktikleri.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://darkrockstudio.net/rehber/iskambil-hafiza-oyunu-faydalari-ve-taktikleri.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://darkrockstudio.net/en/guides/sudoku-history-benefits-and-strategies.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://darkrockstudio.net/en/guides/2048-history-math-and-winning-strategy.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://darkrockstudio.net/en/guides/minesweeper-history-benefits-and-logic-patterns.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://darkrockstudio.net/en/guides/card-memory-match-benefits-and-tactics.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 
 </urlset>

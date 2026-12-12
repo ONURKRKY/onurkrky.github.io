@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mayın Tarlası Tarihçesi, Faydaları ve Mantık Desenleri | Darkrock Studio</title>
+  <meta name="description" content="Mayın Tarlası (Minesweeper) tarihçesi, mantıksal çıkarım faydaları, 1-2-1 ve 1-2-2-1 desenleriyle hiç mayına basmadan çözme taktikleri.">
+  <link rel="canonical" href="https://darkrockstudio.net/rehber/mayin-tarlasi-tarihcesi-faydalari-ve-mantik-taktikleri.html">
+  <link rel="alternate" hreflang="tr" href="https://darkrockstudio.net/rehber/mayin-tarlasi-tarihcesi-faydalari-ve-mantik-taktikleri.html">
+  <link rel="alternate" hreflang="en" href="https://darkrockstudio.net/en/guides/minesweeper-history-benefits-and-logic-patterns.html">
+  <link rel="alternate" hreflang="x-default" href="https://darkrockstudio.net/rehber/mayin-tarlasi-tarihcesi-faydalari-ve-mantik-taktikleri.html">
+
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+
+  <meta name="google-adsense-account" content="ca-pub-5059706166608811">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5059706166608811" crossorigin="anonymous"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/editorial.css?v=4">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Mayın Tarlası Tarihçesi, Faydaları ve Mantık Desenleri",
+        "description": "Mayın Tarlası oyununun 1990'dan bugüne tarihçesi, bilişsel faydaları ve 1-2-1, 1-2-2-1 gibi klasik mantık desenleri.",
+        "author": { "@type": "Organization", "name": "Darkrock Games Studio" },
+        "publisher": { "@type": "Organization", "name": "Darkrock Studio", "url": "https://darkrockstudio.net/" },
+        "datePublished": "2026-12-12",
+        "dateModified": "2026-12-12",
+        "mainEntityOfPage": "https://darkrockstudio.net/rehber/mayin-tarlasi-tarihcesi-faydalari-ve-mantik-taktikleri.html"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://darkrockstudio.net/" },
+          { "@type": "ListItem", "position": 2, "name": "Strateji Akademisi", "item": "https://darkrockstudio.net/rehber/" },
+          { "@type": "ListItem", "position": 3, "name": "Mayın Tarlası Rehberi", "item": "https://darkrockstudio.net/rehber/mayin-tarlasi-tarihcesi-faydalari-ve-mantik-taktikleri.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LPSH1RSVVZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LPSH1RSVVZ');
+  </script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-logo">
+        <div class="brand-emblem"><img src="/assets/images/dr_logo.webp" alt="Darkrock Studio Logo" width="40" height="40" decoding="async"></div>
+        <div>
+          <div class="brand-title font-cinzel">DARKROCK</div>
+          <div class="brand-subtitle">GAMES STUDIO</div>
+        </div>
+      </a>
+      <nav class="site-nav" aria-label="Ana Menü">
+        <a href="/">Ana Sayfa</a>
+        <a href="/#games">Oyunlar</a>
+        <a href="/rehber/" class="active">Rehberler</a>
+        <a href="/araclar/yazboz.html">Yazboz</a>
+        <a href="/araclar/tavla-olasilik.html">Olasılık</a>
+        <a href="/hakkimizda.html">Hakkımızda</a>
+        <a href="/iletisim.html">İletişim</a>
+      </nav>
+      <div class="header-actions">
+        <details class="lang-selector-wrap">
+          <summary class="lang-dropdown-btn" aria-label="Dil Seçimi">
+            <span>🇹🇷</span><span>TR</span>
+            <svg viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+          </summary>
+          <div class="lang-dropdown-menu">
+            <a href="/rehber/mayin-tarlasi-tarihcesi-faydalari-ve-mantik-taktikleri.html" class="lang-option selected" aria-current="page">🇹🇷 Türkçe (TR)</a>
+            <a href="/en/guides/minesweeper-history-benefits-and-logic-patterns.html" class="lang-option" hreflang="en">🇬🇧 English (EN)</a>
+            <a href="/?lang=de" class="lang-option" hreflang="de">🇩🇪 Deutsch (DE)</a>
+            <a href="/?lang=ru" class="lang-option" hreflang="ru">🇷🇺 Русский (RU)</a>
+            <a href="/?lang=ar" class="lang-option" hreflang="ar">🇸🇦 العربية (AR)</a>
+          </div>
+        </details>
+        <button class="mobile-menu-btn" type="button" aria-label="Menü" aria-expanded="false">
+          <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="İçerik Haritası">
+        <a href="/">Ana Sayfa</a> <span>›</span>
+        <a href="/rehber/">Strateji Akademisi</a> <span>›</span>
+        <span>Mayın Tarlası Rehberi</span>
+      </nav>
+
+      <article class="article-card">
+        <span class="article-tag">MANTIK BULMACASI REHBERİ • MAYIN TARLASI</span>
+        <h1>Mayın Tarlası Tarihçesi, Faydaları ve Mantık Desenleri</h1>
+        <p class="article-meta">Yayın: 12 Aralık 2026 • Okuma süresi: ~5 dakika • Dedüktif Mantık</p>
+
+        <p>
+          <strong>Mayın Tarlası (Minesweeper)</strong>, açılan her karedeki sayının etrafındaki 8 komşu karede kaç adet gizli mayın bulunduğunu gösterdiği, tamamen mantıksal çıkarıma dayalı efsanevi bir tek kişilik strateji oyunudur.
+        </p>
+
+        <h2>Mayın Tarlası’nın Tarihçesi</h2>
+        <p>
+          Oyunun ilk bilgisayar versiyonları 1960’lar ve 1970’lerdeki <em>Cube</em> ve <em>Mined-Out</em> gibi metin tabanlı oyunlara dayansa da, dünyaca tanınan modern hali 1990 yılında <strong>Robert Donner</strong> ve <strong>Curt Johnson</strong> tarafından Microsoft için geliştirildi. 1992’de Windows 3.1 ile milyonlarca bilgisayara giren oyun, bugün dünya genelinde hız rekorları (speedrun) kırılan rekabetçi bir zihin sporudur.
+        </p>
+
+        <h2>Mayın Tarlası Oynamanın Faydaları</h2>
+        <ul>
+          <li><strong>Örüntü Tanıma Hızı:</strong> Usta oyuncular sayıları tek tek saymak yerine <code>1-2-1</code> veya <code>1-2-2-1</code> gibi kalıpları milisaniyeler içinde görür.</li>
+          <li><strong>Risk ve Olasılık Analizi:</strong> Bilgi eksikliği olduğunda hangi karenin daha düşük mayın ihtimali taşıdığını hesaplama becerisini geliştirir.</li>
+          <li><strong>Hata Payını Sıfırlayan Dikkat:</strong> Tek bir yanlış tıklama oyunu bitirdiği için yüksek dikkat kontrolü sağlar.</li>
+        </ul>
+
+        <h2>Her Oyuncunun Bilmesi Gereken 4 Klasik Desen</h2>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Desen</th>
+              <th>Koşul</th>
+              <th>Kesin Çözüm</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1 – 2 – 1 (Düz Duvar)</strong></td>
+              <td>Açılmış duvar kenarında yan yana <code>1 - 2 - 1</code> dizilimi varsa</td>
+              <td>Mayınlar her iki <strong>1</strong>’in tam karşısındadır; ortadaki <strong>2</strong>’nin karşısı kesinlikle boştur.</td>
+            </tr>
+            <tr>
+              <td><strong>1 – 2 – 2 – 1 (Düz Duvar)</strong></td>
+              <td>Duvar kenarında <code>1 - 2 - 2 - 1</code> dizilimi varsa</td>
+              <td>Mayınlar ortadaki iki <strong>2</strong>’nin tam karşısındadır; kenardaki 1’lerin karşısı güvenlidir.</td>
+            </tr>
+            <tr>
+              <td><strong>Köşe 1 Kuralı</strong></td>
+              <td>Bir <strong>1</strong> rakamının etrafında yalnızca tek bir kapalı kare kalmışsa</td>
+              <td>O kapalı kare %100 mayındır; hemen bayraklayın.</td>
+            </tr>
+            <tr>
+              <td><strong>Tamamlanmış Sayı</strong></td>
+              <td>Bir sayının etrafında kendi değeri kadar bayrak zaten konmuşsa</td>
+              <td>Etrafındaki diğer tüm kapalı kareler kesinlikle güvenlidir, açabilirsiniz.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="tip-box">
+          <strong>İlk Tıklama İpucu:</strong> Darkrock Mayın Tarlası’nda ilk tıklamanız her zaman güvenlidir ve etrafındaki 3×3 alanı otomatik olarak temiz açar. Köşeler yerine merkeze yakın bir kareden başlamak daha geniş bir açılış verir.
+        </div>
+
+        <div class="cta-game-box">
+          <div class="cta-game-text">
+            <h3>Mantık Desenlerini Tarlada Test Et</h3>
+            <p>9×9 Kolay, 12×12 Orta veya 16×16 Zor modlarda süre rekorunu kır.</p>
+          </div>
+          <a href="/araclar/mayin-tarlasi.html" class="btn-gold">Mayın Tarlası Oyna →</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom: 10px;">
+            <div class="brand-emblem"><img src="/assets/images/dr_logo.webp" alt="DR Logo" width="40" height="40" decoding="async"></div>
+            <div>
+              <div class="brand-title font-cinzel">DARKROCK</div>
+              <div class="brand-subtitle">GAMES STUDIO</div>
+            </div>
+          </div>
+          <p class="footer-brand-desc">Geleneksel masa, kart ve zeka oyunlarını lüks tasarım ve adil kurallarla buluşturuyoruz.</p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Oyunlar &amp; Araçlar</h4>
+          <ul class="footer-links">
+            <li><a href="/araclar/mayin-tarlasi.html">Mayın Tarlası</a></li>
+            <li><a href="/araclar/sudoku.html">Günlük Sudoku</a></li>
+            <li><a href="/araclar/2048.html">2048 Oyna</a></li>
+            <li><a href="/araclar/hafiza-oyunu.html">Hafıza Oyunu</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Rehber &amp; Kurumsal</h4>
+          <ul class="footer-links">
+            <li><a href="/rehber/">Strateji Akademisi</a></li>
+            <li><a href="/hakkimizda.html">Hakkımızda</a></li>
+            <li><a href="/iletisim.html">İletişim &amp; Destek</a></li>
+            <li><a href="/privacy.html">Gizlilik Politikası</a></li>
+            <li><a href="/en/guides/minesweeper-history-benefits-and-logic-patterns.html" hreflang="en">English (EN)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Darkrock Games Studio. Tüm hakları saklıdır.</div>
+        <div>darkrockstudio.net • support@darkrockstudio.net</div>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/portal-ui.js?v=1" defer></script>
+</body>
+
+</html>

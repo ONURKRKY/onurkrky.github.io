@@ -1,0 +1,202 @@
+(function () {
+  var IS_EN = (document.documentElement.lang || 'tr').toLowerCase().startsWith('en');
+  var BEST_KEY = 'darkrock_memory_best_v1';
+
+  var CARDS_POOL = [
+    { rank: 'A', suit: '♠', red: false },
+    { rank: 'K', suit: '♥', red: true },
+    { rank: 'Q', suit: '♦', red: true },
+    { rank: 'J', suit: '♣', red: false },
+    { rank: '10', suit: '♦', red: true },
+    { rank: '2', suit: '♣', red: false },
+    { rank: 'A', suit: '♥', red: true },
+    { rank: 'K', suit: '♠', red: false },
+    { rank: 'Q', suit: '♣', red: false },
+    { rank: 'J', suit: '♦', red: true },
+    { rank: '9', suit: '♠', red: false },
+    { rank: '8', suit: '♥', red: true }
+  ];
+
+  var LEVELS = {
+    easy: { pairs: 6, cols: 4 },
+    medium: { pairs: 8, cols: 4 },
+    hard: { pairs: 12, cols: 6 }
+  };
+
+  var TXT = IS_EN ? {
+    moves: 'Moves', combo: 'Combo', best: 'Best',
+    winTitle: 'All Pairs Matched!',
+    winSub: 'Finished in {m} moves ({t}s).',
+    easy: '4×3', medium: '4×4', hard: '6×4',
+    copied: 'Result copied!', shareHeader: 'Darkrock Card Memory'
+  } : {
+    moves: 'Hamle', combo: 'Seri', best: 'Rekor',
+    winTitle: 'Tüm Çiftler Eşleşti!',
+    winSub: '{m} hamlede ({t} saniye) tamamladınız.',
+    easy: '4×3', medium: '4×4', hard: '6×4',
+    copied: 'Sonuç kopyalandı!', shareHeader: 'Darkrock İskambil Hafıza'
+  };
+
+  var st = {
+    diff: 'medium',
+    deck: [],
+    flipped: [],
+    matched: [],
+    locked: false,
+    moves: 0,
+    combo: 0,
+    seconds: 0,
+    started: false,
+    won: false
+  };
+
+  var best = { easy: null, medium: null, hard: null };
+  var timerId = null;
+
+  function loadBest() {
+    try {
+      var raw = localStorage.getItem(BEST_KEY);
+      if (raw) best = Object.assign(best, JSON.parse(raw));
+    } catch (_) {}
+  }
+
+  function saveBest() {
+    try { localStorage.setItem(BEST_KEY, JSON.stringify(best)); } catch (_) {}
+  }
+
+  function shuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  function start(diff) {
+    st.diff = diff || st.diff;
+    var cfg = LEVELS[st.diff] || LEVELS.medium;
+    var chosen = shuffle(CARDS_POOL.slice()).slice(0, cfg.pairs);
+    var doubled = [];
+    chosen.forEach(function (c, i) {
+      doubled.push(Object.assign({ id: i }, c));
+      doubled.push(Object.assign({ id: i }, c));
+    });
+    st.deck = shuffle(doubled);
+    st.flipped = [];
+    st.matched = new Array(st.deck.length).fill(false);
+    st.locked = false;
+    st.moves = 0;
+    st.combo = 0;
+    st.seconds = 0;
+    st.started = false;
+    st.won = false;
+
+    if (timerId) clearInterval(timerId);
+    timerId = setInterval(function () {
+      if (st.started && !st.won) {
+        st.seconds++;
+        updateStats();
+      }
+    }, 1000);
+    render();
+  }
+
+  function updateStats() {
+    document.getElementById('mmMoves').textContent = TXT.moves + ': ' + st.moves;
+    document.getElementById('mmTime').textContent = '⏱ ' + st.seconds + 's';
+    document.getElementById('mmCombo').textContent = '🔥 ' + TXT.combo + ': ×' + st.combo;
+    var b = best[st.diff];
+    document.getElementById('mmBest').textContent = '🏆 ' + TXT.best + ': ' + (b === null ? '—' : (b + ' ' + TXT.moves.toLowerCase()));
+  }
+
+  function flip(idx) {
+    if (st.locked || st.won || st.matched[idx] || st.flipped.indexOf(idx) !== -1) return;
+    st.started = true;
+    st.flipped.push(idx);
+    render();
+
+    if (st.flipped.length === 2) {
+      st.moves++;
+      var a = st.flipped[0], b = st.flipped[1];
+      if (st.deck[a].id === st.deck[b].id) {
+        st.matched[a] = true;
+        st.matched[b] = true;
+        st.combo++;
+        st.flipped = [];
+        if (st.matched.every(Boolean)) {
+          st.won = true;
+          if (best[st.diff] === null || st.moves < best[st.diff]) {
+            best[st.diff] = st.moves;
+            saveBest();
+          }
+        }
+        render();
+      } else {
+        st.combo = 0;
+        st.locked = true;
+        setTimeout(function () {
+          st.flipped = [];
+          st.locked = false;
+          render();
+        }, 720);
+      }
+    }
+  }
+
+  function render() {
+    updateStats();
+    document.querySelectorAll('.mm-diff-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-diff') === st.diff);
+    });
+    var cfg = LEVELS[st.diff] || LEVELS.medium;
+    var grid = document.getElementById('mmGrid');
+    grid.className = 'mm-grid cols-' + cfg.cols;
+
+    grid.innerHTML = st.deck.map(function (c, i) {
+      var isFlip = st.flipped.indexOf(i) !== -1;
+      var isMatch = st.matched[i];
+      var cls = 'mm-card' + (isFlip ? ' flipped' : '') + (isMatch ? ' matched' : '');
+      return '<button type="button" class="' + cls + '" data-idx="' + i + '" aria-label="Card ' + (i + 1) + '">' +
+        '<span class="mm-inner">' +
+        '<span class="mm-face mm-back">◆</span>' +
+        '<span class="mm-face mm-front' + (c.red ? ' red' : '') + '">' +
+        '<span class="mm-rank">' + c.rank + '</span>' +
+        '<span class="mm-suit">' + c.suit + '</span>' +
+        '</span></span></button>';
+    }).join('');
+
+    var ban = document.getElementById('mmBanner');
+    if (st.won) {
+      ban.classList.add('show');
+      document.getElementById('mmBanTitle').textContent = TXT.winTitle;
+      document.getElementById('mmBanSub').textContent = TXT.winSub.replace('{m}', st.moves).replace('{t}', st.seconds);
+    } else {
+      ban.classList.remove('show');
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    var card = e.target.closest('.mm-card');
+    if (card) {
+      flip(Number(card.getAttribute('data-idx')));
+      return;
+    }
+    var db = e.target.closest('.mm-diff-btn');
+    if (db) start(db.getAttribute('data-diff'));
+  });
+
+  window.mmGame = {
+    restart: function () { start(st.diff); },
+    share: function () {
+      var text = TXT.shareHeader + ' (' + TXT[st.diff] + ')\n🃏 ' + st.moves + ' ' + TXT.moves + ' • ⏱ ' + st.seconds + 's\n' + location.origin + location.pathname;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          document.getElementById('mmBanSub').textContent = TXT.copied;
+        });
+      }
+    }
+  };
+
+  loadBest();
+  start('medium');
+})();

@@ -1,0 +1,125 @@
+/* Darkrock Minesweeper — Walnut & Gold Theme */
+.ms-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.ms-stats {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.ms-pill {
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgba(16, 20, 28, 0.75);
+  border: 1px solid rgba(212, 175, 55, 0.34);
+  color: var(--gold-light, #FFE082);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.ms-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.ms-board-wrap {
+  width: 100%;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.ms-board {
+  display: grid;
+  gap: 3px;
+  margin: 0 auto;
+  padding: 10px;
+  background: #241308;
+  border: 2.5px solid #D4AF37;
+  border-radius: 14px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+  width: fit-content;
+  max-width: 100%;
+  user-select: none;
+}
+
+.ms-cell {
+  width: clamp(24px, 5.4vw, 38px);
+  height: clamp(24px, 5.4vw, 38px);
+  border-radius: 6px;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  background: linear-gradient(145deg, #4a2914, #2d1709);
+  color: #FFF8E7;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: clamp(0.82rem, 2.5vw, 1.05rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.08s ease, background 0.12s ease;
+}
+
+.ms-board.sz-16 .ms-cell {
+  width: clamp(19px, 4.6vw, 30px);
+  height: clamp(19px, 4.6vw, 30px);
+  font-size: clamp(0.7rem, 2vw, 0.92rem);
+}
+
+.ms-cell:hover:not(.open) {
+  border-color: #FFE082;
+}
+
+.ms-cell.open {
+  background: #140b05;
+  border-color: rgba(212, 175, 55, 0.14);
+  cursor: default;
+}
+
+.ms-cell.flagged {
+  background: linear-gradient(145deg, #5c3317, #3a1f0d);
+  border-color: #F59E0B;
+}
+
+.ms-cell.mine {
+  background: rgba(220, 38, 38, 0.34);
+  border-color: #EF4444;
+}
+
+.ms-n1 { color: #60A5FA; }
+.ms-n2 { color: #34D399; }
+.ms-n3 { color: #F87171; }
+.ms-n4 { color: #A78BFA; }
+.ms-n5 { color: #FBBF24; }
+.ms-n6 { color: #2DD4BF; }
+.ms-n7 { color: #F472B6; }
+.ms-n8 { color: #E5E7EB; }
+
+.ms-banner {
+  margin-top: 14px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: rgba(16, 20, 28, 0.8);
+  border: 1.5px solid rgba(212, 175, 55, 0.4);
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ms-banner.show {
+  display: flex;
+}

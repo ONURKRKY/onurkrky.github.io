@@ -61,8 +61,14 @@
 .ge-stage {
   position: relative;
   width: 100%;
-  height: clamp(460px, 76vh, 720px);
-  background: #0f0702;
+  height: clamp(480px, 78vh, 740px);
+  background: radial-gradient(circle at center, #261408 0%, #0f0702 100%);
+}
+
+.game-embed:not(.is-live) .ge-stage {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: 520px;
 }
 
 .ge-play {
@@ -83,15 +89,15 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  opacity: 0.62;
+  object-fit: contain;
+  opacity: 0.92;
   transition: opacity 0.25s ease, transform 0.4s ease;
 }
 
 .ge-play:hover img,
 .ge-play:focus-visible img {
-  opacity: 0.85;
-  transform: scale(1.02);
+  opacity: 1;
+  transform: scale(1.015);
 }
 
 .ge-play-badge {
@@ -149,11 +155,11 @@
 }
 
 @media (max-width: 640px) {
-  .ge-stage {
+  .game-embed.is-live .ge-stage {
     height: clamp(440px, 72vh, 640px);
   }
   .ge-play-badge {
-    padding: 12px 24px;
-    font-size: 1.05rem;
+    padding: 10px 20px;
+    font-size: 0.98rem;
   }
 }

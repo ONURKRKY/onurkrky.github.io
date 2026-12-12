@@ -178,10 +178,112 @@
       </section>
 
       <article class="article-card" style="max-width: 920px;">
-        <h2>Built for Real-Table &amp; Browser Sessions</h2>
+        <h2>How to Use the Darkrock Online Scorekeeper</h2>
         <p>
-          Whether you are playing physical cards with friends or practicing rules offline, the Darkrock Online Scorekeeper automatically detects ties past 101 in Pishti (Overtime sudden death), tracks deadwood penalties in Konken Rummy, and scores 1/2/3-point Backgammon games cleanly in local storage.
+          Keeping track of scores during physical card nights, café sessions, or holiday backgammon sets shouldn't require hunting for scrap paper and a pen. <strong>Darkrock Online Scorekeeper</strong> is engineered for one-handed mobile scoring and works instantly inside your browser with zero signups or downloads.
         </p>
+        <ul>
+          <li><strong>Pishti (101) Preset:</strong> One-tap chips are pre-loaded for Pishti (+10), Double Pishti (+20), 10 of Diamonds (+3), 2 of Clubs (+2), Card Majority (+3), and Ace/Jack (+1). If both players cross 101 tied on points, an automatic <strong>Overtime Tie-Breaker</strong> notice triggers.</li>
+          <li><strong>Konken Rummy (101) Preset:</strong> Record end-of-hand deadwood penalties effortlessly using quick chips (+5 to +50) or enter custom totals for Hand-Out Konken (×2) rounds.</li>
+          <li><strong>Backgammon (5-Point) Preset:</strong> Track 1-point regular wins, 2-point Gammons, and 3-point Backgammons without clutter.</li>
+          <li><strong>Custom Mode &amp; Instant Undo:</strong> Adjust the target score for house rules (such as 151 or 7-point matches) and tap <em>Undo Last</em> anytime to revert an accidental entry cleanly.</li>
+        </ul>
+
+        <h2>Official Scoring Reference Table</h2>
+        <p>
+          Use the quick-reference tournament table below whenever you need to settle a scoring rule at the physical table:
+        </p>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Game Mode</th>
+              <th>Event / Special Card</th>
+              <th>Points</th>
+              <th>Official Rule Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Turkish Pishti (101)</strong></td>
+              <td>Standard Pishti (single card match)</td>
+              <td><strong>+10 pts</strong></td>
+              <td>Capturing a lone table card with a matching rank (no Jack)</td>
+            </tr>
+            <tr>
+              <td><strong>Turkish Pishti (101)</strong></td>
+              <td>Double Pishti (Jack on single Jack)</td>
+              <td><strong>+20 pts</strong></td>
+              <td>Playing a Jack onto a single face-up Jack on the table</td>
+            </tr>
+            <tr>
+              <td><strong>Turkish Pishti (101)</strong></td>
+              <td>10 of Diamonds (10♦)</td>
+              <td><strong>+3 pts</strong></td>
+              <td>Highest-value single non-bonus card in the 52-card deck</td>
+            </tr>
+            <tr>
+              <td><strong>Turkish Pishti (101)</strong></td>
+              <td>2 of Clubs (2♣)</td>
+              <td><strong>+2 pts</strong></td>
+              <td>Second-most valuable special scoring card</td>
+            </tr>
+            <tr>
+              <td><strong>Turkish Pishti (101)</strong></td>
+              <td>Every Ace (A) &amp; Jack (J)</td>
+              <td><strong>+1 pt each</strong></td>
+              <td>4 Aces + 4 Jacks contribute 8 guaranteed points per deal</td>
+            </tr>
+            <tr>
+              <td><strong>Turkish Pishti (101)</strong></td>
+              <td>Majority of Cards (27+ cards)</td>
+              <td><strong>+3 pts</strong></td>
+              <td>A 26–26 split awards +0 majority points to either player</td>
+            </tr>
+            <tr>
+              <td><strong>Konken Rummy (101)</strong></td>
+              <td>Unmelded Deadwood / Hand-Out ×2</td>
+              <td><strong>Face / ×2</strong></td>
+              <td>Winner scores 0; loser receives point total of unmelded cards</td>
+            </tr>
+            <tr>
+              <td><strong>Backgammon (5-Point)</strong></td>
+              <td>Single / Gammon / Backgammon</td>
+              <td><strong>+1 / +2 / +3</strong></td>
+              <td>+2 if loser bore off zero checkers; +3 if still in winner's home/bar</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>Worked End-of-Hand Scoring Examples</h2>
+        <h3>1. Calculating a Full 52-Card Pishti Round</h3>
+        <p>
+          Every standard 52-card Pishti deal distributes <strong>16 base card points</strong> (4 Aces = 4, 4 Jacks = 4, 10♦ = 3, 2♣ = 2, and Card Majority = 3) plus any 10-point Pishti or 20-point Double Pishti bonuses. Suppose Player 1 collects 30 cards containing 2 Aces, 2 Jacks, and 2♣ along with 1 regular Pishti: Player 1 logs <code>2 + 2 + 2 + 3 (majority) + 10 (Pishti) = 19 points</code>, while Player 2 collects the remaining <code>7 points</code>.
+        </p>
+
+        <h3>2. Konken Rummy Deadwood Penalty Example</h3>
+        <p>
+          In traditional 10-card Konken Rummy, Aces count for 11 points, court cards (J, Q, K) count for 10 points each, and number cards count at face value. If your opponent finishes first and you are holding an unmelded Queen (10), Nine (9), and Ace (11), enter <code>30</code> under your penalty tally. Should they go out in one turn via <strong>Hand-Out Konken</strong> without any prior table melds, double that sum to <code>60</code>.
+        </p>
+
+        <div class="tip-box">
+          <strong>Privacy &amp; Offline Persistence:</strong> All player names, target settings, and round-by-round history stay strictly inside your browser's local storage (<code>localStorage</code>). Nothing is transmitted to external servers, so your tally survives screen locks and brief connection drops without losing a single point.
+        </div>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>Will my scores disappear if I close the tab or lock my phone?</h3>
+            <p>No. Every score addition and name edit saves automatically in local browser storage and restores immediately when you reopen the page, until you tap <em>New Match</em>.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Can I set a custom target score different from 101 or 5?</h3>
+            <p>Yes. Simply click the <em>Target</em> number field at the top of the scoreboard to type any house-rule limit such as 151 points or a 7-point Backgammon set.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How do I fix a misclick or wrong point total?</h3>
+            <p>Tap <em>Undo Last</em> right above the match log. It cleanly reverts only the most recent entry while preserving every earlier round in the match history.</p>
+          </div>
+        </div>
 
         <div class="cta-game-box">
           <div class="cta-game-text">

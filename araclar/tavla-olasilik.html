@@ -216,6 +216,77 @@
           Diyelim ki rakibinizin tek bir pulu sizden 8 hane uzakta bekliyor (örneğin 13 numarada, sizin açığınız 5 numarada). Normalde 6–2 ve 5–3 toplamları 8 ettiği için iki farklı rota vardır: <em>13 → 7 → 5</em> veya <em>13 → 11 → 5</em>. Eğer sizin 7 numaralı bar kapınız kapalıysa rakip 6–2 zarıyla 7'ye basamaz; ancak 2 ile 11'e konup sonra 6 ile 5'e sıçrayabilir. Fakat hem 7 hem de 11 numaralı kapıları kapatırsanız rakip 6–2 zarıyla bile hedefinize ulaşamaz! Yukarıdaki hesaplayıcı bu çoklu ara yolları ve çift zarların ardışık basamaklarını tek tek test ederek gerçek yüzdeleri sunar.
         </p>
 
+        <h2>1–12 Hane Açık Tahta Pul Vurma Olasılık Tablosu</h2>
+        <p>
+          Masada hiç ara engel yokken rakibin tek pulunun sizi vurma ihtimali (36 sıralı zar kombinasyonu üzerinden) aşağıdaki standart dağılımı izler. 6 ile 7 arasındaki keskin düşüş, tavla stratejisinde neden "6 adım önde durmak yerine 7 veya daha uzağa kaçmanın" kritik olduğunu gösterir:
+        </p>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Mesafe (Pip)</th>
+              <th>Doğrudan Zarlar</th>
+              <th>Toplam Kombinasyon (36'da)</th>
+              <th>Vurma İhtimali (%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1 Hane</strong></td><td>1 içerenler</td><td>11 / 36</td><td>%30.6</td></tr>
+            <tr><td><strong>2 Hane</strong></td><td>2 içerenler + 1-1</td><td>12 / 36</td><td>%33.3</td></tr>
+            <tr><td><strong>3 Hane</strong></td><td>3 içerenler + 2-1 + 1-1</td><td>14 / 36</td><td>%38.9</td></tr>
+            <tr><td><strong>4 Hane</strong></td><td>4 içerenler + 3-1 + 2-2 + 1-1</td><td>15 / 36</td><td>%41.7</td></tr>
+            <tr><td><strong>5 Hane</strong></td><td>5 içerenler + 4-1 + 3-2</td><td>15 / 36</td><td>%41.7</td></tr>
+            <tr><td><strong>6 Hane (En Riskli)</strong></td><td>6 içerenler + 5-1 + 4-2 + 3-3 + 2-2</td><td><strong>17 / 36</strong></td><td><strong>%47.2</strong></td></tr>
+            <tr><td><strong>7 Hane</strong></td><td>6-1, 5-2, 4-3</td><td>6 / 36</td><td>%16.7</td></tr>
+            <tr><td><strong>8 Hane</strong></td><td>6-2, 5-3, 4-4, 2-2</td><td>6 / 36</td><td>%16.7</td></tr>
+            <tr><td><strong>9 Hane</strong></td><td>6-3, 5-4, 3-3</td><td>5 / 36</td><td>%13.9</td></tr>
+            <tr><td><strong>10 Hane</strong></td><td>6-4, 5-5</td><td>3 / 36</td><td>%8.3</td></tr>
+            <tr><td><strong>11 Hane</strong></td><td>6-5</td><td>2 / 36</td><td>%5.6</td></tr>
+            <tr><td><strong>12 Hane</strong></td><td>6-6, 4-4, 3-3</td><td>3 / 36</td><td>%8.3</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Bardan Giriş (Gele) ve Pip Yarışı Kuralları</h2>
+        <p>
+          Rakip pul kırıldığında oyuna dönebilmesi için kendi evinizde en az bir açık kapıya denk zar atması gerekir. Evinizdeki kapalı kapı sayısı arttıkça rakibin barda kalma ("gele" olma) olasılığı katlanarak yükselir:
+        </p>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Rakip Evindeki Kapalı Kapı</th>
+              <th>İçeri Girme İhtimali</th>
+              <th>Barda Kalma (Gele)</th>
+              <th>Stratejik Değer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1 Kapı Kapalı</strong></td><td>35 / 36 (%97.2)</td><td>1 / 36 (%2.8)</td><td>Neredeyse kesin giriş</td></tr>
+            <tr><td><strong>2 Kapı Kapalı</strong></td><td>32 / 36 (%88.9)</td><td>4 / 36 (%11.1)</td><td>Hafif tempo avantajı</td></tr>
+            <tr><td><strong>3 Kapı Kapalı</strong></td><td>27 / 36 (%75.0)</td><td>9 / 36 (%25.0)</td><td>Her 4 atıştan 1'i gele</td></tr>
+            <tr><td><strong>4 Kapı Kapalı</strong></td><td>20 / 36 (%55.6)</td><td>16 / 36 (%44.4)</td><td>Güçlü prime baskısı</td></tr>
+            <tr><td><strong>5 Kapı Kapalı</strong></td><td>11 / 36 (%30.6)</td><td><strong>25 / 36 (%69.4)</strong></td><td>%69.4 ihtimalle barda kalır</td></tr>
+          </tbody>
+        </table>
+
+        <div class="tip-box">
+          <strong>Pip Yarışı Altın Kuralı (%8–%12 Kuralı):</strong> Temas bitip sadece toplama yarışına geçildiğinde ortalama bir zar atışı <strong>8.17 pip</strong> ilerleme sağlar. Kalan toplam pip sayınızın <strong>%8'inden fazla</strong> öndeyseniz yarışta net favorisiniz; fark <strong>%12'yi</strong> aştığında kazanma şansınız %85'in üzerine çıkar.
+        </div>
+
+        <h2>Sıkça Sorulan Sorular</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>Neden 6 hane mesafedeki açık pul 5 haneden daha tehlikelidir?</h3>
+            <p>Çünkü 6'ya hem tek zarla (6 içeren 11 zar) hem de 5–1, 4–2, 3–3 ve 2–2 (üç kez 2) kombinasyonlarıyla ulaşılabilir; bu da toplam 17/36 (%47.2) gibi yüksek bir oran doğurur.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Ara engel kapılar kapatıldığında vurma şansı nasıl hesaplanır?</h3>
+            <p>Çift olmayan her iki zarın iki farklı ara durağı vardır (örneğin 5–2 için +5 ve +2 durakları). İlgili ara hane rakip tarafından kapalıysa o rota elenir ve vurma yüzdesi yalnızca açık kalan geçerli rotalara göre yeniden hesaplanır.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Başlangıçta her oyuncunun pip toplamı kaçtır?</h3>
+            <p>Standart tavla diziliminde her oyuncunun 15 pulunun eve olan toplam uzaklığı tam <strong>167 pip</strong>tir (2×24 + 5×13 + 3×8 + 5×6 = 167).</p>
+          </div>
+        </div>
+
         <div class="cta-game-box">
           <div class="cta-game-text">
             <h3>Olasılık Bilginizi Masada Test Edin</h3>

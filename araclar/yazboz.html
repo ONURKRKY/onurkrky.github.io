@@ -189,6 +189,102 @@
           <li><strong>Otomatik Kayıt ve Hata Düzeltme:</strong> Yanlışlıkla fazla puan eklerseniz <em>Son Hamleyi Geri Al</em> butonu son kaydı temizler. Tüm maç verileri telefonunuzun yerel tarayıcı hafızasında saklandığı için ekran kilitlense bile skorunuz sıfırlanmaz.</li>
         </ul>
 
+        <h2>Resmi Pişti, Konken ve Tavla Puanlama Referans Tablosu</h2>
+        <p>
+          Gerçek deste veya ahşap tahta başında oynarken sık sık çıkan küçük kural anlaşmazlıklarını önlemek için resmi Darkrock turnuva ve kıraathane puan değerlerini aşağıda tek tabloda özetledik:
+        </p>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Oyun Modu</th>
+              <th>Olay / Kart</th>
+              <th>Puan Değeri</th>
+              <th>Yazboz Kural Notu</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Pişti (101)</strong></td>
+              <td>Normal Pişti (Tek karta aynı değer)</td>
+              <td><strong>+10 Puan</strong></td>
+              <td>Yerde tek kart varken aynı değerle kapatıldığında yazılır</td>
+            </tr>
+            <tr>
+              <td><strong>Pişti (101)</strong></td>
+              <td>Çift Pişti (Tek Vale üzerine Vale)</td>
+              <td><strong>+20 Puan</strong></td>
+              <td>Yerde yalnızca 1 adet Vale varken başka Vale atılırsa</td>
+            </tr>
+            <tr>
+              <td><strong>Pişti (101)</strong></td>
+              <td>Karo 10'lu (10♦)</td>
+              <td><strong>+3 Puan</strong></td>
+              <td>Her elde yalnızca 1 adet bulunur, yüksek değere sahiptir</td>
+            </tr>
+            <tr>
+              <td><strong>Pişti (101)</strong></td>
+              <td>Sinek 2'li (2♣)</td>
+              <td><strong>+2 Puan</strong></td>
+              <td>İkinci en değerli özel karttır</td>
+            </tr>
+            <tr>
+              <td><strong>Pişti (101)</strong></td>
+              <td>Tüm Aslar (A) &amp; Valeler (J)</td>
+              <td><strong>+1'er Puan</strong></td>
+              <td>Toplam 4 As + 4 Vale = elde 8 puan dağıtır</td>
+            </tr>
+            <tr>
+              <td><strong>Pişti (101)</strong></td>
+              <td>Kart Çoğunluğu (27+ kart)</td>
+              <td><strong>+3 Puan</strong></td>
+              <td>26–26 eşitlikte iki taraf da çoğunluk puanı almaz</td>
+            </tr>
+            <tr>
+              <td><strong>Konken (101)</strong></td>
+              <td>El Açamayan Ceza Puanı / Elden Konken</td>
+              <td><strong>+10 / +20 / ×2</strong></td>
+              <td>Rakipte kalan kart toplamı veya Elden Konken ile ×2 ceza yazılır</td>
+            </tr>
+            <tr>
+              <td><strong>Tavla (5'te Biter)</strong></td>
+              <td>Düz Oyun / Mars / Katmerli Mars</td>
+              <td><strong>+1 / +2 / +3 Puan</strong></td>
+              <td>Rakip hiç pul toplayamadan biterse Mars (+2), evden çıkmamış pul kalırsa +3</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>Örnek Skor Hesaplama Senaryoları</h2>
+        <h3>1. Pişti'de Bir Elde Maksimum Kaç Puan Çıkar ve Beraberlik Nasıl Çözülür?</h3>
+        <p>
+          Tek bir 52 kartlık Pişti dağılımında piiştiler hariç masada sabit <strong>16 puan</strong> vardır (4 As = 4, 4 Vale = 4, Karo 10'lu = 3, Sinek 2'li = 2, Kart Çoğunluğu = 3). Örneğin A Oyuncusu eli sonunda 29 kart toplayıp içinde 2 As, 1 Vale ve Sinek 2'li bulunduruyorsa ve oyun içinde 1 normal Pişti yaptıysa: <code>2 + 1 + 2 + 3 (çoğunluk) + 10 (Pişti) = 18 puan</code> yazılır; B Oyuncusu ise kalan kartlardan <code>11 puan</code> alır. Her iki taraf aynı el sonunda 101 barajını aynı skorda (örneğin 103–103) geçerse maç bitmez, tek el uzatma oynanarak üstün olan taraf kazanır.
+        </p>
+
+        <h3>2. Konken Rummy'de Ceza Puanı ve İşleme Hesabı</h3>
+        <p>
+          Konken'de el bitiren oyuncu <strong>0 ceza</strong> ile turu kapatırken, rakibin elinde kalan her kart sayı değeri kadar (As 11, Resimli kartlar J/Q/K 10'ar puan, diğerleri üzerindeki rakam kadar) yazboza ceza olarak eklenir. Eğer oyuncu elindeki tüm 10 kartı tek hamlede hiç yere kart açmadan masaya indirip yere bir kart atarsa (<strong>Elden Konken</strong>), rakipten gelen toplam ceza ikiyle çarpılır ve el başında anında yüksek skor farkı yaratılır.
+        </p>
+
+        <div class="tip-box">
+          <strong>Gizlilik &amp; Çevrimdışı Kullanım İpucu:</strong> Darkrock Online Yazboz tamamen tarayıcınızın yerel belleğinde (<code>localStorage</code>) çalışır; sunucuya hiçbir skor, isim veya maç geçmişi gönderilmez. İnternetin koptuğu kamp, vapur veya tatil ortamlarında da sayfayı yenilemeden puan yazmaya devam edebilirsiniz.
+        </div>
+
+        <h2>Sıkça Sorulan Sorular</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>Sayfayı kapatırsam veya telefon ekranı kapanırsa skorlar silinir mi?</h3>
+            <p>Hayır. Eklediğiniz her puan ve yaptığınız her isim değişikliği anında cihazınızın tarayıcı hafızasına kaydedilir. Aynı tarayıcıdan geri döndüğünüzde maçınız kaldığı yerden devam eder; sadece <em>Yeni Maç Başlat</em> düğmesine bastığınızda sıfırlanır.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Özel bir hedef puan (örneğin 151 veya 7'lik Tavla) belirleyebilir miyim?</h3>
+            <p>Evet. Üst bölümdeki <em>Hedef</em> kutusuna dilediğiniz bitiş sayısını yazabilirsiniz. Hedef puana ulaşan ilk oyuncu yeşil şampiyonluk rozetiyle vurgulanır.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Yanlışlıkla bir oyuncuya fazla puan eklersem ne yapmalıyım?</h3>
+            <p>Geçmiş kutusunun hemen üzerindeki <em>Son Hamleyi Geri Al</em> düğmesine dokunmanız yeterlidir; yalnızca son eklenen kayıt skordan düşülür ve önceki tüm el geçmişi korunur.</p>
+          </div>
+        </div>
+
         <div class="cta-game-box">
           <div class="cta-game-text">
             <h3>İsterseniz Doğrudan Tarayıcıda Oynayın</h3>

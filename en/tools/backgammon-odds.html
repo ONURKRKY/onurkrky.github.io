@@ -211,6 +211,81 @@
         <p>
           Two six-sided dice produce <strong>36 equally likely ordered outcomes</strong>. When the path is open, blot danger peaks at 6 pips away (17/36 = 47.2%) because both direct sixes and sums like 5–1, 4–2, and 3–3 reach the target. Step just one pip further back to 7 pips away and direct hits vanish, dropping risk dramatically to 6/36 (16.7%).
         </p>
+        <h3>Why Intermediate Blocked Points Matter</h3>
+        <p>
+          Suppose an opponent's checker sits 8 pips behind your blot (for instance, on your 13-point targeting a blot on your 5-point). Normally 6–2 and 5–3 both add up to 8 via two separate stepping stones: <em>13 → 7 → 5</em> or <em>13 → 11 → 5</em>. If your 7-point (bar point) is closed, your opponent cannot step on 7 with 6–2, yet they can still step 2 to 11 and then 6 to 5. Block both the 7-point and 11-point, however, and 6–2 fails completely! The interactive matrix above tests every single step order—including quadruple doubles—to report exact live probabilities.
+        </p>
+
+        <h2>1–12 Pip Open-Board Hit Probability Table</h2>
+        <p>
+          When no intermediate points are blocked, the exact probability of hitting a single blot from 1 to 12 pips away follows this classic distribution out of 36 ordered dice pairs:
+        </p>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Distance (Pips)</th>
+              <th>Winning Rolls</th>
+              <th>Combinations (out of 36)</th>
+              <th>Hit Percentage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1 Pip</strong></td><td>Any 1</td><td>11 / 36</td><td>30.6%</td></tr>
+            <tr><td><strong>2 Pips</strong></td><td>Any 2 + 1-1</td><td>12 / 36</td><td>33.3%</td></tr>
+            <tr><td><strong>3 Pips</strong></td><td>Any 3 + 2-1 + 1-1</td><td>14 / 36</td><td>38.9%</td></tr>
+            <tr><td><strong>4 Pips</strong></td><td>Any 4 + 3-1 + 2-2 + 1-1</td><td>15 / 36</td><td>41.7%</td></tr>
+            <tr><td><strong>5 Pips</strong></td><td>Any 5 + 4-1 + 3-2</td><td>15 / 36</td><td>41.7%</td></tr>
+            <tr><td><strong>6 Pips (Peak Danger)</strong></td><td>Any 6 + 5-1 + 4-2 + 3-3 + 2-2</td><td><strong>17 / 36</strong></td><td><strong>47.2%</strong></td></tr>
+            <tr><td><strong>7 Pips</strong></td><td>6-1, 5-2, 4-3</td><td>6 / 36</td><td>16.7%</td></tr>
+            <tr><td><strong>8 Pips</strong></td><td>6-2, 5-3, 4-4, 2-2</td><td>6 / 36</td><td>16.7%</td></tr>
+            <tr><td><strong>9 Pips</strong></td><td>6-3, 5-4, 3-3</td><td>5 / 36</td><td>13.9%</td></tr>
+            <tr><td><strong>10 Pips</strong></td><td>6-4, 5-5</td><td>3 / 36</td><td>8.3%</td></tr>
+            <tr><td><strong>11 Pips</strong></td><td>6-5</td><td>2 / 36</td><td>5.6%</td></tr>
+            <tr><td><strong>12 Pips</strong></td><td>6-6, 4-4, 3-3</td><td>3 / 36</td><td>8.3%</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Bar Re-Entry Odds &amp; Pip Race Benchmarks</h2>
+        <p>
+          Whenever a checker is hit onto the bar, your opponent must roll a number corresponding to an open point in your home board before making any other move. Each additional closed home-board point cuts their re-entry chance sharply:
+        </p>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Closed Home-Board Points</th>
+              <th>Re-Entry Odds</th>
+              <th>Dance (Stay on Bar)</th>
+              <th>Tactical Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1 Point Closed</strong></td><td>35 / 36 (97.2%)</td><td>1 / 36 (2.8%)</td><td>Almost guaranteed entry</td></tr>
+            <tr><td><strong>2 Points Closed</strong></td><td>32 / 36 (88.9%)</td><td>4 / 36 (11.1%)</td><td>Minor tempo edge</td></tr>
+            <tr><td><strong>3 Points Closed</strong></td><td>27 / 36 (75.0%)</td><td>9 / 36 (25.0%)</td><td>Dances once every 4 rolls</td></tr>
+            <tr><td><strong>4 Points Closed</strong></td><td>20 / 36 (55.6%)</td><td>16 / 36 (44.4%)</td><td>Strong prime pressure</td></tr>
+            <tr><td><strong>5 Points Closed</strong></td><td>11 / 36 (30.6%)</td><td><strong>25 / 36 (69.4%)</strong></td><td>Nearly 70% chance to fan</td></tr>
+          </tbody>
+        </table>
+
+        <div class="tip-box">
+          <strong>The 8%–12% Pip Race Rule:</strong> An average Backgammon roll moves <strong>8.17 pips</strong>. Once contact breaks into a pure bearing-off race, leading by more than <strong>8% of your remaining pips</strong> makes you a clear race favorite; leading by <strong>12% or more</strong> puts your winning chances above 85% and justifies bearing off aggressively rather than playing cautiously.
+        </div>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>Why is leaving a blot 6 pips away more dangerous than 5 pips away?</h3>
+            <p>A blot 6 pips away can be hit by any direct 6 (11 rolls) plus 5–1, 4–2, 3–3, and 2–2 (6 additional indirect rolls), creating 17/36 (47.2%) total hitting combinations.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How many total pips does each player start with?</h3>
+            <p>In standard Backgammon setup, each side starts at exactly <strong>167 pips</strong> (2×24 + 5×13 + 3×8 + 5×6 = 167).</p>
+          </div>
+          <div class="faq-item">
+            <h3>When should I prioritize building home-board points over racing?</h3>
+            <p>If your opponent has one or two back checkers trapped behind your prime—or is dancing on the bar—closing 4 or 5 home-board points creates a 44.4% to 69.4% fan rate that often wins the game outright.</p>
+          </div>
+        </div>
 
         <div class="cta-game-box">
           <div class="cta-game-text">

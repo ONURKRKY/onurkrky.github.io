@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Sudoku Online — Easy, Medium, Hard &amp; Streak Tracker | Darkrock Studio</title>
+  <meta name="description" content="Play free Daily Sudoku in your browser: identical unique-solution puzzle worldwide each day, unlimited Easy/Medium/Hard practice, pencil notes, hints, and streak sharing.">
+  <link rel="canonical" href="https://darkrockstudio.net/en/tools/sudoku.html">
+  <link rel="alternate" hreflang="tr" href="https://darkrockstudio.net/araclar/sudoku.html">
+  <link rel="alternate" hreflang="en" href="https://darkrockstudio.net/en/tools/sudoku.html">
+  <link rel="alternate" hreflang="x-default" href="https://darkrockstudio.net/araclar/sudoku.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://darkrockstudio.net/en/tools/sudoku.html">
+  <meta property="og:title" content="Daily Sudoku Online — Unique Solution &amp; Daily Streak | Darkrock Studio">
+  <meta property="og:description" content="Instant-loading HTML/JS Daily Sudoku with pencil notes, mistake check, daily streak tracking, and unlimited practice puzzles.">
+  <meta property="og:image" content="https://darkrockstudio.net/assets/images/dr_logo.png">
+
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+
+  <meta name="google-adsense-account" content="ca-pub-5059706166608811">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5059706166608811" crossorigin="anonymous"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/editorial.css?v=4">
+  <link rel="stylesheet" href="/assets/css/sudoku.css?v=1">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Darkrock Daily Sudoku",
+        "url": "https://darkrockstudio.net/en/tools/sudoku.html",
+        "inLanguage": "en",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Web",
+        "description": "Free instant-loading Daily Sudoku puzzle with unique-solution guarantee, Easy/Medium/Hard practice mode, pencil notes, and daily streak tracking.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://darkrockstudio.net/en/" },
+          { "@type": "ListItem", "position": 2, "name": "Daily Sudoku", "item": "https://darkrockstudio.net/en/tools/sudoku.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LPSH1RSVVZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LPSH1RSVVZ');
+  </script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/en/" class="brand-logo">
+        <div class="brand-emblem"><img src="/assets/images/dr_logo.webp" alt="Darkrock Studio Logo" width="40" height="40" decoding="async"></div>
+        <div>
+          <div class="brand-title font-cinzel">DARKROCK</div>
+          <div class="brand-subtitle">GAMES STUDIO</div>
+        </div>
+      </a>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/guides/">Guides</a>
+        <a href="/en/tools/sudoku.html" class="active">Sudoku</a>
+        <a href="/en/tools/backgammon-dice.html">Dice Roller</a>
+        <a href="/en/tools/strategy-quiz.html">Quiz</a>
+        <a href="/en/tools/scorekeeper.html">Scorekeeper</a>
+      </nav>
+      <div class="header-actions">
+        <details class="lang-selector-wrap">
+          <summary class="lang-dropdown-btn" aria-label="Language">
+            <span>🇬🇧</span><span>EN</span>
+            <svg viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+          </summary>
+          <div class="lang-dropdown-menu">
+            <a href="/araclar/sudoku.html" class="lang-option" hreflang="tr">🇹🇷 Türkçe (TR)</a>
+            <a href="/en/tools/sudoku.html" class="lang-option selected" aria-current="page">🇬🇧 English (EN)</a>
+            <a href="/?lang=de" class="lang-option" hreflang="de">🇩🇪 Deutsch (DE)</a>
+            <a href="/?lang=ru" class="lang-option" hreflang="ru">🇷🇺 Русский (RU)</a>
+            <a href="/?lang=ar" class="lang-option" hreflang="ar">🇸🇦 العربية (AR)</a>
+          </div>
+        </details>
+        <button class="mobile-menu-btn" type="button" aria-label="Menu" aria-expanded="false">
+          <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/en/">Home</a> <span>›</span>
+        <a href="/en/guides/">Strategy Academy</a> <span>›</span>
+        <span>Daily Sudoku</span>
+      </nav>
+
+      <div class="article-hero" style="max-width: 920px;">
+        <span class="article-tag">INSTANT DAILY LOGIC PUZZLE</span>
+        <h1>Daily Sudoku Online — Unique-Solution &amp; Streak Tracker</h1>
+        <p style="color: var(--text-muted); font-size: 1.02rem;">
+          Solve today's date-seeded Daily Sudoku to grow your streak, or switch between Easy, Medium, and Hard for unlimited practice puzzles. Zero downloads, loads in milliseconds.
+        </p>
+      </div>
+
+      <!-- INTERACTIVE SUDOKU PANEL -->
+      <section class="tool-panel" aria-label="Daily Sudoku Board">
+        <div class="sudoku-top-bar">
+          <div class="pill-toggle">
+            <button type="button" class="pill-btn sd-diff-btn" data-diff="easy">Easy</button>
+            <button type="button" class="pill-btn sd-diff-btn active" data-diff="medium">Medium</button>
+            <button type="button" class="pill-btn sd-diff-btn" data-diff="hard">Hard</button>
+          </div>
+          <div class="sudoku-meta-pills">
+            <span class="sudoku-stat-pill" id="sdModeBadge">📅 Daily</span>
+            <span class="sudoku-stat-pill" id="sdTime">⏱ 00:00</span>
+            <span class="sudoku-stat-pill" id="sdMistakes">Mistakes: 0</span>
+            <span class="sudoku-stat-pill" id="sdStreak">🔥 Streak: 0 d</span>
+          </div>
+        </div>
+
+        <div class="sudoku-layout">
+          <div class="sudoku-board" id="sdBoard" role="grid" aria-label="9x9 Sudoku Grid"></div>
+
+          <div class="sudoku-controls">
+            <div class="sd-action-row">
+              <button type="button" class="sd-act-btn" onclick="sudokuActions.undo()">↩ Undo</button>
+              <button type="button" class="sd-act-btn" onclick="sudokuActions.erase()">⌫ Erase</button>
+              <button type="button" class="sd-act-btn" id="sdNotesBtn" onclick="sudokuActions.toggleNotes()">✏️ Notes (N)</button>
+              <button type="button" class="sd-act-btn" onclick="sudokuActions.hint()">💡 Hint</button>
+            </div>
+
+            <div class="sd-numpad" id="sdNumpad"></div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn-outline" style="flex:1; min-width:140px;" onclick="sudokuActions.backDaily()">📅 Today's Daily</button>
+              <button type="button" class="btn-outline" style="flex:1; min-width:140px;" onclick="sudokuActions.newPractice()">🎯 New Practice Puzzle</button>
+            </div>
+
+            <div class="sd-victory-box" id="sdVictory" style="display:none;">
+              <h3 id="sdVicTitle">Puzzle Solved!</h3>
+              <p id="sdVicDesc" style="margin:0 0 12px; font-size:0.92rem;"></p>
+              <button type="button" class="btn-gold" onclick="sudokuActions.share()">📋 Copy Share Card</button>
+              <div class="sd-share-msg" id="sdShareMsg"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <article class="article-card" style="max-width: 920px;">
+        <h2>How to Play Sudoku: Core Rules &amp; Controls</h2>
+        <p>
+          <strong>Sudoku</strong> is a classic 9×9 logic puzzle divided into nine 3×3 sub-boxes. No arithmetic is required—the single rule is that every row, every column, and every 3×3 box must contain the digits <strong>1 through 9 exactly once</strong> without repetition.
+        </p>
+        <ul>
+          <li><strong>Guaranteed Unique Solution:</strong> Every puzzle generated by Darkrock Daily Sudoku is verified by a backtracking uniqueness solver before appearing on screen, ensuring you can always solve it through pure deduction without guessing.</li>
+          <li><strong>Pencil Notes &amp; Keyboard Shortcuts:</strong> Toggle <em>Notes (N)</em> to jot candidate digits inside any empty cell. Desktop players can navigate with arrow keys and enter digits directly using keys <code>1–9</code>, <code>Backspace</code> to erase, and <code>N</code> for notes.</li>
+          <li><strong>Daily Streak &amp; Share Card:</strong> Solving today's Daily puzzle advances your streak counter in local storage and unlocks a one-tap share summary you can paste into WhatsApp or social feeds.</li>
+        </ul>
+
+        <h2>Four Proven Sudoku Solving Techniques</h2>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Technique</th>
+              <th>How It Works</th>
+              <th>Best Difficulty</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Naked Single</strong></td>
+              <td>When eight other digits already appear in a cell's row, column, or 3×3 box, the ninth missing digit must go in that cell.</td>
+              <td>Easy &amp; Medium openings</td>
+            </tr>
+            <tr>
+              <td><strong>2. Hidden Single</strong></td>
+              <td>If a digit (such as 7) can only fit into one remaining cell inside a row, column, or 3×3 box, place it immediately—even if other candidates fit there.</td>
+              <td>Essential at every level</td>
+            </tr>
+            <tr>
+              <td><strong>3. Pointing Pair / Triple</strong></td>
+              <td>When a candidate digit inside a 3×3 box is confined strictly to a single row or column, eliminate that candidate from the rest of that row or column outside the box.</td>
+              <td>Medium &amp; Hard</td>
+            </tr>
+            <tr>
+              <td><strong>4. Naked Pair</strong></td>
+              <td>If two cells in the same row, column, or box share the exact same two candidates (such as <code>{4, 8}</code>), remove 4 and 8 from all peer cells in that unit.</td>
+              <td>Hard puzzles</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="tip-box">
+          <strong>Fast Scanning Tip:</strong> Start by scanning the digit that already appears most frequently on the board (often 5 or 6 times) and cross-hatch its remaining 3×3 boxes. Most players unlock their first 6–8 placements in under 30 seconds this way.
+        </div>
+
+        <h2>Worked Cross-Hatching Example &amp; Difficulty Breakdown</h2>
+        <p>
+          Suppose the center 3×3 box is missing the digit <code>4</code>. If two neighboring boxes already place a <code>4</code> in the top and middle rows, cross-hatching immediately restricts <code>4</code> to the bottom row of the center box. Checking the vertical columns below then eliminates two of those three squares, locking in the single valid placement with 100% certainty. On Hard grids, toggling <em>Notes (N)</em> to mark two-candidate pairs exposes Hidden Singles and Pointing Pairs that are easy to miss mentally.
+        </p>
+        <p>
+          Easy mode (38 clues) builds quick scanning speed; Medium mode (31 clues) rewards disciplined pencil marking; and Hard mode (25 clues) challenges pattern recognition across linked boxes. Because the entire generator and uniqueness solver run directly inside a tiny browser script, the board opens instantly even on slow mobile connections.
+        </p>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>Does Daily Sudoku give everyone the same puzzle each day?</h3>
+            <p>Yes. Daily mode seeds the deterministic generator with today's calendar date (<code>YYYY-MM-DD</code>) and chosen difficulty so friends can compare solve times on the exact same grid.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Will refreshing the page lose my progress or streak?</h3>
+            <p>No. Your current grid, pencil marks, timer, and daily streak persist automatically in your browser's local storage (<code>localStorage</code>).</p>
+          </div>
+          <div class="faq-item">
+            <h3>How many clues do Easy, Medium, and Hard start with?</h3>
+            <p>Easy starts with 38 given digits, Medium with 31, and Hard with 25—all verified to have strictly one valid solution.</p>
+          </div>
+        </div>
+
+        <div class="cta-game-box">
+          <div class="cta-game-text">
+            <h3>Ready for Classic Card &amp; Board Games?</h3>
+            <p>After your daily Sudoku, challenge Solvable-Deal Klondike Solitaire or play live 1v1 Backgammon.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="/solitaire/?lang=en" class="btn-gold">Play Solitaire →</a>
+            <a href="/tavla/?lang=en" class="btn-outline">Play Backgammon</a>
+            <a href="/en/tools/strategy-quiz.html" class="btn-outline">Strategy Quiz</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom: 10px;">
+            <div class="brand-emblem"><img src="/assets/images/dr_logo.webp" alt="DR Logo" width="40" height="40" decoding="async"></div>
+            <div>
+              <div class="brand-title font-cinzel">DARKROCK</div>
+              <div class="brand-subtitle">GAMES STUDIO</div>
+            </div>
+          </div>
+          <p class="footer-brand-desc">Traditional board &amp; card games crafted with walnut &amp; gold aesthetics, fair rules, and cross-platform multiplayer.</p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Games &amp; Tools</h4>
+          <ul class="footer-links">
+            <li><a href="/en/play-backgammon.html">Backgammon (Web)</a></li>
+            <li><a href="/en/play-pishti.html">Pishti (Web)</a></li>
+            <li><a href="/en/play-konken.html">Konken Rummy (Web)</a></li>
+            <li><a href="/en/play-solitaire.html">Klondike Solitaire (Web)</a></li>
+            <li><a href="/en/tools/sudoku.html">Daily Sudoku</a></li>
+            <li><a href="/en/tools/backgammon-dice.html">Online Dice Roller</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Guides &amp; Studio</h4>
+          <ul class="footer-links">
+            <li><a href="/en/guides/">Strategy Guides (EN)</a></li>
+            <li><a href="/en/tools/strategy-quiz.html">Strategy Quiz</a></li>
+            <li><a href="/en/tools/scorekeeper.html">Online Scorekeeper</a></li>
+            <li><a href="/en/about.html">About Studio</a></li>
+            <li><a href="/en/contact.html">Contact &amp; Support</a></li>
+            <li><a href="/en/privacy.html">Privacy Policy</a></li>
+            <li><a href="/araclar/sudoku.html" hreflang="tr">Türkçe (TR)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Darkrock Games Studio. All rights reserved.</div>
+        <div>darkrockstudio.net • support@darkrockstudio.net</div>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/portal-ui.js?v=1" defer></script>
+  <script src="/assets/js/sudoku.js?v=1" defer></script>
+</body>
+
+</html>

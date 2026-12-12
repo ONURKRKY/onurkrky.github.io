@@ -1,0 +1,229 @@
+/* Darkrock Daily Sudoku — Luxury Walnut & Gold Theme */
+.sudoku-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.sudoku-meta-pills {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.sudoku-stat-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(16, 20, 28, 0.72);
+  border: 1px solid rgba(212, 175, 55, 0.34);
+  color: var(--gold-light, #FFE082);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.sudoku-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 468px) minmax(240px, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+@media (max-width: 820px) {
+  .sudoku-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sudoku-board {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #140b05;
+  border: 2.5px solid #D4AF37;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+  user-select: none;
+}
+
+.sd-cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid rgba(212, 175, 55, 0.2);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  background: #1d1007;
+  color: #FFF8E7;
+  font-size: clamp(1.05rem, 3.2vw, 1.48rem);
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+  transition: background 0.12s ease;
+}
+
+.sd-cell.box-right {
+  border-right: 2px solid rgba(212, 175, 55, 0.72);
+}
+
+.sd-cell.box-bottom {
+  border-bottom: 2px solid rgba(212, 175, 55, 0.72);
+}
+
+.sd-cell:nth-child(9n) {
+  border-right: 0;
+}
+
+.sd-cell:nth-child(n+73) {
+  border-bottom: 0;
+}
+
+.sd-cell.given {
+  background: #27150a;
+  color: #FFE082;
+  font-weight: 800;
+}
+
+.sd-cell.peer {
+  background: rgba(212, 175, 55, 0.08);
+}
+
+.sd-cell.same-num {
+  background: rgba(245, 158, 11, 0.24);
+}
+
+.sd-cell.selected {
+  background: rgba(212, 175, 55, 0.34);
+  box-shadow: inset 0 0 0 2px #FFE082;
+}
+
+.sd-cell.conflict {
+  background: rgba(239, 68, 68, 0.28);
+  color: #FCA5A5;
+}
+
+.sd-cell.user-val {
+  color: #93C5FD;
+}
+
+.sd-notes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  width: 100%;
+  height: 100%;
+  padding: 2px;
+  font-size: clamp(0.48rem, 1.3vw, 0.65rem);
+  line-height: 1;
+  color: #CDBFA5;
+  font-weight: 600;
+}
+
+.sd-notes span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sudoku-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sd-action-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.sd-act-btn {
+  padding: 10px 6px;
+  border-radius: 10px;
+  background: rgba(16, 20, 28, 0.72);
+  border: 1.5px solid rgba(212, 175, 55, 0.3);
+  color: #FFF8E7;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.sd-act-btn:hover {
+  border-color: var(--gold-light, #FFE082);
+}
+
+.sd-act-btn.active {
+  background: rgba(245, 158, 11, 0.22);
+  border-color: #FFE082;
+  color: #FFE082;
+}
+
+.sd-numpad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.sd-num-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 6px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(44, 24, 11, 0.95), rgba(26, 14, 6, 0.95));
+  border: 1.5px solid rgba(212, 175, 55, 0.38);
+  color: #FFE082;
+  font-family: inherit;
+  font-size: 1.25rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.1s, border-color 0.15s, opacity 0.15s;
+}
+
+.sd-num-btn:hover:not(:disabled) {
+  border-color: #FFF5D6;
+  transform: translateY(-1px);
+}
+
+.sd-num-btn:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+
+.sd-num-rem {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: #CDBFA5;
+  margin-top: 2px;
+}
+
+.sd-victory-box {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(11, 46, 32, 0.92), rgba(24, 14, 7, 0.95));
+  border: 1.5px solid #10B981;
+  color: #ECFDF5;
+}
+
+.sd-victory-box h3 {
+  margin: 0 0 6px;
+  color: #FFE082;
+  font-size: 1.15rem;
+}
+
+.sd-share-msg {
+  font-size: 0.82rem;
+  color: #A7F3D0;
+  margin-top: 8px;
+  min-height: 18px;
+}

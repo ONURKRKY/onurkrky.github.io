@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2048 Oyna — Hafif 4×4 &amp; 5×5 Sayı Birleştirme Oyunu | Darkrock Studio</title>
+  <meta name="description" content="Tarayıcıda saniyede açılan ücretsiz 2048 oyunu: 4×4 klasik ve 5×5 geniş tahta, 15 hamle geri alma, dokunmatik kaydırma, rekor takibi ve Köşe Stratejisi rehberi.">
+  <link rel="canonical" href="https://darkrockstudio.net/araclar/2048.html">
+  <link rel="alternate" hreflang="tr" href="https://darkrockstudio.net/araclar/2048.html">
+  <link rel="alternate" hreflang="en" href="https://darkrockstudio.net/en/tools/2048.html">
+  <link rel="alternate" hreflang="x-default" href="https://darkrockstudio.net/araclar/2048.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://darkrockstudio.net/araclar/2048.html">
+  <meta property="og:title" content="2048 Oyna — Klasik 4×4 &amp; 5×5 Zeka Oyunu | Darkrock Studio">
+  <meta property="og:description" content="Ceviz &amp; altın temalı hafif 2048: geri alma, 5×5 mod, dokunmatik kaydırma ve yerel rekor kaydı.">
+  <meta property="og:image" content="https://darkrockstudio.net/assets/images/dr_logo.png">
+
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+
+  <meta name="google-adsense-account" content="ca-pub-5059706166608811">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5059706166608811" crossorigin="anonymous"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/editorial.css?v=4">
+  <link rel="stylesheet" href="/assets/css/game-2048.css?v=1">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Darkrock 2048 Oyunu (4x4 & 5x5)",
+        "url": "https://darkrockstudio.net/araclar/2048.html",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Web",
+        "description": "Ücretsiz ve hızlı açılan 2048 sayı birleştirme bulmacası; 4x4, 5x5, geri alma ve rekor takibi.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://darkrockstudio.net/" },
+          { "@type": "ListItem", "position": 2, "name": "2048 Oyna", "item": "https://darkrockstudio.net/araclar/2048.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LPSH1RSVVZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LPSH1RSVVZ');
+  </script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-logo">
+        <div class="brand-emblem"><img src="/assets/images/dr_logo.webp" alt="Darkrock Studio Logo" width="40" height="40" decoding="async"></div>
+        <div>
+          <div class="brand-title font-cinzel">DARKROCK</div>
+          <div class="brand-subtitle">GAMES STUDIO</div>
+        </div>
+      </a>
+      <nav class="site-nav" aria-label="Ana Menü">
+        <a href="/">Ana Sayfa</a>
+        <a href="/#games">Oyunlar</a>
+        <a href="/rehber/">Rehberler</a>
+        <a href="/araclar/sudoku.html">Sudoku</a>
+        <a href="/araclar/2048.html" class="active">2048</a>
+        <a href="/araclar/tavla-zari.html">Zar Atıcı</a>
+        <a href="/araclar/strateji-testi.html">Test</a>
+      </nav>
+      <div class="header-actions">
+        <details class="lang-selector-wrap">
+          <summary class="lang-dropdown-btn" aria-label="Dil Seçimi">
+            <span>🇹🇷</span><span>TR</span>
+            <svg viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+          </summary>
+          <div class="lang-dropdown-menu">
+            <a href="/araclar/2048.html" class="lang-option selected" aria-current="page">🇹🇷 Türkçe (TR)</a>
+            <a href="/en/tools/2048.html" class="lang-option" hreflang="en">🇬🇧 English (EN)</a>
+            <a href="/?lang=de" class="lang-option" hreflang="de">🇩🇪 Deutsch (DE)</a>
+            <a href="/?lang=ru" class="lang-option" hreflang="ru">🇷🇺 Русский (RU)</a>
+            <a href="/?lang=ar" class="lang-option" hreflang="ar">🇸🇦 العربية (AR)</a>
+          </div>
+        </details>
+        <button class="mobile-menu-btn" type="button" aria-label="Menü" aria-expanded="false">
+          <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="İçerik Haritası">
+        <a href="/">Ana Sayfa</a> <span>›</span>
+        <a href="/rehber/">Strateji Akademisi</a> <span>›</span>
+        <span>2048 Oyna</span>
+      </nav>
+
+      <div class="article-hero" style="max-width: 920px;">
+        <span class="article-tag">HAFİF SAYI BİRLEŞTİRME BULMACASI</span>
+        <h1>2048 Oyna — Klasik 4×4 &amp; 5×5 Zeka Oyunu</h1>
+        <p style="color: var(--text-muted); font-size: 1.02rem;">
+          Aynı sayıları kaydırarak birleştirin ve 2048 karosuna ulaşın. Telefonda parmağınızla kaydırın, bilgisayarda ok tuşları veya WASD kullanın; 15 hamle geri alma ve otomatik kayıt hazır.
+        </p>
+      </div>
+
+      <!-- INTERACTIVE 2048 GAME -->
+      <section class="tool-panel" aria-label="2048 Oyun Tahtası">
+        <div class="g2048-top">
+          <div class="pill-toggle">
+            <button type="button" class="pill-btn g2-size-btn active" data-size="4" onclick="g2048.newGame(4)">4×4 Klasik</button>
+            <button type="button" class="pill-btn g2-size-btn" data-size="5" onclick="g2048.newGame(5)">5×5 Geniş</button>
+          </div>
+          <div class="g2048-stats">
+            <div class="g2048-stat-card">
+              <div class="g2048-stat-lbl">Skor</div>
+              <div class="g2048-stat-val" id="g2Score">0</div>
+            </div>
+            <div class="g2048-stat-card">
+              <div class="g2048-stat-lbl">Rekor</div>
+              <div class="g2048-stat-val" id="g2Best">0</div>
+            </div>
+            <div class="g2048-stat-card">
+              <div class="g2048-stat-lbl">En Büyük</div>
+              <div class="g2048-stat-val" id="g2Max">2</div>
+            </div>
+            <div class="g2048-stat-card">
+              <div class="g2048-stat-lbl">Hamle</div>
+              <div class="g2048-stat-val" id="g2Moves">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="g2048-stage-wrap">
+          <div class="g2048-board-frame" id="g2Frame">
+            <div class="g2048-grid size-4" id="g2Grid"></div>
+            <div class="g2048-overlay" id="g2Overlay">
+              <h2 class="font-cinzel" id="g2OvTitle" style="color:var(--gold-light); margin:0;">2048!</h2>
+              <p id="g2OvDesc" style="margin:0; color:#FFF5D6;"></p>
+              <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+                <button type="button" class="btn-gold" id="g2ContBtn" onclick="g2048.keepPlaying()">4096 İçin Devam Et</button>
+                <button type="button" class="btn-outline" onclick="g2048.newGame()">Yeni Oyun</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="g2048-controls">
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn-gold" style="flex:1;" onclick="g2048.newGame()">🔄 Yeni Oyun</button>
+              <button type="button" class="btn-outline" style="flex:1;" onclick="g2048.undo()">↩ Geri Al</button>
+            </div>
+            <button type="button" class="btn-outline" onclick="g2048.share()">📋 Skoru Paylaş</button>
+            <div class="g2048-share-msg" id="g2ShareMsg"></div>
+
+            <div style="text-align:center; font-size:0.84rem; color:var(--text-subtle);">Yön Tuşları / WASD veya Kaydırma:</div>
+            <div class="g2048-dpad">
+              <div></div>
+              <button type="button" class="g2048-dir-btn" aria-label="Yukarı" onclick="g2048.move('up')">↑</button>
+              <div></div>
+              <button type="button" class="g2048-dir-btn" aria-label="Sola" onclick="g2048.move('left')">←</button>
+              <button type="button" class="g2048-dir-btn" aria-label="Aşağı" onclick="g2048.move('down')">↓</button>
+              <button type="button" class="g2048-dir-btn" aria-label="Sağa" onclick="g2048.move('right')">→</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <article class="article-card" style="max-width: 920px;">
+        <h2>2048 Nasıl Oynanır ve 2048'e En Hızlı Nasıl Ulaşılır?</h2>
+        <p>
+          <strong>2048</strong>, her hamlede tahtadaki tüm sayıları seçtiğiniz yöne kaydırarak eşleşen ikiz karoları iki katına çıkardığınız klasik bir sayı birleştirme oyunudur. Her geçerli kaydırmadan sonra boş karelerden birine %90 ihtimalle <code>2</code>, %10 ihtimalle <code>4</code> eklenir. Tahtadaki tüm kareler dolup bitişik eşleşme kalmadığında oyun sona erer.
+        </p>
+
+        <h3>1. Altın Köşe Stratejisi (Corner Rule)</h3>
+        <p>
+          2048'de yüksek skorların %95'i tek bir disipline dayanır: <strong>en büyük karonuzu daima sabit bir köşede tutmak</strong> (örneğin sol üst veya sağ alt). Diyelim ki en büyük sayınız <code>512</code> sol alt köşede duruyor. Bu durumda mümkün olduğunca sadece <strong>Aşağı</strong> ve <strong>Sola</strong> kaydırın; büyük karoyu köşeden çıkaracağı için <strong>Yukarı</strong> tuşuna yalnızca başka çareniz kalmadığında (veya sol sütun tamamen doluysa) basın.
+        </p>
+
+        <h3>2. Yılan Zinciri (Monotonik Azalan Sıra)</h3>
+        <p>
+          En büyük karoyu köşeye sabitledikten sonra, yanındaki kareleri azalan sırada dizin: örneğin alt satırda soldan sağa <code>512 – 256 – 128 – 64</code>. Böylece yeni ürettiğiniz <code>64</code> karosu zinciri tetikleyerek tek hamlede <code>64 → 128 → 256 → 512 → 1024</code> birleşimini gerçekleştirebilir.
+        </p>
+
+        <h2>2048 Karo İlerleme ve Teorik Puan Tablosu</h2>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Karo Değeri</th>
+              <th>Gereken 2'lik Sayısı</th>
+              <th>Hamlede Kazandırdığı Puan</th>
+              <th>Oyun Aşaması</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>64</strong></td><td>32 adet 2</td><td>+64 puan</td><td>Açılış zinciri kurulumu</td></tr>
+            <tr><td><strong>128 / 256</strong></td><td>64 / 128 adet 2</td><td>+128 / +256</td><td>Köşe kilitleme dönemi</td></tr>
+            <tr><td><strong>512</strong></td><td>256 adet 2</td><td>+512 puan</td><td>Orta oyun alan yönetimi</td></tr>
+            <tr><td><strong>1024</strong></td><td>512 adet 2</td><td>+1024 puan</td><td>Son çeyrek sıkışma riski</td></tr>
+            <tr><td><strong>2048</strong></td><td>1024 adet 2</td><td>+2048 puan</td><td><strong>Ana Hedef Zaferi!</strong></td></tr>
+            <tr><td><strong>4096</strong></td><td>2048 adet 2</td><td>+4096 puan</td><td>Usta devam modu (Endless)</td></tr>
+          </tbody>
+        </table>
+
+        <div class="tip-box">
+          <strong>Altın Kural:</strong> Alt satırınız 4 farklı sayıyla tamamen doluysa sola veya sağa bastığınızda en büyük karonuz yerinden oynamaz; yalnızca satırın boş kalması halinde yeni gelen <code>2</code> karosu köşenizi çalabilir.
+        </div>
+
+        <h2>Köşe Bozulduğunda Tahtayı Kurtarma ve Olasılık Matematiği</h2>
+        <p>
+          Zaman zaman tahtadaki tek geçerli hamle sizi istemediğiniz bir yöne (örneğin yukarı) kaydırmaya zorlayabilir. Böyle bir durumda yeni gelen <code>2</code> veya <code>4</code> karosu en büyük sayının altına sıkışıp düzeni bozarsa panik yapmayın: hemen büyük karonun bulunduğu sütunu tekrar doldurup <em>Aşağı</em> hamlesiyle küçük sayıları birleştirerek büyük karoyu eski köşesine indirmeye odaklanın. Geri Al düğmesi de bu kritik anlarda farklı hamle sıralarını denemek için büyük avantaj sağlar.
+        </p>
+        <p>
+          Matematiksel olarak bir <code>2048</code> karosuna ulaşmak için en az <code>940–1.020</code> hamle ve yaklaşık <strong>20.000 puan</strong> gerekir (arada %10 ihtimalle çıkan <code>4</code> karoları gereken hamle sayısını hafifçe düşürür). Bu hafif HTML/JS sürümü tarayıcınızda anında açılır, hiçbir uygulama indirmeye gerek duymaz ve internet bağlantısı kesilse bile kaldığınız yerden devam etmenizi sağlar; dilediğinizde <em>Skoru Paylaş</em> düğmesiyle rekorunuzu tek tıkla kopyalayıp arkadaşlarınızla rekabet edebilirsiniz.
+        </p>
+
+        <h2>Sıkça Sorulan Sorular</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>4×4 Klasik ile 5×5 Geniş Mod arasındaki fark nedir?</h3>
+            <p>4×4 mod orijinal zorluktur ve 2048'e ulaşmak sıkı alan disiplini ister. 5×5 modda fazladan 9 kare bulunduğu için 4096 ve 8192 gibi devasa karolara ulaşmak daha rahattır; iki modun rekorları ayrı saklanır.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Yanlış yöne kaydırırsam geri alabilir miyim?</h3>
+            <p>Evet. <em>Geri Al</em> düğmesi son 15 hamlenizi ve o anki skorunuzu korur.</p>
+          </div>
+          <div class="faq-item">
+            <h3>2048'e ulaşınca oyun hemen biter mi?</h3>
+            <p>Hayır. Tebrik penceresinde <em>4096 İçin Devam Et</em> seçeneğine basarak rekorunuzu kırmaya devam edebilirsiniz.</p>
+          </div>
+        </div>
+
+        <div class="cta-game-box">
+          <div class="cta-game-text">
+            <h3>Diğer Hafif Zeka Oyunlarımızı da Deneyin</h3>
+            <p>Günlük Sudoku ile günlük serinizi büyütün ya da Solitaire ve Tavla masalarına geçin.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="/araclar/sudoku.html" class="btn-gold">Günlük Sudoku Oyna →</a>
+            <a href="/solitaire/" class="btn-outline">Solitaire Oyna</a>
+            <a href="/tavla/" class="btn-outline">Tavla Oyna</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom: 10px;">
+            <div class="brand-emblem"><img src="/assets/images/dr_logo.webp" alt="DR Logo" width="40" height="40" decoding="async"></div>
+            <div>
+              <div class="brand-title font-cinzel">DARKROCK</div>
+              <div class="brand-subtitle">GAMES STUDIO</div>
+            </div>
+          </div>
+          <p class="footer-brand-desc">Geleneksel masa ve iskambil oyunlarını lüks tasarım, adil kurallar ve çapraz platform teknolojisiyle oyuncularla buluşturuyoruz.</p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Oyunlar &amp; Araçlar</h4>
+          <ul class="footer-links">
+            <li><a href="/tavla-oyna.html">Tavla Oyna</a></li>
+            <li><a href="/pisti-oyna.html">Pişti Oyna</a></li>
+            <li><a href="/konken-oyna.html">Konken Oyna</a></li>
+            <li><a href="/solitaire-oyna.html">Solitaire Oyna</a></li>
+            <li><a href="/araclar/sudoku.html">Günlük Sudoku</a></li>
+            <li><a href="/araclar/2048.html">2048 Oyna</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Rehber &amp; Kurumsal</h4>
+          <ul class="footer-links">
+            <li><a href="/rehber/">Strateji Akademisi</a></li>
+            <li><a href="/araclar/strateji-testi.html">Strateji Testi</a></li>
+            <li><a href="/araclar/yazboz.html">Online Yazboz</a></li>
+            <li><a href="/hakkimizda.html">Hakkımızda</a></li>
+            <li><a href="/iletisim.html">İletişim &amp; Destek</a></li>
+            <li><a href="/privacy.html">Gizlilik Politikası</a></li>
+            <li><a href="/en/tools/2048.html" hreflang="en">English (EN)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Darkrock Games Studio. Tüm hakları saklıdır.</div>
+        <div>darkrockstudio.net • support@darkrockstudio.net</div>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/portal-ui.js?v=1" defer></script>
+  <script src="/assets/js/game-2048.js?v=1" defer></script>
+</body>
+
+</html>

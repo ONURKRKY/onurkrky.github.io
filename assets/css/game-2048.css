@@ -1,0 +1,176 @@
+/* Darkrock 2048 — Walnut & Gold Theme */
+.g2048-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.g2048-stats {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.g2048-stat-card {
+  min-width: 92px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: rgba(16, 20, 28, 0.72);
+  border: 1px solid rgba(212, 175, 55, 0.34);
+  text-align: center;
+}
+
+.g2048-stat-lbl {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-subtle, #A8B5C7);
+}
+
+.g2048-stat-val {
+  font-size: 1.24rem;
+  font-weight: 800;
+  color: var(--gold-light, #FFE082);
+}
+
+.g2048-stage-wrap {
+  display: grid;
+  grid-template-columns: minmax(270px, 440px) minmax(220px, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+@media (max-width: 780px) {
+  .g2048-stage-wrap {
+    grid-template-columns: 1fr;
+  }
+}
+
+.g2048-board-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #241308;
+  border: 2.5px solid #D4AF37;
+  border-radius: 16px;
+  padding: 10px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+  touch-action: none;
+  user-select: none;
+}
+
+.g2048-grid {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  gap: 9px;
+}
+
+.g2048-grid.size-4 {
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+}
+
+.g2048-grid.size-5 {
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  gap: 7px;
+}
+
+.g2048-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: rgba(255, 245, 214, 0.06);
+  border: 1px solid rgba(212, 175, 55, 0.14);
+  font-weight: 800;
+  font-size: clamp(1.1rem, 4.2vw, 1.85rem);
+  color: #FFF8E7;
+  transition: transform 0.1s ease, background 0.12s ease;
+}
+
+.g2048-grid.size-5 .g2048-tile {
+  font-size: clamp(0.95rem, 3.2vw, 1.45rem);
+}
+
+.g2048-tile.t-new {
+  animation: g2048Pop 0.18s ease;
+}
+
+@keyframes g2048Pop {
+  0% { transform: scale(0.72); }
+  70% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+.g2048-tile[data-val="2"] { background: #EFE5D3; color: #2A160B; border-color: #D6C3A5; }
+.g2048-tile[data-val="4"] { background: #E7D3B0; color: #2A160B; border-color: #CBAF80; }
+.g2048-tile[data-val="8"] { background: #F59E0B; color: #1A0E05; border-color: #FCD34D; }
+.g2048-tile[data-val="16"] { background: #EA580C; color: #FFF8E7; border-color: #FDBA74; }
+.g2048-tile[data-val="32"] { background: #DC2626; color: #FFF8E7; border-color: #FCA5A5; }
+.g2048-tile[data-val="64"] { background: #991B1B; color: #FFF8E7; border-color: #F87171; }
+.g2048-tile[data-val="128"] { background: #CA8A04; color: #FFFDF7; border-color: #FDE047; font-size: clamp(1rem, 3.5vw, 1.55rem); }
+.g2048-tile[data-val="256"] { background: #D97706; color: #FFFDF7; border-color: #FDE047; font-size: clamp(1rem, 3.5vw, 1.55rem); }
+.g2048-tile[data-val="512"] { background: #059669; color: #ECFDF5; border-color: #6EE7B7; font-size: clamp(1rem, 3.5vw, 1.55rem); }
+.g2048-tile[data-val="1024"] { background: #0284C7; color: #F0F9FF; border-color: #7DD3FC; font-size: clamp(0.88rem, 3vw, 1.32rem); }
+.g2048-tile[data-val="2048"] { background: linear-gradient(135deg, #FFD54F, #D97706); color: #1A0E05; border-color: #FFF8E7; box-shadow: 0 0 18px rgba(255, 213, 79, 0.55); font-size: clamp(0.88rem, 3vw, 1.32rem); }
+.g2048-tile[data-val="4096"],
+.g2048-tile[data-val="8192"] { background: linear-gradient(135deg, #7C3AED, #4F46E5); color: #F5F3FF; border-color: #DDD6FE; font-size: clamp(0.85rem, 2.8vw, 1.25rem); }
+
+.g2048-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: rgba(18, 9, 4, 0.88);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  gap: 12px;
+}
+
+.g2048-overlay.show {
+  display: flex;
+}
+
+.g2048-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.g2048-dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 54px);
+  grid-template-rows: repeat(2, 48px);
+  gap: 8px;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.g2048-dir-btn {
+  border-radius: 10px;
+  background: rgba(36, 20, 9, 0.88);
+  border: 1.5px solid rgba(212, 175, 55, 0.38);
+  color: #FFE082;
+  font-size: 1.15rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.g2048-dir-btn:hover {
+  border-color: #FFF5D6;
+  background: rgba(212, 175, 55, 0.2);
+}
+
+.g2048-share-msg {
+  font-size: 0.84rem;
+  color: #A7F3D0;
+  min-height: 18px;
+}

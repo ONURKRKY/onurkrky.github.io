@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Play 2048 Online — 4×4 Classic &amp; 5×5 Mode With Undo | Darkrock Studio</title>
+  <meta name="description" content="Play free 2048 online with instant loading: classic 4×4 and 5×5 grids, 15-move undo, smooth swipe controls, local high-score tracking, and Corner Strategy guide.">
+  <link rel="canonical" href="https://darkrockstudio.net/en/tools/2048.html">
+  <link rel="alternate" hreflang="tr" href="https://darkrockstudio.net/araclar/2048.html">
+  <link rel="alternate" hreflang="en" href="https://darkrockstudio.net/en/tools/2048.html">
+  <link rel="alternate" hreflang="x-default" href="https://darkrockstudio.net/araclar/2048.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://darkrockstudio.net/en/tools/2048.html">
+  <meta property="og:title" content="Play 2048 Online — 4×4 &amp; 5×5 Number Puzzle | Darkrock Studio">
+  <meta property="og:description" content="Fast walnut-and-gold 2048 puzzle with 15-step undo, 5×5 board option, touch swipes, and endless 4096+ play.">
+  <meta property="og:image" content="https://darkrockstudio.net/assets/images/dr_logo.png">
+
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+
+  <meta name="google-adsense-account" content="ca-pub-5059706166608811">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5059706166608811" crossorigin="anonymous"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/editorial.css?v=4">
+  <link rel="stylesheet" href="/assets/css/game-2048.css?v=1">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Darkrock 2048 Online (4x4 & 5x5)",
+        "url": "https://darkrockstudio.net/en/tools/2048.html",
+        "inLanguage": "en",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Web",
+        "description": "Free instant-loading 2048 number merging puzzle with 4x4 and 5x5 boards, 15-move undo, and local best score tracking.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://darkrockstudio.net/en/" },
+          { "@type": "ListItem", "position": 2, "name": "Play 2048", "item": "https://darkrockstudio.net/en/tools/2048.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LPSH1RSVVZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LPSH1RSVVZ');
+  </script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/en/" class="brand-logo">
+        <div class="brand-emblem"><img src="/assets/images/dr_logo.webp" alt="Darkrock Studio Logo" width="40" height="40" decoding="async"></div>
+        <div>
+          <div class="brand-title font-cinzel">DARKROCK</div>
+          <div class="brand-subtitle">GAMES STUDIO</div>
+        </div>
+      </a>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/guides/">Guides</a>
+        <a href="/en/tools/sudoku.html">Sudoku</a>
+        <a href="/en/tools/2048.html" class="active">2048</a>
+        <a href="/en/tools/backgammon-dice.html">Dice Roller</a>
+        <a href="/en/tools/strategy-quiz.html">Quiz</a>
+      </nav>
+      <div class="header-actions">
+        <details class="lang-selector-wrap">
+          <summary class="lang-dropdown-btn" aria-label="Language">
+            <span>🇬🇧</span><span>EN</span>
+            <svg viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+          </summary>
+          <div class="lang-dropdown-menu">
+            <a href="/araclar/2048.html" class="lang-option" hreflang="tr">🇹🇷 Türkçe (TR)</a>
+            <a href="/en/tools/2048.html" class="lang-option selected" aria-current="page">🇬🇧 English (EN)</a>
+            <a href="/?lang=de" class="lang-option" hreflang="de">🇩🇪 Deutsch (DE)</a>
+            <a href="/?lang=ru" class="lang-option" hreflang="ru">🇷🇺 Русский (RU)</a>
+            <a href="/?lang=ar" class="lang-option" hreflang="ar">🇸🇦 العربية (AR)</a>
+          </div>
+        </details>
+        <button class="mobile-menu-btn" type="button" aria-label="Menu" aria-expanded="false">
+          <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/en/">Home</a> <span>›</span>
+        <a href="/en/guides/">Strategy Academy</a> <span>›</span>
+        <span>Play 2048</span>
+      </nav>
+
+      <div class="article-hero" style="max-width: 920px;">
+        <span class="article-tag">INSTANT NUMBER MERGING PUZZLE</span>
+        <h1>Play 2048 Online — 4×4 Classic &amp; 5×5 Mode</h1>
+        <p style="color: var(--text-muted); font-size: 1.02rem;">
+          Slide and merge matching tiles to reach 2048 and beyond. Swipe smoothly on mobile or use Arrow keys / WASD on desktop, with 15-move undo and automatic local best-score saving.
+        </p>
+      </div>
+
+      <!-- INTERACTIVE 2048 GAME -->
+      <section class="tool-panel" aria-label="2048 Board">
+        <div class="g2048-top">
+          <div class="pill-toggle">
+            <button type="button" class="pill-btn g2-size-btn active" data-size="4" onclick="g2048.newGame(4)">4×4 Classic</button>
+            <button type="button" class="pill-btn g2-size-btn" data-size="5" onclick="g2048.newGame(5)">5×5 Wide</button>
+          </div>
+          <div class="g2048-stats">
+            <div class="g2048-stat-card">
+              <div class="g2048-stat-lbl">Score</div>
+              <div class="g2048-stat-val" id="g2Score">0</div>
+            </div>
+            <div class="g2048-stat-card">
+              <div class="g2048-stat-lbl">Best</div>
+              <div class="g2048-stat-val" id="g2Best">0</div>
+            </div>
+            <div class="g2048-stat-card">
+              <div class="g2048-stat-lbl">Max Tile</div>
+              <div class="g2048-stat-val" id="g2Max">2</div>
+            </div>
+            <div class="g2048-stat-card">
+              <div class="g2048-stat-lbl">Moves</div>
+              <div class="g2048-stat-val" id="g2Moves">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="g2048-stage-wrap">
+          <div class="g2048-board-frame" id="g2Frame">
+            <div class="g2048-grid size-4" id="g2Grid"></div>
+            <div class="g2048-overlay" id="g2Overlay">
+              <h2 class="font-cinzel" id="g2OvTitle" style="color:var(--gold-light); margin:0;">2048!</h2>
+              <p id="g2OvDesc" style="margin:0; color:#FFF5D6;"></p>
+              <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+                <button type="button" class="btn-gold" id="g2ContBtn" onclick="g2048.keepPlaying()">Keep Playing for 4096</button>
+                <button type="button" class="btn-outline" onclick="g2048.newGame()">New Game</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="g2048-controls">
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn-gold" style="flex:1;" onclick="g2048.newGame()">🔄 New Game</button>
+              <button type="button" class="btn-outline" style="flex:1;" onclick="g2048.undo()">↩ Undo</button>
+            </div>
+            <button type="button" class="btn-outline" onclick="g2048.share()">📋 Copy Score Card</button>
+            <div class="g2048-share-msg" id="g2ShareMsg"></div>
+
+            <div style="text-align:center; font-size:0.84rem; color:var(--text-subtle);">Arrow Keys / WASD or Touch Swipe:</div>
+            <div class="g2048-dpad">
+              <div></div>
+              <button type="button" class="g2048-dir-btn" aria-label="Up" onclick="g2048.move('up')">↑</button>
+              <div></div>
+              <button type="button" class="g2048-dir-btn" aria-label="Left" onclick="g2048.move('left')">←</button>
+              <button type="button" class="g2048-dir-btn" aria-label="Down" onclick="g2048.move('down')">↓</button>
+              <button type="button" class="g2048-dir-btn" aria-label="Right" onclick="g2048.move('right')">→</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <article class="article-card" style="max-width: 920px;">
+        <h2>How to Play 2048 &amp; Master the Corner Strategy</h2>
+        <p>
+          <strong>2048</strong> is a sliding tile puzzle where every swipe shifts all tiles on the board in one direction, merging equal neighbors into double their value. After each valid move, a new <code>2</code> (90% probability) or <code>4</code> (10% probability) spawns in a random empty square until either you reach 2048—or continue to 4096 and beyond—or no legal merges remain.
+        </p>
+
+        <h3>1. The Golden Corner Rule</h3>
+        <p>
+          Almost every consistent 2048 victory relies on one discipline: <strong>anchor your highest tile in one fixed corner</strong> (such as bottom-left). If your <code>512</code> sits in the bottom-left corner, favor only <strong>Down</strong> and <strong>Left</strong> swipes while using <strong>Right</strong> sparingly when the bottom row is already locked full with four distinct tiles. Avoid pressing <strong>Up</strong> unless forced.
+        </p>
+
+        <h3>2. Build a Monotonic Snake Chain</h3>
+        <p>
+          Arrange tiles along your anchor edge in descending powers of two—for example, <code>512 – 256 – 128 – 64</code> across the bottom row. Whenever you forge a fresh <code>64</code> right next to the chain, a single Left swipe cascades smoothly into <code>1024</code> without scattering low tiles behind your anchor.
+        </p>
+
+        <h2>2048 Tile Doubling &amp; Score Progression Table</h2>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Tile Value</th>
+              <th>Equivalent Base 2s</th>
+              <th>Merge Points Gained</th>
+              <th>Game Phase</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>64</strong></td><td>32 twos</td><td>+64 pts</td><td>Opening chain setup</td></tr>
+            <tr><td><strong>128 / 256</strong></td><td>64 / 128 twos</td><td>+128 / +256</td><td>Corner lock &amp; row fill</td></tr>
+            <tr><td><strong>512</strong></td><td>256 twos</td><td>+512 pts</td><td>Mid-game space discipline</td></tr>
+            <tr><td><strong>1024</strong></td><td>512 twos</td><td>+1024 pts</td><td>High-pressure final quarter</td></tr>
+            <tr><td><strong>2048</strong></td><td>1024 twos</td><td>+2048 pts</td><td><strong>Primary Victory!</strong></td></tr>
+            <tr><td><strong>4096</strong></td><td>2048 twos</td><td>+4096 pts</td><td>Endless master mode</td></tr>
+          </tbody>
+        </table>
+
+        <div class="tip-box">
+          <strong>Row-Lock Safety Tip:</strong> Keeping all four squares of your bottom row occupied prevents your corner tile from sliding sideways when you swipe Right—eliminating the risk of a random <code>2</code> spawning in your corner.
+        </div>
+
+        <h2>Recovering a Broken Corner &amp; 2048 Spawn Math</h2>
+        <p>
+          Occasionally the board leaves only one legal move that forces you to swipe Up, allowing a newly spawned <code>2</code> or <code>4</code> to slip underneath your anchor tile. When that happens, avoid chasing random merges across the top rows; instead, immediately refill the bottom row and merge those small blockers horizontally so your anchor can drop straight back into its corner on the next Down swipe.
+        </p>
+        <p>
+          Mathematically, forging a <code>2048</code> tile requires roughly <code>940 to 1,020</code> moves and around <strong>20,000 points</strong> (occasional 10% <code>4</code>-spawns shave off a few dozen turns). Because the entire engine runs in lightweight vanilla JavaScript, the board opens instantly on mobile and persists your high scores offline in browser storage.
+        </p>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>What is the difference between 4×4 Classic and 5×5 Wide?</h3>
+            <p>4×4 is the classic challenge where reaching 2048 demands tight space control. 5×5 adds nine extra squares, making 4096 and 8192 runs far more achievable; high scores for each size are saved separately.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Can I undo a bad swipe?</h3>
+            <p>Yes. Tap <em>Undo</em> anytime to step back through up to 15 previous board states and scores.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Can I keep playing after creating the 2048 tile?</h3>
+            <p>Yes. When the 2048 celebration appears, click <em>Keep Playing for 4096</em> to chase an even higher score.</p>
+          </div>
+        </div>
+
+        <div class="cta-game-box">
+          <div class="cta-game-text">
+            <h3>Try Our Other Instant Browser Puzzles &amp; Games</h3>
+            <p>Keep your Daily Sudoku streak alive or launch Solitaire and Backgammon right in your browser.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="/en/tools/sudoku.html" class="btn-gold">Play Daily Sudoku →</a>
+            <a href="/solitaire/?lang=en" class="btn-outline">Play Solitaire</a>
+            <a href="/tavla/?lang=en" class="btn-outline">Play Backgammon</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom: 10px;">
+            <div class="brand-emblem"><img src="/assets/images/dr_logo.webp" alt="DR Logo" width="40" height="40" decoding="async"></div>
+            <div>
+              <div class="brand-title font-cinzel">DARKROCK</div>
+              <div class="brand-subtitle">GAMES STUDIO</div>
+            </div>
+          </div>
+          <p class="footer-brand-desc">Traditional board &amp; card games crafted with walnut &amp; gold aesthetics, fair rules, and cross-platform multiplayer.</p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Games &amp; Tools</h4>
+          <ul class="footer-links">
+            <li><a href="/en/play-backgammon.html">Backgammon (Web)</a></li>
+            <li><a href="/en/play-pishti.html">Pishti (Web)</a></li>
+            <li><a href="/en/play-konken.html">Konken Rummy (Web)</a></li>
+            <li><a href="/en/play-solitaire.html">Klondike Solitaire (Web)</a></li>
+            <li><a href="/en/tools/sudoku.html">Daily Sudoku</a></li>
+            <li><a href="/en/tools/2048.html">Play 2048</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Guides &amp; Studio</h4>
+          <ul class="footer-links">
+            <li><a href="/en/guides/">Strategy Guides (EN)</a></li>
+            <li><a href="/en/tools/strategy-quiz.html">Strategy Quiz</a></li>
+            <li><a href="/en/tools/scorekeeper.html">Online Scorekeeper</a></li>
+            <li><a href="/en/about.html">About Studio</a></li>
+            <li><a href="/en/contact.html">Contact &amp; Support</a></li>
+            <li><a href="/en/privacy.html">Privacy Policy</a></li>
+            <li><a href="/araclar/2048.html" hreflang="tr">Türkçe (TR)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Darkrock Games Studio. All rights reserved.</div>
+        <div>darkrockstudio.net • support@darkrockstudio.net</div>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/portal-ui.js?v=1" defer></script>
+  <script src="/assets/js/game-2048.js?v=1" defer></script>
+</body>
+
+</html>

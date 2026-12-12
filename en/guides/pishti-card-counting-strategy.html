@@ -30,6 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/editorial.css?v=4">
+  <link rel="stylesheet" href="/assets/css/game-embed.css?v=1">
 
   <script type="application/ld+json">
   {
@@ -247,6 +248,23 @@
         </div>
       </article>
 
+      <section class="game-embed-section" aria-label="Turkish Pishti Online">
+        <h2 class="ge-heading font-cinzel">Practice Card Counting & Jack Timing: Play Pishti</h2>
+        <p class="ge-sub">Deal a 52-card 101 Pishti match right here—challenge our tactical AI or invite a friend.</p>
+        <div class="game-embed" data-game="pisti" data-src="/pisti/?lang=en" data-title="Turkish Pishti Online">
+          <div class="ge-stage">
+            <button type="button" class="ge-play" aria-label="Play Now: Turkish Pishti Online">
+              <img src="/assets/images/pisti_banner.webp" alt="Turkish Pishti Online" width="960" height="536" loading="lazy" decoding="async">
+              <span class="ge-play-badge">▶ Play Now</span>
+            </button>
+          </div>
+          <div class="ge-bar">
+            <span>Loads only when you click • Zero page slowdown</span>
+            <a href="/pisti/?lang=en" class="ge-open">Open Fullscreen →</a>
+          </div>
+        </div>
+      </section>
+
       <section class="related-section">
         <h2 class="related-heading">Related Pishti Guides</h2>
         <div class="related-grid">
@@ -323,6 +341,7 @@
     </div>
   </footer>
   <script src="/assets/js/portal-ui.js?v=1" defer></script>
+  <script src="/assets/js/game-embed.js?v=1" defer></script>
 </body>
 
 </html>

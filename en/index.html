@@ -104,6 +104,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Outfit:wght@300;400;500;600;700&display=swap"
     rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/game-embed.css?v=1">
 
   <style>
     :root {
@@ -1768,11 +1769,23 @@
       <div class="hero-badge" data-i18n="hero_badge">TRADITIONAL BOARD & CARD GAMES ENGINE</div>
       <h1 class="hero-title" data-i18n="hero_title">Traditional Board Games,<br>Modern Live Duels</h1>
       <p class="hero-desc" data-i18n="hero_desc">Beloved traditional board and card games; solid walnut & gold craftsmanship, 60 FPS smooth 2.5D animations, advanced AI, and real-time 1v1 online duels at your fingertips.</p>
-      <div class="hero-actions">
-        <a href="/tavla/?lang=en" class="hero-game-btn"><span data-i18n="tavla_title">Backgammon</span></a>
-        <a href="/pisti/?lang=en" class="hero-game-btn"><span data-i18n="pisti_title">Pishti</span></a>
-        <a href="/konken/?lang=en" class="hero-game-btn"><span data-i18n="konken_title">Rummy (Konken)</span></a>
-        <a href="/solitaire/?lang=en" class="hero-game-btn"><span data-i18n="solitaire_title">Solitaire (Klondike)</span></a>
+      <div class="game-embed ge-hero" data-game="tavla" data-src="/tavla/?lang=en" data-title="Classic Backgammon">
+        <div class="ge-tabs" role="tablist" aria-label="Choose a Game">
+          <button type="button" class="ge-tab active" data-game="tavla" data-src="/tavla/?lang=en" data-poster="/assets/images/tavla_banner.webp" data-title="Classic Backgammon">Backgammon</button>
+          <button type="button" class="ge-tab" data-game="pisti" data-src="/pisti/?lang=en" data-poster="/assets/images/pisti_banner.webp" data-title="Turkish Pishti Online">Pishti</button>
+          <button type="button" class="ge-tab" data-game="konken" data-src="/konken/?lang=en" data-poster="/assets/images/konken_banner.webp" data-title="Konken Rummy">Konken Rummy</button>
+          <button type="button" class="ge-tab" data-game="solitaire" data-src="/solitaire/?lang=en" data-poster="/assets/images/solitaire_banner.webp" data-title="Klondike Solitaire">Solitaire</button>
+        </div>
+        <div class="ge-stage">
+          <button type="button" class="ge-play" aria-label="Play Game">
+            <img src="/assets/images/tavla_banner.webp" alt="Classic Backgammon Board" width="960" height="469" fetchpriority="high" decoding="async">
+            <span class="ge-play-badge">▶ Play Now</span>
+          </button>
+        </div>
+        <div class="ge-bar">
+          <span>No sign-up needed • 1v1 friend invite &amp; smart offline AI</span>
+          <a href="/tavla/?lang=en" class="ge-open">Open Fullscreen →</a>
+        </div>
       </div>
 
       <!-- 2-BADGE TRUST & TECH STRIP -->
@@ -2505,6 +2518,7 @@
       </div>
     </div>
   </div>
+  <script src="/assets/js/game-embed.js?v=1" defer></script>
 </body>
 
 </html>

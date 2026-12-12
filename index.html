@@ -213,6 +213,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Outfit:wght@300;400;500;600;700&display=swap"
     rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/game-embed.css?v=1">
 
   <style>
     :root {
@@ -1879,11 +1880,23 @@
       <p class="hero-desc" data-i18n="hero_desc">En sevilen geleneksel masa ve iskambil oyunları; masif ceviz &amp; altın
         işçiliği, 60 FPS akıcı 2.5D animasyonlar, gelişmiş yapay zeka ve gerçek zamanlı 1'e 1 online eşleşme ile
         parmaklarınızın ucunda.</p>
-      <div class="hero-actions">
-        <a href="/tavla/" class="hero-game-btn"><span data-i18n="tavla_title">Tavla</span></a>
-        <a href="/pisti/" class="hero-game-btn"><span data-i18n="pisti_title">Pişti</span></a>
-        <a href="/konken/" class="hero-game-btn"><span data-i18n="konken_title">Konken</span></a>
-        <a href="/solitaire/" class="hero-game-btn"><span data-i18n="solitaire_title">Solitaire</span></a>
+      <div class="game-embed ge-hero" data-game="tavla" data-src="/tavla/" data-title="Klasik Tavla">
+        <div class="ge-tabs" role="tablist" aria-label="Oyun Seçimi">
+          <button type="button" class="ge-tab active" data-game="tavla" data-src="/tavla/" data-poster="/assets/images/tavla_banner.webp" data-title="Klasik Tavla" data-i18n="tavla_title">Tavla</button>
+          <button type="button" class="ge-tab" data-game="pisti" data-src="/pisti/" data-poster="/assets/images/pisti_banner.webp" data-title="Pişti Online" data-i18n="pisti_title">Pişti</button>
+          <button type="button" class="ge-tab" data-game="konken" data-src="/konken/" data-poster="/assets/images/konken_banner.webp" data-title="Konken Rummy" data-i18n="konken_title">Konken</button>
+          <button type="button" class="ge-tab" data-game="solitaire" data-src="/solitaire/" data-poster="/assets/images/solitaire_banner.webp" data-title="Klondike Solitaire" data-i18n="solitaire_title">Solitaire</button>
+        </div>
+        <div class="ge-stage">
+          <button type="button" class="ge-play" aria-label="Oyunu Başlat">
+            <img src="/assets/images/tavla_banner.webp" alt="Klasik Tavla Masası" width="960" height="469" fetchpriority="high" decoding="async">
+            <span class="ge-play-badge">▶ <span data-i18n="ge_play_now">Hemen Oyna</span></span>
+          </button>
+        </div>
+        <div class="ge-bar">
+          <span data-i18n="ge_hint">Üyeliksiz tarayıcıda anında başla • 1v1 arkadaş daveti &amp; akıllı bot</span>
+          <a href="/tavla/" class="ge-open" data-i18n="ge_open_full">Tam Ekran Aç →</a>
+        </div>
       </div>
 
       <!-- 2-BADGE TRUST & TECH STRIP -->
@@ -2596,6 +2609,9 @@
         "hero_badge": "GELENEKSEL MASA & İSKAMBİL OYUNLARI",
         "hero_title": "Geleneksel Masa Oyunları,<br>Modern Canlı Düellolar",
         "hero_desc": "En sevilen geleneksel masa ve iskambil oyunları; masif ceviz & altın işçiliği, 60 FPS akıcı 2.5D animasyonlar, gelişmiş yapay zeka ve gerçek zamanlı 1'e 1 online eşleşme ile parmaklarınızın ucunda.",
+        "ge_play_now": "Hemen Oyna",
+        "ge_hint": "Üyeliksiz tarayıcıda anında başla • 1v1 arkadaş daveti & akıllı bot",
+        "ge_open_full": "Tam Ekran Aç →",
         "hero_explore": "Oyunları Keşfet",
         "hero_coming_soon": "Yakında Mağazalarda",
         "trust2_title": "Çapraz Platform",
@@ -2796,6 +2812,9 @@
         "hero_badge": "TRADITIONAL BOARD & CARD GAMES ENGINE",
         "hero_title": "Traditional Board Games,<br>Modern Live Duels",
         "hero_desc": "Beloved traditional board and card games; solid walnut & gold craftsmanship, 60 FPS smooth 2.5D animations, advanced AI, and real-time 1v1 online duels at your fingertips.",
+        "ge_play_now": "Play Now",
+        "ge_hint": "Play instantly in your browser • 1v1 friend invite & smart AI",
+        "ge_open_full": "Open Fullscreen →",
         "hero_explore": "Explore Games",
         "hero_coming_soon": "Coming Soon to Stores",
         "trust2_title": "Cross-Platform Play",
@@ -2994,6 +3013,9 @@
         "hero_badge": "TRADITIONELLE BRETT- & KARTENSPIELE-ENGINE",
         "hero_title": "Traditionelle Brettspiele,<br>Moderne Live-Duelle",
         "hero_desc": "Die beliebtesten traditionellen Brett- und Kartenspiele; massive Walnuss- und Goldverarbeitung, flüssige 60-FPS-2.5D-Animationen, fortschrittliche KI und 1-gegen-1-Live-Duelle.",
+        "ge_play_now": "Jetzt spielen",
+        "ge_hint": "Sofort im Browser starten • 1v1-Einladungslink & clevere KI",
+        "ge_open_full": "Vollbild öffnen →",
         "hero_explore": "Spiele entdecken",
         "hero_coming_soon": "Bald in den Stores",
         "trust2_title": "Cross-Platform",
@@ -3192,6 +3214,9 @@
         "hero_badge": "ДВИЖОК ТРАДИЦИОННЫХ ИГР",
         "hero_title": "Традиционные настольные игры,<br>Современные дуэли",
         "hero_desc": "Любимые традиционные настольные и карточные игры: отделка из ореха и золота, 60 FPS 2.5D анимации, умный ИИ и онлайн-дуэли 1 на 1 в реальном времени.",
+        "ge_play_now": "Играть сейчас",
+        "ge_hint": "Мгновенный запуск в браузере • Дуэли 1 на 1 и умный ИИ",
+        "ge_open_full": "На весь экран →",
         "hero_explore": "Смотреть игры",
         "hero_coming_soon": "Скоро в магазинах",
         "trust2_title": "Кроссплатформенность",
@@ -3390,6 +3415,9 @@
         "hero_badge": "محرك الألعاب التقليدية الأصيلة",
         "hero_title": "ألعاب الطاولة التقليدية،<br>مبارزات حية حديثة",
         "hero_desc": "أشهر ألعاب الطاولة والورق التقليدية؛ خشب الجوز المصمت والذهب، رسوم متحركة 2.5D سلسة بمعدل 60 إطاراً، ذكاء اصطناعي متطور، ومبارزات 1 ضد 1 حية.",
+        "ge_play_now": "العب الآن",
+        "ge_hint": "ابدأ فوراً في المتصفح • دعوة صديق 1 ضد 1 وذكاء اصطناعي",
+        "ge_open_full": "ملء الشاشة →",
         "hero_explore": "استكشف الألعاب",
         "hero_coming_soon": "قريباً في المتاجر",
         "trust2_title": "لعب مشترك عبر المنصات",
@@ -3842,6 +3870,7 @@
       </div>
     </div>
   </div>
+  <script src="/assets/js/game-embed.js?v=1" defer></script>
 </body>
 
 </html>

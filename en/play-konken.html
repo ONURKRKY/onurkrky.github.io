@@ -30,6 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/editorial.css?v=4">
+  <link rel="stylesheet" href="/assets/css/game-embed.css?v=1">
 
   <script type="application/ld+json">
   {
@@ -191,6 +192,23 @@
         </div>
       </section>
 
+      <section class="game-embed-section" aria-label="Konken Rummy">
+        <h2 class="ge-heading font-cinzel">Play Konken Rummy Instantly in Your Browser</h2>
+        <p class="ge-sub">Launch 10-card Konken Rummy in your browser with smooth drag-to-reorder hands and Hand-Out ×2.</p>
+        <div class="game-embed" data-game="konken" data-src="/konken/?lang=en" data-title="Konken Rummy">
+          <div class="ge-stage">
+            <button type="button" class="ge-play" aria-label="Play Now: Konken Rummy">
+              <img src="/assets/images/konken_banner.webp" alt="Konken Rummy" width="960" height="536" loading="lazy" decoding="async">
+              <span class="ge-play-badge">▶ Play Now</span>
+            </button>
+          </div>
+          <div class="ge-bar">
+            <span>Loads only when you click • Zero page slowdown</span>
+            <a href="/konken/?lang=en" class="ge-open">Open Fullscreen →</a>
+          </div>
+        </div>
+      </section>
+
       <section class="shot-gallery-section" aria-label="In-Game Screenshots">
         <h2 class="shot-gallery-title font-cinzel">Real Table Screenshots</h2>
         <p class="shot-gallery-sub">Preview the instant Konken lobby, live meld opening animations, and 4 luxury felt table themes.</p>
@@ -339,6 +357,7 @@
     </div>
   </footer>
   <script src="/assets/js/portal-ui.js?v=1" defer></script>
+  <script src="/assets/js/game-embed.js?v=1" defer></script>
 </body>
 
 </html>

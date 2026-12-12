@@ -1,4 +1,4 @@
-/* Click-to-play game embed (facade): poster first, iframe loads only after click */
+/* Click-to-play game card: opens full-screen game page directly */
 .game-embed-section {
   margin: 34px 0;
 }
@@ -61,14 +61,10 @@
 .ge-stage {
   position: relative;
   width: 100%;
-  height: clamp(480px, 78vh, 740px);
-  background: radial-gradient(circle at center, #261408 0%, #0f0702 100%);
-}
-
-.game-embed:not(.is-live) .ge-stage {
   height: auto;
   aspect-ratio: 16 / 9;
-  max-height: 520px;
+  max-height: 540px;
+  background: radial-gradient(circle at center, #261408 0%, #0f0702 100%);
 }
 
 .ge-play {
@@ -89,8 +85,8 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  opacity: 0.92;
+  object-fit: cover;
+  opacity: 0.94;
   transition: opacity 0.25s ease, transform 0.4s ease;
 }
 
@@ -116,13 +112,13 @@
   font-weight: 800;
   letter-spacing: 0.4px;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 0 4px rgba(255, 213, 79, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.ge-stage iframe {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
+.ge-play:hover .ge-play-badge,
+.ge-play:focus-visible .ge-play-badge {
+  transform: translate(-50%, -50%) scale(1.05);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65), 0 0 0 6px rgba(255, 213, 79, 0.35);
 }
 
 /* Hero variant (homepage) */
@@ -132,9 +128,6 @@
 }
 
 @media (max-width: 640px) {
-  .game-embed.is-live .ge-stage {
-    height: clamp(440px, 72vh, 640px);
-  }
   .ge-play-badge {
     padding: 10px 20px;
     font-size: 0.98rem;

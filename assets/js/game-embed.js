@@ -23,26 +23,11 @@
     } catch (e) { /* analytics must never break the page */ }
   }
 
-  function stageOf(box) {
-    return box.querySelector('.ge-stage');
-  }
-
   function goLive(box) {
-    var stage = stageOf(box);
-    var iframe = document.createElement('iframe');
-    iframe.src = withLang(box.getAttribute('data-src'));
-    iframe.title = box.getAttribute('data-title') || 'Game';
-    iframe.setAttribute('allow', 'fullscreen; autoplay; clipboard-write');
-    iframe.setAttribute('allowfullscreen', '');
-    stage.replaceChildren(iframe);
-    box.classList.add('is-live');
+    var src = box.getAttribute('data-src');
+    if (!src) return;
     track(box);
-  }
-
-  function resetFacade(box) {
-    if (!box._facade) return;
-    stageOf(box).replaceChildren(box._facade);
-    box.classList.remove('is-live');
+    window.location.href = withLang(src);
   }
 
   function selectTab(box, tab) {
@@ -52,8 +37,7 @@
     box.querySelectorAll('.ge-tab').forEach(function (t) {
       t.classList.toggle('active', t === tab);
     });
-    resetFacade(box);
-    var img = box._facade && box._facade.querySelector('img');
+    var img = box.querySelector('.ge-play img');
     if (img && tab.getAttribute('data-poster')) {
       img.src = tab.getAttribute('data-poster');
     }
@@ -73,10 +57,5 @@
       var box = tab.closest('.game-embed');
       if (box) selectTab(box, tab);
     }
-  });
-
-  document.querySelectorAll('.game-embed').forEach(function (box) {
-    var stage = stageOf(box);
-    if (stage) box._facade = stage.firstElementChild;
   });
 })();

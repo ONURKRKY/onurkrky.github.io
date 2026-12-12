@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What's the Best Move? 12-Question Backgammon, Pishti &amp; Konken Quiz | Darkrock Studio</title>
+  <meta name="description" content="Test your tabletop mastery across 12 real Backgammon, Turkish Pishti, and Konken Rummy dilemmas. Get instant mathematical explanations and earn your Grandmaster rank.">
+  <link rel="canonical" href="https://darkrockstudio.net/en/tools/strategy-quiz.html">
+  <link rel="alternate" hreflang="tr" href="https://darkrockstudio.net/araclar/strateji-testi.html">
+  <link rel="alternate" hreflang="en" href="https://darkrockstudio.net/en/tools/strategy-quiz.html">
+  <link rel="alternate" hreflang="x-default" href="https://darkrockstudio.net/araclar/strateji-testi.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://darkrockstudio.net/en/tools/strategy-quiz.html">
+  <meta property="og:title" content="What's the Best Move? 12-Question Tabletop Strategy Quiz | Darkrock Studio">
+  <meta property="og:description" content="Solve 12 Backgammon, Pishti, and Konken tactical scenarios and see if your intuition matches the math.">
+  <meta property="og:image" content="https://darkrockstudio.net/assets/images/tavla_banner.png">
+
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+
+  <meta name="google-adsense-account" content="ca-pub-5059706166608811">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5059706166608811" crossorigin="anonymous"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/editorial.css?v=4">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Darkrock Tabletop Strategy Quiz (Backgammon, Pishti & Konken)",
+        "url": "https://darkrockstudio.net/en/tools/strategy-quiz.html",
+        "inLanguage": "en",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "description": "12-question interactive strategy quiz testing Backgammon opening odds, Pishti Jack timing, and Konken Rummy deadwood discipline.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://darkrockstudio.net/en/" },
+          { "@type": "ListItem", "position": 2, "name": "Strategy Quiz", "item": "https://darkrockstudio.net/en/tools/strategy-quiz.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LPSH1RSVVZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LPSH1RSVVZ');
+  </script>
+
+  <style>
+    .quiz-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .quiz-progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-bottom: 18px;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #D97706, #FFE082);
+      transition: width 0.28s ease;
+    }
+    .quiz-card {
+      background: rgba(16, 20, 28, 0.72);
+      border: 1.5px solid rgba(212, 175, 55, 0.35);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .quiz-game-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+    .quiz-q-title {
+      font-size: 1.24rem;
+      color: #FFFDF7;
+      margin: 0 0 10px;
+      line-height: 1.4;
+    }
+    .quiz-scenario {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      margin: 0 0 18px;
+      line-height: 1.6;
+    }
+    .quiz-options { display: grid; gap: 10px; }
+    .quiz-opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(36, 20, 9, 0.72);
+      border: 1.5px solid rgba(212, 175, 55, 0.28);
+      color: #FFF8E7;
+      font-family: inherit;
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.12s;
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      border-color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.16);
+      transform: translateY(-1px);
+    }
+    .quiz-opt-btn:disabled { cursor: default; }
+    .quiz-opt-btn.correct {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: #10B981;
+      color: #D1FAE5;
+    }
+    .quiz-opt-btn.wrong {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: #EF4444;
+      color: #FEE2E2;
+    }
+    .quiz-feedback {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      border-left: 4px solid var(--gold-primary);
+      background: rgba(212, 175, 55, 0.1);
+      color: #FFF5D6;
+      font-size: 0.94rem;
+      line-height: 1.58;
+    }
+    .quiz-feedback.ok { border-left-color: #10B981; background: rgba(16, 185, 129, 0.12); }
+    .quiz-feedback.bad { border-left-color: #EF4444; background: rgba(239, 68, 68, 0.12); }
+    .quiz-result-panel {
+      text-align: center;
+      padding: 28px 20px;
+      background: linear-gradient(145deg, rgba(11, 46, 32, 0.9), rgba(24, 14, 7, 0.95));
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      border-radius: 16px;
+    }
+    .rank-badge {
+      display: inline-block;
+      margin: 8px 0 12px;
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #F59E0B, #D97706);
+      color: #1A0E05;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/en/" class="brand-logo">
+        <div class="brand-emblem"><img src="/assets/images/dr_logo.webp" alt="Darkrock Studio Logo" width="40" height="40" decoding="async"></div>
+        <div>
+          <div class="brand-title font-cinzel">DARKROCK</div>
+          <div class="brand-subtitle">GAMES STUDIO</div>
+        </div>
+      </a>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/guides/">Guides</a>
+        <a href="/en/tools/backgammon-dice.html">Dice Roller</a>
+        <a href="/en/tools/backgammon-odds.html">Odds Calc</a>
+        <a href="/en/tools/scorekeeper.html">Scorekeeper</a>
+        <a href="/en/tools/strategy-quiz.html" class="active">Quiz</a>
+      </nav>
+      <div class="header-actions">
+        <details class="lang-selector-wrap">
+          <summary class="lang-dropdown-btn" aria-label="Language">
+            <span>🇬🇧</span><span>EN</span>
+            <svg viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+          </summary>
+          <div class="lang-dropdown-menu">
+            <a href="/araclar/strateji-testi.html" class="lang-option" hreflang="tr">🇹🇷 Türkçe (TR)</a>
+            <a href="/en/tools/strategy-quiz.html" class="lang-option selected" aria-current="page">🇬🇧 English (EN)</a>
+            <a href="/?lang=de" class="lang-option" hreflang="de">🇩🇪 Deutsch (DE)</a>
+            <a href="/?lang=ru" class="lang-option" hreflang="ru">🇷🇺 Русский (RU)</a>
+            <a href="/?lang=ar" class="lang-option" hreflang="ar">🇸🇦 العربية (AR)</a>
+          </div>
+        </details>
+        <button class="mobile-menu-btn" type="button" aria-label="Menu" aria-expanded="false">
+          <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/en/">Home</a> <span>›</span>
+        <a href="/en/guides/">Strategy Academy</a> <span>›</span>
+        <span>Strategy Quiz</span>
+      </nav>
+
+      <div class="article-hero" style="max-width: 920px;">
+        <span class="article-tag">INTERACTIVE TABLETOP EXAM</span>
+        <h1>What's the Best Move? 12-Question Strategy Quiz</h1>
+        <p style="color: var(--text-muted); font-size: 1.02rem;">
+          Does your intuition match the underlying probability? Solve 12 practical dilemmas from Backgammon, Turkish Pishti, and Konken Rummy to see instant math breakdowns and earn your rank.
+        </p>
+      </div>
+
+      <!-- INTERACTIVE STRATEGY QUIZ -->
+      <section class="tool-panel" aria-label="Interactive Strategy Quiz">
+        <div class="quiz-top-bar">
+          <div class="pill-toggle" id="catButtons">
+            <button type="button" class="pill-btn active" data-cat="all" onclick="setCategory('all')">All (12)</button>
+            <button type="button" class="pill-btn" data-cat="Backgammon" onclick="setCategory('Backgammon')">Backgammon (4)</button>
+            <button type="button" class="pill-btn" data-cat="Pishti" onclick="setCategory('Pishti')">Pishti (4)</button>
+            <button type="button" class="pill-btn" data-cat="Konken" onclick="setCategory('Konken')">Konken (4)</button>
+          </div>
+          <div id="liveScorePill" style="font-weight:700; color:var(--gold-light); font-size:0.96rem;">Score: 0 / 0</div>
+        </div>
+
+        <div class="quiz-progress-track">
+          <div class="quiz-progress-fill" id="progressFill" style="width: 8%;"></div>
+        </div>
+
+        <div id="quizBody"></div>
+      </section>
+
+      <article class="article-card" style="max-width: 920px;">
+        <h2>The Universal Decision Framework Across Board &amp; Card Games</h2>
+        <p>
+          Although Backgammon, Turkish Pishti, and Konken Rummy feature completely different mechanics, elite players rely on the exact same mental discipline: <strong>expected-value thinking under incomplete information</strong>. Casual players routinely chase immediate, visible gratification—such as spending a Jack to grab two worthless cards in Pishti, or rushing into an exposed 6-pip zone in Backgammon. Masters evaluate what a move does to the next two turns.
+        </p>
+
+        <h3>1. Backgammon: Balancing Risk, Primes, and the Pip Race</h3>
+        <p>
+          Every roll in Backgammon serves at least one of three goals: building consecutive inner blockers (primes), escaping trapped back checkers, or advancing the bearing-off race. Opening with <code>3–1</code> to make your Golden 5-Point (<code>8/5, 6/5</code>) accomplishes two of these simultaneously without leaving a single blot. Conversely, stepping 6 pips in front of an opposing blot invites a <code>17/36 (47.2%)</code> counter-strike, whereas stepping one pip farther back to 7 pips away slashes hit danger to just <code>6/36 (16.7%)</code>.
+        </p>
+
+        <h3>2. Pishti: Rank Counting &amp; Jack Discipline</h3>
+        <p>
+          In a 52-card Pishti deck, there are strictly <strong>4 cards of every rank</strong>. A disciplined player tracks whenever three cards of a rank (such as three Kings) hit the table; once the fourth King is in hand, dropping it onto an empty pile guarantees zero chance of giving away a 10-point Pishti. Meanwhile, conserving your Jacks (J) for piles holding Aces, <code>10♦</code>, <code>2♣</code>, or large card counts routinely swings 101-point matches by 15+ points per round.
+        </p>
+
+        <h3>3. Konken Rummy: Shedding High Deadwood Early</h3>
+        <p>
+          In 10-card Konken Rummy, holding disconnected Aces (11 pts) or court cards (10 pts) late into a round creates catastrophic penalty exposure—especially if your opponent closes out cleanly with a <strong>Hand-Out Konken (×2)</strong>. Laying off single cards onto existing table melds reduces deadwood immediately rather than waiting greedily for hypothetical secondary runs.
+        </p>
+
+        <h2>Top 3 Cognitive Mistakes Players Make Under Pressure</h2>
+        <ul>
+          <li><strong>Ignoring Intermediate Hit Distance:</strong> Misjudging 6-pip vs. 7-pip blot exposure leads to avoidable counter-hits that reverse an entire racing lead.</li>
+          <li><strong>Wasting Jacks on Empty Piles:</strong> Sweeping two zero-point cards with a Jack surrenders control of future high-value piles and leaves your opponent free to fish for bonus points.</li>
+          <li><strong>Holding Too Many Unmelded Honor Cards in Konken:</strong> Keeping speculative Ace/King pairs after an opponent opens multiple melds turns minor losses into double-digit set deficits.</li>
+        </ul>
+
+        <h2>12-Question Mastery Benchmarks &amp; Decision Tiers</h2>
+        <p>
+          Each scenario above mirrors a high-leverage inflection point encountered in real matches. The Backgammon questions focus on opening point selection, 6-pip vs. 7-pip blot safety, and bar re-entry math; the Pishti dilemmas isolate 52-card rank tracking and Jack discipline; and the Konken scenarios measure deadwood reduction against Hand-Out Konken (×2) risk. Compare your percentage score against the tournament calibration table below to see where to focus your next study session:
+        </p>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Accuracy Band</th>
+              <th>Awarded Rank</th>
+              <th>Strategic Profile &amp; Next Focus</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>85% – 100%</strong> (10–12 Correct)</td><td><strong>Tournament Grandmaster</strong></td><td>Elite command of hit matrices, rank elimination, and deadwood control.</td></tr>
+            <tr><td><strong>65% – 84%</strong> (8–9 Correct)</td><td><strong>Salon Tactician</strong></td><td>Strong instincts; sharpen late-round pip racing and Jack conservation.</td></tr>
+            <tr><td><strong>45% – 64%</strong> (6–7 Correct)</td><td><strong>Club Player</strong></td><td>Solid grasp of fundamentals; review Golden 5-Point and Pishti counting guides.</td></tr>
+            <tr><td><strong>0% – 44%</strong> (0–5 Correct)</td><td><strong>Apprentice Tactician</strong></td><td>Start with our core rulebook guides and retake the quiz after a practice match.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="tip-box">
+          <strong>Practice Tip:</strong> Review the mathematical explanation after every missed question above, then jump straight into a live browser match or test your edge cases in our <a href="/en/tools/backgammon-odds.html">Odds Calculator</a>.
+        </div>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>Can I practice questions from just one game?</h3>
+            <p>Yes. Use the category pills above the quiz to filter strictly to <strong>Backgammon (4)</strong>, <strong>Pishti (4)</strong>, or <strong>Konken (4)</strong> at any time.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How are the final strategy ranks calculated?</h3>
+            <p>Scoring 85%+ earns <em>Tournament Grandmaster</em>, 65%–84% earns <em>Salon Tactician</em>, 45%–64% earns <em>Club Player</em>, and lower scores award <em>Apprentice Tactician</em>.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Do these scenarios match Darkrock's live game rules?</h3>
+            <p>Yes. Every puzzle reflects the exact official rulesets used across our web and mobile games, including mandatory maximum moves in Backgammon, 101 Pishti overtime rules, and Hand-Out Konken ×2.</p>
+          </div>
+        </div>
+
+        <div class="cta-game-box">
+          <div class="cta-game-text">
+            <h3>Put Your Strategy Into Action</h3>
+            <p>Launch Backgammon, Pishti, or Konken directly in your browser with smart AI or instant 1v1 invite links.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="/tavla/?lang=en" class="btn-gold">Play Backgammon →</a>
+            <a href="/pisti/?lang=en" class="btn-outline">Play Pishti</a>
+            <a href="/konken/?lang=en" class="btn-outline">Play Konken</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom: 10px;">
+            <div class="brand-emblem"><img src="/assets/images/dr_logo.webp" alt="DR Logo" width="40" height="40" decoding="async"></div>
+            <div>
+              <div class="brand-title font-cinzel">DARKROCK</div>
+              <div class="brand-subtitle">GAMES STUDIO</div>
+            </div>
+          </div>
+          <p class="footer-brand-desc">Traditional board &amp; card games crafted with walnut &amp; gold aesthetics, fair rules, and cross-platform multiplayer.</p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Games &amp; Tools</h4>
+          <ul class="footer-links">
+            <li><a href="/en/play-backgammon.html">Backgammon (Web)</a></li>
+            <li><a href="/en/play-pishti.html">Pishti (Web)</a></li>
+            <li><a href="/en/play-konken.html">Konken Rummy (Web)</a></li>
+            <li><a href="/en/play-solitaire.html">Klondike Solitaire (Web)</a></li>
+            <li><a href="/en/tools/backgammon-dice.html">Online Dice Roller</a></li>
+            <li><a href="/en/tools/strategy-quiz.html">Strategy Quiz</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Guides &amp; Studio</h4>
+          <ul class="footer-links">
+            <li><a href="/en/guides/">Strategy Guides (EN)</a></li>
+            <li><a href="/en/tools/backgammon-odds.html">Odds Calculator</a></li>
+            <li><a href="/en/tools/scorekeeper.html">Online Scorekeeper</a></li>
+            <li><a href="/en/about.html">About Studio</a></li>
+            <li><a href="/en/contact.html">Contact &amp; Support</a></li>
+            <li><a href="/en/privacy.html">Privacy Policy</a></li>
+            <li><a href="/araclar/strateji-testi.html" hreflang="tr">Türkçe (TR)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Darkrock Games Studio. All rights reserved.</div>
+        <div>darkrockstudio.net • support@darkrockstudio.net</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const QUESTIONS = [
+      {
+        cat: 'Backgammon',
+        title: 'You Open With 3–1 (Se-Yek) — Which Play Is Strongest?',
+        scenario: 'It is turn one of a standard Backgammon match and you roll 3–1 from the initial setup.',
+        options: [
+          'Play 8/5, 6/5 to lock down the Golden 5-Point cleanly',
+          'Play 24/20 to step one back checker forward',
+          'Play 13/10, 13/12 to stack extra outer builders'
+        ],
+        ans: 0,
+        why: '8/5, 6/5 secures your home-board 5-point ("Golden Point") with zero blots. Computer rollouts confirm 3–1 is the #1 non-double opening roll.'
+      },
+      {
+        cat: 'Backgammon',
+        title: 'What Is the Standard Opening Play for 6–5?',
+        scenario: 'Early in the game you roll 6–5 ("Lover\'s Leap") with all checkers in standard opening positions.',
+        options: [
+          '24/13 — safely escape one back checker all the way to your midpoint',
+          '13/7, 13/8 — split two builders down to your outer board',
+          '24/18, 13/8 — leave both a split runner and an outer blot'
+        ],
+        ans: 0,
+        why: 'Playing 24/13 smoothly rescues a back runner to the safety of your 13-point stack without creating weak targets.'
+      },
+      {
+        cat: 'Backgammon',
+        title: 'Leaving a Blot 6 Pips Away vs. 7 Pips Away — How Big Is the Swing?',
+        scenario: 'With an open path between checkers, you must choose between stopping 6 pips ahead of an opponent or stepping back to 7 pips away.',
+        options: [
+          'Stop 7 pips away — hit odds drop sharply to 6/36 (16.7%)',
+          'Stop 6 pips away — 6 and 7 pips carry roughly identical danger',
+          'Stop 5 pips away — direct fives rarely hit'
+        ],
+        ans: 0,
+        why: '6 pips away is peak danger (17/36 = 47.2%) because direct sixes plus 5–1, 4–2, 3–3, and 2–2 all hit. Stepping back to 7 eliminates direct hits and slashes risk to 6/36 (16.7%).'
+      },
+      {
+        cat: 'Backgammon',
+        title: 'With 4 Home-Board Points Closed, What Are the Odds Your Opponent Dances on the Bar?',
+        scenario: 'Your opponent has a checker on the bar and needs to enter against 4 made points in your home board.',
+        options: [
+          '16/36 (44.4%) chance to stay on the bar',
+          '9/36 (25.0%) chance to stay on the bar',
+          '25/36 (69.4%) chance to stay on the bar'
+        ],
+        ans: 0,
+        why: 'With only 2 open entry points remaining, 4×4 = 16 out of 36 ordered dice outcomes fail to roll either open number (44.4% dance rate).'
+      },
+      {
+        cat: 'Pishti',
+        title: 'You Hold a Jack (J), While Only Two Zero-Point Cards Sit in the Center',
+        scenario: 'Mid-round in Pishti, only ♥4 and ♠9 lie on the center pile (0 bonus card points). Your hand holds a Jack, Queen, and 3.',
+        options: [
+          'Save the Jack; discard the low card and wait for 10♦, 2♣, Aces, or a bigger pile',
+          'Play the Jack immediately to clear the two cards',
+          'Play the Queen and try to score a Pishti next turn with the Jack'
+        ],
+        ans: 0,
+        why: 'Spending a Jack on two zero-point cards forfeits control over major scoring piles later—and remember, capturing a single ordinary card with a Jack does not count as a Pishti.'
+      },
+      {
+        cat: 'Pishti',
+        title: 'You Match the Initial 4-Card Opening Pile on Turn One — How Many Bonus Points?',
+        scenario: 'A fresh deal starts with 3 face-down cards plus 1 face-up ♥7. You immediately play ♠7 to sweep the opening stack.',
+        options: [
+          '0 bonus points (not a Pishti; only captured card points count)',
+          '+10 points for a standard Pishti',
+          '+20 points for an opening Double Pishti'
+        ],
+        ans: 0,
+        why: 'By official Turkish Pishti rules, capturing the 4-card starting pile is never a Pishti because there are 4 cards in the pile rather than 1 exposed card on a cleared table.'
+      },
+      {
+        cat: 'Pishti',
+        title: 'Your Opponent Drops a Single Jack Onto an Empty Table and You Play a Jack — Score?',
+        scenario: 'After the center pile was cleared, your opponent drops ♠J alone. You hold ♥J and play it right on top.',
+        options: [
+          'Double Pishti: +20 bonus points + 2 Jack points (22 pts total)',
+          'Standard Pishti: +10 bonus points + 2 Jack points',
+          'Ordinary capture only: 2 points total'
+        ],
+        ans: 0,
+        why: 'Capturing a lone face-up Jack with another Jack scores the highest single bonus in Pishti: Double Pishti (+20) plus the two Jacks (+2) = 22 points.'
+      },
+      {
+        cat: 'Pishti',
+        title: 'Three Sixes Have Already Been Played — You Hold the Final Six',
+        scenario: 'Tracking the 52-card deck, you observed three 6s leave the game. You must discard onto an empty center pile holding the 4th Six.',
+        options: [
+          'Lead the 6 safely — your opponent mathematically cannot score a Pishti on it',
+          'Avoid leading the 6 because the opponent might match it',
+          'Lead 10♦ onto the empty table instead'
+        ],
+        ans: 0,
+        why: 'Every rank appears strictly 4 times per deck. Once 3 Sixes are accounted for, your opponent holds zero Sixes and can at most capture it with a Jack (zero Pishti risk).'
+      },
+      {
+        cat: 'Konken',
+        title: 'Opponent Is Down to 2 Cards — Hold or Lay Off a Matching Card?',
+        scenario: 'Your opponent has only 2 cards left. Their table meld shows ♥4-5-6 and you are holding ♥7 with no other immediate meld.',
+        options: [
+          'Lay off ♥7 onto their meld immediately to shed 7 deadwood points',
+          'Keep ♥7 in hand hoping to build a brand-new set later',
+          'Never lay off onto an opponent meld when they are close to going out'
+        ],
+        ans: 0,
+        why: 'Holding ♥7 when an opponent is about to finish risks 7 avoidable penalty points. Smart Konken players shed lay-offs early to protect the match total.'
+      },
+      {
+        cat: 'Konken',
+        title: 'Shedding High Unconnected Cards: Ace (11 pts) vs. 3 (3 pts)',
+        scenario: 'Mid-round after drawing, you must discard one disconnected card—either ♠Ace or ♦3—neither of which clearly helps your opponent.',
+        options: [
+          'Discard the Ace first to eliminate 11 penalty points of deadwood',
+          'Keep the Ace until the final turn and discard ♦3',
+          'Break an existing 3-card meld to hold both'
+        ],
+        ans: 0,
+        why: 'In Konken Rummy, Aces carry 11 deadwood penalty points if caught in hand when the opponent closes. Dumping high orphan cards early controls risk.'
+      },
+      {
+        cat: 'Konken',
+        title: 'What Penalty Does a Hand-Out Konken (Going Out in One Turn) Inflict?',
+        scenario: 'A player goes from 0 table melds straight to melding all 10 cards and discarding the 11th card in a single turn.',
+        options: [
+          'All opposing unmelded deadwood points are doubled (×2)',
+          'Standard face-value penalty applies with no multiplier',
+          'The winner deducts 20 points from their own score'
+        ],
+        ans: 0,
+        why: 'Winning cleanly without prior table melds triggers Hand-Out Konken (Elden Konken), multiplying the opponent\'s remaining deadwood penalty by 2×.'
+      },
+      {
+        cat: 'Konken',
+        title: 'After Melding & Laying Off With Cards Remaining in Hand, How Does Your Turn End?',
+        scenario: 'You drew from the stock, laid down a 3-card run, and laid off 1 card, leaving 3 cards remaining in hand.',
+        options: [
+          'You must discard 1 card onto the center discard pile to finish your turn',
+          'Because you laid off a card, you pass the turn without discarding',
+          'You draw another replacement card before ending your turn'
+        ],
+        ans: 0,
+        why: 'Unless you empty your hand to go out, every Konken turn requires discarding 1 card onto the discard pile after drawing and melding.'
+      }
+    ];
+
+    let activeCat = 'all';
+    let pool = [];
+    let idx = 0;
+    let score = 0;
+    let answered = false;
+
+    function setCategory(cat) {
+      activeCat = cat;
+      document.querySelectorAll('#catButtons .pill-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.cat === cat);
+      });
+      pool = cat === 'all' ? QUESTIONS.slice() : QUESTIONS.filter(q => q.cat === cat);
+      idx = 0;
+      score = 0;
+      answered = false;
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const total = pool.length;
+      document.getElementById('liveScorePill').textContent = `Score: ${score} / ${answered ? idx + 1 : idx}`;
+      if (idx >= total) {
+        document.getElementById('progressFill').style.width = '100%';
+        renderResult();
+        return;
+      }
+      const pct = Math.round((idx / total) * 100);
+      document.getElementById('progressFill').style.width = `${Math.max(8, pct)}%`;
+
+      const q = pool[idx];
+      answered = false;
+      document.getElementById('quizBody').innerHTML = `
+        <div class="quiz-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="quiz-game-tag">${q.cat.toUpperCase()} • QUESTION ${idx + 1} / ${total}</span>
+          </div>
+          <h2 class="quiz-q-title">${q.title}</h2>
+          <p class="quiz-scenario">${q.scenario}</p>
+          <div class="quiz-options">
+            ${q.options.map((opt, i) => `
+              <button type="button" class="quiz-opt-btn" id="opt-${i}" onclick="chooseAnswer(${i})">
+                <strong>${['A', 'B', 'C'][i]})</strong> ${opt}
+              </button>`).join('')}
+          </div>
+          <div id="quizFeedbackArea"></div>
+        </div>`;
+    }
+
+    function chooseAnswer(choice) {
+      if (answered) return;
+      answered = true;
+      const q = pool[idx];
+      const isOk = choice === q.ans;
+      if (isOk) score += 1;
+
+      q.options.forEach((_, i) => {
+        const btn = document.getElementById(`opt-${i}`);
+        btn.disabled = true;
+        if (i === q.ans) btn.classList.add('correct');
+        else if (i === choice && !isOk) btn.classList.add('wrong');
+      });
+
+      document.getElementById('liveScorePill').textContent = `Score: ${score} / ${idx + 1}`;
+      document.getElementById('progressFill').style.width = `${Math.round(((idx + 1) / pool.length) * 100)}%`;
+
+      const isLast = idx === pool.length - 1;
+      document.getElementById('quizFeedbackArea').innerHTML = `
+        <div class="quiz-feedback ${isOk ? 'ok' : 'bad'}">
+          <strong>${isOk ? '✅ Optimal Play!' : '❌ Suboptimal — Best Move Is ' + ['A', 'B', 'C'][q.ans]}</strong><br>
+          ${q.why}
+        </div>
+        <div style="margin-top:16px; display:flex; justify-content:flex-end;">
+          <button type="button" class="btn-gold" onclick="nextQuestion()">
+            ${isLast ? '🏆 See Final Rank →' : 'Next Question →'}
+          </button>
+        </div>`;
+    }
+
+    function nextQuestion() {
+      idx += 1;
+      renderQuestion();
+    }
+
+    function renderResult() {
+      const total = pool.length;
+      const ratio = total ? score / total : 0;
+      let rank = 'Apprentice Tactician';
+      let msg = 'You know the basics—sharpen your edge by reviewing our probability tables and Jack-timing guides.';
+      if (ratio >= 0.85) {
+        rank = 'Tournament Grandmaster';
+        msg = 'Outstanding mathematical intuition! You consistently find top expected-value plays across board and card games.';
+      } else if (ratio >= 0.65) {
+        rank = 'Salon Tactician';
+        msg = 'Sharp fundamentals—just a couple of probability refinements separate your game from tournament mastery.';
+      } else if (ratio >= 0.45) {
+        rank = 'Club Player';
+        msg = 'Solid foundation! Review our Golden 5-Point, Pishti card-counting, and Konken deadwood guides to level up.';
+      }
+      document.getElementById('quizBody').innerHTML = `
+        <div class="quiz-result-panel">
+          <div style="font-size:0.9rem; color:var(--text-subtle); text-transform:uppercase; letter-spacing:1px;">Quiz Complete</div>
+          <h2 class="font-cinzel" style="font-size:1.9rem; color:var(--gold-light); margin:8px 0 4px;">${score} / ${total} Correct (${Math.round(ratio * 100)}%)</h2>
+          <div class="rank-badge">🏆 ${rank}</div>
+          <p style="max-width:600px; margin:0 auto 20px; color:#FFF5D6;">${msg}</p>
+          <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+            <button type="button" class="btn-gold" onclick="setCategory(activeCat)">🔄 Retake Quiz</button>
+            <a href="/en/guides/" class="btn-outline">Read Strategy Guides →</a>
+          </div>
+        </div>`;
+    }
+
+    setCategory('all');
+  </script>
+  <script src="/assets/js/portal-ui.js?v=1" defer></script>
+</body>
+
+</html>

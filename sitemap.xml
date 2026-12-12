@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://darkrockstudio.net/en/guides/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -79,8 +79,20 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://darkrockstudio.net/araclar/tavla-zari.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://darkrockstudio.net/araclar/strateji-testi.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://darkrockstudio.net/rehber/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -105,6 +117,12 @@
   <url>
     <loc>https://darkrockstudio.net/rehber/tavla-tarihcesi-ve-terimleri.html</loc>
     <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://darkrockstudio.net/rehber/erkek-tavlasi-ve-kiz-tavlasi-farklari.html</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -200,6 +218,24 @@
   </url>
   <url>
     <loc>https://darkrockstudio.net/en/tools/scorekeeper.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://darkrockstudio.net/en/tools/backgammon-dice.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://darkrockstudio.net/en/tools/strategy-quiz.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://darkrockstudio.net/en/guides/backgammon-variants-turkish-gulbahar-hapis.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>

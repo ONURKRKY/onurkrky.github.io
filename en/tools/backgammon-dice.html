@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Backgammon Dice Roller &amp; All 21 Traditional Dice Names | Darkrock Studio</title>
+  <meta name="description" content="Cryptographically fair online backgammon dice roller using rejection sampling, live 1-6 distribution stats, and an interactive glossary of all 21 classic Ottoman-Persian dice names.">
+  <link rel="canonical" href="https://darkrockstudio.net/en/tools/backgammon-dice.html">
+  <link rel="alternate" hreflang="tr" href="https://darkrockstudio.net/araclar/tavla-zari.html">
+  <link rel="alternate" hreflang="en" href="https://darkrockstudio.net/en/tools/backgammon-dice.html">
+  <link rel="alternate" hreflang="x-default" href="https://darkrockstudio.net/araclar/tavla-zari.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://darkrockstudio.net/en/tools/backgammon-dice.html">
+  <meta property="og:title" content="Online Backgammon Dice Roller &amp; 21 Dice Names | Darkrock Studio">
+  <meta property="og:description" content="Roll unbiased backgammon dice in your browser, track pip averages vs 8.17, and explore every traditional dice pair from Hep Yek to Düşeş.">
+  <meta property="og:image" content="https://darkrockstudio.net/assets/images/tavla_banner.png">
+
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+
+  <meta name="google-adsense-account" content="ca-pub-5059706166608811">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5059706166608811" crossorigin="anonymous"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/editorial.css?v=4">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Online Backgammon Dice Roller & 21 Dice Names Glossary",
+        "url": "https://darkrockstudio.net/en/tools/backgammon-dice.html",
+        "inLanguage": "en",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "Web",
+        "description": "Cryptographically fair online backgammon dice simulator with live distribution tracking and an interactive guide to all 21 traditional Turkish/Persian roll names.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://darkrockstudio.net/en/" },
+          { "@type": "ListItem", "position": 2, "name": "Backgammon Dice Roller", "item": "https://darkrockstudio.net/en/tools/backgammon-dice.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LPSH1RSVVZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LPSH1RSVVZ');
+  </script>
+
+  <style>
+    .dice-stage {
+      background: linear-gradient(145deg, rgba(11, 46, 32, 0.92), rgba(24, 14, 7, 0.95));
+      border: 1.5px solid rgba(212, 175, 55, 0.48);
+      border-radius: 16px;
+      padding: 26px 20px;
+      text-align: center;
+      margin-bottom: 18px;
+      box-shadow: inset 0 0 38px rgba(0, 0, 0, 0.45);
+    }
+    .dice-pair-display {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 22px;
+      margin-bottom: 18px;
+      min-height: 98px;
+    }
+    .die-svg-wrap {
+      width: 92px;
+      height: 92px;
+      transition: transform 0.14s ease;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.55));
+    }
+    .die-svg-wrap.rolling { transform: scale(1.06) rotate(-6deg); }
+    .die-svg-wrap.rolling:nth-child(2) { transform: scale(1.06) rotate(6deg); }
+    .roll-result-title {
+      font-size: 1.55rem;
+      color: var(--gold-light);
+      font-weight: 800;
+      margin: 0 0 4px;
+    }
+    .roll-result-sub {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      margin: 0 0 12px;
+    }
+    .roll-opening-badge {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      color: #FFF5D6;
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+    }
+    .roll-actions-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .dist-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    @media (max-width: 640px) {
+      .dist-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .dist-bar-card {
+      background: rgba(16, 20, 28, 0.65);
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .dist-track {
+      height: 54px;
+      width: 14px;
+      margin: 6px auto;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+    .dist-fill {
+      width: 100%;
+      background: linear-gradient(180deg, #FFE082, #D97706);
+      border-radius: 999px;
+      transition: height 0.25s ease;
+    }
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(134px, 1fr));
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+    .explorer-pill {
+      padding: 10px 8px;
+      border-radius: 10px;
+      background: rgba(16, 20, 28, 0.68);
+      border: 1px solid rgba(212, 175, 55, 0.26);
+      color: var(--text-light);
+      cursor: pointer;
+      font-family: inherit;
+      text-align: center;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    }
+    .explorer-pill:hover,
+    .explorer-pill.active {
+      border-color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.18);
+      transform: translateY(-1px);
+    }
+    .explorer-pill strong {
+      display: block;
+      color: var(--gold-light);
+      font-size: 0.94rem;
+    }
+    .explorer-pill span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .explorer-detail-box {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+      background: rgba(16, 20, 28, 0.72);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/en/" class="brand-logo">
+        <div class="brand-emblem"><img src="/assets/images/dr_logo.webp" alt="Darkrock Studio Logo" width="40" height="40" decoding="async"></div>
+        <div>
+          <div class="brand-title font-cinzel">DARKROCK</div>
+          <div class="brand-subtitle">GAMES STUDIO</div>
+        </div>
+      </a>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/guides/">Guides</a>
+        <a href="/en/tools/backgammon-dice.html" class="active">Dice Roller</a>
+        <a href="/en/tools/backgammon-odds.html">Odds Calc</a>
+        <a href="/en/tools/scorekeeper.html">Scorekeeper</a>
+        <a href="/en/tools/strategy-quiz.html">Quiz</a>
+      </nav>
+      <div class="header-actions">
+        <details class="lang-selector-wrap">
+          <summary class="lang-dropdown-btn" aria-label="Language">
+            <span>🇬🇧</span><span>EN</span>
+            <svg viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+          </summary>
+          <div class="lang-dropdown-menu">
+            <a href="/araclar/tavla-zari.html" class="lang-option" hreflang="tr">🇹🇷 Türkçe (TR)</a>
+            <a href="/en/tools/backgammon-dice.html" class="lang-option selected" aria-current="page">🇬🇧 English (EN)</a>
+            <a href="/?lang=de" class="lang-option" hreflang="de">🇩🇪 Deutsch (DE)</a>
+            <a href="/?lang=ru" class="lang-option" hreflang="ru">🇷🇺 Русский (RU)</a>
+            <a href="/?lang=ar" class="lang-option" hreflang="ar">🇸🇦 العربية (AR)</a>
+          </div>
+        </details>
+        <button class="mobile-menu-btn" type="button" aria-label="Menu" aria-expanded="false">
+          <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/en/">Home</a> <span>›</span>
+        <a href="/en/guides/">Strategy Academy</a> <span>›</span>
+        <span>Backgammon Dice Roller</span>
+      </nav>
+
+      <div class="article-hero" style="max-width: 920px;">
+        <span class="article-tag">CRYPTOGRAPHICALLY FAIR DICE ENGINE</span>
+        <h1>Online Backgammon Dice Roller &amp; 21 Traditional Roll Names</h1>
+        <p style="color: var(--text-muted); font-size: 1.02rem;">
+          Missing physical dice on a wooden board? Roll unbiased backgammon dice powered by <code>crypto.getRandomValues()</code> rejection sampling, monitor live pip statistics, and browse all 21 classic Ottoman-Persian dice names.
+        </p>
+      </div>
+
+      <!-- INTERACTIVE DICE ROLLER -->
+      <section class="tool-panel" aria-label="Online Backgammon Dice Simulator">
+        <div class="dice-stage">
+          <div class="dice-pair-display">
+            <div class="die-svg-wrap" id="dieWrap1"></div>
+            <div class="die-svg-wrap" id="dieWrap2"></div>
+          </div>
+          <h2 class="roll-result-title font-cinzel" id="rollTitle">6 – 5 • Six-Five (Şeş-ü Beş)</h2>
+          <p class="roll-result-sub" id="rollSub">Total Movement: 11 Pips • Traditional Name: Şeş-ü Beş</p>
+          <div class="roll-opening-badge" id="rollOpening">Opening Play: 24/13 (Lover's Leap — safely escape one back runner)</div>
+          <div class="roll-actions-row">
+            <button type="button" id="rollBtn" class="btn-gold" onclick="triggerRoll()">🎲 Roll Dice (Spacebar)</button>
+            <button type="button" class="btn-outline" onclick="resetStats()">Reset Stats</button>
+          </div>
+        </div>
+
+        <div class="stat-highlight-row">
+          <div class="stat-box">
+            <div class="stat-value" id="statRolls">0</div>
+            <div class="stat-label">Total Rolls</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="statDoubles">0 (0.0%)</div>
+            <div class="stat-label">Doubles Rolled (Theory 16.7%)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="statAvg">0.00</div>
+            <div class="stat-label">Mean Pips / Roll (Theory 8.17)</div>
+          </div>
+        </div>
+
+        <div style="font-size:0.86rem; color:var(--gold-light); font-weight:700; margin-top:10px;">Face Distribution 1–6 (Each Face Converges to 16.7% Over Time)</div>
+        <div class="dist-grid" id="distGrid"></div>
+
+        <div style="margin-top:16px;">
+          <div style="font-size:0.84rem; color:var(--text-subtle); margin-bottom:8px;">Recent Roll Log:</div>
+          <div class="dice-chip-grid" id="recentRolls"></div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE 21 DICE NAMES EXPLORER -->
+      <section class="tool-panel" aria-label="21 Traditional Backgammon Roll Explorer">
+        <h2 style="font-size:1.35rem; color:var(--gold-light); margin-bottom:6px;">Interactive 21 Dice Combinations Explorer</h2>
+        <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:12px;">
+          Tap any of the 21 unique two-dice combinations below to inspect its Ottoman-Persian title, literal root, exact odds, and tournament opening move:
+        </p>
+        <div class="explorer-grid" id="explorerGrid"></div>
+        <div class="explorer-detail-box" id="explorerDetail"></div>
+      </section>
+
+      <article class="article-card" style="max-width: 920px;">
+        <h2>How Cryptographic Rejection Sampling Guarantees Unbiased Dice</h2>
+        <p>
+          Many casual web dice generators rely on naive modulo arithmetic such as <code>Math.floor(Math.random() * 6)</code> or taking the remainder of a 32-bit random integer divided by 6. Because <code>2³²</code> is not divisible by 6, naive remainder operations introduce a tiny theoretical bias toward lower numbers. Our simulator eliminates modulo bias completely by pairing your browser's hardware-seeded <code>crypto.getRandomValues()</code> CSPRNG with <strong>rejection sampling</strong>: every die lands on 1 through 6 with an exact <code>1/6 (16.6667%)</code> probability.
+        </p>
+
+        <h3>Why Does an Average Backgammon Roll Equal 8.17 Pips?</h3>
+        <p>
+          A single die averages <code>(1+2+3+4+5+6) / 6 = 3.5</code> pips, giving two independent dice a baseline sum of <code>7.00</code> pips. However, Backgammon doubles are played four times instead of twice. Adding the extra two faces across all six doubles contributes <code>(2+4+6+8+10+12) / 36 = 42 / 36 = 1.1667</code> additional pips per turn. Summing the two yields <code>7 + 7/6 = 8.17</code> pips per roll—the exact benchmark used by world-class players to evaluate racing leads.
+        </p>
+
+        <h2>Complete Reference Table of All 21 Dice Combinations</h2>
+        <p>
+          In Turkish <em>Tavla</em> and Levant club culture, players traditionally call rolls by their Persian roots: <strong>Yek (1)</strong>, <strong>Dü (2)</strong>, <strong>Se (3)</strong>, <strong>Cihar (4)</strong>, <strong>Penc (5)</strong>, and <strong>Şeş (6)</strong>. Use the complete chart below to master both the classic names and strongest opening plays:
+        </p>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Dice</th>
+              <th>Traditional Name &amp; Root</th>
+              <th>Probability</th>
+              <th>Recommended Opening Move</th>
+            </tr>
+          </thead>
+          <tbody id="refTableBody">
+            <tr><td><strong>6-6</strong></td><td>Düşeş — Boxcars / Double Six (Dü + Şeş)</td><td>1/36 (2.78%)</td><td>24/18(2), 13/7(2) — Secures bar point and escapes back runners</td></tr>
+            <tr><td><strong>5-5</strong></td><td>Dü Beş — Double Five (Dü + Beş)</td><td>1/36 (2.78%)</td><td>13/3(2) — Directly builds the inner 3-point cleanly</td></tr>
+            <tr><td><strong>4-4</strong></td><td>Dört Cihar — Double Four (Dört + Cihar)</td><td>1/36 (2.78%)</td><td>24/20(2), 13/9(2) — Anchors opponent 5-point and outer 9-point</td></tr>
+            <tr><td><strong>3-3</strong></td><td>Dü Se — Double Three (Dü + Se)</td><td>1/36 (2.78%)</td><td>8/5(2), 6/3(2) — Simultaneously makes Golden 5-point &amp; 3-point</td></tr>
+            <tr><td><strong>2-2</strong></td><td>Dü Bara — Double Two (Dü + Bara)</td><td>1/36 (2.78%)</td><td>13/11(2), 6/4(2) — Builds 4-point and 11-point safely</td></tr>
+            <tr><td><strong>1-1</strong></td><td>Hep Yek — Snake Eyes (Hep + Yek)</td><td>1/36 (2.78%)</td><td>8/7(2), 6/5(2) — Locks down both 7-bar point and Golden 5-point</td></tr>
+            <tr><td><strong>6-5</strong></td><td>Şeş-ü Beş — Lover's Leap (Şeş + Beş)</td><td>2/36 (5.56%)</td><td>24/13 — Safely escapes one back checker to your midpoint</td></tr>
+            <tr><td><strong>6-4</strong></td><td>Şeş-ü Cihar — Six-Four (Şeş + Cihar)</td><td>2/36 (5.56%)</td><td>8/2, 6/2 (or 24/18, 13/9) — Make 2-point or run &amp; slot</td></tr>
+            <tr><td><strong>6-3</strong></td><td>Şeş-ü Se — Six-Three (Şeş + Se)</td><td>2/36 (5.56%)</td><td>24/18, 13/10 — Runs to the bar point with an outer builder</td></tr>
+            <tr><td><strong>6-2</strong></td><td>Şeş-ü Dü — Six-Two (Şeş + Dü)</td><td>2/36 (5.56%)</td><td>24/18, 13/11 — Splits back checkers and brings down support</td></tr>
+            <tr><td><strong>6-1</strong></td><td>Şeş-ü Yek — Six-One (Şeş + Yek)</td><td>2/36 (5.56%)</td><td>13/7, 8/7 — Cleanly locks down the crucial bar point (7-point)</td></tr>
+            <tr><td><strong>5-4</strong></td><td>Penc-ü Cihar — Five-Four (Penc + Cihar)</td><td>2/36 (5.56%)</td><td>24/20, 13/8 — Splits to the opponent 5-point and brings builder</td></tr>
+            <tr><td><strong>5-3</strong></td><td>Penc-ü Se — Five-Three (Penc + Se)</td><td>2/36 (5.56%)</td><td>8/3, 6/3 — Builds a solid 3-point inside your home board</td></tr>
+            <tr><td><strong>5-2</strong></td><td>Penc-ü Dü — Five-Two (Penc + Dü)</td><td>2/36 (5.56%)</td><td>24/22, 13/8 — Safe back split plus an outer builder</td></tr>
+            <tr><td><strong>5-1</strong></td><td>Penc-ü Yek — Five-One (Penc + Yek)</td><td>2/36 (5.56%)</td><td>24/23, 13/8 (aggressive: 13/8, 6/5* slotting Golden 5-pt)</td></tr>
+            <tr><td><strong>4-3</strong></td><td>Cihar-ü Se — Four-Three (Cihar + Se)</td><td>2/36 (5.56%)</td><td>24/20, 13/10 (or 13/9, 13/10 double builder)</td></tr>
+            <tr><td><strong>4-2</strong></td><td>Cihar-ü Dü — Four-Two (Cihar + Dü)</td><td>2/36 (5.56%)</td><td>8/4, 6/4 — Cleanly builds your strong 4-point</td></tr>
+            <tr><td><strong>4-1</strong></td><td>Cihar-ü Yek — Four-One (Cihar + Yek)</td><td>2/36 (5.56%)</td><td>24/23, 13/9 — Balanced split and outer-board builder</td></tr>
+            <tr><td><strong>3-2</strong></td><td>Se-Dü — Three-Two (Se + Dü)</td><td>2/36 (5.56%)</td><td>24/21, 13/11 — Splits to the 21-point with support</td></tr>
+            <tr><td><strong>3-1</strong></td><td>Se-Yek — Three-One (Se + Yek)</td><td>2/36 (5.56%)</td><td>8/5, 6/5 — #1 non-double opening: locks down the Golden 5-Point</td></tr>
+            <tr><td><strong>2-1</strong></td><td>Dü-Yek — Two-One (Dü + Yek)</td><td>2/36 (5.56%)</td><td>24/23, 13/11 (aggressive: 13/11, 6/5*)</td></tr>
+          </tbody>
+        </table>
+
+        <div class="tip-box">
+          <strong>Doubles vs. Non-Doubles Math:</strong> The 6 doubles each appear once in the 36-outcome matrix (<code>1/36 = 2.78%</code> each, <code>16.67%</code> combined), whereas every mixed pair appears twice (<code>2/36 = 5.56%</code>). Note that in a tournament opening, if both players roll the same number for the first turn, neither gets doubles until the second turn—the opening turn must always be a non-double!
+        </div>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>Can I roll quickly with the keyboard during an over-the-board match?</h3>
+            <p>Yes. Press the <strong>Spacebar</strong> anytime on desktop to trigger the 620ms deceleration animation and log the roll directly into your session history.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Will refreshing the page erase my roll statistics?</h3>
+            <p>No. Total rolls, double rate, face frequencies, and your last 12 rolls persist locally in <code>localStorage</code> until you click <em>Reset Stats</em>.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What is the strongest non-double opening roll in Backgammon?</h3>
+            <p><strong>3–1 (Se-Yek)</strong> is universally ranked #1 because <code>8/5, 6/5</code> secures your Golden 5-Point cleanly without leaving a single blot.</p>
+          </div>
+        </div>
+
+        <div class="cta-game-box">
+          <div class="cta-game-text">
+            <h3>Ready to Play on Luxury Walnut &amp; Gold?</h3>
+            <p>Experience 620ms deceleration dice and 2.5D checker flight physics in our browser &amp; mobile Backgammon.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="/tavla/?lang=en" class="btn-gold">Play Backgammon →</a>
+            <a href="/en/tools/backgammon-odds.html" class="btn-outline">Open Odds Calculator</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom: 10px;">
+            <div class="brand-emblem"><img src="/assets/images/dr_logo.webp" alt="DR Logo" width="40" height="40" decoding="async"></div>
+            <div>
+              <div class="brand-title font-cinzel">DARKROCK</div>
+              <div class="brand-subtitle">GAMES STUDIO</div>
+            </div>
+          </div>
+          <p class="footer-brand-desc">Traditional board &amp; card games crafted with walnut &amp; gold aesthetics, fair rules, and cross-platform multiplayer.</p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Games &amp; Tools</h4>
+          <ul class="footer-links">
+            <li><a href="/en/play-backgammon.html">Backgammon (Web)</a></li>
+            <li><a href="/en/play-pishti.html">Pishti (Web)</a></li>
+            <li><a href="/en/play-konken.html">Konken Rummy (Web)</a></li>
+            <li><a href="/en/play-solitaire.html">Klondike Solitaire (Web)</a></li>
+            <li><a href="/en/tools/backgammon-dice.html">Online Dice Roller</a></li>
+            <li><a href="/en/tools/strategy-quiz.html">Strategy Quiz</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Guides &amp; Studio</h4>
+          <ul class="footer-links">
+            <li><a href="/en/guides/">Strategy Guides (EN)</a></li>
+            <li><a href="/en/tools/backgammon-odds.html">Odds Calculator</a></li>
+            <li><a href="/en/tools/scorekeeper.html">Online Scorekeeper</a></li>
+            <li><a href="/en/about.html">About Studio</a></li>
+            <li><a href="/en/contact.html">Contact &amp; Support</a></li>
+            <li><a href="/en/privacy.html">Privacy Policy</a></li>
+            <li><a href="/araclar/tavla-zari.html" hreflang="tr">Türkçe (TR)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Darkrock Games Studio. All rights reserved.</div>
+        <div>darkrockstudio.net • support@darkrockstudio.net</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'darkrock_dice_en_v1';
+    const DICE_COMBOS = [
+      { key: '6-6', a: 6, b: 6, tr: 'Düşeş', en: 'Boxcars / Double Six', ety: 'Dü (Two) + Şeş (Six)', prob: '1/36 (2.78%)', open: '24/18(2), 13/7(2) — Secures bar point and escapes back runners' },
+      { key: '5-5', a: 5, b: 5, tr: 'Dü Beş', en: 'Double Five', ety: 'Dü (Two) + Beş (Five)', prob: '1/36 (2.78%)', open: '13/3(2) — Directly builds the inner 3-point cleanly' },
+      { key: '4-4', a: 4, b: 4, tr: 'Dört Cihar', en: 'Double Four', ety: 'Dört (Four) + Cihar (Four)', prob: '1/36 (2.78%)', open: '24/20(2), 13/9(2) — Anchors opponent 5-point and outer 9-point' },
+      { key: '3-3', a: 3, b: 3, tr: 'Dü Se', en: 'Double Three', ety: 'Dü (Two) + Se (Three)', prob: '1/36 (2.78%)', open: '8/5(2), 6/3(2) — Simultaneously makes Golden 5-point & 3-point' },
+      { key: '2-2', a: 2, b: 2, tr: 'Dü Bara', en: 'Double Two', ety: 'Dü (Two) + Bara (Two)', prob: '1/36 (2.78%)', open: '13/11(2), 6/4(2) — Builds 4-point and 11-point safely' },
+      { key: '1-1', a: 1, b: 1, tr: 'Hep Yek', en: 'Snake Eyes', ety: 'Hep (All) + Yek (One)', prob: '1/36 (2.78%)', open: '8/7(2), 6/5(2) — Locks down both 7-bar point and Golden 5-point' },
+      { key: '6-5', a: 6, b: 5, tr: 'Şeş-ü Beş', en: "Lover's Leap", ety: 'Şeş (6) + Beş (5)', prob: '2/36 (5.56%)', open: '24/13 — Safely escapes one back checker to your midpoint' },
+      { key: '6-4', a: 6, b: 4, tr: 'Şeş-ü Cihar', en: 'Six-Four', ety: 'Şeş (6) + Cihar (4)', prob: '2/36 (5.56%)', open: '8/2, 6/2 (or 24/18, 13/9) — Make 2-point or run & slot' },
+      { key: '6-3', a: 6, b: 3, tr: 'Şeş-ü Se', en: 'Six-Three', ety: 'Şeş (6) + Se (3)', prob: '2/36 (5.56%)', open: '24/18, 13/10 — Runs to the bar point with an outer builder' },
+      { key: '6-2', a: 6, b: 2, tr: 'Şeş-ü Dü', en: 'Six-Two', ety: 'Şeş (6) + Dü (2)', prob: '2/36 (5.56%)', open: '24/18, 13/11 — Splits back checkers and brings down support' },
+      { key: '6-1', a: 6, b: 1, tr: 'Şeş-ü Yek', en: 'Six-One', ety: 'Şeş (6) + Yek (1)', prob: '2/36 (5.56%)', open: '13/7, 8/7 — Cleanly locks down the crucial bar point (7-point)' },
+      { key: '5-4', a: 5, b: 4, tr: 'Penc-ü Cihar', en: 'Five-Four', ety: 'Penc (5) + Cihar (4)', prob: '2/36 (5.56%)', open: '24/20, 13/8 — Splits to the opponent 5-point and brings builder' },
+      { key: '5-3', a: 5, b: 3, tr: 'Penc-ü Se', en: 'Five-Three', ety: 'Penc (5) + Se (3)', prob: '2/36 (5.56%)', open: '8/3, 6/3 — Builds a solid 3-point inside your home board' },
+      { key: '5-2', a: 5, b: 2, tr: 'Penc-ü Dü', en: 'Five-Two', ety: 'Penc (5) + Dü (2)', prob: '2/36 (5.56%)', open: '24/22, 13/8 — Safe back split plus an outer builder' },
+      { key: '5-1', a: 5, b: 1, tr: 'Penc-ü Yek', en: 'Five-One', ety: 'Penc (5) + Yek (1)', prob: '2/36 (5.56%)', open: '24/23, 13/8 (aggressive: 13/8, 6/5* slotting Golden 5-pt)' },
+      { key: '4-3', a: 4, b: 3, tr: 'Cihar-ü Se', en: 'Four-Three', ety: 'Cihar (4) + Se (3)', prob: '2/36 (5.56%)', open: '24/20, 13/10 (or 13/9, 13/10 double builder)' },
+      { key: '4-2', a: 4, b: 2, tr: 'Cihar-ü Dü', en: 'Four-Two', ety: 'Cihar (4) + Dü (2)', prob: '2/36 (5.56%)', open: '8/4, 6/4 — Cleanly builds your strong 4-point' },
+      { key: '4-1', a: 4, b: 1, tr: 'Cihar-ü Yek', en: 'Four-One', ety: 'Cihar (4) + Yek (1)', prob: '2/36 (5.56%)', open: '24/23, 13/9 — Balanced split and outer-board builder' },
+      { key: '3-2', a: 3, b: 2, tr: 'Se-Dü', en: 'Three-Two', ety: 'Se (3) + Dü (2)', prob: '2/36 (5.56%)', open: '24/21, 13/11 — Splits to the 21-point with support' },
+      { key: '3-1', a: 3, b: 1, tr: 'Se-Yek', en: 'Three-One', ety: 'Se (3) + Yek (1)', prob: '2/36 (5.56%)', open: '8/5, 6/5 — #1 non-double opening: locks down the Golden 5-Point' },
+      { key: '2-1', a: 2, b: 1, tr: 'Dü-Yek', en: 'Two-One', ety: 'Dü (2) + Yek (1)', prob: '2/36 (5.56%)', open: '24/23, 13/11 (aggressive: 13/11, 6/5*)' }
+    ];
+
+    const PIP_COORDS = {
+      1: [[50, 50]],
+      2: [[28, 28], [72, 72]],
+      3: [[28, 28], [50, 50], [72, 72]],
+      4: [[28, 28], [72, 28], [28, 72], [72, 72]],
+      5: [[28, 28], [72, 28], [50, 50], [28, 72], [72, 72]],
+      6: [[28, 24], [72, 24], [28, 50], [72, 50], [28, 76], [72, 76]]
+    };
+
+    function dieSvg(val) {
+      const pips = PIP_COORDS[val].map(p =>
+        `<circle cx="${p[0]}" cy="${p[1]}" r="8.2" fill="#1E1007" />`
+      ).join('');
+      return `<svg viewBox="0 0 100 100" aria-label="Die ${val}">
+        <defs>
+          <linearGradient id="ivoryGrad${val}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFFDF5"/>
+            <stop offset="100%" stop-color="#E7D4AD"/>
+          </linearGradient>
+        </defs>
+        <rect x="4" y="4" width="92" height="92" rx="18" fill="url(#ivoryGrad${val})" stroke="#D4AF37" stroke-width="4"/>
+        ${pips}
+      </svg>`;
+    }
+
+    function cryptoDie() {
+      const arr = new Uint32Array(1);
+      const limit = 0xFFFFFFFF - (0xFFFFFFFF % 6);
+      let r = 0;
+      do {
+        window.crypto.getRandomValues(arr);
+        r = arr[0];
+      } while (r >= limit);
+      return (r % 6) + 1;
+    }
+
+    function lookupCombo(a, b) {
+      const hi = Math.max(a, b), lo = Math.min(a, b);
+      return DICE_COMBOS.find(c => c.a === hi && c.b === lo);
+    }
+
+    let stats = { rolls: 0, doubles: 0, totalPips: 0, faces: [0, 0, 0, 0, 0, 0], history: [], lastA: 6, lastB: 5 };
+    let isRolling = false;
+
+    function loadStats() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.faces) && parsed.faces.length === 6) {
+            stats = Object.assign(stats, parsed);
+          }
+        }
+      } catch (_) {}
+      renderDice(stats.lastA || 6, stats.lastB || 5);
+      renderStats();
+    }
+
+    function persistStats() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(stats)); } catch (_) {}
+    }
+
+    function renderDice(a, b) {
+      document.getElementById('dieWrap1').innerHTML = dieSvg(a);
+      document.getElementById('dieWrap2').innerHTML = dieSvg(b);
+      const info = lookupCombo(a, b);
+      const pips = a === b ? a * 4 : a + b;
+      document.getElementById('rollTitle').textContent = `${Math.max(a, b)} – ${Math.min(a, b)} • ${info.en}`;
+      document.getElementById('rollSub').textContent = `Total Movement: ${pips} Pips${a === b ? ' (Double ×4)' : ''} • Traditional Name: ${info.tr}`;
+      document.getElementById('rollOpening').textContent = `Opening Play: ${info.open}`;
+    }
+
+    function triggerRoll() {
+      if (isRolling) return;
+      isRolling = true;
+      const w1 = document.getElementById('dieWrap1');
+      const w2 = document.getElementById('dieWrap2');
+      w1.classList.add('rolling');
+      w2.classList.add('rolling');
+
+      const finalA = cryptoDie();
+      const finalB = cryptoDie();
+      const steps = [45, 90, 145, 215, 305, 420, 540];
+      steps.forEach((ms) => {
+        setTimeout(() => {
+          w1.innerHTML = dieSvg(cryptoDie());
+          w2.innerHTML = dieSvg(cryptoDie());
+        }, ms);
+      });
+
+      setTimeout(() => {
+        w1.classList.remove('rolling');
+        w2.classList.remove('rolling');
+        stats.rolls += 1;
+        if (finalA === finalB) stats.doubles += 1;
+        stats.totalPips += (finalA === finalB ? finalA * 4 : finalA + finalB);
+        stats.faces[finalA - 1] += 1;
+        stats.faces[finalB - 1] += 1;
+        stats.lastA = finalA;
+        stats.lastB = finalB;
+        const info = lookupCombo(finalA, finalB);
+        stats.history.unshift(`${Math.max(finalA, finalB)}-${Math.min(finalA, finalB)} (${info.tr})`);
+        if (stats.history.length > 12) stats.history.pop();
+        renderDice(finalA, finalB);
+        renderStats();
+        persistStats();
+        isRolling = false;
+      }, 620);
+    }
+
+    function renderStats() {
+      document.getElementById('statRolls').textContent = stats.rolls;
+      const dblPct = stats.rolls ? ((stats.doubles / stats.rolls) * 100).toFixed(1) : '0.0';
+      document.getElementById('statDoubles').textContent = `${stats.doubles} (${dblPct}%)`;
+      const avg = stats.rolls ? (stats.totalPips / stats.rolls).toFixed(2) : '0.00';
+      document.getElementById('statAvg').textContent = avg;
+
+      const totalFaces = stats.faces.reduce((s, n) => s + n, 0);
+      const grid = document.getElementById('distGrid');
+      grid.innerHTML = stats.faces.map((count, idx) => {
+        const pct = totalFaces ? (count / totalFaces) * 100 : 0;
+        const barH = Math.min(100, Math.max(pct ? 8 : 0, pct * 3));
+        return `<div class="dist-bar-card">
+          <div style="font-weight:700; color:var(--gold-light);">Rolled ${idx + 1}</div>
+          <div class="dist-track"><div class="dist-fill" style="height:${barH}%"></div></div>
+          <div style="font-size:0.84rem;">${count} times</div>
+          <div style="font-size:0.75rem; color:var(--text-subtle);">${pct.toFixed(1)}%</div>
+        </div>`;
+      }).join('');
+
+      const histEl = document.getElementById('recentRolls');
+      if (!stats.history.length) {
+        histEl.innerHTML = '<span style="font-size:0.85rem; color:var(--text-subtle);">No rolls logged yet. Click Roll Dice or press Spacebar.</span>';
+      } else {
+        histEl.innerHTML = stats.history.map(h => `<span class="dice-chip hit">${h}</span>`).join('');
+      }
+    }
+
+    function resetStats() {
+      stats = { rolls: 0, doubles: 0, totalPips: 0, faces: [0, 0, 0, 0, 0, 0], history: [], lastA: 6, lastB: 5 };
+      persistStats();
+      renderDice(6, 5);
+      renderStats();
+    }
+
+    function selectCombo(key) {
+      const c = DICE_COMBOS.find(x => x.key === key) || DICE_COMBOS[0];
+      document.querySelectorAll('.explorer-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.key === c.key);
+      });
+      document.getElementById('explorerDetail').innerHTML = `
+        <div style="display:flex; gap:10px; align-items:center;">
+          <div style="width:60px; height:60px;">${dieSvg(c.a)}</div>
+          <div style="width:60px; height:60px;">${dieSvg(c.b)}</div>
+        </div>
+        <div style="flex:1; min-width:220px;">
+          <div style="font-size:1.18rem; font-weight:800; color:var(--gold-light); margin-bottom:4px;">${c.key} • ${c.en} (${c.tr})</div>
+          <div style="font-size:0.9rem; color:var(--text-muted); margin-bottom:4px;"><strong>Root:</strong> ${c.ety} • <strong>Odds:</strong> ${c.prob}</div>
+          <div style="font-size:0.92rem; color:#FFF5D6;"><strong>Best Opening:</strong> ${c.open}</div>
+        </div>`;
+    }
+
+    function initExplorerAndTable() {
+      const grid = document.getElementById('explorerGrid');
+      grid.innerHTML = DICE_COMBOS.map(c => `
+        <button type="button" class="explorer-pill" data-key="${c.key}" onclick="selectCombo('${c.key}')">
+          <strong>${c.key}</strong>
+          <span>${c.tr}</span>
+        </button>`).join('');
+      selectCombo('3-1');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && !['INPUT', 'TEXTAREA', 'BUTTON', 'A'].includes(document.activeElement.tagName)) {
+        e.preventDefault();
+        triggerRoll();
+      }
+    });
+
+    initExplorerAndTable();
+    loadStats();
+  </script>
+  <script src="/assets/js/portal-ui.js?v=1" defer></script>
+</body>
+
+</html>

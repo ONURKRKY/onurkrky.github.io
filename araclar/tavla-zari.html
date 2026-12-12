@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Tavla Zarı At &amp; 21 Geleneksel Zar İsmi Sözlüğü | Darkrock Studio</title>
+  <meta name="description" content="Kriptografik olarak adil online tavla zarı atıcı ve 21 geleneksel zar isminin (Hep Yek, Dü Bara, Se-be-se, Düşeş) Farsça kökeni, olasılığı ve ideal açılış hamleleri.">
+  <link rel="canonical" href="https://darkrockstudio.net/araclar/tavla-zari.html">
+  <link rel="alternate" hreflang="tr" href="https://darkrockstudio.net/araclar/tavla-zari.html">
+  <link rel="alternate" hreflang="en" href="https://darkrockstudio.net/en/tools/backgammon-dice.html">
+  <link rel="alternate" hreflang="x-default" href="https://darkrockstudio.net/araclar/tavla-zari.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://darkrockstudio.net/araclar/tavla-zari.html">
+  <meta property="og:title" content="Online Tavla Zarı At &amp; 21 Zar İsmi | Darkrock Studio">
+  <meta property="og:description" content="Tarayıcıdan kriptografik olarak adil tavla zarı atın, istatistikleri takip edin ve Hep Yek'ten Düşeş'e tüm zar isimlerini keşfedin.">
+  <meta property="og:image" content="https://darkrockstudio.net/assets/images/tavla_banner.png">
+
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+
+  <meta name="google-adsense-account" content="ca-pub-5059706166608811">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5059706166608811" crossorigin="anonymous"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/editorial.css?v=4">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Online Tavla Zarı Atıcı ve 21 Zar Sözlüğü",
+        "url": "https://darkrockstudio.net/araclar/tavla-zari.html",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "Web",
+        "description": "Crypto.getRandomValues ile hilesiz ve kriptografik olarak adil online tavla zarı atıcı, 1-6 dağılım takibi ve 21 geleneksel Farsça zar ismi rehberi.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://darkrockstudio.net/" },
+          { "@type": "ListItem", "position": 2, "name": "Online Tavla Zarı", "item": "https://darkrockstudio.net/araclar/tavla-zari.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LPSH1RSVVZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LPSH1RSVVZ');
+  </script>
+
+  <style>
+    .dice-stage {
+      background: linear-gradient(145deg, rgba(11, 46, 32, 0.92), rgba(24, 14, 7, 0.95));
+      border: 1.5px solid rgba(212, 175, 55, 0.48);
+      border-radius: 16px;
+      padding: 26px 20px;
+      text-align: center;
+      margin-bottom: 18px;
+      box-shadow: inset 0 0 38px rgba(0, 0, 0, 0.45);
+    }
+    .dice-pair-display {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 22px;
+      margin-bottom: 18px;
+      min-height: 98px;
+    }
+    .die-svg-wrap {
+      width: 92px;
+      height: 92px;
+      transition: transform 0.14s ease;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.55));
+    }
+    .die-svg-wrap.rolling {
+      transform: scale(1.06) rotate(-6deg);
+    }
+    .die-svg-wrap.rolling:nth-child(2) {
+      transform: scale(1.06) rotate(6deg);
+    }
+    .roll-result-title {
+      font-size: 1.55rem;
+      color: var(--gold-light);
+      font-weight: 800;
+      margin: 0 0 4px;
+    }
+    .roll-result-sub {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      margin: 0 0 12px;
+    }
+    .roll-opening-badge {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      color: #FFF5D6;
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+    }
+    .roll-actions-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .dist-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    @media (max-width: 640px) {
+      .dist-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .dist-bar-card {
+      background: rgba(16, 20, 28, 0.65);
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .dist-track {
+      height: 54px;
+      width: 14px;
+      margin: 6px auto;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+    .dist-fill {
+      width: 100%;
+      background: linear-gradient(180deg, #FFE082, #D97706);
+      border-radius: 999px;
+      transition: height 0.25s ease;
+    }
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+    .explorer-pill {
+      padding: 10px 8px;
+      border-radius: 10px;
+      background: rgba(16, 20, 28, 0.68);
+      border: 1px solid rgba(212, 175, 55, 0.26);
+      color: var(--text-light);
+      cursor: pointer;
+      font-family: inherit;
+      text-align: center;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    }
+    .explorer-pill:hover,
+    .explorer-pill.active {
+      border-color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.18);
+      transform: translateY(-1px);
+    }
+    .explorer-pill strong {
+      display: block;
+      color: var(--gold-light);
+      font-size: 0.94rem;
+    }
+    .explorer-pill span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .explorer-detail-box {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+      background: rgba(16, 20, 28, 0.72);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-logo">
+        <div class="brand-emblem"><img src="/assets/images/dr_logo.webp" alt="Darkrock Studio Logo" width="40" height="40" decoding="async"></div>
+        <div>
+          <div class="brand-title font-cinzel">DARKROCK</div>
+          <div class="brand-subtitle">GAMES STUDIO</div>
+        </div>
+      </a>
+      <nav class="site-nav" aria-label="Ana Menü">
+        <a href="/">Ana Sayfa</a>
+        <a href="/#games">Oyunlar</a>
+        <a href="/rehber/">Rehberler</a>
+        <a href="/araclar/tavla-zari.html" class="active">Zar Atıcı</a>
+        <a href="/araclar/tavla-olasilik.html">Olasılık</a>
+        <a href="/araclar/yazboz.html">Yazboz</a>
+        <a href="/araclar/strateji-testi.html">Test</a>
+      </nav>
+      <div class="header-actions">
+        <details class="lang-selector-wrap">
+          <summary class="lang-dropdown-btn" aria-label="Dil Seçimi">
+            <span>🇹🇷</span><span>TR</span>
+            <svg viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+          </summary>
+          <div class="lang-dropdown-menu">
+            <a href="/araclar/tavla-zari.html" class="lang-option selected" aria-current="page">🇹🇷 Türkçe (TR)</a>
+            <a href="/en/tools/backgammon-dice.html" class="lang-option" hreflang="en">🇬🇧 English (EN)</a>
+            <a href="/?lang=de" class="lang-option" hreflang="de">🇩🇪 Deutsch (DE)</a>
+            <a href="/?lang=ru" class="lang-option" hreflang="ru">🇷🇺 Русский (RU)</a>
+            <a href="/?lang=ar" class="lang-option" hreflang="ar">🇸🇦 العربية (AR)</a>
+          </div>
+        </details>
+        <button class="mobile-menu-btn" type="button" aria-label="Menü" aria-expanded="false">
+          <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="İçerik Haritası">
+        <a href="/">Ana Sayfa</a> <span>›</span>
+        <a href="/rehber/">Strateji Akademisi</a> <span>›</span>
+        <span>Online Tavla Zarı At</span>
+      </nav>
+
+      <div class="article-hero" style="max-width: 920px;">
+        <span class="article-tag">KRİPTOGRAFİK ADİL ZAR MOTORU</span>
+        <h1>Online Tavla Zarı At &amp; 21 Geleneksel Zar İsmi</h1>
+        <p style="color: var(--text-muted); font-size: 1.02rem;">
+          Zarı kaybolan ahşap takımlar için <code>crypto.getRandomValues()</code> tabanlı sıfır sapmalı sanal zar atıcı; canlı dağılım istatistikleri ve Hep Yek'ten Düşeş'e tüm 21 Farsça zar adının interaktif sözlüğü.
+        </p>
+      </div>
+
+      <!-- INTERACTIVE DICE ROLLER -->
+      <section class="tool-panel" aria-label="Online Tavla Zarı Atıcı">
+        <div class="dice-stage">
+          <div class="dice-pair-display">
+            <div class="die-svg-wrap" id="dieWrap1"></div>
+            <div class="die-svg-wrap" id="dieWrap2"></div>
+          </div>
+          <h2 class="roll-result-title font-cinzel" id="rollTitle">6 – 5 • Şeş-ü Beş</h2>
+          <p class="roll-result-sub" id="rollSub">Toplam İlerleme: 11 Pip • İngilizce: Six-Five</p>
+          <div class="roll-opening-badge" id="rollOpening">Açılış Tavsiyesi: 24/13 (Arka pulu güvenli orta noktaya kaçır)</div>
+          <div class="roll-actions-row">
+            <button type="button" id="rollBtn" class="btn-gold" onclick="triggerRoll()">🎲 Zar At (Boşluk Tuşu)</button>
+            <button type="button" class="btn-outline" onclick="resetStats()">İstatistikleri Sıfırla</button>
+          </div>
+        </div>
+
+        <div class="stat-highlight-row">
+          <div class="stat-box">
+            <div class="stat-value" id="statRolls">0</div>
+            <div class="stat-label">Toplam Atış</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="statDoubles">0 (%0.0)</div>
+            <div class="stat-label">Çift Zar (Teorik %16.7)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="statAvg">0.00</div>
+            <div class="stat-label">Ortalama Pip (Teorik 8.17)</div>
+          </div>
+        </div>
+
+        <div style="font-size:0.86rem; color:var(--gold-light); font-weight:700; margin-top:10px;">1–6 Zar Yüzü Dağılımı (Adil Zarda Uzun Vadede %16.7'ye Yakınsar)</div>
+        <div class="dist-grid" id="distGrid"></div>
+
+        <div style="margin-top:16px;">
+          <div style="font-size:0.84rem; color:var(--text-subtle); margin-bottom:8px;">Son Atış Geçmişi:</div>
+          <div class="dice-chip-grid" id="recentRolls"></div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE 21 DICE NAMES EXPLORER -->
+      <section class="tool-panel" aria-label="21 Geleneksel Tavla Zar İsmi Sözlüğü">
+        <h2 style="font-size:1.35rem; color:var(--gold-light); margin-bottom:6px;">İnteraktif 21 Tavla Zar İsmi Gezgini</h2>
+        <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:12px;">
+          Aşağıdaki 21 zar kombinasyonundan birine dokunarak Farsça okunuşunu, kökenini, gelme olasılığını ve açılıştaki ideal hamlesini inceleyin:
+        </p>
+        <div class="explorer-grid" id="explorerGrid"></div>
+        <div class="explorer-detail-box" id="explorerDetail"></div>
+      </section>
+
+      <article class="article-card" style="max-width: 920px;">
+        <h2>Kriptografik Tavla Zarı Nasıl Çalışır ve Neden Hilesizdir?</h2>
+        <p>
+          Sıradan dijital zar uygulamaları genellikle basit zaman damgalı <code>Math.random() % 6</code> yöntemini kullanır. Ancak 32-bitlik bir tamsayının 6'ya tam bölünememesi nedeniyle teorik düzeyde mikroskobik bir <strong>modulo sapması</strong> doğar. Darkrock Online Zar Atıcı bunun yerine tarayıcınızın donanım entropisinden beslenen <code>crypto.getRandomValues()</code> API'sini <strong>reddetmeli örnekleme (rejection sampling)</strong> ile çalıştırır: her tek zar tam olarak <code>1/6 (%16.6667)</code>, her sıralı çift ise tam <code>1/36</code> olasılıkla üretilir.
+        </p>
+
+        <h3>Bir Zar Atışının Ortalama Pip Değeri Neden 8.17'dir?</h3>
+        <p>
+          Bir zarın beklenen ortalama değeri <code>(1+2+3+4+5+6) / 6 = 3.5</code>tir. İki ayrı zar atıldığında normal toplam beklentisi <code>3.5 + 3.5 = 7.0</code> olur. Ancak tavlada 6 farklı çift zar (<code>1-1</code>'den <code>6-6</code>'ya) dört kez oynandığı için her çift zar fazladan iki zar değeri ekler. Bu fazlalıkların ortalaması <code>(2+4+6+8+10+12) / 36 = 42 / 36 = 1.1667</code> pip eder. Böylece <code>7.00 + 1.17 = 8.17</code> ortalama ilerleme ortaya çıkar; 20–30 atışın üzerinde istatistiklerin bu sayıya yaklaştığını canlı panelden gözlemleyebilirsiniz.
+        </p>
+
+        <h2>Tüm 21 Tavla Zar Çiftinin Farsça İsimleri ve Açılış Hamleleri</h2>
+        <p>
+          Osmanlı ve Anadolu kıraathane geleneğinde altı yüzlü zarın her değerinin Farsça özel bir adı vardır: <strong>1 = Yek</strong>, <strong>2 = Dü</strong>, <strong>3 = Se</strong>, <strong>4 = Cihar</strong>, <strong>5 = Penc</strong> ve <strong>6 = Şeş</strong>. Aşağıdaki referans tablosu 21 benzersiz zar çiftini eksiksiz özetler:
+        </p>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Zar</th>
+              <th>Geleneksel İsim</th>
+              <th>Olasılık</th>
+              <th>İdeal Açılış Hamlesi</th>
+            </tr>
+          </thead>
+          <tbody id="refTableBody">
+            <tr><td><strong>6-6</strong></td><td>Düşeş (Dü + Şeş)</td><td>1/36 (%2.78)</td><td>24/18(2), 13/7(2) — Hem bar kapısı hem ileri blokaj</td></tr>
+            <tr><td><strong>5-5</strong></td><td>Dü Beş (Dü + Beş)</td><td>1/36 (%2.78)</td><td>13/3(2) — Doğrudan ev içinde 3. kapıyı kurar</td></tr>
+            <tr><td><strong>4-4</strong></td><td>Dört Cihar (Dört + Cihar)</td><td>1/36 (%2.78)</td><td>24/20(2), 13/9(2) — İki tarafta eş zamanlı kapı</td></tr>
+            <tr><td><strong>3-3</strong></td><td>Dü Se (Dü + Se)</td><td>1/36 (%2.78)</td><td>8/5(2), 6/3(2) — 5. ve 3. kapıyı aynı anda kapatır</td></tr>
+            <tr><td><strong>2-2</strong></td><td>Dü Bara (Dü + Bara)</td><td>1/36 (%2.78)</td><td>13/11(2), 6/4(2) — 4. ve 11. kapıyı kapatır</td></tr>
+            <tr><td><strong>1-1</strong></td><td>Hep Yek (Hep + Yek)</td><td>1/36 (%2.78)</td><td>8/7(2), 6/5(2) — Bar ve Altın 5. kapıyı aynı anda alır</td></tr>
+            <tr><td><strong>6-5</strong></td><td>Şeş-ü Beş (Şeş + Beş)</td><td>2/36 (%5.56)</td><td>24/13 — Arka pulu tek hamlede orta noktaya kaçırır</td></tr>
+            <tr><td><strong>6-4</strong></td><td>Şeş-ü Cihar (Şeş + Cihar)</td><td>2/36 (%5.56)</td><td>8/2, 6/2 (veya 24/18, 13/9) — 2. kapı ya da koşu</td></tr>
+            <tr><td><strong>6-3</strong></td><td>Şeş-ü Se (Şeş + Se)</td><td>2/36 (%5.56)</td><td>24/18, 13/10 — Bar kapısına koşu ve inşaatçı</td></tr>
+            <tr><td><strong>6-2</strong></td><td>Şeş-ü Dü (Şeş + Dü)</td><td>2/36 (%5.56)</td><td>24/18, 13/11 — Arka pulu ayırıp orta saha desteği</td></tr>
+            <tr><td><strong>6-1</strong></td><td>Şeş-ü Yek (Şeş + Yek)</td><td>2/36 (%5.56)</td><td>13/7, 8/7 — Bar kapısını (7. kapı) kapatır</td></tr>
+            <tr><td><strong>5-4</strong></td><td>Penc-ü Cihar (Penc + Cihar)</td><td>2/36 (%5.56)</td><td>24/20, 13/8 — Arka pul bölünür, inşaatçı iner</td></tr>
+            <tr><td><strong>5-3</strong></td><td>Penc-ü Se (Penc + Se)</td><td>2/36 (%5.56)</td><td>8/3, 6/3 — Doğrudan 3. kapıyı kapatır</td></tr>
+            <tr><td><strong>5-2</strong></td><td>Penc-ü Dü (Penc + Dü)</td><td>2/36 (%5.56)</td><td>24/22, 13/8 — Güvenli ayrılma ve inşaatçı</td></tr>
+            <tr><td><strong>5-1</strong></td><td>Penc-ü Yek (Penc + Yek)</td><td>2/36 (%5.56)</td><td>24/23, 13/8 (agresif: 13/8, 6/5*)</td></tr>
+            <tr><td><strong>4-3</strong></td><td>Cihar-ü Se (Cihar + Se)</td><td>2/36 (%5.56)</td><td>24/20, 13/10 (veya 13/9, 13/10)</td></tr>
+            <tr><td><strong>4-2</strong></td><td>Cihar-ü Dü (Cihar + Dü)</td><td>2/36 (%5.56)</td><td>8/4, 6/4 — Doğrudan 4. kapıyı kapatır</td></tr>
+            <tr><td><strong>4-1</strong></td><td>Cihar-ü Yek (Cihar + Yek)</td><td>2/36 (%5.56)</td><td>24/23, 13/9 — Dengeli açılış ve esneklik</td></tr>
+            <tr><td><strong>3-2</strong></td><td>Se-Dü (Se + Dü)</td><td>2/36 (%5.56)</td><td>24/21, 13/11 — Arka pulu böler, inşaat kurar</td></tr>
+            <tr><td><strong>3-1</strong></td><td>Se-Yek (Se + Yek)</td><td>2/36 (%5.56)</td><td>8/5, 6/5 — En güçlü açılış zarı: Altın 5. Kapı</td></tr>
+            <tr><td><strong>2-1</strong></td><td>Dü-Yek (Dü + Yek)</td><td>2/36 (%5.56)</td><td>24/23, 13/11 (agresif: 13/11, 6/5*)</td></tr>
+          </tbody>
+        </table>
+
+        <div class="tip-box">
+          <strong>Çift Zar (6/36 = %16.7) Gerçeği:</strong> 6 çift zardan (<em>Hep Yek, Dü Bara, Dü Se, Dört Cihar, Dü Beş, Düşeş</em>) her biri tek başına <code>1/36 (%2.78)</code> şansa sahiptir; karışık zarlar (örneğin 6–5 veya 3–1) iki farklı sırayla gelebildiği için <code>2/36 (%5.56)</code> olasılık taşır. Bu nedenle açılışta çift zarlar daha nadirdir ancak masa dengesini bir anda değiştirir.
+        </div>
+
+        <h2>Sıkça Sorulan Sorular</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>Klavyeyle hızlı zar atabilir miyim?</h3>
+            <p>Evet. Masaüstü tarayıcıda <strong>Boşluk (Space)</strong> tuşuna her bastığınızda 620 milisaniyelik gerçekçi zar animasyonu çalışır ve yeni zar çifti istatistiğe kaydedilir.</p>
+          </div>
+          <div class="faq-item">
+            <h3>İstatistikler tarayıcı kapatılınca sıfırlanır mı?</h3>
+            <p>Hayır. Atış sayacı, çift zar oranı ve son 12 atış geçmişi yerel tarayıcı belleğinizde saklanır. İstediğiniz zaman <em>İstatistikleri Sıfırla</em> düğmesiyle yeni bir oturum başlatabilirsiniz.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Neden 6-6'ya Düşeş denir de 5-5'e Dü Beş denir?</h3>
+            <p>Klasik İstanbul ağzında Farsça "iki" anlamındaki <em>dü</em> öneki yalnızca 2-2 (Dü Bara), 3-3 (Dü Se), 5-5 (Dü Beş) ve 6-6 (Düşeş) için kullanılırken; 1-1 için <em>Hep Yek</em> (tamamı bir), 4-4 için ise <em>Dört Cihar</em> (dört dörtlük) deyimleri yerleşmiştir.</p>
+          </div>
+        </div>
+
+        <div class="cta-game-box">
+          <div class="cta-game-text">
+            <h3>Şimdi Gerçek Masada Zar Atın</h3>
+            <p>620ms animasyonlu masif ceviz tavlamızda arkadaşınızla veya akıllı bilgisayarla 1v1 oynayın.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="/tavla/" class="btn-gold">Web'de Tavla Oyna →</a>
+            <a href="/araclar/tavla-olasilik.html" class="btn-outline">Kırma Olasılığı Hesapla</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom: 10px;">
+            <div class="brand-emblem"><img src="/assets/images/dr_logo.webp" alt="DR Logo" width="40" height="40" decoding="async"></div>
+            <div>
+              <div class="brand-title font-cinzel">DARKROCK</div>
+              <div class="brand-subtitle">GAMES STUDIO</div>
+            </div>
+          </div>
+          <p class="footer-brand-desc">Geleneksel masa ve iskambil oyunlarını lüks tasarım, adil kurallar ve çapraz platform teknolojisiyle oyuncularla buluşturuyoruz.</p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Oyunlar &amp; Araçlar</h4>
+          <ul class="footer-links">
+            <li><a href="/tavla-oyna.html">Tavla Oyna</a></li>
+            <li><a href="/pisti-oyna.html">Pişti Oyna</a></li>
+            <li><a href="/konken-oyna.html">Konken Oyna</a></li>
+            <li><a href="/solitaire-oyna.html">Solitaire Oyna</a></li>
+            <li><a href="/araclar/tavla-zari.html">Online Tavla Zarı</a></li>
+            <li><a href="/araclar/strateji-testi.html">Strateji Testi</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Rehber &amp; Kurumsal</h4>
+          <ul class="footer-links">
+            <li><a href="/rehber/">Strateji Akademisi</a></li>
+            <li><a href="/araclar/tavla-olasilik.html">Olasılık Hesaplayıcı</a></li>
+            <li><a href="/araclar/yazboz.html">Online Yazboz</a></li>
+            <li><a href="/hakkimizda.html">Hakkımızda</a></li>
+            <li><a href="/iletisim.html">İletişim &amp; Destek</a></li>
+            <li><a href="/privacy.html">Gizlilik Politikası</a></li>
+            <li><a href="/en/tools/backgammon-dice.html" hreflang="en">English (EN)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Darkrock Games Studio. Tüm hakları saklıdır.</div>
+        <div>darkrockstudio.net • support@darkrockstudio.net</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'darkrock_dice_tr_v1';
+    const DICE_COMBOS = [
+      { key: '6-6', a: 6, b: 6, tr: 'Düşeş', en: 'Double Six', ety: 'Dü (İki) + Şeş (Altı)', prob: '1/36 (%2.78)', open: '24/18(2), 13/7(2) — Hem bar kapısı hem ileri blokaj' },
+      { key: '5-5', a: 5, b: 5, tr: 'Dü Beş', en: 'Double Five', ety: 'Dü (İki) + Beş (Beş)', prob: '1/36 (%2.78)', open: '13/3(2) — Doğrudan ev içinde 3. kapıyı kurar' },
+      { key: '4-4', a: 4, b: 4, tr: 'Dört Cihar', en: 'Double Four', ety: 'Dört + Cihar (Dört)', prob: '1/36 (%2.78)', open: '24/20(2), 13/9(2) — İki tarafta eş zamanlı kapı' },
+      { key: '3-3', a: 3, b: 3, tr: 'Dü Se', en: 'Double Three', ety: 'Dü (İki) + Se (Üç)', prob: '1/36 (%2.78)', open: '8/5(2), 6/3(2) — 5. ve 3. kapıyı aynı anda kapatır' },
+      { key: '2-2', a: 2, b: 2, tr: 'Dü Bara', en: 'Double Two', ety: 'Dü (İki) + Bara (İki)', prob: '1/36 (%2.78)', open: '13/11(2), 6/4(2) — 4. ve 11. kapıyı kapatır' },
+      { key: '1-1', a: 1, b: 1, tr: 'Hep Yek', en: 'Snake Eyes', ety: 'Hep + Yek (Bir)', prob: '1/36 (%2.78)', open: '8/7(2), 6/5(2) — Bar ve Altın 5. kapıyı aynı anda alır' },
+      { key: '6-5', a: 6, b: 5, tr: 'Şeş-ü Beş', en: 'Six-Five', ety: 'Şeş (6) + Beş (5)', prob: '2/36 (%5.56)', open: '24/13 — Arka pulu tek hamlede orta noktaya kaçırır' },
+      { key: '6-4', a: 6, b: 4, tr: 'Şeş-ü Cihar', en: 'Six-Four', ety: 'Şeş (6) + Cihar (4)', prob: '2/36 (%5.56)', open: '8/2, 6/2 (veya 24/18, 13/9) — 2. kapı ya da koşu' },
+      { key: '6-3', a: 6, b: 3, tr: 'Şeş-ü Se', en: 'Six-Three', ety: 'Şeş (6) + Se (3)', prob: '2/36 (%5.56)', open: '24/18, 13/10 — Bar kapısına koşu ve inşaatçı' },
+      { key: '6-2', a: 6, b: 2, tr: 'Şeş-ü Dü', en: 'Six-Two', ety: 'Şeş (6) + Dü (2)', prob: '2/36 (%5.56)', open: '24/18, 13/11 — Arka pulu ayırıp orta saha desteği' },
+      { key: '6-1', a: 6, b: 1, tr: 'Şeş-ü Yek', en: 'Six-One', ety: 'Şeş (6) + Yek (1)', prob: '2/36 (%5.56)', open: '13/7, 8/7 — Bar kapısını (7. kapı) kapatır' },
+      { key: '5-4', a: 5, b: 4, tr: 'Penc-ü Cihar', en: 'Five-Four', ety: 'Penc (5) + Cihar (4)', prob: '2/36 (%5.56)', open: '24/20, 13/8 — Arka pul bölünür, inşaatçı iner' },
+      { key: '5-3', a: 5, b: 3, tr: 'Penc-ü Se', en: 'Five-Three', ety: 'Penc (5) + Se (3)', prob: '2/36 (%5.56)', open: '8/3, 6/3 — Doğrudan 3. kapıyı kapatır' },
+      { key: '5-2', a: 5, b: 2, tr: 'Penc-ü Dü', en: 'Five-Two', ety: 'Penc (5) + Dü (2)', prob: '2/36 (%5.56)', open: '24/22, 13/8 — Güvenli ayrılma ve inşaatçı' },
+      { key: '5-1', a: 5, b: 1, tr: 'Penc-ü Yek', en: 'Five-One', ety: 'Penc (5) + Yek (1)', prob: '2/36 (%5.56)', open: '24/23, 13/8 (agresif: 13/8, 6/5*)' },
+      { key: '4-3', a: 4, b: 3, tr: 'Cihar-ü Se', en: 'Four-Three', ety: 'Cihar (4) + Se (3)', prob: '2/36 (%5.56)', open: '24/20, 13/10 (veya 13/9, 13/10)' },
+      { key: '4-2', a: 4, b: 2, tr: 'Cihar-ü Dü', en: 'Four-Two', ety: 'Cihar (4) + Dü (2)', prob: '2/36 (%5.56)', open: '8/4, 6/4 — Doğrudan 4. kapıyı kapatır' },
+      { key: '4-1', a: 4, b: 1, tr: 'Cihar-ü Yek', en: 'Four-One', ety: 'Cihar (4) + Yek (1)', prob: '2/36 (%5.56)', open: '24/23, 13/9 — Dengeli açılış ve esneklik' },
+      { key: '3-2', a: 3, b: 2, tr: 'Se-Dü', en: 'Three-Two', ety: 'Se (3) + Dü (2)', prob: '2/36 (%5.56)', open: '24/21, 13/11 — Arka pulu böler, inşaat kurar' },
+      { key: '3-1', a: 3, b: 1, tr: 'Se-Yek', en: 'Three-One', ety: 'Se (3) + Yek (1)', prob: '2/36 (%5.56)', open: '8/5, 6/5 — En güçlü açılış zarı: Altın 5. Kapı' },
+      { key: '2-1', a: 2, b: 1, tr: 'Dü-Yek', en: 'Two-One', ety: 'Dü (2) + Yek (1)', prob: '2/36 (%5.56)', open: '24/23, 13/11 (agresif: 13/11, 6/5*)' }
+    ];
+
+    const PIP_COORDS = {
+      1: [[50, 50]],
+      2: [[28, 28], [72, 72]],
+      3: [[28, 28], [50, 50], [72, 72]],
+      4: [[28, 28], [72, 28], [28, 72], [72, 72]],
+      5: [[28, 28], [72, 28], [50, 50], [28, 72], [72, 72]],
+      6: [[28, 24], [72, 24], [28, 50], [72, 50], [28, 76], [72, 76]]
+    };
+
+    function dieSvg(val) {
+      const pips = PIP_COORDS[val].map(p =>
+        `<circle cx="${p[0]}" cy="${p[1]}" r="8.2" fill="#1E1007" />`
+      ).join('');
+      return `<svg viewBox="0 0 100 100" aria-label="Zar ${val}">
+        <defs>
+          <linearGradient id="ivoryGrad${val}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFFDF5"/>
+            <stop offset="100%" stop-color="#E7D4AD"/>
+          </linearGradient>
+        </defs>
+        <rect x="4" y="4" width="92" height="92" rx="18" fill="url(#ivoryGrad${val})" stroke="#D4AF37" stroke-width="4"/>
+        ${pips}
+      </svg>`;
+    }
+
+    function cryptoDie() {
+      const arr = new Uint32Array(1);
+      const limit = 0xFFFFFFFF - (0xFFFFFFFF % 6);
+      let r = 0;
+      do {
+        window.crypto.getRandomValues(arr);
+        r = arr[0];
+      } while (r >= limit);
+      return (r % 6) + 1;
+    }
+
+    function lookupCombo(a, b) {
+      const hi = Math.max(a, b), lo = Math.min(a, b);
+      return DICE_COMBOS.find(c => c.a === hi && c.b === lo);
+    }
+
+    let stats = { rolls: 0, doubles: 0, totalPips: 0, faces: [0, 0, 0, 0, 0, 0], history: [], lastA: 6, lastB: 5 };
+    let isRolling = false;
+
+    function loadStats() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.faces) && parsed.faces.length === 6) {
+            stats = Object.assign(stats, parsed);
+          }
+        }
+      } catch (_) {}
+      renderDice(stats.lastA || 6, stats.lastB || 5);
+      renderStats();
+    }
+
+    function persistStats() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(stats)); } catch (_) {}
+    }
+
+    function renderDice(a, b) {
+      document.getElementById('dieWrap1').innerHTML = dieSvg(a);
+      document.getElementById('dieWrap2').innerHTML = dieSvg(b);
+      const info = lookupCombo(a, b);
+      const pips = a === b ? a * 4 : a + b;
+      document.getElementById('rollTitle').textContent = `${Math.max(a, b)} – ${Math.min(a, b)} • ${info.tr}`;
+      document.getElementById('rollSub').textContent = `Toplam İlerleme: ${pips} Pip${a === b ? ' (Çift ×4)' : ''} • İngilizce: ${info.en}`;
+      document.getElementById('rollOpening').textContent = `Açılış Tavsiyesi: ${info.open}`;
+    }
+
+    function triggerRoll() {
+      if (isRolling) return;
+      isRolling = true;
+      const w1 = document.getElementById('dieWrap1');
+      const w2 = document.getElementById('dieWrap2');
+      w1.classList.add('rolling');
+      w2.classList.add('rolling');
+
+      const finalA = cryptoDie();
+      const finalB = cryptoDie();
+      const steps = [45, 90, 145, 215, 305, 420, 540];
+      steps.forEach((ms) => {
+        setTimeout(() => {
+          w1.innerHTML = dieSvg(cryptoDie());
+          w2.innerHTML = dieSvg(cryptoDie());
+        }, ms);
+      });
+
+      setTimeout(() => {
+        w1.classList.remove('rolling');
+        w2.classList.remove('rolling');
+        stats.rolls += 1;
+        if (finalA === finalB) stats.doubles += 1;
+        stats.totalPips += (finalA === finalB ? finalA * 4 : finalA + finalB);
+        stats.faces[finalA - 1] += 1;
+        stats.faces[finalB - 1] += 1;
+        stats.lastA = finalA;
+        stats.lastB = finalB;
+        const info = lookupCombo(finalA, finalB);
+        stats.history.unshift(`${Math.max(finalA, finalB)}-${Math.min(finalA, finalB)} (${info.tr})`);
+        if (stats.history.length > 12) stats.history.pop();
+        renderDice(finalA, finalB);
+        renderStats();
+        persistStats();
+        isRolling = false;
+      }, 620);
+    }
+
+    function renderStats() {
+      document.getElementById('statRolls').textContent = stats.rolls;
+      const dblPct = stats.rolls ? ((stats.doubles / stats.rolls) * 100).toFixed(1) : '0.0';
+      document.getElementById('statDoubles').textContent = `${stats.doubles} (%${dblPct})`;
+      const avg = stats.rolls ? (stats.totalPips / stats.rolls).toFixed(2) : '0.00';
+      document.getElementById('statAvg').textContent = avg;
+
+      const totalFaces = stats.faces.reduce((s, n) => s + n, 0);
+      const grid = document.getElementById('distGrid');
+      grid.innerHTML = stats.faces.map((count, idx) => {
+        const pct = totalFaces ? (count / totalFaces) * 100 : 0;
+        const barH = Math.min(100, Math.max(pct ? 8 : 0, pct * 3));
+        return `<div class="dist-bar-card">
+          <div style="font-weight:700; color:var(--gold-light);">${idx + 1} Geldi</div>
+          <div class="dist-track"><div class="dist-fill" style="height:${barH}%"></div></div>
+          <div style="font-size:0.84rem;">${count} kez</div>
+          <div style="font-size:0.75rem; color:var(--text-subtle);">%${pct.toFixed(1)}</div>
+        </div>`;
+      }).join('');
+
+      const histEl = document.getElementById('recentRolls');
+      if (!stats.history.length) {
+        histEl.innerHTML = '<span style="font-size:0.85rem; color:var(--text-subtle);">Henüz atış yapılmadı. Zar At düğmesine veya Boşluk tuşuna basın.</span>';
+      } else {
+        histEl.innerHTML = stats.history.map(h => `<span class="dice-chip hit">${h}</span>`).join('');
+      }
+    }
+
+    function resetStats() {
+      stats = { rolls: 0, doubles: 0, totalPips: 0, faces: [0, 0, 0, 0, 0, 0], history: [], lastA: 6, lastB: 5 };
+      persistStats();
+      renderDice(6, 5);
+      renderStats();
+    }
+
+    function selectCombo(key) {
+      const c = DICE_COMBOS.find(x => x.key === key) || DICE_COMBOS[0];
+      document.querySelectorAll('.explorer-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.key === c.key);
+      });
+      document.getElementById('explorerDetail').innerHTML = `
+        <div style="display:flex; gap:10px; align-items:center;">
+          <div style="width:60px; height:60px;">${dieSvg(c.a)}</div>
+          <div style="width:60px; height:60px;">${dieSvg(c.b)}</div>
+        </div>
+        <div style="flex:1; min-width:220px;">
+          <div style="font-size:1.18rem; font-weight:800; color:var(--gold-light); margin-bottom:4px;">${c.key} • ${c.tr} (${c.en})</div>
+          <div style="font-size:0.9rem; color:var(--text-muted); margin-bottom:4px;"><strong>Farsça Köken:</strong> ${c.ety} • <strong>Olasılık:</strong> ${c.prob}</div>
+          <div style="font-size:0.92rem; color:#FFF5D6;"><strong>İdeal Açılış:</strong> ${c.open}</div>
+        </div>`;
+    }
+
+    function initExplorerAndTable() {
+      const grid = document.getElementById('explorerGrid');
+      grid.innerHTML = DICE_COMBOS.map(c => `
+        <button type="button" class="explorer-pill" data-key="${c.key}" onclick="selectCombo('${c.key}')">
+          <strong>${c.key}</strong>
+          <span>${c.tr}</span>
+        </button>`).join('');
+      selectCombo('3-1');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && !['INPUT', 'TEXTAREA', 'BUTTON', 'A'].includes(document.activeElement.tagName)) {
+        e.preventDefault();
+        triggerRoll();
+      }
+    });
+
+    initExplorerAndTable();
+    loadStats();
+  </script>
+  <script src="/assets/js/portal-ui.js?v=1" defer></script>
+</body>
+
+</html>

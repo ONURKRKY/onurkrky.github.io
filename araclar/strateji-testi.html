@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ne Oynarsın? Tavla, Pişti &amp; Konken 12 Soruluk Strateji Testi | Darkrock Studio</title>
+  <meta name="description" content="12 gerçek masa pozisyonuyla Tavla, Pişti ve Konken strateji testini çöz! Altın 5. kapı, pip yarışı, Vale zamanlaması, kart sayma ve Elden Konken taktiklerini puanla.">
+  <link rel="canonical" href="https://darkrockstudio.net/araclar/strateji-testi.html">
+  <link rel="alternate" hreflang="tr" href="https://darkrockstudio.net/araclar/strateji-testi.html">
+  <link rel="alternate" hreflang="en" href="https://darkrockstudio.net/en/tools/strategy-quiz.html">
+  <link rel="alternate" hreflang="x-default" href="https://darkrockstudio.net/araclar/strateji-testi.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://darkrockstudio.net/araclar/strateji-testi.html">
+  <meta property="og:title" content="Ne Oynarsın? 12 Soruluk Masa Oyunu Strateji Testi | Darkrock Studio">
+  <meta property="og:description" content="Tavla, Pişti ve Konken pozisyonlarında en doğru matematiksel hamleyi seçip ustalık rütbeni öğren.">
+  <meta property="og:image" content="https://darkrockstudio.net/assets/images/tavla_banner.png">
+
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+
+  <meta name="google-adsense-account" content="ca-pub-5059706166608811">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5059706166608811" crossorigin="anonymous"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/editorial.css?v=4">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Ne Oynarsın? Tavla, Pişti ve Konken Strateji Testi",
+        "url": "https://darkrockstudio.net/araclar/strateji-testi.html",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "description": "12 soruluk interaktif Tavla, Pişti ve Konken taktik değerlendirme testi; anında matematiksel açıklama ve ustalık rozeti.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://darkrockstudio.net/" },
+          { "@type": "ListItem", "position": 2, "name": "Strateji Testi", "item": "https://darkrockstudio.net/araclar/strateji-testi.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LPSH1RSVVZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LPSH1RSVVZ');
+  </script>
+
+  <style>
+    .quiz-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .quiz-progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-bottom: 18px;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #D97706, #FFE082);
+      transition: width 0.28s ease;
+    }
+    .quiz-card {
+      background: rgba(16, 20, 28, 0.72);
+      border: 1.5px solid rgba(212, 175, 55, 0.35);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .quiz-game-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+    .quiz-q-title {
+      font-size: 1.24rem;
+      color: #FFFDF7;
+      margin: 0 0 10px;
+      line-height: 1.4;
+    }
+    .quiz-scenario {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      margin: 0 0 18px;
+      line-height: 1.6;
+    }
+    .quiz-options {
+      display: grid;
+      gap: 10px;
+    }
+    .quiz-opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(36, 20, 9, 0.72);
+      border: 1.5px solid rgba(212, 175, 55, 0.28);
+      color: #FFF8E7;
+      font-family: inherit;
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.12s;
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      border-color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.16);
+      transform: translateY(-1px);
+    }
+    .quiz-opt-btn:disabled { cursor: default; }
+    .quiz-opt-btn.correct {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: #10B981;
+      color: #D1FAE5;
+    }
+    .quiz-opt-btn.wrong {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: #EF4444;
+      color: #FEE2E2;
+    }
+    .quiz-feedback {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      border-left: 4px solid var(--gold-primary);
+      background: rgba(212, 175, 55, 0.1);
+      color: #FFF5D6;
+      font-size: 0.94rem;
+      line-height: 1.58;
+    }
+    .quiz-feedback.ok { border-left-color: #10B981; background: rgba(16, 185, 129, 0.12); }
+    .quiz-feedback.bad { border-left-color: #EF4444; background: rgba(239, 68, 68, 0.12); }
+    .quiz-result-panel {
+      text-align: center;
+      padding: 28px 20px;
+      background: linear-gradient(145deg, rgba(11, 46, 32, 0.9), rgba(24, 14, 7, 0.95));
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      border-radius: 16px;
+    }
+    .rank-badge {
+      display: inline-block;
+      margin: 8px 0 12px;
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #F59E0B, #D97706);
+      color: #1A0E05;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-logo">
+        <div class="brand-emblem"><img src="/assets/images/dr_logo.webp" alt="Darkrock Studio Logo" width="40" height="40" decoding="async"></div>
+        <div>
+          <div class="brand-title font-cinzel">DARKROCK</div>
+          <div class="brand-subtitle">GAMES STUDIO</div>
+        </div>
+      </a>
+      <nav class="site-nav" aria-label="Ana Menü">
+        <a href="/">Ana Sayfa</a>
+        <a href="/#games">Oyunlar</a>
+        <a href="/rehber/">Rehberler</a>
+        <a href="/araclar/tavla-zari.html">Zar Atıcı</a>
+        <a href="/araclar/tavla-olasilik.html">Olasılık</a>
+        <a href="/araclar/yazboz.html">Yazboz</a>
+        <a href="/araclar/strateji-testi.html" class="active">Test</a>
+      </nav>
+      <div class="header-actions">
+        <details class="lang-selector-wrap">
+          <summary class="lang-dropdown-btn" aria-label="Dil Seçimi">
+            <span>🇹🇷</span><span>TR</span>
+            <svg viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+          </summary>
+          <div class="lang-dropdown-menu">
+            <a href="/araclar/strateji-testi.html" class="lang-option selected" aria-current="page">🇹🇷 Türkçe (TR)</a>
+            <a href="/en/tools/strategy-quiz.html" class="lang-option" hreflang="en">🇬🇧 English (EN)</a>
+            <a href="/?lang=de" class="lang-option" hreflang="de">🇩🇪 Deutsch (DE)</a>
+            <a href="/?lang=ru" class="lang-option" hreflang="ru">🇷🇺 Русский (RU)</a>
+            <a href="/?lang=ar" class="lang-option" hreflang="ar">🇸🇦 العربية (AR)</a>
+          </div>
+        </details>
+        <button class="mobile-menu-btn" type="button" aria-label="Menü" aria-expanded="false">
+          <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="İçerik Haritası">
+        <a href="/">Ana Sayfa</a> <span>›</span>
+        <a href="/rehber/">Strateji Akademisi</a> <span>›</span>
+        <span>Ne Oynarsın? Strateji Testi</span>
+      </nav>
+
+      <div class="article-hero" style="max-width: 920px;">
+        <span class="article-tag">İNTERAKTİF MASA OYUNU SINAVI</span>
+        <h1>Ne Oynarsın? Tavla, Pişti &amp; Konken Strateji Testi</h1>
+        <p style="color: var(--text-muted); font-size: 1.02rem;">
+          Gerçek turnuva senaryolarında sezgileriniz mi yoksa matematiğiniz mi ağır basıyor? 12 pozisyonda en doğru hamleyi seçin, anında olasılık analizini görün ve ustalık rütbenizi ölçün.
+        </p>
+      </div>
+
+      <!-- INTERACTIVE STRATEGY QUIZ -->
+      <section class="tool-panel" aria-label="Strateji Testi Aracı">
+        <div class="quiz-top-bar">
+          <div class="pill-toggle" id="catButtons">
+            <button type="button" class="pill-btn active" data-cat="all" onclick="setCategory('all')">Tümü (12)</button>
+            <button type="button" class="pill-btn" data-cat="Tavla" onclick="setCategory('Tavla')">Tavla (4)</button>
+            <button type="button" class="pill-btn" data-cat="Pişti" onclick="setCategory('Pişti')">Pişti (4)</button>
+            <button type="button" class="pill-btn" data-cat="Konken" onclick="setCategory('Konken')">Konken (4)</button>
+          </div>
+          <div id="liveScorePill" style="font-weight:700; color:var(--gold-light); font-size:0.96rem;">Skor: 0 / 0</div>
+        </div>
+
+        <div class="quiz-progress-track">
+          <div class="quiz-progress-fill" id="progressFill" style="width: 8%;"></div>
+        </div>
+
+        <div id="quizBody"></div>
+      </section>
+
+      <article class="article-card" style="max-width: 920px;">
+        <h2>Usta Oyuncular Masada Nasıl Karar Verir?</h2>
+        <p>
+          Tavla, Pişti ve Konken ilk bakışta farklı kurallara sahip üç geleneksel oyun gibi görünse de, uzman seviyesinde kazanmayı belirleyen zihinsel disiplin üçünde de aynıdır: <strong>belirsizlik altında beklenen değer (EV) hesabı</strong>. Amatör oyuncular genellikle en göze çarpan anlık kazanca ("hemen Vale ile yerdeki 3 kartı toplayayım" veya "rakibin tek pulunu her ne pahasına olursa olsun kırayım") yönelir. Usta oyuncular ise hamlenin sonraki iki turdaki etkisini tartar.
+        </p>
+
+        <h3>1. Tavlada Pozisyon ve Tempo Dengesi</h3>
+        <p>
+          Tavlada her hamle ya <strong>kapı inşasını</strong> geliştirir ya <strong>rakip pulu kısıtlar</strong> ya da <strong>pip yarışını</strong> hızlandırır. Başlangıçta 3–1 ile Altın 5. Kapıyı kapatmak bu üç amacı birden beslediği için tartışmasız en güçlü açılıştır. Buna karşılık 6–5 geldiğinde 13'ten iki açık pul indirmek yerine <code>24/13</code> oynamak, 17/36 (%47.2) gibi ağır bir kırma menziline girmeyi önler. Temas bittikten sonraki toplama yarışında ise her karar ortalama atış olan <strong>8.17 pip</strong> ve <strong>%8–%12 liderlik kuralına</strong> göre şekillenir.
+        </p>
+
+        <h3>2. Pişti'de Kart Sayma ve Vale Disiplini</h3>
+        <p>
+          52 kartlık bir destede her değerden yalnızca <strong>4 adet</strong> bulunur. İlk turlarda yerden örneğin üç adet Papaz (K) geçtiğini takip eden bir oyuncu, elindeki dördüncü Papaz'ı yere attığında rakibin elinde eşleşme ihtimalinin sıfır olduğunu matematiksel olarak bilir. Benzer biçimde yerde yalnızca 2 adet değersiz kağıt varken eldeki <strong>Vale (J)</strong>'yi harcamak, elin ilerleyen turlarında ortada biriken Karo 10'lu (3 puan), Sinek 2'li (2 puan) ve Asları kapma şansını rakibe hediye etmek anlamına gelir.
+        </p>
+
+        <h3>3. Konken Rummy'de Ceza Riski Yönetimi</h3>
+        <p>
+          Konken'de el bitirme yarışı kadar elde kalan <strong>ölü puanları (deadwood)</strong> küçültmek hayati önem taşır. Rakip seri bir şekilde kart çekip per açmaya yaklaştığında, elde hiç bağlantısı olmayan As (11 puan) veya Papaz/Kız/Vale (10 puan) bekletmek tek bir elde 30–40 ceza puanına yol açabilir. Üstelik aynı kartları rakibin yerdeki perlerine işlemek ya da açılış barajını erken geçmek, Elden Konken ×2 felaketini engeller.
+        </p>
+
+        <h2>Masada En Sık Yapılan 3 Bilişsel Hata</h2>
+        <ul>
+          <li><strong>Sadece Şimdiki Turu Düşünmek:</strong> Örneğin Tavlada rakibin 6 adım önünde durmak %47.2 kırma riski taşırken, 7 adım geride durmak riski %16.7'ye düşürür. Sadece bir hane hesabı yapmamak turun gidişatını tersine çevirir.</li>
+          <li><strong>Değerli Kartları Görmeden Pişti Umuduyla Oynamak:</strong> Son tura gelinmişken destede kalan son kartları saymadan eldeki tek büyük puanlı kartı (10♦ veya As) boş yere bırakmak, rakibe bedava puan sunar.</li>
+          <li><strong>Konken'de "İkili Bekleme" Tuzağı:</strong> İki farklı per ihtimali uğruna 3 adet yüksek puanlı resmi kartı elde hapsetmek, rakip erken bitirdiğinde skoru hızla kaybetmeye neden olur.</li>
+        </ul>
+
+        <h2>12 Soruluk Strateji Ölçeği &amp; Rütbe Kriterleri</h2>
+        <p>
+          Testteki her soru, gerçek maçlarda sıkça karşılaşılan ve kazanan ile kaybedeni ayıran bir dönüm noktasını ölçer. Tavla bölümleri açılış zarları, blokaj geometrisi ve bardan çıkış yüzdelerini test ederken; Pişti soruları 52 kartlık destede kalan kartları sayma ve Vale saklama disiplinini ölçer. Konken bölümü ise özellikle ölü ceza puanlarını küçültme ve Elden Konken ×2 riskini yönetme refleksinizi sınar. Aldığınız doğru sayısına göre oyun içi karar kalitenizi aşağıdaki kıyaslama tablosuyla değerlendirebilirsiniz ve eksik gördüğünüz başlıkları ilgili Strateji Akademisi rehberlerinden tek tıkla çalışabilirsiniz:
+        </p>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Doğru Oranı</th>
+              <th>Atanan Rütbe</th>
+              <th>Taktik Profil &amp; Gelişim Önerisi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>%85 – %100</strong> (10–12 Doğru)</td><td><strong>Turnuva Büyükustası</strong></td><td>Olasılık, kart takibi ve ceza kontrolü mükemmel dengede.</td></tr>
+            <tr><td><strong>%65 – %84</strong> (8–9 Doğru)</td><td><strong>Kahvehane Ustası</strong></td><td>Sağlam temeller; ince pip ve Vale zamanlaması pratikleriyle tam ustalık yakın.</td></tr>
+            <tr><td><strong>%45 – %64</strong> (6–7 Doğru)</td><td><strong>Kulüp Oyuncusu</strong></td><td>Temel refleksler doğru; Altın 5. Kapı ve Pişti sayım rehberlerini inceleyin.</td></tr>
+            <tr><td><strong>%0 – %44</strong> (0–5 Doğru)</td><td><strong>Çırak Taktisyen</strong></td><td>Önce Strateji Akademisi temel kural özetlerini okuyup testi tekrarlayın.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="tip-box">
+          <strong>Çalışma Tavsiyesi:</strong> Yukarıdaki 12 soruda yanlış yaptığınız her senaryonun altında yatan matematiksel kuralı inceleyin; ardından ilgili Strateji Akademisi rehberine geçerek gerçek oyun masasında aynı pozisyonu tekrar test edin.
+        </div>
+
+        <h2>Sıkça Sorulan Sorular</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>Sadece tek bir oyunun sorularını çözebilir miyim?</h3>
+            <p>Evet. Üstteki filtre çubuğundan yalnızca <strong>Tavla (4)</strong>, <strong>Pişti (4)</strong> veya <strong>Konken (4)</strong> kategorilerini seçip sadece kendi oyununuzdaki bilginizi test edebilirsiniz.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Ustalık rütbeleri hangi puana göre veriliyor?</h3>
+            <p>%85 ve üzeri doğru oranda <em>Turnuva Büyükustası</em>, %65–84 arası <em>Kahvehane Ustası</em>, %45–64 arası <em>Kulüp Oyuncusu</em>, daha düşük oranlarda ise <em>Çırak Taktisyen</em> unvanı atanır.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Bu senaryolar Darkrock'un online oyun kurallarıyla uyumlu mu?</h3>
+            <p>Evet. Tüm sorular sitemizdeki ve mobil uygulamalarımızdaki resmi turnuva kuralları (zorunlu maksimum hamle, 101 Pişti kuralları ve 10 kartlı Elden Konken ×2) esas alınarak hazırlanmıştır.</p>
+          </div>
+        </div>
+
+        <div class="cta-game-box">
+          <div class="cta-game-text">
+            <h3>Bilginizi Gerçek Masada Kanıtlayın</h3>
+            <p>Üyeliksiz tarayıcıdan Tavla, Pişti veya Konken açıp akıllı yapay zeka ya da arkadaşınızla yarışın.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="/tavla/" class="btn-gold">Tavla Oyna →</a>
+            <a href="/pisti/" class="btn-outline">Pişti Oyna</a>
+            <a href="/konken/" class="btn-outline">Konken Oyna</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom: 10px;">
+            <div class="brand-emblem"><img src="/assets/images/dr_logo.webp" alt="DR Logo" width="40" height="40" decoding="async"></div>
+            <div>
+              <div class="brand-title font-cinzel">DARKROCK</div>
+              <div class="brand-subtitle">GAMES STUDIO</div>
+            </div>
+          </div>
+          <p class="footer-brand-desc">Geleneksel masa ve iskambil oyunlarını lüks tasarım, adil kurallar ve çapraz platform teknolojisiyle oyuncularla buluşturuyoruz.</p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Oyunlar &amp; Araçlar</h4>
+          <ul class="footer-links">
+            <li><a href="/tavla-oyna.html">Tavla Oyna</a></li>
+            <li><a href="/pisti-oyna.html">Pişti Oyna</a></li>
+            <li><a href="/konken-oyna.html">Konken Oyna</a></li>
+            <li><a href="/solitaire-oyna.html">Solitaire Oyna</a></li>
+            <li><a href="/araclar/tavla-zari.html">Online Tavla Zarı</a></li>
+            <li><a href="/araclar/strateji-testi.html">Strateji Testi</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Rehber &amp; Kurumsal</h4>
+          <ul class="footer-links">
+            <li><a href="/rehber/">Strateji Akademisi</a></li>
+            <li><a href="/araclar/tavla-olasilik.html">Olasılık Hesaplayıcı</a></li>
+            <li><a href="/araclar/yazboz.html">Online Yazboz</a></li>
+            <li><a href="/hakkimizda.html">Hakkımızda</a></li>
+            <li><a href="/iletisim.html">İletişim &amp; Destek</a></li>
+            <li><a href="/privacy.html">Gizlilik Politikası</a></li>
+            <li><a href="/en/tools/strategy-quiz.html" hreflang="en">English (EN)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Darkrock Games Studio. Tüm hakları saklıdır.</div>
+        <div>darkrockstudio.net • support@darkrockstudio.net</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const QUESTIONS = [
+      {
+        cat: 'Tavla',
+        title: 'Açılışta 3–1 (Se-Yek) Geldi — Hangi Hamle En Güçlüdür?',
+        scenario: 'Oyunun ilk turundasınız ve elinize en iyi açılış zarlarından 3–1 geldi. Taşlar standart başlangıç diziliminde bekliyor.',
+        options: [
+          '8/5, 6/5 oynayıp kendi evimde Altın 5. Kapıyı alırım',
+          '24/20 oynayıp arkadaki tek pulumu ileri çıkarırım',
+          '13/10, 13/12 oynayıp orta sahada inşaatçı biriktiririm'
+        ],
+        ans: 0,
+        why: '8/5, 6/5 hamlesi hiçbir açık vermeden Tavlanın en değerli noktası olan 5. Kapıyı (Altın Kapı) kapatır. Bilgisayar analizlerine göre 3–1 tavlada çift olmayan en güçlü açılış zarıdır.'
+      },
+      {
+        cat: 'Tavla',
+        title: 'Açılışta 6–5 (Şeş-ü Beş) İle Standart Hamle Nedir?',
+        scenario: 'Rakip henüz oynamadı veya orta noktada bekliyor. Açılışta 6–5 attınız.',
+        options: [
+          '24/13 oynayıp dipteki bir pulu güvenle orta noktaya kaçırırım',
+          '13/7, 13/8 oynayıp iki inşaatçı indiririm',
+          '24/18, 13/8 oynayıp hem bar kapısı önünde bekler hem orta açık bırakırım'
+        ],
+        ans: 0,
+        why: '24/13 ("Lover\'s Leap") arka pullardan birini tek hamlede 13. kapıdaki güvenli yığına taşır ve 13. kapıda boş yere açık bırakmaz.'
+      },
+      {
+        cat: 'Tavla',
+        title: 'Açık Pulunuzu 6 Hane mi Yoksa 7 Hane Önünde mi Bırakırsınız?',
+        scenario: 'Arada hiç kapalı kapı yokken iki hamle seçeneğiniz var: ya rakip pulunun 6 hane önüne ya da 7 hane önüne tek pul bırakacaksınız.',
+        options: [
+          '7 hane önünde bırakırım — vurulma ihtimali %16.7\'ye düşer',
+          '6 hane önünde bırakırım — ikisi neredeyse aynıdır',
+          '5 hane önünde bırakırım — daha hızlı eve girerim'
+        ],
+        ans: 0,
+        why: '6 hane mesafesi tavlada en tehlikeli noktadır (17/36 = %47.2 vurulma). Sadece 1 adım geride (7 hane) tek zarla vurulamadığınız için risk 6/36\'ya (%16.7) çakılır.'
+      },
+      {
+        cat: 'Tavla',
+        title: 'Evde 4 Kapınız Kapalıysa Rakibin Bardan Çıkamama (Gele) Şansı Nedir?',
+        scenario: 'Rakip pulunu kırdınız ve barda bekliyor. Kendi evinizde tam 4 kapıyı ikişer pulla kapatmış durumdasınız.',
+        options: [
+          '16/36 (%44.4) ihtimalle barda kalır',
+          '9/36 (%25.0) ihtimalle barda kalır',
+          '25/36 (%69.4) ihtimalle barda kalır'
+        ],
+        ans: 0,
+        why: '2 açık kapı kaldığı için yalnızca o 2 sayıdan en az birini içeren 20 zarla girebilir; kalan 4×4 = 16 kombinasyonda (%44.4) barda gele olur.'
+      },
+      {
+        cat: 'Pişti',
+        title: 'Elinizde Vale (J) Var, Yerde İse Yalnızca 2 Sıradan Kart Duruyor',
+        scenario: 'Turun ortasındasınız. Ortada Kupa 4 ve Maça 9 var (toplam 2 puansız kart). Elinizde Vale, Kız ve 3\'lü bulunuyor.',
+        options: [
+          'Vale\'yi saklarım; yere puansız 3\'lüyü atıp büyük yığın veya Karo 10\'lu beklerim',
+          'Hemen Vale\'yi atıp yerde 2 kart varken süpürürüm',
+          'Kız\'ı atıp sonraki elde Vale ile Pişti yapmaya çalışırım'
+        ],
+        ans: 0,
+        why: 'Vale yalnızca 2 puansız kart için harcanmaz. Ayrıca Vale ile yerde tek kart varken süpürmek Pişti sayılmaz; Vale elin ilerleyen turlarında As, Karo 10\'lu veya kalabalık yığınları kapmak için saklanmalıdır.'
+      },
+      {
+        cat: 'Pişti',
+        title: 'Oyunun İlk Elinde Yerdeki 4 Kartlık Açılış Yığınını Eşlediniz — Kaç Puan?',
+        scenario: 'El yeni başladı: yerde 3 kapalı + 1 açık (örneğin Kupa 7) var. Elinizden Maça 7 atarak bu 4 kartı aldınız.',
+        options: [
+          'Pişti sayılmaz (+0 bonus); yalnızca alınan kartların puanları yazılır',
+          'Normal Pişti sayılır (+10 bonus)',
+          'İlk el olduğu için +20 Çift Pişti yazılır'
+        ],
+        ans: 0,
+        why: 'Resmi Pişti kurallarına göre açılış yığınında toplam 4 kart bulunduğu için bu hamle Pişti sayılmaz. Pişti, yer boşaltıldıktan sonra tek bir karta karşı yapılır.'
+      },
+      {
+        cat: 'Pişti',
+        title: 'Yerde Tek Bir Vale (J) Varken Elinizdeki Vale (J)\'yi Attınız — Puanı Nedir?',
+        scenario: 'Rakip az önce boş masaya tek bir Maça Vale bıraktı. Sizin elinizde Kupa Vale var ve hemen üzerine attınız.',
+        options: [
+          'Çift Pişti gerçekleşir: +20 bonus puan + 2 Vale puanı (toplam 22 puan)',
+          'Normal Pişti sayılır: +10 bonus puan',
+          'Vale ile Pişti olmaz, sadece 2 puan alınır'
+        ],
+        ans: 0,
+        why: 'Tek başına duran bir Vale üzerine yine Vale atmak Pişti\'nin en büyük hamlesi olan Çift Pişti\'dir ve +20 bonus + 2 Vale (toplam 22 puan) kazandırır.'
+      },
+      {
+        cat: 'Pişti',
+        title: 'Son 4 Kartta Dışarıda 3 Adet 6\'lı Çıktığını Gördünüz — Ne Anlama Gelir?',
+        scenario: 'Oyun boyunca masadan tam 3 adet 6\'lı geçip toplandı. Elinizde kalan 4. ve son 6\'lı ile boş masaya kart atmanız gerekiyor.',
+        options: [
+          'Son 6\'lıyı boş masaya güvenle atarım — rakip kesinlikle Pişti yapamaz',
+          'Rakip 6\'lıyı tutuyor olabilir, kesinlikle atmam',
+          '6\'lıyı son karta saklayıp önce Karo 10\'luyu boş masaya atarım'
+        ],
+        ans: 0,
+        why: 'Destede her değerden 4 kart vardır. 3\'ü zaten çıktıysa son 6\'lı sizdedir; rakibin elinde 6\'lı olması matematiksel olarak imkansızdır (sadece Vale ile alabilir ama Pişti yapamaz).'
+      },
+      {
+        cat: 'Konken',
+        title: 'Açtığınız İki Per Yeterli mi Yoksa Sıra Bekleyen Tek Karta İşlemeli misiniz?',
+        scenario: 'Rakibinizin elinde sadece 2 kart kaldı ve her an bitmek üzere. Masada rakibin açtığı 4-5-6 Kupa serisi duruyor ve sizin elinizde 7 Kupa var.',
+        options: [
+          '7 Kupa\'yı hemen rakibin perine işlerim (elde 7 ceza kalmasını önlerim)',
+          '7 Kupa\'yı kendi elimde yeni seri çıkar diye bekletirim',
+          'İki kart kala kesinlikle yere kart işlemem'
+        ],
+        ans: 0,
+        why: 'Rakip 2 kartla bitmeye çok yakındır. İşleyebileceğiniz bir kartı elde tutmak doğrudan +7 ceza puanı riskidir; rakibin elinden çıkmayı beklemeden cezayı azaltmak gerekir.'
+      },
+      {
+        cat: 'Konken',
+        title: 'Elinizde Bağlantısız İki Yüksek Kart Var: As ve 3\'lü — Hangisini Atarsınız?',
+        scenario: 'Oyunun ortasındasınız, yerden çektiğiniz kartla eliniz 11 karta çıktı. Bağlantısız bir Maça As ve bir Karo 3\'lünüz var.',
+        options: [
+          'Öncelikle rakibe yaramıyorsa As\'ı atarım (11 ceza riskinden kurtulurum)',
+          'As\'ı hep son ana kadar elimde tutarım, 3\'lüyü atarım',
+          'İkisini de tutup elimdeki hazır per\'i bozarım'
+        ],
+        ans: 0,
+        why: 'Konken\'de As (11 puan) elde kalırsa en yüksek cezayı yazar. Diğer yüksek kartlarla per bağlantısı yoksa erken elden çıkarmak uzun vadede maç skorunu korur.'
+      },
+      {
+        cat: 'Konken',
+        title: 'Elden Konken Yapan Bir Oyuncu Rakibine Ne Avantajı Sağlar / Alır?',
+        scenario: 'Oyuncu yere daha önce tek bir per bile açmadan elindeki tüm 10 kartı tek turda gruplayıp yere 11. kartı atarak bitirdi.',
+        options: [
+          'Rakibin elinde kalan ceza puanları 2 katıyla (×2) yazılır',
+          'Sadece normal ceza yazılır, bonus yoktur',
+          'Elden Konken yapan oyuncu kendi 20 puan siler'
+        ],
+        ans: 0,
+        why: 'Hiç yere per açmadan tek hamlede bitirmek "Elden Konken"dir ve rakipteki tüm ölü kart cezalarını ikiye katlar (×2).'
+      },
+      {
+        cat: 'Konken',
+        title: 'Konken\'de Yere İşlediğiniz Bir Karttan Sonra Sıra Nasıl Tamamlanır?',
+        scenario: 'Yerden kart çektiniz, elinizdeki 3\'lü grubu masaya açtınız ve 1 kartınızı rakibin serisine işlediniz. Elinizde hâlâ 3 kart var.',
+        options: [
+          'Turun bitmesi için elimden masaya (ıskarta destesine) 1 kart atmalıyım',
+          'Kart işlediğim için yere kart atmadan sırayı devrederim',
+          'Önce rakip izin vermeli, yoksa işleyemem'
+        ],
+        ans: 0,
+        why: 'Konken\'de bitirmiyorsanız her turda 1 kart çekip per/işleme yaptıktan sonra mutlaka ortaya 1 kart atarak elinizdeki kart sayısını dengelemeniz gerekir.'
+      }
+    ];
+
+    let activeCat = 'all';
+    let pool = [];
+    let idx = 0;
+    let score = 0;
+    let answered = false;
+
+    function setCategory(cat) {
+      activeCat = cat;
+      document.querySelectorAll('#catButtons .pill-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.cat === cat);
+      });
+      pool = cat === 'all' ? QUESTIONS.slice() : QUESTIONS.filter(q => q.cat === cat);
+      idx = 0;
+      score = 0;
+      answered = false;
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const total = pool.length;
+      document.getElementById('liveScorePill').textContent = `Skor: ${score} / ${answered ? idx + 1 : idx}`;
+      if (idx >= total) {
+        document.getElementById('progressFill').style.width = '100%';
+        renderResult();
+        return;
+      }
+      const pct = Math.round((idx / total) * 100);
+      document.getElementById('progressFill').style.width = `${Math.max(8, pct)}%`;
+
+      const q = pool[idx];
+      answered = false;
+      document.getElementById('quizBody').innerHTML = `
+        <div class="quiz-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="quiz-game-tag">${q.cat.toUpperCase()} • SORU ${idx + 1} / ${total}</span>
+          </div>
+          <h2 class="quiz-q-title">${q.title}</h2>
+          <p class="quiz-scenario">${q.scenario}</p>
+          <div class="quiz-options">
+            ${q.options.map((opt, i) => `
+              <button type="button" class="quiz-opt-btn" id="opt-${i}" onclick="chooseAnswer(${i})">
+                <strong>${['A', 'B', 'C'][i]})</strong> ${opt}
+              </button>`).join('')}
+          </div>
+          <div id="quizFeedbackArea"></div>
+        </div>`;
+    }
+
+    function chooseAnswer(choice) {
+      if (answered) return;
+      answered = true;
+      const q = pool[idx];
+      const isOk = choice === q.ans;
+      if (isOk) score += 1;
+
+      q.options.forEach((_, i) => {
+        const btn = document.getElementById(`opt-${i}`);
+        btn.disabled = true;
+        if (i === q.ans) btn.classList.add('correct');
+        else if (i === choice && !isOk) btn.classList.add('wrong');
+      });
+
+      document.getElementById('liveScorePill').textContent = `Skor: ${score} / ${idx + 1}`;
+      document.getElementById('progressFill').style.width = `${Math.round(((idx + 1) / pool.length) * 100)}%`;
+
+      const isLast = idx === pool.length - 1;
+      document.getElementById('quizFeedbackArea').innerHTML = `
+        <div class="quiz-feedback ${isOk ? 'ok' : 'bad'}">
+          <strong>${isOk ? '✅ Doğru Karar!' : '❌ Yanlış Seçim — Doğrusu ' + ['A', 'B', 'C'][q.ans] + ' Şıkkı'}</strong><br>
+          ${q.why}
+        </div>
+        <div style="margin-top:16px; display:flex; justify-content:flex-end;">
+          <button type="button" class="btn-gold" onclick="nextQuestion()">
+            ${isLast ? '🏆 Sonucu Gör →' : 'Sonraki Soru →'}
+          </button>
+        </div>`;
+    }
+
+    function nextQuestion() {
+      idx += 1;
+      renderQuestion();
+    }
+
+    function renderResult() {
+      const total = pool.length;
+      const ratio = total ? score / total : 0;
+      let rank = 'Çırak Taktisyen';
+      let msg = 'Temel kurallara hakimsiniz; olasılık tabloları ve kart sayma rehberlerimizle oranınızı hızla yükseltebilirsiniz.';
+      if (ratio >= 0.85) {
+        rank = 'Turnuva Büyükustası';
+        msg = 'Mükemmel matematik ve pozisyon sezgisi! Hem tavlada hem iskambil oyunlarında üst düzey karar veriyorsunuz.';
+      } else if (ratio >= 0.65) {
+        rank = 'Kahvehane Ustası';
+        msg = 'Güçlü sezgilere sahipsiniz; yalnızca birkaç kritik ince ayarla turnuva seviyesine çıkabilirsiniz.';
+      } else if (ratio >= 0.45) {
+        rank = 'Kulüp Oyuncusu';
+        msg = 'İyi bir temeliniz var! Altın 5. Kapı, Pişti kart takibi ve Konken ceza kontrolü rehberlerine göz atın.';
+      }
+      document.getElementById('quizBody').innerHTML = `
+        <div class="quiz-result-panel">
+          <div style="font-size:0.9rem; color:var(--text-subtle); text-transform:uppercase; letter-spacing:1px;">Test Tamamlandı</div>
+          <h2 class="font-cinzel" style="font-size:1.9rem; color:var(--gold-light); margin:8px 0 4px;">${score} / ${total} Doğru (%${Math.round(ratio * 100)})</h2>
+          <div class="rank-badge">🏆 ${rank}</div>
+          <p style="max-width:600px; margin:0 auto 20px; color:#FFF5D6;">${msg}</p>
+          <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+            <button type="button" class="btn-gold" onclick="setCategory(activeCat)">🔄 Testi Tekrarla</button>
+            <a href="/rehber/" class="btn-outline">Strateji Rehberlerini Oku →</a>
+          </div>
+        </div>`;
+    }
+
+    setCategory('all');
+  </script>
+  <script src="/assets/js/portal-ui.js?v=1" defer></script>
+</body>
+
+</html>

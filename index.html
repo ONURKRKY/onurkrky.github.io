@@ -749,6 +749,28 @@
       transform: translateY(-4px);
     }
 
+    .qp-thumb {
+      display: block;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      margin-bottom: 16px;
+      background: #120904;
+    }
+
+    .qp-thumb img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .step-card:hover .qp-thumb img {
+      transform: scale(1.04);
+    }
+
     .step-number {
       display: inline-flex;
       align-items: center;
@@ -2120,6 +2142,9 @@
 
       <div class="steps-grid">
         <div class="step-card">
+          <a href="/araclar/sudoku.html" class="qp-thumb">
+            <img src="/assets/images/tools/sudoku.webp" alt="Günlük Sudoku (9×9)" width="640" height="360" loading="lazy" decoding="async">
+          </a>
           <span class="step-number" data-i18n="qp_c1_tag">GÜNLÜK BULMACA</span>
           <h3 class="step-title" data-i18n="qp_c1_title">Günlük Sudoku (9×9)</h3>
           <p class="step-desc" style="margin-bottom: 14px;" data-i18n="qp_c1_desc">Her gün tek çözümlü yeni bulmaca, Kolay/Orta/Zor serbest mod, kalem notları ve günlük seri.</p>
@@ -2127,6 +2152,9 @@
         </div>
 
         <div class="step-card">
+          <a href="/araclar/2048.html" class="qp-thumb">
+            <img src="/assets/images/tools/2048.webp" alt="2048 (4×4 & 5×5)" width="640" height="360" loading="lazy" decoding="async">
+          </a>
           <span class="step-number" data-i18n="qp_c2_tag">SAYI BİRLEŞTİRME</span>
           <h3 class="step-title" data-i18n="qp_c2_title">2048 (4×4 &amp; 5×5)</h3>
           <p class="step-desc" style="margin-bottom: 14px;" data-i18n="qp_c2_desc">Kaydırmalı 2048 oyunu, 15 hamle geri alma, 4096 devam modu ve yerel rekor takibi.</p>
@@ -2134,6 +2162,9 @@
         </div>
 
         <div class="step-card">
+          <a href="/araclar/strateji-testi.html" class="qp-thumb">
+            <img src="/assets/images/tools/strateji_testi.webp" alt="Ne Oynarsın? Strateji Testi" width="640" height="360" loading="lazy" decoding="async">
+          </a>
           <span class="step-number" data-i18n="qp_c3_tag">12 SORULUK TEST</span>
           <h3 class="step-title" data-i18n="qp_c3_title">Ne Oynarsın? Strateji Testi</h3>
           <p class="step-desc" style="margin-bottom: 14px;" data-i18n="qp_c3_desc">Tavla, Pişti ve Konken pozisyonlarında en doğru hamleyi seç, matematiksel analizini gör.</p>
@@ -2141,6 +2172,9 @@
         </div>
 
         <div class="step-card">
+          <a href="/araclar/tavla-zari.html" class="qp-thumb">
+            <img src="/assets/images/tools/tavla_zari.webp" alt="Online Tavla Zarı & 21 İsim" width="640" height="360" loading="lazy" decoding="async">
+          </a>
           <span class="step-number" data-i18n="qp_c4_tag">KRİPTOGRAFİK ZAR</span>
           <h3 class="step-title" data-i18n="qp_c4_title">Online Tavla Zarı &amp; 21 İsim</h3>
           <p class="step-desc" style="margin-bottom: 14px;" data-i18n="qp_c4_desc">Hilesiz sanal zar at, 1–6 dağılımını izle ve Hep Yek'ten Düşeş'e tüm isimleri keşfet.</p>
@@ -2148,6 +2182,9 @@
         </div>
 
         <div class="step-card">
+          <a href="/araclar/tavla-olasilik.html" class="qp-thumb">
+            <img src="/assets/images/tools/tavla_olasilik.webp" alt="Kırma Olasılığı & Pip" width="640" height="360" loading="lazy" decoding="async">
+          </a>
           <span class="step-number" data-i18n="qp_c5_tag">TAVLA MATEMATİĞİ</span>
           <h3 class="step-title" data-i18n="qp_c5_title">Kırma Olasılığı &amp; Pip</h3>
           <p class="step-desc" style="margin-bottom: 14px;" data-i18n="qp_c5_desc">1–12 hane kırma yüzdeleri, ara engel kapıları, bardan giriş şansı ve pip yarışı hesabı.</p>
@@ -2155,6 +2192,9 @@
         </div>
 
         <div class="step-card">
+          <a href="/araclar/yazboz.html" class="qp-thumb">
+            <img src="/assets/images/tools/yazboz.webp" alt="Online Yazboz" width="640" height="360" loading="lazy" decoding="async">
+          </a>
           <span class="step-number" data-i18n="qp_c6_tag">DİJİTAL SKOR</span>
           <h3 class="step-title" data-i18n="qp_c6_title">Online Yazboz</h3>
           <p class="step-desc" style="margin-bottom: 14px;" data-i18n="qp_c6_desc">Gerçek masa başında Pişti, Konken ve Tavla oynarken el puanlarını tek dokunuşla tut.</p>
@@ -2162,6 +2202,9 @@
         </div>
 
         <div class="step-card">
+          <a href="/araclar/mayin-tarlasi.html" class="qp-thumb">
+            <img src="/assets/images/tools/mayin_tarlasi.webp" alt="Mayın Tarlası (9×9 – 16×16)" width="640" height="360" loading="lazy" decoding="async">
+          </a>
           <span class="step-number" data-i18n="qp_c7_tag">MANTIK BULMACASI</span>
           <h3 class="step-title" data-i18n="qp_c7_title">Mayın Tarlası (9×9 – 16×16)</h3>
           <p class="step-desc" style="margin-bottom: 14px;" data-i18n="qp_c7_desc">İlk tıklama güvenliği, mobil bayrak modu, Kolay/Orta/Zor tarlalar ve süre rekorları.</p>
@@ -2169,6 +2212,9 @@
         </div>
 
         <div class="step-card">
+          <a href="/araclar/hafiza-oyunu.html" class="qp-thumb">
+            <img src="/assets/images/tools/hafiza_oyunu.webp" alt="İskambil Hafıza Oyunu" width="640" height="360" loading="lazy" decoding="async">
+          </a>
           <span class="step-number" data-i18n="qp_c8_tag">GÖRSEL BELLEK</span>
           <h3 class="step-title" data-i18n="qp_c8_title">İskambil Hafıza Oyunu</h3>
           <p class="step-desc" style="margin-bottom: 14px;" data-i18n="qp_c8_desc">4×3, 4×4 ve 6×4 çuha masalarda iskambil kartlarını en az hamlede eşleştir.</p>

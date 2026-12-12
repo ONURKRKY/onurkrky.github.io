@@ -98,6 +98,7 @@
         updateStats();
       }
     }, 1000);
+    buildGrid();
     render();
   }
 
@@ -143,20 +144,13 @@
     }
   }
 
-  function render() {
-    updateStats();
-    document.querySelectorAll('.mm-diff-btn').forEach(function (b) {
-      b.classList.toggle('active', b.getAttribute('data-diff') === st.diff);
-    });
+  function buildGrid() {
     var cfg = LEVELS[st.diff] || LEVELS.medium;
     var grid = document.getElementById('mmGrid');
     grid.className = 'mm-grid cols-' + cfg.cols;
 
     grid.innerHTML = st.deck.map(function (c, i) {
-      var isFlip = st.flipped.indexOf(i) !== -1;
-      var isMatch = st.matched[i];
-      var cls = 'mm-card' + (isFlip ? ' flipped' : '') + (isMatch ? ' matched' : '');
-      return '<button type="button" class="' + cls + '" data-idx="' + i + '" aria-label="Card ' + (i + 1) + '">' +
+      return '<button type="button" class="mm-card" data-idx="' + i + '" aria-label="Card ' + (i + 1) + '">' +
         '<span class="mm-inner">' +
         '<span class="mm-face mm-back">◆</span>' +
         '<span class="mm-face mm-front' + (c.red ? ' red' : '') + '">' +
@@ -164,6 +158,21 @@
         '<span class="mm-suit">' + c.suit + '</span>' +
         '</span></span></button>';
     }).join('');
+  }
+
+  function render() {
+    updateStats();
+    document.querySelectorAll('.mm-diff-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-diff') === st.diff);
+    });
+
+    var cards = document.querySelectorAll('#mmGrid .mm-card');
+    for (var i = 0; i < cards.length; i++) {
+      var isFlip = st.flipped.indexOf(i) !== -1;
+      var isMatch = st.matched[i];
+      cards[i].classList.toggle('flipped', isFlip);
+      cards[i].classList.toggle('matched', isMatch);
+    }
 
     var ban = document.getElementById('mmBanner');
     if (st.won) {

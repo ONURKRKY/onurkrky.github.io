@@ -144,18 +144,53 @@
     }
   }
 
+  function courtSvg(rank) {
+    if (rank === 'K') {
+      return '<svg class="mm-court-icon" viewBox="0 0 32 32" aria-hidden="true">' +
+        '<path d="M5 23h22l2-12-7 5-6-9-6 9-7-5 2 12z" fill="#D4AF37" stroke="#78350F" stroke-width="1.4" stroke-linejoin="round"/>' +
+        '<rect x="5" y="25" width="22" height="3" rx="1.2" fill="#B45309"/>' +
+        '</svg>';
+    }
+    if (rank === 'Q') {
+      return '<svg class="mm-court-icon" viewBox="0 0 32 32" aria-hidden="true">' +
+        '<path d="M6 23h20l2-10-6 4-6-8-6 8-6-4 2 10z" fill="#F59E0B" stroke="#78350F" stroke-width="1.4" stroke-linejoin="round"/>' +
+        '<circle cx="16" cy="7" r="2" fill="#FFE082"/><circle cx="7" cy="11" r="1.6" fill="#FFE082"/><circle cx="25" cy="11" r="1.6" fill="#FFE082"/>' +
+        '</svg>';
+    }
+    return '<svg class="mm-court-icon" viewBox="0 0 32 32" aria-hidden="true">' +
+      '<path d="M16 4l8 5v7c0 6-3.5 10-8 12-4.5-2-8-6-8-12V9l8-5z" fill="#D4AF37" stroke="#78350F" stroke-width="1.4"/>' +
+      '<path d="M16 9l3 5-3 5-3-5 3-5z" fill="#FFFDF8"/>' +
+      '</svg>';
+  }
+
+  function renderCenter(c) {
+    if (c.rank === 'K' || c.rank === 'Q' || c.rank === 'J') {
+      return '<span class="mm-center court">' + courtSvg(c.rank) + '<span class="mm-center-suit">' + c.suit + '</span></span>';
+    }
+    if (c.rank === 'A') {
+      return '<span class="mm-center ace"><span class="mm-center-suit">' + c.suit + '</span></span>';
+    }
+    var count = parseInt(c.rank, 10) || 2;
+    var pipsCount = count === 2 ? 2 : (count >= 8 ? 6 : 4);
+    var pips = '';
+    for (var p = 0; p < pipsCount; p++) pips += '<span>' + c.suit + '</span>';
+    return '<span class="mm-center"><span class="mm-pips' + (pipsCount === 2 ? ' pips-2' : '') + '">' + pips + '</span></span>';
+  }
+
   function buildGrid() {
     var cfg = LEVELS[st.diff] || LEVELS.medium;
     var grid = document.getElementById('mmGrid');
     grid.className = 'mm-grid cols-' + cfg.cols;
 
     grid.innerHTML = st.deck.map(function (c, i) {
+      var corner = '<span class="mm-corner-rank">' + c.rank + '</span><span class="mm-corner-suit">' + c.suit + '</span>';
       return '<button type="button" class="mm-card" data-idx="' + i + '" aria-label="Card ' + (i + 1) + '">' +
         '<span class="mm-inner">' +
-        '<span class="mm-face mm-back">◆</span>' +
+        '<span class="mm-face mm-back"><span class="mm-back-frame"><span class="mm-back-medallion">✦</span></span></span>' +
         '<span class="mm-face mm-front' + (c.red ? ' red' : '') + '">' +
-        '<span class="mm-rank">' + c.rank + '</span>' +
-        '<span class="mm-suit">' + c.suit + '</span>' +
+        '<span class="mm-corner tl">' + corner + '</span>' +
+        renderCenter(c) +
+        '<span class="mm-corner br">' + corner + '</span>' +
         '</span></span></button>';
     }).join('');
   }

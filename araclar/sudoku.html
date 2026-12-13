@@ -158,7 +158,10 @@
             <div class="sd-victory-box" id="sdVictory" style="display:none;">
               <h3 id="sdVicTitle">Tebrikler!</h3>
               <p id="sdVicDesc" style="margin:0 0 12px; font-size:0.92rem;"></p>
-              <button type="button" class="btn-gold" onclick="sudokuActions.share()">📋 Sonucu Paylaş</button>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+                <button type="button" class="btn-gold" onclick="sudokuActions.share()">📋 Sonucu Paylaş</button>
+                <a href="/araclar/2048.html" class="btn-outline">Sıradaki: 2048 Oyna →</a>
+              </div>
               <div class="sd-share-msg" id="sdShareMsg"></div>
             </div>
           </div>

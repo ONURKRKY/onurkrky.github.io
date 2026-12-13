@@ -154,6 +154,23 @@
     render();
   }
 
+  function chordReveal(idx) {
+    if (st.over || !st.open[idx] || st.board[idx] <= 0) return;
+    var nbs = neighbors(idx, st.size);
+    var flagCount = 0;
+    for (var i = 0; i < nbs.length; i++) {
+      if (st.flagged[nbs[i]]) flagCount++;
+    }
+    if (flagCount !== st.board[idx]) return;
+    for (var j = 0; j < nbs.length; j++) {
+      var nb = nbs[j];
+      if (!st.open[nb] && !st.flagged[nb]) {
+        reveal(nb);
+        if (st.over) return;
+      }
+    }
+  }
+
   function updateHeader() {
     var flags = st.flagged.filter(Boolean).length;
     document.getElementById('msMines').textContent = '💣 ' + TXT.mines + ': ' + (st.mines - flags);
@@ -207,11 +224,40 @@
     }
   }
 
+  var lpTimer = null;
+  var suppressClick = false;
+
+  document.addEventListener('touchstart', function (e) {
+    var cell = e.target.closest('.ms-cell');
+    if (!cell || st.over) return;
+    var idx = Number(cell.getAttribute('data-idx'));
+    if (st.open[idx]) return;
+    suppressClick = false;
+    lpTimer = setTimeout(function () {
+      lpTimer = null;
+      suppressClick = true;
+      toggleFlag(idx);
+    }, 380);
+  }, { passive: true });
+
+  document.addEventListener('touchmove', function () {
+    if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; }
+  }, { passive: true });
+
+  document.addEventListener('touchend', function () {
+    if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; }
+  }, { passive: true });
+
   document.addEventListener('click', function (e) {
     var cell = e.target.closest('.ms-cell');
     if (cell) {
+      if (suppressClick) {
+        suppressClick = false;
+        return;
+      }
       var idx = Number(cell.getAttribute('data-idx'));
-      if (st.flagMode) toggleFlag(idx);
+      if (st.open[idx]) chordReveal(idx);
+      else if (st.flagMode) toggleFlag(idx);
       else reveal(idx);
       return;
     }

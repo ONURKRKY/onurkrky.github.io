@@ -159,7 +159,10 @@
             <div class="sd-victory-box" id="sdVictory" style="display:none;">
               <h3 id="sdVicTitle">Puzzle Solved!</h3>
               <p id="sdVicDesc" style="margin:0 0 12px; font-size:0.92rem;"></p>
-              <button type="button" class="btn-gold" onclick="sudokuActions.share()">📋 Copy Share Card</button>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+                <button type="button" class="btn-gold" onclick="sudokuActions.share()">📋 Copy Share Card</button>
+                <a href="/en/tools/2048.html" class="btn-outline">Next: Play 2048 →</a>
+              </div>
               <div class="sd-share-msg" id="sdShareMsg"></div>
             </div>
           </div>

@@ -140,6 +140,9 @@
           <button type="button" class="pill-btn" id="msFlagBtn" onclick="msGame.toggleFlagMode()">🚩 Flag Mode: OFF</button>
           <button type="button" class="btn-gold" onclick="msGame.restart()">🔄 New Game</button>
         </div>
+        <p style="margin:6px 0 12px; font-size:0.84rem; color:var(--text-muted);">
+          💡 <strong>Tip:</strong> On mobile, <strong>long-press</strong> any square (or toggle Flag Mode) to place 🚩. Tap an open number to quick-clear safe neighbors.
+        </p>
 
         <div class="ms-board-wrap">
           <div class="ms-board" id="msBoard" role="grid" aria-label="Minesweeper Grid"></div>
@@ -153,6 +156,7 @@
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <button type="button" class="btn-outline" id="msShareBtn" onclick="msGame.share()">📋 Share</button>
             <button type="button" class="btn-gold" onclick="msGame.restart()">Play Again</button>
+            <a href="/en/tools/memory-match.html" class="btn-outline">Next: Memory Match →</a>
           </div>
         </div>
       </section>
@@ -284,7 +288,7 @@
     </div>
   </footer>
   <script src="/assets/js/portal-ui.js?v=1" defer></script>
-  <script src="/assets/js/minesweeper.js?v=1" defer></script>
+  <script src="/assets/js/minesweeper.js?v=2" defer></script>
 </body>
 
 </html>

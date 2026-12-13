@@ -1,5 +1,5 @@
 (function () {
-  var IS_EN = (document.documentElement.lang || 'tr').toLowerCase().startsWith('en');
+  var LANG = (document.documentElement.lang || 'tr').slice(0, 2).toLowerCase();
   var BEST_KEY = 'darkrock_minesweeper_best_v1';
 
   var LEVELS = {
@@ -8,19 +8,15 @@
     hard: { size: 16, mines: 45 }
   };
 
-  var TXT = IS_EN ? {
-    mines: 'Mines', best: 'Best', flagOn: '🚩 Flag Mode: ON', flagOff: '🚩 Flag Mode: OFF',
-    winTitle: 'Field Cleared!', winSub: 'Solved in {t}s.',
-    loseTitle: 'Boom! Hit a Mine', loseSub: 'Tap New Game to try again.',
-    easy: 'Easy', medium: 'Medium', hard: 'Hard',
-    copied: 'Result copied!', shareHeader: 'Darkrock Minesweeper'
-  } : {
-    mines: 'Mayın', best: 'Rekor', flagOn: '🚩 Bayrak Modu: AÇIK', flagOff: '🚩 Bayrak Modu: KAPALI',
-    winTitle: 'Tebrikler, Tarla Temizlendi!', winSub: '{t} saniyede tamamladınız.',
-    loseTitle: 'Mayına Bastınız!', loseSub: 'Yeni Oyun ile tekrar deneyin.',
-    easy: 'Kolay', medium: 'Orta', hard: 'Zor',
-    copied: 'Skor kopyalandı!', shareHeader: 'Darkrock Mayın Tarlası'
+  var TXT_MAP = {
+    en: { mines: 'Mines', best: 'Best', flagOn: '🚩 Flag Mode: ON', flagOff: '🚩 Flag Mode: OFF', winTitle: 'Field Cleared!', winSub: 'Solved in {t}s.', loseTitle: 'Boom! Hit a Mine', loseSub: 'Tap New Game to try again.', easy: 'Easy', medium: 'Medium', hard: 'Hard', copied: 'Result copied!', shareHeader: 'Darkrock Minesweeper' },
+    es: { mines: 'Minas', best: 'Récord', flagOn: '🚩 Modo Bandera: SÍ', flagOff: '🚩 Modo Bandera: NO', winTitle: '¡Campo despejado!', winSub: 'Resuelto en {t}s.', loseTitle: '¡Bum! Tocaste una mina', loseSub: 'Pulsa Nuevo Juego para reintentar.', easy: 'Fácil', medium: 'Medio', hard: 'Difícil', copied: '¡Resultado copiado!', shareHeader: 'Darkrock Buscaminas' },
+    de: { mines: 'Minen', best: 'Rekord', flagOn: '🚩 Flaggen-Modus: AN', flagOff: '🚩 Flaggen-Modus: AUS', winTitle: 'Feld geräumt!', winSub: 'Gelöst in {t}s.', loseTitle: 'Bumm! Mine getroffen', loseSub: 'Tippe auf Neues Spiel.', easy: 'Leicht', medium: 'Mittel', hard: 'Schwer', copied: 'Ergebnis kopiert!', shareHeader: 'Darkrock Minesweeper' },
+    pt: { mines: 'Minas', best: 'Recorde', flagOn: '🚩 Modo Bandeira: ON', flagOff: '🚩 Modo Bandeira: OFF', winTitle: 'Campo limpo!', winSub: 'Resolvido em {t}s.', loseTitle: 'Bum! Acertou uma mina', loseSub: 'Toque em Novo Jogo para tentar.', easy: 'Fácil', medium: 'Médio', hard: 'Difícil', copied: 'Resultado copiado!', shareHeader: 'Darkrock Campo Minado' },
+    ar: { mines: 'ألغام', best: 'أفضل', flagOn: '🚩 وضع العلم: مفعل', flagOff: '🚩 وضع العلم: معطل', winTitle: 'تم تنظيف الحقل!', winSub: 'تم الحل في {t} ثانية.', loseTitle: 'انفجار! أصبت لغماً', loseSub: 'اضغط لعبة جديدة للمحاولة.', easy: 'سهل', medium: 'متوسط', hard: 'صعب', copied: 'تم نسخ النتيجة!', shareHeader: 'Darkrock كانسة الألغام' },
+    tr: { mines: 'Mayın', best: 'Rekor', flagOn: '🚩 Bayrak Modu: AÇIK', flagOff: '🚩 Bayrak Modu: KAPALI', winTitle: 'Tebrikler, Tarla Temizlendi!', winSub: '{t} saniyede tamamladınız.', loseTitle: 'Mayına Bastınız!', loseSub: 'Yeni Oyun ile tekrar deneyin.', easy: 'Kolay', medium: 'Orta', hard: 'Zor', copied: 'Skor kopyalandı!', shareHeader: 'Darkrock Mayın Tarlası' }
   };
+  var TXT = TXT_MAP[LANG] || TXT_MAP.tr;
 
   var st = {
     diff: 'easy',

@@ -1,33 +1,89 @@
 (function () {
-  var IS_EN = (document.documentElement.lang || 'tr').toLowerCase().startsWith('en');
+  var LANG = (document.documentElement.lang || 'tr').slice(0, 2).toLowerCase();
   var STORAGE_KEY = 'darkrock_sudoku_v1';
   var STREAK_KEY = 'darkrock_sudoku_streak_v1';
 
-  var TXT = IS_EN ? {
-    easy: 'Easy', medium: 'Medium', hard: 'Hard',
-    daily: 'Daily', practice: 'Practice',
-    time: 'Time', mistakes: 'Mistakes', streak: 'Streak',
-    undo: 'Undo', erase: 'Erase', notes: 'Notes', hint: 'Hint',
-    newPractice: 'New Practice Puzzle', backDaily: 'Today\'s Daily',
-    wonTitle: 'Puzzle Solved!',
-    wonBody: 'Completed in {time} with {mistakes} mistakes.',
-    shareBtn: 'Copy Share Card',
-    copied: 'Result copied to clipboard!',
-    shareHeader: 'Darkrock Daily Sudoku',
-    days: 'd'
-  } : {
-    easy: 'Kolay', medium: 'Orta', hard: 'Zor',
-    daily: 'Günlük', practice: 'Serbest',
-    time: 'Süre', mistakes: 'Hata', streak: 'Seri',
-    undo: 'Geri Al', erase: 'Sil', notes: 'Notlar', hint: 'İpucu',
-    newPractice: 'Yeni Serbest Bulmaca', backDaily: 'Bugünün Günlüğü',
-    wonTitle: 'Tebrikler, Bulmaca Çözüldü!',
-    wonBody: '{time} sürede ve {mistakes} hatayla tamamladınız.',
-    shareBtn: 'Sonucu Paylaş',
-    copied: 'Sonuç panoya kopyalandı!',
-    shareHeader: 'Darkrock Günlük Sudoku',
-    days: 'gün'
+  var TXT_MAP = {
+    en: {
+      easy: 'Easy', medium: 'Medium', hard: 'Hard',
+      daily: 'Daily', practice: 'Practice',
+      time: 'Time', mistakes: 'Mistakes', streak: 'Streak',
+      undo: 'Undo', erase: 'Erase', notes: 'Notes', hint: 'Hint',
+      newPractice: 'New Practice Puzzle', backDaily: 'Today\'s Daily',
+      wonTitle: 'Puzzle Solved!',
+      wonBody: 'Completed in {time} with {mistakes} mistakes.',
+      shareBtn: 'Copy Share Card',
+      copied: 'Result copied to clipboard!',
+      shareHeader: 'Darkrock Daily Sudoku',
+      days: 'd'
+    },
+    es: {
+      easy: 'Fácil', medium: 'Medio', hard: 'Difícil',
+      daily: 'Diario', practice: 'Práctica',
+      time: 'Tiempo', mistakes: 'Errores', streak: 'Racha',
+      undo: 'Deshacer', erase: 'Borrar', notes: 'Notas', hint: 'Pista',
+      newPractice: 'Nuevo tablero', backDaily: 'Reto de hoy',
+      wonTitle: '¡Sudoku completado!',
+      wonBody: 'Completado en {time} con {mistakes} errores.',
+      shareBtn: 'Copiar resultado',
+      copied: '¡Resultado copiado!',
+      shareHeader: 'Darkrock Sudoku Diario',
+      days: 'd'
+    },
+    de: {
+      easy: 'Leicht', medium: 'Mittel', hard: 'Schwer',
+      daily: 'Täglich', practice: 'Übung',
+      time: 'Zeit', mistakes: 'Fehler', streak: 'Serie',
+      undo: 'Zurück', erase: 'Löschen', notes: 'Notizen', hint: 'Tipp',
+      newPractice: 'Neues Rätsel', backDaily: 'Heutiges Rätsel',
+      wonTitle: 'Gelöst!',
+      wonBody: 'In {time} mit {mistakes} Fehlern gelöst.',
+      shareBtn: 'Ergebnis teilen',
+      copied: 'Ergebnis kopiert!',
+      shareHeader: 'Darkrock Tägliches Sudoku',
+      days: 'T'
+    },
+    pt: {
+      easy: 'Fácil', medium: 'Médio', hard: 'Difícil',
+      daily: 'Diário', practice: 'Prática',
+      time: 'Tempo', mistakes: 'Erros', streak: 'Sequência',
+      undo: 'Desfazer', erase: 'Apagar', notes: 'Notas', hint: 'Dica',
+      newPractice: 'Novo jogo', backDaily: 'Desafio de hoje',
+      wonTitle: 'Sudoku resolvido!',
+      wonBody: 'Concluído em {time} com {mistakes} erros.',
+      shareBtn: 'Copiar resultado',
+      copied: 'Resultado copiado!',
+      shareHeader: 'Darkrock Sudoku Diário',
+      days: 'd'
+    },
+    ar: {
+      easy: 'سهل', medium: 'متوسط', hard: 'صعب',
+      daily: 'يومي', practice: 'تدريب',
+      time: 'الوقت', mistakes: 'أخطاء', streak: 'سلسلة',
+      undo: 'تراجع', erase: 'مسح', notes: 'ملاحظات', hint: 'تلميح',
+      newPractice: 'لغز جديد', backDaily: 'لغز اليوم',
+      wonTitle: 'تم حل اللغز!',
+      wonBody: 'اكتمل في {time} مع {mistakes} أخطاء.',
+      shareBtn: 'نسخ النتيجة',
+      copied: 'تم نسخ النتيجة!',
+      shareHeader: 'Darkrock سودوكو اليومية',
+      days: 'ي'
+    },
+    tr: {
+      easy: 'Kolay', medium: 'Orta', hard: 'Zor',
+      daily: 'Günlük', practice: 'Serbest',
+      time: 'Süre', mistakes: 'Hata', streak: 'Seri',
+      undo: 'Geri Al', erase: 'Sil', notes: 'Notlar', hint: 'İpucu',
+      newPractice: 'Yeni Serbest Bulmaca', backDaily: 'Bugünün Günlüğü',
+      wonTitle: 'Tebrikler, Bulmaca Çözüldü!',
+      wonBody: '{time} sürede ve {mistakes} hatayla tamamladınız.',
+      shareBtn: 'Sonucu Paylaş',
+      copied: 'Sonuç panoya kopyalandı!',
+      shareHeader: 'Darkrock Günlük Sudoku',
+      days: 'gün'
+    }
   };
+  var TXT = TXT_MAP[LANG] || TXT_MAP.tr;
 
   var CLUES = { easy: 38, medium: 31, hard: 25 };
 

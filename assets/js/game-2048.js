@@ -1,22 +1,16 @@
 (function () {
-  var IS_EN = (document.documentElement.lang || 'tr').toLowerCase().startsWith('en');
+  var LANG = (document.documentElement.lang || 'tr').slice(0, 2).toLowerCase();
   var STORAGE_KEY = 'darkrock_2048_v1';
 
-  var TXT = IS_EN ? {
-    wonTitle: 'You Reached 2048!',
-    wonDesc: 'Keep pushing for 4096 or start a fresh board.',
-    overTitle: 'Game Over!',
-    overDesc: 'No legal moves left. Final score: {score}',
-    copied: 'Score card copied to clipboard!',
-    shareHeader: 'Darkrock 2048'
-  } : {
-    wonTitle: '2048\'e Ulaştınız!',
-    wonDesc: '4096 için devam edebilir veya yeni oyun başlatabilirsiniz.',
-    overTitle: 'Oyun Bitti!',
-    overDesc: 'Yapılacak hamle kalmadı. Skorunuz: {score}',
-    copied: 'Skor kartı panoya kopyalandı!',
-    shareHeader: 'Darkrock 2048'
+  var TXT_MAP = {
+    en: { wonTitle: 'You Reached 2048!', wonDesc: 'Keep pushing for 4096 or start a fresh board.', overTitle: 'Game Over!', overDesc: 'No legal moves left. Final score: {score}', copied: 'Score card copied to clipboard!', shareHeader: 'Darkrock 2048' },
+    es: { wonTitle: '¡Llegaste a 2048!', wonDesc: 'Sigue hasta 4096 o empieza una nueva partida.', overTitle: '¡Juego terminado!', overDesc: 'Sin movimientos disponibles. Puntuación final: {score}', copied: '¡Puntuación copiada!', shareHeader: 'Darkrock 2048' },
+    de: { wonTitle: '2048 erreicht!', wonDesc: 'Spiele weiter bis 4096 oder starte neu.', overTitle: 'Spiel vorbei!', overDesc: 'Keine Züge mehr möglich. Endstand: {score}', copied: 'Ergebnis kopiert!', shareHeader: 'Darkrock 2048' },
+    pt: { wonTitle: 'Você alcançou 2048!', wonDesc: 'Continue até 4096 ou comece um novo jogo.', overTitle: 'Fim de jogo!', overDesc: 'Sem movimentos restantes. Pontuação final: {score}', copied: 'Pontuação copiada!', shareHeader: 'Darkrock 2048' },
+    ar: { wonTitle: 'وصلت إلى 2048!', wonDesc: 'واصل نحو 4096 أو ابدأ لوحة جديدة.', overTitle: 'انتهت اللعبة!', overDesc: 'لا توجد حركات متبقية. النتيجة النهائية: {score}', copied: 'تم نسخ النتيجة!', shareHeader: 'Darkrock 2048' },
+    tr: { wonTitle: '2048\'e Ulaştınız!', wonDesc: '4096 için devam edebilir veya yeni oyun başlatabilirsiniz.', overTitle: 'Oyun Bitti!', overDesc: 'Yapılacak hamle kalmadı. Skorunuz: {score}', copied: 'Skor kartı panoya kopyalandı!', shareHeader: 'Darkrock 2048' }
   };
+  var TXT = TXT_MAP[LANG] || TXT_MAP.tr;
 
   var state = {
     size: 4,

@@ -1,5 +1,6 @@
 (function () {
-  var IS_EN = (document.documentElement.lang || 'tr').toLowerCase().startsWith('en');
+  var LANG = (document.documentElement.lang || 'tr').slice(0, 2).toLowerCase();
+  var IS_EN = LANG !== 'tr';
   var BEST_KEY = 'darkrock_memory_best_v1';
 
   var CARDS_POOL = [
@@ -23,19 +24,15 @@
     hard: { pairs: 12, cols: 6 }
   };
 
-  var TXT = IS_EN ? {
-    moves: 'Moves', combo: 'Combo', best: 'Best',
-    winTitle: 'All Pairs Matched!',
-    winSub: 'Finished in {m} moves ({t}s).',
-    easy: '4×3', medium: '4×4', hard: '6×4',
-    copied: 'Result copied!', shareHeader: 'Darkrock Card Memory'
-  } : {
-    moves: 'Hamle', combo: 'Seri', best: 'Rekor',
-    winTitle: 'Tüm Çiftler Eşleşti!',
-    winSub: '{m} hamlede ({t} saniye) tamamladınız.',
-    easy: '4×3', medium: '4×4', hard: '6×4',
-    copied: 'Sonuç kopyalandı!', shareHeader: 'Darkrock İskambil Hafıza'
+  var TXT_MAP = {
+    en: { moves: 'Moves', combo: 'Combo', best: 'Best', winTitle: 'All Pairs Matched!', winSub: 'Finished in {m} moves ({t}s).', easy: '4×3', medium: '4×4', hard: '6×4', copied: 'Result copied!', shareHeader: 'Darkrock Card Memory' },
+    es: { moves: 'Movimientos', combo: 'Racha', best: 'Récord', winTitle: '¡Todas las parejas!', winSub: 'Completado en {m} movimientos ({t}s).', easy: '4×3', medium: '4×4', hard: '6×4', copied: '¡Resultado copiado!', shareHeader: 'Darkrock Memoria' },
+    de: { moves: 'Züge', combo: 'Serie', best: 'Rekord', winTitle: 'Alle Paare gefunden!', winSub: 'In {m} Zügen ({t}s) gelöst.', easy: '4×3', medium: '4×4', hard: '6×4', copied: 'Ergebnis kopiert!', shareHeader: 'Darkrock Memory' },
+    pt: { moves: 'Jogadas', combo: 'Sequência', best: 'Recorde', winTitle: 'Todos os pares!', winSub: 'Concluído em {m} jogadas ({t}s).', easy: '4×3', medium: '4×4', hard: '6×4', copied: 'Resultado copiado!', shareHeader: 'Darkrock Memória' },
+    ar: { moves: 'الحركات', combo: 'سلسلة', best: 'أفضل', winTitle: 'تمت مطابقة الكل!', winSub: 'اكتمل في {m} حركة ({t} ثانية).', easy: '4×3', medium: '4×4', hard: '6×4', copied: 'تم نسخ النتيجة!', shareHeader: 'Darkrock لعبة الذاكرة' },
+    tr: { moves: 'Hamle', combo: 'Seri', best: 'Rekor', winTitle: 'Tüm Çiftler Eşleşti!', winSub: '{m} hamlede ({t} saniye) tamamladınız.', easy: '4×3', medium: '4×4', hard: '6×4', copied: 'Sonuç kopyalandı!', shareHeader: 'Darkrock İskambil Hafıza' }
   };
+  var TXT = TXT_MAP[LANG] || TXT_MAP.tr;
 
   var st = {
     diff: 'medium',

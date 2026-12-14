@@ -1779,7 +1779,7 @@
     gtag('js', new Date());
     gtag('config', 'G-LPSH1RSVVZ');
   </script>
-  <link rel="stylesheet" href="/assets/css/light-theme.css?v=3">
+  <link rel="stylesheet" href="/assets/css/light-theme.css?v=4">
 </head>
 
 <body>
@@ -1831,23 +1831,143 @@
   </nav>
 
   <!-- HERO SECTION -->
-  <header class="hero">
+  <header class="hero hero-portal">
     <div class="container">
       <div class="hero-badge" data-i18n="hero_badge">BOARD, CARD &amp; LOGIC GAMES</div>
       <h1 class="hero-title" data-i18n="hero_title">Classic Table Games &amp;<br>Daily Brain Puzzles</h1>
       <p class="hero-desc" data-i18n="hero_desc">From Backgammon, Pishti, Konken &amp; Solitaire to instant Daily Sudoku and 2048—zero sign-up, ready to play in your browser or mobile.</p>
-      <div class="game-embed ge-hero" data-game="tavla" data-src="/tavla/?lang=en" data-title="Classic Backgammon">
-        <div class="ge-tabs" role="tablist" aria-label="Choose a Game">
-          <button type="button" class="ge-tab active" data-game="tavla" data-src="/tavla/?lang=en" data-poster="/assets/images/tavla_banner.webp" data-title="Classic Backgammon">Backgammon</button>
-          <button type="button" class="ge-tab" data-game="pisti" data-src="/pisti/?lang=en" data-poster="/assets/images/pisti_banner.webp" data-title="Turkish Pishti Online">Pishti</button>
-          <button type="button" class="ge-tab" data-game="konken" data-src="/konken/?lang=en" data-poster="/assets/images/konken_banner.webp" data-title="Konken Rummy">Konken Rummy</button>
-          <button type="button" class="ge-tab" data-game="solitaire" data-src="/solitaire/?lang=en" data-poster="/assets/images/solitaire_banner.webp" data-title="Klondike Solitaire">Solitaire</button>
-        </div>
-        <div class="ge-stage">
-          <button type="button" class="ge-play" aria-label="Play Game">
-            <img src="/assets/images/tavla_banner.webp" alt="Classic Backgammon Board" width="960" height="536" fetchpriority="high" decoding="async">
-            <span class="ge-play-badge">▶ Play Now</span>
+      <span id="games" class="portal-anchor"></span>
+      <span id="quick-puzzles" class="portal-anchor"></span>
+
+      <div class="portal-lobby" aria-label="Game Showcase">
+        <div class="portal-filter-bar" role="group" aria-label="Category Filter">
+          <button type="button" class="portal-filter-btn active" data-filter="all" aria-pressed="true">
+            <span>All</span> <span class="portal-count" data-count-for="all">8</span>
           </button>
+          <button type="button" class="portal-filter-btn" data-filter="table" aria-pressed="false">
+            <span>Table &amp; Card</span> <span class="portal-count" data-count-for="table">4</span>
+          </button>
+          <button type="button" class="portal-filter-btn" data-filter="puzzle" aria-pressed="false">
+            <span>Brain &amp; Logic</span> <span class="portal-count" data-count-for="puzzle">4</span>
+          </button>
+        </div>
+
+        <div class="portal-grid">
+          <article class="portal-card" data-cat="table">
+            <a href="/tavla/?lang=en" class="portal-thumb">
+              <img src="/assets/images/tavla_banner.webp" alt="Backgammon" width="960" height="536" fetchpriority="high" decoding="async">
+              <span class="portal-badge">Online 1v1 • Bot</span>
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">Backgammon</h2>
+              <p class="portal-card-desc">Live 1v1 duels by invite link or smart offline AI on a carved walnut board.</p>
+              <div class="portal-card-actions">
+                <a href="/tavla/?lang=en" class="portal-play-btn">Play →</a>
+                <a href="/en/play-backgammon.html" class="portal-info-btn">Rules</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="puzzle">
+            <a href="/en/tools/sudoku.html" class="portal-thumb">
+              <img src="/assets/images/tools/sudoku.webp" alt="Daily Sudoku (9×9)" width="640" height="360" fetchpriority="high" decoding="async">
+              <span class="portal-badge badge-instant">Daily • Instant</span>
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">Daily Sudoku (9×9)</h2>
+              <p class="portal-card-desc">Unique-solution daily grid synced worldwide, Easy/Medium/Hard modes, notes &amp; streak.</p>
+              <div class="portal-card-actions">
+                <a href="/en/tools/sudoku.html" class="portal-play-btn">Play →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="table">
+            <a href="/pisti/?lang=en" class="portal-thumb">
+              <img src="/assets/images/pisti_banner.webp" alt="Pishti" width="960" height="536" fetchpriority="high" decoding="async">
+              <span class="portal-badge">Online 1v1 • Bot</span>
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">Pishti</h2>
+              <p class="portal-card-desc">Fast Turkish card duels with 2.5D card flights, jack timing, and smart bot.</p>
+              <div class="portal-card-actions">
+                <a href="/pisti/?lang=en" class="portal-play-btn">Play →</a>
+                <a href="/en/play-pishti.html" class="portal-info-btn">Rules</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="puzzle">
+            <a href="/en/tools/2048.html" class="portal-thumb">
+              <img src="/assets/images/tools/2048.webp" alt="2048 (4×4 & 5×5)" width="640" height="360" fetchpriority="high" decoding="async">
+              <span class="portal-badge badge-instant">Instant Play</span>
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">2048 (4×4 &amp; 5×5)</h2>
+              <p class="portal-card-desc">Smooth swipe &amp; keyboard 2048 with 15-move undo, 4096 endless play, and best scores.</p>
+              <div class="portal-card-actions">
+                <a href="/en/tools/2048.html" class="portal-play-btn">Play →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="table">
+            <a href="/konken/?lang=en" class="portal-thumb">
+              <img src="/assets/images/konken_banner.webp" alt="Konken Rummy" width="960" height="536" loading="lazy" decoding="async">
+              <span class="portal-badge">Online 1v1 • Bot</span>
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">Konken Rummy</h2>
+              <p class="portal-card-desc">105-card strategic meld &amp; run duels with mutual pause and expert AI opponent.</p>
+              <div class="portal-card-actions">
+                <a href="/konken/?lang=en" class="portal-play-btn">Play →</a>
+                <a href="/en/play-konken.html" class="portal-info-btn">Rules</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="puzzle">
+            <a href="/en/tools/minesweeper.html" class="portal-thumb">
+              <img src="/assets/images/tools/mayin_tarlasi.webp" alt="Minesweeper (9×9 – 16×16)" width="640" height="360" loading="lazy" decoding="async">
+              <span class="portal-badge badge-instant">Instant Play</span>
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">Minesweeper (9×9 – 16×16)</h2>
+              <p class="portal-card-desc">Safe first click, mobile Flag Mode, Easy/Medium/Hard boards, and best times.</p>
+              <div class="portal-card-actions">
+                <a href="/en/tools/minesweeper.html" class="portal-play-btn">Play →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="table">
+            <a href="/solitaire/?lang=en" class="portal-thumb">
+              <img src="/assets/images/solitaire_banner.webp" alt="Solitaire" width="960" height="536" loading="lazy" decoding="async">
+              <span class="portal-badge">Klondike • Classic</span>
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">Solitaire</h2>
+              <p class="portal-card-desc">100% solvable hands, 5 luxury club tables, Draw 1 &amp; Draw 3 classic modes.</p>
+              <div class="portal-card-actions">
+                <a href="/solitaire/?lang=en" class="portal-play-btn">Play →</a>
+                <a href="/en/play-solitaire.html" class="portal-info-btn">Rules</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="puzzle">
+            <a href="/en/tools/memory-match.html" class="portal-thumb">
+              <img src="/assets/images/tools/hafiza_oyunu.webp" alt="Card Memory Match" width="640" height="360" loading="lazy" decoding="async">
+              <span class="portal-badge badge-instant">Instant Play</span>
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">Card Memory Match</h2>
+              <p class="portal-card-desc">Match 3D salon emblems across 4×3, 4×4, and 6×4 felt tables in the fewest moves.</p>
+              <div class="portal-card-actions">
+                <a href="/en/tools/memory-match.html" class="portal-play-btn">Play →</a>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
 
@@ -1871,13 +1991,13 @@
     </div>
   </header>
 
-  <!-- MAIN GAMES SHOWCASE -->
-  <section id="games" class="games-section">
+  <!-- MOBILE APPS & STORE DOWNLOADS -->
+  <section id="mobile-apps" class="games-section">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag" data-i18n="sec_games_tag">OUR PORTFOLIO</span>
-        <h2 class="section-title" data-i18n="sec_games_title">Featured Games</h2>
-        <p class="section-desc" data-i18n="sec_games_desc">Timeless traditional games brought to life with premium craftsmanship, cutting-edge engineering, and luxury design.</p>
+        <span class="section-tag">MOBILE APPS &amp; STORES</span>
+        <h2 class="section-title">Our iOS &amp; Android Apps</h2>
+        <p class="section-desc">Download from App Store and Google Play to play anywhere offline against smart AI or online with friends.</p>
       </div>
 
       <div class="games-showcase-grid">
@@ -2063,59 +2183,6 @@
               <a href="/en/play-solitaire.html" class="web-play-btn" data-i18n="game_rules_link">Rules &amp; Details →</a>
             </div>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- INSTANT JS PUZZLES & TOOLS -->
-  <section id="quick-puzzles" class="steps-section" style="padding-bottom: 10px;">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">INSTANT BROWSER PUZZLES</span>
-        <h2 class="section-title">Quick Brain &amp; Logic Games</h2>
-        <p class="section-desc">Zero downloads, loads in milliseconds. Daily puzzles and logic games right in your browser.</p>
-      </div>
-
-      <div class="steps-grid qp-grid-4">
-        <div class="step-card">
-          <a href="/en/tools/sudoku.html" class="qp-thumb">
-            <img src="/assets/images/tools/sudoku.webp" alt="Daily Sudoku (9×9)" width="640" height="360" loading="lazy" decoding="async">
-          </a>
-          <span class="step-number">DAILY PUZZLE</span>
-          <h3 class="step-title">Daily Sudoku (9×9)</h3>
-          <p class="step-desc" style="margin-bottom: 14px;">Unique-solution daily grid synced worldwide, Easy/Medium/Hard practice, pencil notes, and streak.</p>
-          <a href="/en/tools/sudoku.html" class="primary-play-cta" style="display:inline-block;">Play Sudoku →</a>
-        </div>
-
-        <div class="step-card">
-          <a href="/en/tools/2048.html" class="qp-thumb">
-            <img src="/assets/images/tools/2048.webp" alt="2048 (4×4 & 5×5)" width="640" height="360" loading="lazy" decoding="async">
-          </a>
-          <span class="step-number">NUMBER PUZZLE</span>
-          <h3 class="step-title">2048 (4×4 &amp; 5×5)</h3>
-          <p class="step-desc" style="margin-bottom: 14px;">Smooth swipe &amp; keyboard 2048 with 15-move undo, 4096 endless play, and local best scores.</p>
-          <a href="/en/tools/2048.html" class="primary-play-cta" style="display:inline-block;">Play 2048 →</a>
-        </div>
-
-        <div class="step-card">
-          <a href="/en/tools/minesweeper.html" class="qp-thumb">
-            <img src="/assets/images/tools/mayin_tarlasi.webp" alt="Minesweeper (9×9 – 16×16)" width="640" height="360" loading="lazy" decoding="async">
-          </a>
-          <span class="step-number">LOGIC PUZZLE</span>
-          <h3 class="step-title">Minesweeper (9×9 – 16×16)</h3>
-          <p class="step-desc" style="margin-bottom: 14px;">Safe first click, mobile Flag Mode, Easy/Medium/Hard boards, and local best times.</p>
-          <a href="/en/tools/minesweeper.html" class="primary-play-cta" style="display:inline-block;">Play Minesweeper →</a>
-        </div>
-
-        <div class="step-card">
-          <a href="/en/tools/memory-match.html" class="qp-thumb">
-            <img src="/assets/images/tools/hafiza_oyunu.webp" alt="Card Memory Match" width="640" height="360" loading="lazy" decoding="async">
-          </a>
-          <span class="step-number">VISUAL MEMORY</span>
-          <h3 class="step-title">Card Memory Match</h3>
-          <p class="step-desc" style="margin-bottom: 14px;">Match classic playing cards across 4×3, 4×4, and 6×4 felt tables in the fewest moves.</p>
-          <a href="/en/tools/memory-match.html" class="primary-play-cta" style="display:inline-block;">Play Memory →</a>
         </div>
       </div>
     </div>
@@ -2676,7 +2743,7 @@
       </div>
     </div>
   </div>
-  <script src="/assets/js/game-embed.js?v=1" defer></script>
+  <script src="/assets/js/portal-ui.js?v=2" defer></script>
 </body>
 
 </html>

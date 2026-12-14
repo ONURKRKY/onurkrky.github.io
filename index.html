@@ -1888,7 +1888,7 @@
     gtag('js', new Date());
     gtag('config', 'G-LPSH1RSVVZ');
   </script>
-  <link rel="stylesheet" href="/assets/css/light-theme.css?v=3">
+  <link rel="stylesheet" href="/assets/css/light-theme.css?v=4">
 </head>
 
 <body>
@@ -1940,23 +1940,143 @@
   </nav>
 
   <!-- HERO SECTION -->
-  <header class="hero">
+  <header class="hero hero-portal">
     <div class="container">
       <div class="hero-badge" data-i18n="hero_badge"><span style="color: var(--gold-primary); font-size: 0.8rem; margin-right: 4px;">◆</span> MASA, KART &amp; ZEKA OYUNLARI</div>
       <h1 class="hero-title" data-i18n="hero_title">Klasik Oyunlar ve Günlük<br>Zeka Bulmacaları</h1>
       <p class="hero-desc" data-i18n="hero_desc">Tavla, Pişti, Konken ve Solitaire'den Günlük Sudoku ve 2048'e; üyeliksiz, anında tarayıcıda ve mobilde oynayabileceğiniz seçkin oyun koleksiyonu.</p>
-      <div class="game-embed ge-hero" data-game="tavla" data-src="/tavla/" data-title="Klasik Tavla">
-        <div class="ge-tabs" role="tablist" aria-label="Oyun Seçimi">
-          <button type="button" class="ge-tab active" data-game="tavla" data-src="/tavla/" data-poster="/assets/images/tavla_banner.webp" data-title="Klasik Tavla" data-i18n="tavla_title">Tavla</button>
-          <button type="button" class="ge-tab" data-game="pisti" data-src="/pisti/" data-poster="/assets/images/pisti_banner.webp" data-title="Pişti Online" data-i18n="pisti_title">Pişti</button>
-          <button type="button" class="ge-tab" data-game="konken" data-src="/konken/" data-poster="/assets/images/konken_banner.webp" data-title="Konken Rummy" data-i18n="konken_title">Konken</button>
-          <button type="button" class="ge-tab" data-game="solitaire" data-src="/solitaire/" data-poster="/assets/images/solitaire_banner.webp" data-title="Klondike Solitaire" data-i18n="solitaire_title">Solitaire</button>
-        </div>
-        <div class="ge-stage">
-          <button type="button" class="ge-play" aria-label="Oyunu Başlat">
-            <img src="/assets/images/tavla_banner.webp" alt="Klasik Tavla Masası" width="960" height="536" fetchpriority="high" decoding="async">
-            <span class="ge-play-badge">▶ <span data-i18n="ge_play_now">Hemen Oyna</span></span>
+      <span id="games" class="portal-anchor"></span>
+      <span id="quick-puzzles" class="portal-anchor"></span>
+
+      <div class="portal-lobby" aria-label="Oyun Vitrini">
+        <div class="portal-filter-bar" role="group" aria-label="Kategori Filtresi">
+          <button type="button" class="portal-filter-btn active" data-filter="all" aria-pressed="true">
+            <span data-i18n="pf_all">Tümü</span> <span class="portal-count" data-count-for="all">8</span>
           </button>
+          <button type="button" class="portal-filter-btn" data-filter="table" aria-pressed="false">
+            <span data-i18n="pf_table">Masa &amp; İskambil</span> <span class="portal-count" data-count-for="table">4</span>
+          </button>
+          <button type="button" class="portal-filter-btn" data-filter="puzzle" aria-pressed="false">
+            <span data-i18n="pf_puzzle">Zeka &amp; Bulmaca</span> <span class="portal-count" data-count-for="puzzle">4</span>
+          </button>
+        </div>
+
+        <div class="portal-grid">
+          <article class="portal-card" data-cat="table">
+            <a href="/tavla/?lang=tr" class="portal-thumb">
+              <img src="/assets/images/tavla_banner.webp" alt="Tavla" width="960" height="536" fetchpriority="high" decoding="async">
+              <span class="portal-badge" data-i18n="pf_b_online">Online 1v1 • Bot</span>
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title" data-i18n="tavla_title">Tavla</h2>
+              <p class="portal-card-desc" data-i18n="pf_d_tavla">Masif ceviz tahta üzerinde canlı arkadaş düellosu veya offline akıllı bot.</p>
+              <div class="portal-card-actions">
+                <a href="/tavla/?lang=tr" class="portal-play-btn" data-i18n="pf_play">Oyna →</a>
+                <a href="/tavla-oyna.html" class="portal-info-btn" data-i18n="pf_info">Kurallar</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="puzzle">
+            <a href="/araclar/sudoku.html" class="portal-thumb">
+              <img src="/assets/images/tools/sudoku.webp" alt="Günlük Sudoku (9×9)" width="640" height="360" fetchpriority="high" decoding="async">
+              <span class="portal-badge badge-instant" data-i18n="pf_b_daily">Günlük • Anında</span>
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title" data-i18n="qp_c1_title">Günlük Sudoku (9×9)</h2>
+              <p class="portal-card-desc" data-i18n="qp_c1_desc">Her gün tek çözümlü yeni bulmaca, Kolay/Orta/Zor serbest mod, kalem notları ve günlük seri.</p>
+              <div class="portal-card-actions">
+                <a href="/araclar/sudoku.html" class="portal-play-btn" data-i18n="pf_play">Oyna →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="table">
+            <a href="/pisti/?lang=tr" class="portal-thumb">
+              <img src="/assets/images/pisti_banner.webp" alt="Pişti" width="960" height="536" fetchpriority="high" decoding="async">
+              <span class="portal-badge" data-i18n="pf_b_online">Online 1v1 • Bot</span>
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title" data-i18n="pisti_title">Pişti</h2>
+              <p class="portal-card-desc" data-i18n="pf_d_pisti">Zümrüt çuha masada hızlı kart fırlatma, vale takibi ve anlık 1'e 1 maçlar.</p>
+              <div class="portal-card-actions">
+                <a href="/pisti/?lang=tr" class="portal-play-btn" data-i18n="pf_play">Oyna →</a>
+                <a href="/pisti-oyna.html" class="portal-info-btn" data-i18n="pf_info">Kurallar</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="puzzle">
+            <a href="/araclar/2048.html" class="portal-thumb">
+              <img src="/assets/images/tools/2048.webp" alt="2048 (4×4 & 5×5)" width="640" height="360" fetchpriority="high" decoding="async">
+              <span class="portal-badge badge-instant" data-i18n="pf_b_instant">Saniyede Açılır</span>
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title" data-i18n="qp_c2_title">2048 (4×4 &amp; 5×5)</h2>
+              <p class="portal-card-desc" data-i18n="qp_c2_desc">Kaydırmalı 2048 oyunu, 15 hamle geri alma, 4096 devam modu ve yerel rekor takibi.</p>
+              <div class="portal-card-actions">
+                <a href="/araclar/2048.html" class="portal-play-btn" data-i18n="pf_play">Oyna →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="table">
+            <a href="/konken/?lang=tr" class="portal-thumb">
+              <img src="/assets/images/konken_banner.webp" alt="Konken" width="960" height="536" loading="lazy" decoding="async">
+              <span class="portal-badge" data-i18n="pf_b_online">Online 1v1 • Bot</span>
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title" data-i18n="konken_title">Konken</h2>
+              <p class="portal-card-desc" data-i18n="pf_d_konken">105 taşlı stratejik per ve küt kurma düelloları, karşılıklı mola ve derin yapay zeka.</p>
+              <div class="portal-card-actions">
+                <a href="/konken/?lang=tr" class="portal-play-btn" data-i18n="pf_play">Oyna →</a>
+                <a href="/konken-oyna.html" class="portal-info-btn" data-i18n="pf_info">Kurallar</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="puzzle">
+            <a href="/araclar/mayin-tarlasi.html" class="portal-thumb">
+              <img src="/assets/images/tools/mayin_tarlasi.webp" alt="Mayın Tarlası (9×9 – 16×16)" width="640" height="360" loading="lazy" decoding="async">
+              <span class="portal-badge badge-instant" data-i18n="pf_b_instant">Saniyede Açılır</span>
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title" data-i18n="qp_c7_title">Mayın Tarlası (9×9 – 16×16)</h2>
+              <p class="portal-card-desc" data-i18n="qp_c7_desc">İlk tıklama güvenliği, mobil bayrak modu, Kolay/Orta/Zor tarlalar ve süre rekorları.</p>
+              <div class="portal-card-actions">
+                <a href="/araclar/mayin-tarlasi.html" class="portal-play-btn" data-i18n="pf_play">Oyna →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="table">
+            <a href="/solitaire/?lang=tr" class="portal-thumb">
+              <img src="/assets/images/solitaire_banner.webp" alt="Solitaire" width="960" height="536" loading="lazy" decoding="async">
+              <span class="portal-badge" data-i18n="pf_b_solitaire">Klondike • Klasik</span>
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title" data-i18n="solitaire_title">Solitaire</h2>
+              <p class="portal-card-desc" data-i18n="pf_d_solitaire">Çözümlenebilir deste garantisi, 5 lüks kulüp teması, 1 ve 3 kart açma seçenekleri.</p>
+              <div class="portal-card-actions">
+                <a href="/solitaire/?lang=tr" class="portal-play-btn" data-i18n="pf_play">Oyna →</a>
+                <a href="/solitaire-oyna.html" class="portal-info-btn" data-i18n="pf_info">Kurallar</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="puzzle">
+            <a href="/araclar/hafiza-oyunu.html" class="portal-thumb">
+              <img src="/assets/images/tools/hafiza_oyunu.webp" alt="İskambil Hafıza Oyunu" width="640" height="360" loading="lazy" decoding="async">
+              <span class="portal-badge badge-instant" data-i18n="pf_b_instant">Saniyede Açılır</span>
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title" data-i18n="qp_c8_title">İskambil Hafıza Oyunu</h2>
+              <p class="portal-card-desc" data-i18n="qp_c8_desc">4×3, 4×4 ve 6×4 çuha masalarda iskambil kartlarını en az hamlede eşleştir.</p>
+              <div class="portal-card-actions">
+                <a href="/araclar/hafiza-oyunu.html" class="portal-play-btn" data-i18n="pf_play">Oyna →</a>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
 
@@ -1980,14 +2100,13 @@
     </div>
   </header>
 
-  <!-- MAIN GAMES SHOWCASE -->
-  <section id="games" class="games-section">
+  <!-- MOBILE APPS & STORE DOWNLOADS -->
+  <section id="mobile-apps" class="games-section">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag" data-i18n="sec_games_tag">PORTFÖYÜMÜZ</span>
-        <h2 class="section-title" data-i18n="sec_games_title">Öne Çıkan Oyunlarımız</h2>
-        <p class="section-desc" data-i18n="sec_games_desc">Milyonların tutkusu geleneksel oyunlar, üstün mühendislik ve
-          lüks görsel tasarımla yeniden canlandı.</p>
+        <span class="section-tag" data-i18n="sec_apps_tag">MOBİL UYGULAMALAR &amp; MAĞAZALAR</span>
+        <h2 class="section-title" data-i18n="sec_apps_title">iOS &amp; Android Uygulamalarımız</h2>
+        <p class="section-desc" data-i18n="sec_apps_desc">App Store ve Google Play üzerinden cebinize indirin; çevrimdışı bot veya online davet linkleriyle her yerde oynayın.</p>
       </div>
 
       <div class="games-showcase-grid">
@@ -2181,59 +2300,6 @@
               <a href="/solitaire-oyna.html" class="web-play-btn" data-i18n="game_rules_link">Kurallar &amp; Detaylar →</a>
             </div>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- INSTANT JS PUZZLES -->
-  <section id="quick-puzzles" class="steps-section" style="padding-bottom: 10px;">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag" data-i18n="qp_tag">SANİYEDE AÇILAN HAFİF OYUNLAR</span>
-        <h2 class="section-title" data-i18n="qp_title">Hızlı Zeka Oyunları</h2>
-        <p class="section-desc" data-i18n="qp_desc">İndirme yok, bekleme yok. Tarayıcıda anında açılan günlük bulmaca ve zeka oyunları.</p>
-      </div>
-
-      <div class="steps-grid qp-grid-4">
-        <div class="step-card">
-          <a href="/araclar/sudoku.html" class="qp-thumb">
-            <img src="/assets/images/tools/sudoku.webp" alt="Günlük Sudoku (9×9)" width="640" height="360" loading="lazy" decoding="async">
-          </a>
-          <span class="step-number" data-i18n="qp_c1_tag">GÜNLÜK BULMACA</span>
-          <h3 class="step-title" data-i18n="qp_c1_title">Günlük Sudoku (9×9)</h3>
-          <p class="step-desc" style="margin-bottom: 14px;" data-i18n="qp_c1_desc">Her gün tek çözümlü yeni bulmaca, Kolay/Orta/Zor serbest mod, kalem notları ve günlük seri.</p>
-          <a href="/araclar/sudoku.html" class="primary-play-cta" style="display:inline-block;" data-i18n="qp_c1_btn">Sudoku Oyna →</a>
-        </div>
-
-        <div class="step-card">
-          <a href="/araclar/2048.html" class="qp-thumb">
-            <img src="/assets/images/tools/2048.webp" alt="2048 (4×4 & 5×5)" width="640" height="360" loading="lazy" decoding="async">
-          </a>
-          <span class="step-number" data-i18n="qp_c2_tag">SAYI BİRLEŞTİRME</span>
-          <h3 class="step-title" data-i18n="qp_c2_title">2048 (4×4 &amp; 5×5)</h3>
-          <p class="step-desc" style="margin-bottom: 14px;" data-i18n="qp_c2_desc">Kaydırmalı 2048 oyunu, 15 hamle geri alma, 4096 devam modu ve yerel rekor takibi.</p>
-          <a href="/araclar/2048.html" class="primary-play-cta" style="display:inline-block;" data-i18n="qp_c2_btn">2048 Oyna →</a>
-        </div>
-
-        <div class="step-card">
-          <a href="/araclar/mayin-tarlasi.html" class="qp-thumb">
-            <img src="/assets/images/tools/mayin_tarlasi.webp" alt="Mayın Tarlası (9×9 – 16×16)" width="640" height="360" loading="lazy" decoding="async">
-          </a>
-          <span class="step-number" data-i18n="qp_c7_tag">MANTIK BULMACASI</span>
-          <h3 class="step-title" data-i18n="qp_c7_title">Mayın Tarlası (9×9 – 16×16)</h3>
-          <p class="step-desc" style="margin-bottom: 14px;" data-i18n="qp_c7_desc">İlk tıklama güvenliği, mobil bayrak modu, Kolay/Orta/Zor tarlalar ve süre rekorları.</p>
-          <a href="/araclar/mayin-tarlasi.html" class="primary-play-cta" style="display:inline-block;" data-i18n="qp_c7_btn">Mayın Tarlası Oyna →</a>
-        </div>
-
-        <div class="step-card">
-          <a href="/araclar/hafiza-oyunu.html" class="qp-thumb">
-            <img src="/assets/images/tools/hafiza_oyunu.webp" alt="İskambil Hafıza Oyunu" width="640" height="360" loading="lazy" decoding="async">
-          </a>
-          <span class="step-number" data-i18n="qp_c8_tag">GÖRSEL BELLEK</span>
-          <h3 class="step-title" data-i18n="qp_c8_title">İskambil Hafıza Oyunu</h3>
-          <p class="step-desc" style="margin-bottom: 14px;" data-i18n="qp_c8_desc">4×3, 4×4 ve 6×4 çuha masalarda iskambil kartlarını en az hamlede eşleştir.</p>
-          <a href="/araclar/hafiza-oyunu.html" class="primary-play-cta" style="display:inline-block;" data-i18n="qp_c8_btn">Hafıza Oyna →</a>
         </div>
       </div>
     </div>
@@ -2993,7 +3059,23 @@
         "modal_stores_label": "Mağaza Topluluğu & Geri Bildirim",
         "modal_stores_desc": "Oyun güncellemeleri ve kullanıcı yorumları üzerinden doğrudan iletişim:",
         "modal_response_time": "Ortalama yanıt süresi: 24 - 48 saat",
-        "privacy_contact_btn": "İletişim & Destek Kanallarını Aç"
+        "privacy_contact_btn": "İletişim & Destek Kanallarını Aç",
+        "pf_all": "Tümü",
+        "pf_table": "Masa & İskambil",
+        "pf_puzzle": "Zeka & Bulmaca",
+        "pf_play": "Oyna →",
+        "pf_info": "Kurallar",
+        "pf_b_online": "Online 1v1 • Bot",
+        "pf_b_daily": "Günlük • Anında",
+        "pf_b_instant": "Saniyede Açılır",
+        "pf_b_solitaire": "Klondike • Klasik",
+        "pf_d_tavla": "Masif ceviz tahta üzerinde canlı arkadaş düellosu veya offline akıllı bot.",
+        "pf_d_pisti": "Zümrüt çuha masada hızlı kart fırlatma, vale takibi ve anlık 1'e 1 maçlar.",
+        "pf_d_konken": "105 taşlı stratejik per ve küt kurma düelloları, karşılıklı mola ve derin yapay zeka.",
+        "pf_d_solitaire": "Çözümlenebilir deste garantisi, 5 lüks kulüp teması, 1 ve 3 kart açma seçenekleri.",
+        "sec_apps_tag": "MOBİL UYGULAMALAR & MAĞAZALAR",
+        "sec_apps_title": "iOS & Android Uygulamalarımız",
+        "sec_apps_desc": "App Store ve Google Play üzerinden cebinize indirin; çevrimdışı bot veya online davet linkleriyle her yerde oynayın."
       },
       "en": {
         "nav_home": "Home",
@@ -3234,7 +3316,23 @@
         "modal_stores_label": "Store Community & Reviews",
         "modal_stores_desc": "Direct contact through game updates and app store reviews:",
         "modal_response_time": "Average response time: 24 - 48 hours",
-        "privacy_contact_btn": "Open Contact & Support Channels"
+        "privacy_contact_btn": "Open Contact & Support Channels",
+        "pf_all": "All",
+        "pf_table": "Table & Card",
+        "pf_puzzle": "Brain & Logic",
+        "pf_play": "Play →",
+        "pf_info": "Rules",
+        "pf_b_online": "Online 1v1 • Bot",
+        "pf_b_daily": "Daily • Instant",
+        "pf_b_instant": "Instant Play",
+        "pf_b_solitaire": "Klondike • Classic",
+        "pf_d_tavla": "Live 1v1 matches by invite link or smart offline AI on a carved walnut board.",
+        "pf_d_pisti": "Fast Turkish card duels with 2.5D card flights, jack tracking, and smart bot.",
+        "pf_d_konken": "105-card strategic meld & run duels with mutual pause and expert AI.",
+        "pf_d_solitaire": "100% solvable hands, 5 luxury club tables, Draw 1 & Draw 3 modes.",
+        "sec_apps_tag": "MOBILE APPS & STORES",
+        "sec_apps_title": "Our iOS & Android Apps",
+        "sec_apps_desc": "Download from App Store and Google Play to play anywhere offline or online."
       },
       "de": {
         "nav_home": "Startseite",
@@ -3475,7 +3573,23 @@
         "modal_stores_label": "Store-Community & Bewertungen",
         "modal_stores_desc": "Direkter Kontakt über Spiel-Updates und Store-Rezensionen:",
         "modal_response_time": "Durchschnittliche Antwortzeit: 24 - 48 Stunden",
-        "privacy_contact_btn": "Kontakt- & Support-Kanäle öffnen"
+        "privacy_contact_btn": "Kontakt- & Support-Kanäle öffnen",
+        "pf_all": "Alle",
+        "pf_table": "Brett & Karten",
+        "pf_puzzle": "Logik & Rätsel",
+        "pf_play": "Spielen →",
+        "pf_info": "Regeln",
+        "pf_b_online": "Online 1v1 • KI",
+        "pf_b_daily": "Täglich • Sofort",
+        "pf_b_instant": "Sofort spielbar",
+        "pf_b_solitaire": "Klondike • Klassik",
+        "pf_d_tavla": "Live-1v1-Duelle per Link oder kluge Offline-KI auf edlem Walnussbrett.",
+        "pf_d_pisti": "Schnelles türkisches Kartenduell auf smaragdgrünem Filztisch mit 2.5D-Animation.",
+        "pf_d_konken": "105-Karten-Strategie mit Sätzen, Reihen, Pausenfunktion und starker KI.",
+        "pf_d_solitaire": "100% lösbare Hände, 5 edle Club-Tische und Ziehen-1 / Ziehen-3 Modus.",
+        "sec_apps_tag": "MOBILE APPS & STORES",
+        "sec_apps_title": "Unsere iOS & Android Apps",
+        "sec_apps_desc": "Im App Store und bei Google Play herunterladen und überall offline oder online spielen."
       },
       "ru": {
         "nav_home": "Главная",
@@ -3716,7 +3830,23 @@
         "modal_stores_label": "Сообщество магазинов и отзывы",
         "modal_stores_desc": "Прямая связь через обновления игр и отзывы в магазинах:",
         "modal_response_time": "Среднее время ответа: 24–48 часов",
-        "privacy_contact_btn": "Открыть каналы контактов и поддержки"
+        "privacy_contact_btn": "Открыть каналы контактов и поддержки",
+        "pf_all": "Все",
+        "pf_table": "Настольные и карты",
+        "pf_puzzle": "Логика и пазлы",
+        "pf_play": "Играть →",
+        "pf_info": "Правила",
+        "pf_b_online": "Онлайн 1v1 • Бот",
+        "pf_b_daily": "Ежедневно",
+        "pf_b_instant": "Мгновенно",
+        "pf_b_solitaire": "Классика",
+        "pf_d_tavla": "Дуэли 1 на 1 по ссылке или умный бот на ореховой доске.",
+        "pf_d_pisti": "Динамичная турецкая карточная игра на изумрудном сукне с 2.5D-анимацией.",
+        "pf_d_konken": "Стратегические комбинации из 105 карт, взаимная пауза и сильный ИИ.",
+        "pf_d_solitaire": "100% решаемые расклады, 5 тем стола и режимы по 1 или 3 карты.",
+        "sec_apps_tag": "МОБИЛЬНЫЕ ПРИЛОЖЕНИЯ",
+        "sec_apps_title": "Приложения для iOS и Android",
+        "sec_apps_desc": "Скачивайте из App Store и Google Play, чтобы играть онлайн с друзьями или офлайн."
       },
       "ar": {
         "nav_home": "الرئيسية",
@@ -3957,7 +4087,23 @@
         "modal_stores_label": "مجتمع المتاجر والمراجعات",
         "modal_stores_desc": "تواصل مباشر عبر تحديثات الألعاب ومراجعات المتاجر:",
         "modal_response_time": "متوسط وقت الرد: 24 - 48 ساعة",
-        "privacy_contact_btn": "فتح قنوات التواصل والدعم الفني"
+        "privacy_contact_btn": "فتح قنوات التواصل والدعم الفني",
+        "pf_all": "الكل",
+        "pf_table": "الطاولة والورق",
+        "pf_puzzle": "الذكاء والألغاز",
+        "pf_play": "العب ←",
+        "pf_info": "القواعد",
+        "pf_b_online": "مباشر 1v1 • ذكاء",
+        "pf_b_daily": "يومي • فوري",
+        "pf_b_instant": "تشغيل فوري",
+        "pf_b_solitaire": "كلاسيك",
+        "pf_d_tavla": "مباريات 1 ضد 1 مباشرة برابط دعوة أو ضد ذكاء اصطناعي على رقعة جوز.",
+        "pf_d_pisti": "منافسات ورق سريعة على طاولة مخمل زمردية مع حركات 2.5D سلسة.",
+        "pf_d_konken": "مواجهات 105 ورقة لتكوين المجموعات مع إيقاف متبادل وذكاء متقدم.",
+        "pf_d_solitaire": "أيدٍ قابلة للحل بنسبة 100%، 5 طاولات فاخرة، وسحب ورقة أو 3 أوراق.",
+        "sec_apps_tag": "تطبيقات الجوال والمتاجر",
+        "sec_apps_title": "تطبيقات iOS و Android",
+        "sec_apps_desc": "حمّل التطبيقات من App Store و Google Play للعب مع الأصدقاء أو دون إنترنت."
       }
     };
 
@@ -4230,7 +4376,7 @@
       </div>
     </div>
   </div>
-  <script src="/assets/js/game-embed.js?v=1" defer></script>
+  <script src="/assets/js/portal-ui.js?v=2" defer></script>
 </body>
 
 </html>

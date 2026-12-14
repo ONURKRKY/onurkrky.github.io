@@ -67,13 +67,116 @@
     });
   }
 
+  function initPortalFilters() {
+    var lobbies = document.querySelectorAll('.portal-lobby');
+    if (!lobbies.length) return;
+
+    lobbies.forEach(function (lobby) {
+      var btns = lobby.querySelectorAll('.portal-filter-btn[data-filter]');
+      var cards = Array.prototype.slice.call(lobby.querySelectorAll('.portal-card[data-cat]'));
+      if (!btns.length || !cards.length) return;
+
+      var MAX_INITIAL = 12;
+      var moreWrap = lobby.querySelector('.portal-more-wrap');
+      if (!moreWrap) {
+        moreWrap = document.createElement('div');
+        moreWrap.className = 'portal-more-wrap';
+        lobby.appendChild(moreWrap);
+      }
+
+      lobby.querySelectorAll('.portal-count[data-count-for]').forEach(function (badge) {
+        var key = badge.getAttribute('data-count-for');
+        var total = 0;
+        cards.forEach(function (c) {
+          var cats = (c.getAttribute('data-cat') || '').split(',');
+          if (key === 'all' || cats.indexOf(key) !== -1) total++;
+        });
+        badge.textContent = String(total);
+      });
+
+      function applyFilter(cat, showAll) {
+        btns.forEach(function (btn) {
+          var active = btn.getAttribute('data-filter') === cat;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        var matched = [];
+        cards.forEach(function (card) {
+          var cats = (card.getAttribute('data-cat') || '').split(',');
+          if (cat === 'all' || cats.indexOf(cat) !== -1) {
+            matched.push(card);
+          } else {
+            card.classList.add('is-hidden');
+          }
+        });
+
+        matched.forEach(function (card, idx) {
+          if (!showAll && idx >= MAX_INITIAL) {
+            card.classList.add('is-hidden');
+          } else {
+            card.classList.remove('is-hidden');
+          }
+        });
+
+        if (!showAll && matched.length > MAX_INITIAL) {
+          var rest = matched.length - MAX_INITIAL;
+          moreWrap.innerHTML = '';
+          var moreBtn = document.createElement('button');
+          moreBtn.type = 'button';
+          moreBtn.className = 'portal-filter-btn';
+          moreBtn.textContent = '+' + rest;
+          moreBtn.addEventListener('click', function () {
+            applyFilter(cat, true);
+          });
+          moreWrap.appendChild(moreBtn);
+          moreWrap.style.display = 'block';
+        } else {
+          moreWrap.innerHTML = '';
+          moreWrap.style.display = 'none';
+        }
+      }
+
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyFilter(btn.getAttribute('data-filter') || 'all', false);
+        });
+      });
+
+      function syncFromHash() {
+        var h = window.location.hash;
+        if (h === '#quick-puzzles') applyFilter('puzzle', true);
+        else applyFilter('all', false);
+      }
+
+      syncFromHash();
+      window.addEventListener('hashchange', syncFromHash);
+
+      document.querySelectorAll('a[href="#quick-puzzles"], a[href="/#quick-puzzles"], a[href$="/#quick-puzzles"], a[href="#games"], a[href="/#games"], a[href$="/#games"]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          var href = link.getAttribute('href') || '';
+          var samePath = href.charAt(0) === '#' || link.pathname === window.location.pathname;
+          if (!samePath) return;
+          if (href.indexOf('#quick-puzzles') !== -1) {
+            applyFilter('puzzle', true);
+          } else if (href.indexOf('#games') !== -1) {
+            applyFilter('all', false);
+          }
+          lobby.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+    });
+  }
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {
       initHeaderMenu();
       initLiteYouTube();
+      initPortalFilters();
     });
   } else {
     initHeaderMenu();
     initLiteYouTube();
+    initPortalFilters();
   }
 })();

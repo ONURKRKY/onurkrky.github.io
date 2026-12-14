@@ -35,7 +35,7 @@
     gtag('js', new Date());
     gtag('config', 'G-LPSH1RSVVZ');
   </script>
-  <link rel="stylesheet" href="/assets/css/light-theme.css?v=3">
+  <link rel="stylesheet" href="/assets/css/light-theme.css?v=4">
 </head>
 
 <body>
@@ -80,99 +80,146 @@
   </header>
   <main>
     <div class="container">
-      <div class="article-hero" style="max-width: 100%; margin-bottom: 34px;">
+      <div class="article-hero" style="max-width: 100%; margin-bottom: 22px;">
         <span class="article-tag">JUEGOS CLÁSICOS DE MESA, CARTAS Y LÓGICA</span>
         <h1>Juegos de Mesa Clásicos y Puzles Diarios</h1>
         <p style="color: var(--text-muted); max-width: 780px; font-size: 1.05rem;">Desde Backgammon, Pishti y Solitario hasta Sudoku Diario, 2048 y Buscaminas: juega al instante sin registro en navegador, iOS y Android.</p>
       </div>
 
-      <section id="games" class="hub-category-block">
-        <div class="hub-category-title"><h2>Juegos Principales (Web y Móvil)</h2></div>
-        <div class="hub-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
-          <div class="guide-link-card" style="display:flex; flex-direction:column;">
-            <a href="/tavla/?lang=en" style="display:block; aspect-ratio:16/9; border-radius:10px; overflow:hidden; margin-bottom:12px; border:1px solid rgba(212,175,55,0.35);">
-              <img src="/assets/images/tavla_banner.webp" alt="Backgammon Clásico" width="960" height="536" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover; display:block;">
-            </a>
-            <h3 style="margin-top:0;">Backgammon Clásico</h3>
-            <p style="flex:1;">Duelos 1v1 en vivo por enlace o contra IA inteligente sin conexión en tablero de nogal.</p>
-            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
-              <a href="/tavla/?lang=en" class="btn-gold" style="flex:1; text-align:center;">Jugar en el navegador →</a>
-              <a href="/es/backgammon.html" class="btn-outline" style="text-align:center;">Reglas y detalles →</a>
-            </div>
-          </div>
-          <div class="guide-link-card" style="display:flex; flex-direction:column;">
-            <a href="/pisti/?lang=en" style="display:block; aspect-ratio:16/9; border-radius:10px; overflow:hidden; margin-bottom:12px; border:1px solid rgba(212,175,55,0.35);">
-              <img src="/assets/images/pisti_banner.webp" alt="Pishti Online" width="960" height="536" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover; display:block;">
-            </a>
-            <h3 style="margin-top:0;">Pishti Online</h3>
-            <p style="flex:1;">El clásico juego turco de cartas con mesa de fieltro esmeralda y física 2.5D.</p>
-            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
-              <a href="/pisti/?lang=en" class="btn-gold" style="flex:1; text-align:center;">Jugar en el navegador →</a>
-              <a href="/en/play-pishti.html" class="btn-outline" style="text-align:center;">Reglas y detalles →</a>
-            </div>
-          </div>
-          <div class="guide-link-card" style="display:flex; flex-direction:column;">
-            <a href="/konken/?lang=en" style="display:block; aspect-ratio:16/9; border-radius:10px; overflow:hidden; margin-bottom:12px; border:1px solid rgba(212,175,55,0.35);">
-              <img src="/assets/images/konken_banner.webp" alt="Konken Rummy" width="960" height="536" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover; display:block;">
-            </a>
-            <h3 style="margin-top:0;">Konken Rummy</h3>
-            <p style="flex:1;">Forma escaleras y tríos en duelos 1v1 por turnos con pausa mutua.</p>
-            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
-              <a href="/konken/?lang=en" class="btn-gold" style="flex:1; text-align:center;">Jugar en el navegador →</a>
-              <a href="/en/play-konken.html" class="btn-outline" style="text-align:center;">Reglas y detalles →</a>
-            </div>
-          </div>
-          <div class="guide-link-card" style="display:flex; flex-direction:column;">
-            <a href="/solitaire/?lang=en" style="display:block; aspect-ratio:16/9; border-radius:10px; overflow:hidden; margin-bottom:12px; border:1px solid rgba(212,175,55,0.35);">
-              <img src="/assets/images/solitaire_banner.webp" alt="Solitario Klondike" width="960" height="536" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover; display:block;">
-            </a>
-            <h3 style="margin-top:0;">Solitario Klondike</h3>
-            <p style="flex:1;">Manos 100% resolubles o baraja aleatoria clásica con 5 temas de club.</p>
-            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
-              <a href="/solitaire/?lang=en" class="btn-gold" style="flex:1; text-align:center;">Jugar en el navegador →</a>
-              <a href="/en/play-solitaire.html" class="btn-outline" style="text-align:center;">Reglas y detalles →</a>
-            </div>
-          </div>
-        </div>
-      </section>
+      <span id="games" class="portal-anchor"></span>
+      <span id="quick-puzzles" class="portal-anchor"></span>
 
-      <section id="quick-puzzles" class="hub-category-block">
-        <div class="hub-category-title"><h2>Juegos de Lógica Instantáneos</h2></div>
-        <div class="hub-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
-          <div class="guide-link-card" style="display:flex; flex-direction:column;">
-            <a href="/es/sudoku.html" style="display:block; aspect-ratio:16/9; border-radius:10px; overflow:hidden; margin-bottom:12px; border:1px solid rgba(212,175,55,0.35);">
-              <img src="/assets/images/tools/sudoku.webp" alt="Sudoku Diario (9×9)" width="640" height="360" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover; display:block;">
-            </a>
-            <h3 style="margin-top:0;">Sudoku Diario (9×9)</h3>
-            <p style="flex:1;">Reto diario único sincronizado, modo práctica Fácil/Medio/Difícil, notas y racha.</p>
-            <a href="/es/sudoku.html" class="btn-gold" style="margin-top:12px; text-align:center;">Jugar Sudoku →</a>
-          </div>
-          <div class="guide-link-card" style="display:flex; flex-direction:column;">
-            <a href="/es/2048.html" style="display:block; aspect-ratio:16/9; border-radius:10px; overflow:hidden; margin-bottom:12px; border:1px solid rgba(212,175,55,0.35);">
-              <img src="/assets/images/tools/2048.webp" alt="2048 (4×4 y 5×5)" width="640" height="360" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover; display:block;">
-            </a>
-            <h3 style="margin-top:0;">2048 (4×4 y 5×5)</h3>
-            <p style="flex:1;">Deslizamiento fluido, deshacer 15 jugadas, modo 4096 y récord local.</p>
-            <a href="/es/2048.html" class="btn-gold" style="margin-top:12px; text-align:center;">Jugar 2048 →</a>
-          </div>
-          <div class="guide-link-card" style="display:flex; flex-direction:column;">
-            <a href="/es/minesweeper.html" style="display:block; aspect-ratio:16/9; border-radius:10px; overflow:hidden; margin-bottom:12px; border:1px solid rgba(212,175,55,0.35);">
-              <img src="/assets/images/tools/mayin_tarlasi.webp" alt="Buscaminas (9×9 – 16×16)" width="640" height="360" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover; display:block;">
-            </a>
-            <h3 style="margin-top:0;">Buscaminas (9×9 – 16×16)</h3>
-            <p style="flex:1;">Primer clic seguro, pulsación larga móvil, apertura rápida por número y récords.</p>
-            <a href="/es/minesweeper.html" class="btn-gold" style="margin-top:12px; text-align:center;">Jugar Buscaminas →</a>
-          </div>
-          <div class="guide-link-card" style="display:flex; flex-direction:column;">
-            <a href="/es/memory.html" style="display:block; aspect-ratio:16/9; border-radius:10px; overflow:hidden; margin-bottom:12px; border:1px solid rgba(212,175,55,0.35);">
-              <img src="/assets/images/tools/hafiza_oyunu.webp" alt="Memoria de Salón" width="640" height="360" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover; display:block;">
-            </a>
-            <h3 style="margin-top:0;">Memoria de Salón</h3>
-            <p style="flex:1;">Emblemas 3D de lujo en tableros 4×3, 4×4 y 6×4 con racha de aciertos.</p>
-            <a href="/es/memory.html" class="btn-gold" style="margin-top:12px; text-align:center;">Jugar Memoria →</a>
-          </div>
+      <div class="portal-lobby" style="margin-bottom: 36px;" aria-label="Catálogo de Juegos">
+        <div class="portal-filter-bar" role="group" aria-label="Filtro de categoría">
+          <button type="button" class="portal-filter-btn active" data-filter="all" aria-pressed="true">
+            <span>Todos</span> <span class="portal-count" data-count-for="all">8</span>
+          </button>
+          <button type="button" class="portal-filter-btn" data-filter="table" aria-pressed="false">
+            <span>Mesa y Cartas</span> <span class="portal-count" data-count-for="table">4</span>
+          </button>
+          <button type="button" class="portal-filter-btn" data-filter="puzzle" aria-pressed="false">
+            <span>Lógica y Puzles</span> <span class="portal-count" data-count-for="puzzle">4</span>
+          </button>
         </div>
-      </section>
+
+        <div class="portal-grid">
+          <article class="portal-card" data-cat="table">
+            <a href="/tavla/?lang=en" class="portal-thumb">
+              <img src="/assets/images/tavla_banner.webp" alt="Backgammon Clásico" width="960" height="536" fetchpriority="high" decoding="async">
+              <span class="portal-badge">Online 1v1 • Bot</span>
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">Backgammon Clásico</h2>
+              <p class="portal-card-desc">Duelos 1v1 en vivo por enlace o contra IA inteligente sin conexión en tablero de nogal.</p>
+              <div class="portal-card-actions">
+                <a href="/tavla/?lang=en" class="portal-play-btn">Jugar →</a>
+                <a href="/es/backgammon.html" class="portal-info-btn">Reglas</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="puzzle">
+            <a href="/es/sudoku.html" class="portal-thumb">
+              <img src="/assets/images/tools/sudoku.webp" alt="Sudoku Diario (9×9)" width="640" height="360" fetchpriority="high" decoding="async">
+              <span class="portal-badge badge-instant">Diario • Instantáneo</span>
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">Sudoku Diario (9×9)</h2>
+              <p class="portal-card-desc">Reto diario único sincronizado, modo práctica Fácil/Medio/Difícil, notas y racha.</p>
+              <div class="portal-card-actions">
+                <a href="/es/sudoku.html" class="portal-play-btn">Jugar →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="table">
+            <a href="/pisti/?lang=en" class="portal-thumb">
+              <img src="/assets/images/pisti_banner.webp" alt="Pishti Online" width="960" height="536" fetchpriority="high" decoding="async">
+              <span class="portal-badge">Online 1v1 • Bot</span>
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">Pishti Online</h2>
+              <p class="portal-card-desc">El clásico juego turco de cartas con mesa de fieltro esmeralda y física 2.5D.</p>
+              <div class="portal-card-actions">
+                <a href="/pisti/?lang=en" class="portal-play-btn">Jugar →</a>
+                <a href="/en/play-pishti.html" class="portal-info-btn">Reglas</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="puzzle">
+            <a href="/es/2048.html" class="portal-thumb">
+              <img src="/assets/images/tools/2048.webp" alt="2048 (4×4 y 5×5)" width="640" height="360" fetchpriority="high" decoding="async">
+              <span class="portal-badge badge-instant">Instantáneo</span>
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">2048 (4×4 y 5×5)</h2>
+              <p class="portal-card-desc">Deslizamiento fluido, deshacer 15 jugadas, modo 4096 y récord local.</p>
+              <div class="portal-card-actions">
+                <a href="/es/2048.html" class="portal-play-btn">Jugar →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="table">
+            <a href="/konken/?lang=en" class="portal-thumb">
+              <img src="/assets/images/konken_banner.webp" alt="Konken Rummy" width="960" height="536" loading="lazy" decoding="async">
+              <span class="portal-badge">Online 1v1 • Bot</span>
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">Konken Rummy</h2>
+              <p class="portal-card-desc">Forma escaleras y tríos en duelos 1v1 por turnos con pausa mutua.</p>
+              <div class="portal-card-actions">
+                <a href="/konken/?lang=en" class="portal-play-btn">Jugar →</a>
+                <a href="/en/play-konken.html" class="portal-info-btn">Reglas</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="puzzle">
+            <a href="/es/minesweeper.html" class="portal-thumb">
+              <img src="/assets/images/tools/mayin_tarlasi.webp" alt="Buscaminas (9×9 – 16×16)" width="640" height="360" loading="lazy" decoding="async">
+              <span class="portal-badge badge-instant">Instantáneo</span>
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">Buscaminas (9×9 – 16×16)</h2>
+              <p class="portal-card-desc">Primer clic seguro, pulsación larga móvil, apertura rápida por número y récords.</p>
+              <div class="portal-card-actions">
+                <a href="/es/minesweeper.html" class="portal-play-btn">Jugar →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="table">
+            <a href="/solitaire/?lang=en" class="portal-thumb">
+              <img src="/assets/images/solitaire_banner.webp" alt="Solitario Klondike" width="960" height="536" loading="lazy" decoding="async">
+              <span class="portal-badge">Klondike • Clásico</span>
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">Solitario Klondike</h2>
+              <p class="portal-card-desc">Manos 100% resolubles o baraja aleatoria clásica con 5 temas de club.</p>
+              <div class="portal-card-actions">
+                <a href="/solitaire/?lang=en" class="portal-play-btn">Jugar →</a>
+                <a href="/en/play-solitaire.html" class="portal-info-btn">Reglas</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="puzzle">
+            <a href="/es/memory.html" class="portal-thumb">
+              <img src="/assets/images/tools/hafiza_oyunu.webp" alt="Memoria de Salón" width="640" height="360" loading="lazy" decoding="async">
+              <span class="portal-badge badge-instant">Instantáneo</span>
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">Memoria de Salón</h2>
+              <p class="portal-card-desc">Emblemas 3D de lujo en tableros 4×3, 4×4 y 6×4 con racha de aciertos.</p>
+              <div class="portal-card-actions">
+                <a href="/es/memory.html" class="portal-play-btn">Jugar →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
 
       <section id="tools" class="hub-category-block">
         <div class="hub-category-title"><h2>Calculadoras y Herramientas</h2></div>
@@ -238,7 +285,7 @@
       </div>
     </div>
   </footer>
-  <script src="/assets/js/portal-ui.js?v=1" defer></script>
+  <script src="/assets/js/portal-ui.js?v=2" defer></script>
 </body>
 
 </html>

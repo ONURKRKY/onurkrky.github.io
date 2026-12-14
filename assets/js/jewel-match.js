@@ -4,6 +4,12 @@
   if (!canvas || !canvas.getContext) return;
   var ctx = canvas.getContext('2d');
 
+  // Preload square orthographic walnut jewel presentation board texture
+  var trayBg = new Image();
+  var trayBgReady = false;
+  trayBg.onload = function () { trayBgReady = true; };
+  trayBg.src = '/assets/images/textures/jm_walnut_velvet_bg.webp';
+
   var N = 8;
   var GEM_TYPES = 6;
   var BEST_KEY = 'darkrock_jewels_best_v1';
@@ -1127,16 +1133,41 @@
       ctx.translate(sx, sy);
     }
 
-    // Board checkerboard cells
+    // Photorealistic square walnut jewel-tray background + studio vignette
+    if (trayBgReady) {
+      ctx.drawImage(trayBg, 0, 0, cssSize, cssSize);
+      var vig = ctx.createRadialGradient(cssSize * 0.5, cssSize * 0.44, cssSize * 0.18, cssSize * 0.5, cssSize * 0.5, cssSize * 0.72);
+      vig.addColorStop(0, 'rgba(18, 8, 3, 0.04)');
+      vig.addColorStop(1, 'rgba(12, 5, 2, 0.24)');
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, cssSize, cssSize);
+    } else {
+      var bgFallback = ctx.createRadialGradient(cssSize * 0.5, cssSize * 0.42, cssSize * 0.1, cssSize * 0.5, cssSize * 0.5, cssSize * 0.75);
+      bgFallback.addColorStop(0, '#442513');
+      bgFallback.addColorStop(1, '#1E0E06');
+      ctx.fillStyle = bgFallback;
+      ctx.fillRect(0, 0, cssSize, cssSize);
+    }
+
+    // Translucent recessed checkerboard jewel wells (walnut woodgrain shines beneath)
     for (var r = 0; r < N; r++) {
       for (var c = 0; c < N; c++) {
         var x = pad + c * cellSize;
         var y = pad + r * cellSize;
-        ctx.fillStyle = (r + c) % 2 === 0 ? '#2D180C' : '#381E0F';
-        ctx.fillRect(x + 1, y + 1, cellSize - 2, cellSize - 2);
-        ctx.strokeStyle = 'rgba(200, 155, 75, 0.14)';
+        ctx.fillStyle = (r + c) % 2 === 0 ? 'rgba(14, 6, 2, 0.46)' : 'rgba(26, 12, 5, 0.24)';
+        ctx.beginPath();
+        ctx.roundRect(x + 1.5, y + 1.5, cellSize - 3, cellSize - 3, 6);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(216, 174, 84, 0.24)';
         ctx.lineWidth = 1;
-        ctx.strokeRect(x + 1.5, y + 1.5, cellSize - 3, cellSize - 3);
+        ctx.stroke();
+
+        // Crisp inner top recess highlight
+        ctx.strokeStyle = 'rgba(0, 0, 0, 0.35)';
+        ctx.beginPath();
+        ctx.moveTo(x + 6, y + 2.5);
+        ctx.lineTo(x + cellSize - 6, y + 2.5);
+        ctx.stroke();
       }
     }
 
@@ -1178,6 +1209,17 @@
           bounce = 1.07 + 0.03 * Math.sin(now * 0.01);
         }
         var drawSz = cellSize * bounce;
+        // Soft directional contact shadow under each faceted gem on the walnut tray
+        ctx.save();
+        var shGrad = ctx.createRadialGradient(gcx + drawSz * 0.08, gcy + drawSz * 0.13, drawSz * 0.12, gcx + drawSz * 0.08, gcy + drawSz * 0.13, drawSz * 0.48);
+        shGrad.addColorStop(0, 'rgba(10, 4, 1, 0.44)');
+        shGrad.addColorStop(1, 'rgba(10, 4, 1, 0)');
+        ctx.fillStyle = shGrad;
+        ctx.beginPath();
+        ctx.arc(gcx + drawSz * 0.08, gcy + drawSz * 0.13, drawSz * 0.48, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
         if (g.special !== 'prism' && gemSprites[g.color]) {
           ctx.drawImage(gemSprites[g.color], gcx - drawSz / 2, gcy - drawSz / 2, drawSz, drawSz);
         }

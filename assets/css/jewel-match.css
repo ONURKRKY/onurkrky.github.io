@@ -91,20 +91,46 @@
   max-width: 500px;
   aspect-ratio: 1 / 1;
   margin: 0 auto;
-  background: linear-gradient(145deg, #3D1F0D 0%, #220F05 100%);
-  border: 10px solid #5C351A;
+  background: linear-gradient(155deg, #6B3F20 0%, #462511 48%, #2B1508 100%);
+  border: 11px solid #4E2B14;
   outline: 2px solid #C89B4B;
   border-radius: 14px;
   padding: 6px;
   box-shadow:
-    inset 0 4px 14px rgba(0, 0, 0, 0.6),
-    0 0 0 2px #3A1E0C,
-    0 18px 38px rgba(42, 22, 9, 0.36);
+    inset 0 2px 5px rgba(255, 224, 150, 0.22),
+    inset 0 4px 14px rgba(0, 0, 0, 0.68),
+    0 0 0 2px #341A0A,
+    0 18px 38px rgba(42, 22, 9, 0.38);
+}
+
+.jm-board-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -11px;
+  border-radius: 14px;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    linear-gradient(135deg, #E8C56E 0%, #B8862D 50%, #7C5412 100%) top left / 22px 22px no-repeat,
+    linear-gradient(225deg, #E8C56E 0%, #B8862D 50%, #7C5412 100%) top right / 22px 22px no-repeat,
+    linear-gradient(45deg, #E8C56E 0%, #B8862D 50%, #7C5412 100%) bottom left / 22px 22px no-repeat,
+    linear-gradient(315deg, #E8C56E 0%, #B8862D 50%, #7C5412 100%) bottom right / 22px 22px no-repeat;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  padding: 5px;
 }
 
 @media (max-width: 480px) {
   .jm-board-wrap {
-    border-width: 6px;
+    border-width: 7px;
+    padding: 4px;
+  }
+
+  .jm-board-wrap::before {
+    inset: -7px;
     padding: 4px;
   }
 }

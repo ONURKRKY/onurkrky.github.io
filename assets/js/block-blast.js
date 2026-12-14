@@ -7,6 +7,12 @@
   var ctx = canvas.getContext('2d');
   var boardWrap = canvas.closest('.bb-board-wrap');
 
+  // Preload orthographic natural walnut backboard texture
+  var woodBg = new Image();
+  var woodBgReady = false;
+  woodBg.onload = function () { woodBgReady = true; };
+  woodBg.src = '/assets/images/textures/bs_walnut_bg.webp';
+
   var LANG = (document.documentElement.lang || 'tr').toLowerCase().slice(0, 2);
   var I18N = {
     tr: {
@@ -1097,7 +1103,7 @@
     g.stroke();
     g.globalAlpha = 1;
 
-    // Inner bevelled jewel facet
+    // Inner bevelled lacquered hardwood & jewel facet
     var inset = 5.4;
     var iw = bw - inset * 2;
     var ih = bh - inset * 2;
@@ -1109,7 +1115,26 @@
     roundRectPath(g, rx + inset, ry + inset, iw, ih, 4.5);
     g.fill();
 
-    // Glossy top-half crystalline sheen
+    // Fine hardwood woodgrain fibers clipped inside the inner block face
+    g.save();
+    roundRectPath(g, rx + inset, ry + inset, iw, ih, 4.5);
+    g.clip();
+    g.lineWidth = 0.85;
+    for (var gi = 0; gi < 6; gi++) {
+      var gy = ry + inset + (gi + 0.65) * (ih / 6.3);
+      g.beginPath();
+      g.moveTo(rx + inset - 2, gy);
+      g.bezierCurveTo(
+        rx + inset + iw * 0.33, gy + (gi % 2 === 0 ? -1.4 : 1.3),
+        rx + inset + iw * 0.68, gy + (gi % 2 === 0 ? 1.3 : -1.4),
+        rx + inset + iw + 2, gy + 0.4
+      );
+      g.strokeStyle = gi % 2 === 0 ? 'rgba(18, 8, 2, 0.14)' : 'rgba(255, 255, 255, 0.08)';
+      g.stroke();
+    }
+    g.restore();
+
+    // Glossy top-half satin wood & gemstone sheen
     g.save();
     roundRectPath(g, rx + inset, ry + inset, iw, ih * 0.52, 4);
     g.clip();
@@ -1193,21 +1218,30 @@
     ctx.save();
     ctx.translate(sx, sy);
 
-    // 1. Background Walnut Surface
-    var bgGrad = ctx.createLinearGradient(0, 0, 0, H);
-    bgGrad.addColorStop(0, '#361C0D');
-    bgGrad.addColorStop(0.55, '#261208');
-    bgGrad.addColorStop(1, '#1C0D05');
-    ctx.fillStyle = bgGrad;
-    ctx.fillRect(0, 0, W, H);
+    // 1. Photorealistic Walnut Surface + Soft Studio Vignette
+    if (woodBgReady) {
+      ctx.drawImage(woodBg, 0, 0, W, H);
+      var vig = ctx.createRadialGradient(W * 0.5, H * 0.42, W * 0.16, W * 0.5, H * 0.5, W * 0.78);
+      vig.addColorStop(0, 'rgba(18, 8, 3, 0.04)');
+      vig.addColorStop(1, 'rgba(12, 5, 2, 0.24)');
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, W, H);
+    } else {
+      var bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+      bgGrad.addColorStop(0, '#361C0D');
+      bgGrad.addColorStop(0.55, '#261208');
+      bgGrad.addColorStop(1, '#1C0D05');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+    }
 
-    // 2. Carved 8x8 Board Well
+    // 2. Carved 8x8 Board Well (translucent so walnut woodgrain shows through)
     ctx.save();
     roundRectPath(ctx, BOARD_X - 4, BOARD_Y - 4, BOARD_SIZE + 8, BOARD_SIZE + 8, 10);
-    ctx.fillStyle = '#180B04';
+    ctx.fillStyle = 'rgba(16, 7, 2, 0.48)';
     ctx.fill();
-    ctx.lineWidth = 1.5;
-    ctx.strokeStyle = 'rgba(212, 175, 55, 0.42)';
+    ctx.lineWidth = 1.6;
+    ctx.strokeStyle = 'rgba(212, 175, 55, 0.52)';
     ctx.stroke();
     ctx.restore();
 
@@ -1219,21 +1253,28 @@
         var isDarkWell = ((r + c) % 2 === 1);
         var inUpperLeft = (r < 4 && c < 4) || (r >= 4 && c >= 4);
         ctx.fillStyle = isDarkWell
-          ? (inUpperLeft ? '#29150A' : '#251208')
-          : (inUpperLeft ? '#321B0E' : '#2D180C');
+          ? (inUpperLeft ? 'rgba(14, 6, 2, 0.56)' : 'rgba(12, 5, 2, 0.62)')
+          : (inUpperLeft ? 'rgba(24, 11, 4, 0.36)' : 'rgba(20, 9, 3, 0.42)');
         roundRectPath(ctx, cx + 1.5, cy + 1.5, CELL - 3, CELL - 3, 5);
         ctx.fill();
 
-        // Subtle inner well top shadow
-        ctx.strokeStyle = 'rgba(0, 0, 0, 0.32)';
+        // Crisp carved inner recess border + subtle top bevel
+        ctx.strokeStyle = 'rgba(0, 0, 0, 0.40)';
         ctx.lineWidth = 1;
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(216, 174, 84, 0.10)';
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.moveTo(cx + 5, cy + CELL - 2);
+        ctx.lineTo(cx + CELL - 5, cy + CELL - 2);
         ctx.stroke();
       }
     }
 
     // Brass 4x4 quadrant inlay crosshairs
-    ctx.strokeStyle = 'rgba(212, 175, 55, 0.22)';
-    ctx.lineWidth = 1.2;
+    ctx.strokeStyle = 'rgba(216, 174, 84, 0.34)';
+    ctx.lineWidth = 1.3;
     ctx.beginPath();
     ctx.moveTo(BOARD_X + BOARD_SIZE * 0.5, BOARD_Y + 3);
     ctx.lineTo(BOARD_X + BOARD_SIZE * 0.5, BOARD_Y + BOARD_SIZE - 3);
@@ -1361,21 +1402,18 @@
       }
     }
 
-    // 7. Bottom 3-Slot Piece Tray
+    // 7. Bottom 3-Slot Recessed Walnut Piece Tray
     ctx.save();
     roundRectPath(ctx, TRAY_X - 4, TRAY_Y - 4, TRAY_W + 8, TRAY_H + 8, 12);
-    var trayBg = ctx.createLinearGradient(0, TRAY_Y, 0, TRAY_Y + TRAY_H);
-    trayBg.addColorStop(0, '#211007');
-    trayBg.addColorStop(1, '#160A04');
-    ctx.fillStyle = trayBg;
+    ctx.fillStyle = 'rgba(14, 6, 2, 0.62)';
     ctx.fill();
-    ctx.lineWidth = 1.3;
-    ctx.strokeStyle = 'rgba(212, 175, 55, 0.36)';
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = 'rgba(216, 174, 84, 0.46)';
     ctx.stroke();
 
-    // Slot dividers
-    ctx.strokeStyle = 'rgba(212, 175, 55, 0.16)';
-    ctx.lineWidth = 1;
+    // Brass slot dividers
+    ctx.strokeStyle = 'rgba(216, 174, 84, 0.24)';
+    ctx.lineWidth = 1.1;
     for (var d = 1; d <= 2; d++) {
       var divX = TRAY_X + SLOT_W * d;
       ctx.beginPath();

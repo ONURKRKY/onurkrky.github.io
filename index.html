@@ -742,6 +742,12 @@
       grid-template-columns: repeat(4, 1fr);
     }
 
+    .steps-grid.qp-grid-2 {
+      grid-template-columns: repeat(2, 1fr);
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
     @media (max-width: 1080px) {
       .steps-grid.qp-grid-4 {
         grid-template-columns: repeat(2, 1fr);
@@ -749,7 +755,8 @@
     }
 
     @media (max-width: 640px) {
-      .steps-grid.qp-grid-4 {
+      .steps-grid.qp-grid-4,
+      .steps-grid.qp-grid-2 {
         grid-template-columns: 1fr;
       }
     }
@@ -791,13 +798,16 @@
       transform: scale(1.04);
     }
 
-    .qp-grid-4 .step-card {
+    .qp-grid-4 .step-card,
+    .qp-grid-2 .step-card {
       display: flex;
       flex-direction: column;
     }
 
     .qp-grid-4 .step-card .primary-play-cta,
-    .qp-grid-4 .step-card .web-play-btn {
+    .qp-grid-4 .step-card .web-play-btn,
+    .qp-grid-2 .step-card .primary-play-cta,
+    .qp-grid-2 .step-card .web-play-btn {
       margin-top: auto;
       width: 100%;
       text-align: center;
@@ -2235,10 +2245,10 @@
       <div class="section-header">
         <span class="section-tag" data-i18n="tools_tag">MASA &amp; STRATEJİ ARAÇLARI</span>
         <h2 class="section-title" data-i18n="tools_title">Hesaplayıcılar &amp; Araçlar</h2>
-        <p class="section-desc" data-i18n="tools_desc">Tavla, Pişti ve Konken masaları için strateji testi, kriptografik zar, olasılık hesaplayıcı ve dijital yazboz.</p>
+        <p class="section-desc" data-i18n="tools_desc">Tavla, Pişti ve Konken masaları için 12 soruluk strateji testi ve kriptografik olarak adil sanal tavla zarı.</p>
       </div>
 
-      <div class="steps-grid qp-grid-4">
+      <div class="steps-grid qp-grid-2">
         <div class="step-card">
           <a href="/araclar/strateji-testi.html" class="qp-thumb">
             <img src="/assets/images/tools/strateji_testi.webp" alt="Ne Oynarsın? Strateji Testi" width="640" height="360" loading="lazy" decoding="async">
@@ -2257,26 +2267,6 @@
           <h3 class="step-title" data-i18n="qp_c4_title">Online Tavla Zarı &amp; 21 İsim</h3>
           <p class="step-desc" style="margin-bottom: 14px;" data-i18n="qp_c4_desc">Hilesiz sanal zar at, 1–6 dağılımını izle ve Hep Yek'ten Düşeş'e tüm isimleri keşfet.</p>
           <a href="/araclar/tavla-zari.html" class="web-play-btn" style="display:inline-block;" data-i18n="qp_c4_btn">Zar Atıcıyı Aç →</a>
-        </div>
-
-        <div class="step-card">
-          <a href="/araclar/tavla-olasilik.html" class="qp-thumb">
-            <img src="/assets/images/tools/tavla_olasilik.webp" alt="Kırma Olasılığı & Pip" width="640" height="360" loading="lazy" decoding="async">
-          </a>
-          <span class="step-number" data-i18n="qp_c5_tag">TAVLA MATEMATİĞİ</span>
-          <h3 class="step-title" data-i18n="qp_c5_title">Kırma Olasılığı &amp; Pip</h3>
-          <p class="step-desc" style="margin-bottom: 14px;" data-i18n="qp_c5_desc">1–12 hane kırma yüzdeleri, ara engel kapıları, bardan giriş şansı ve pip yarışı hesabı.</p>
-          <a href="/araclar/tavla-olasilik.html" class="web-play-btn" style="display:inline-block;" data-i18n="qp_c5_btn">Hesaplayıcıyı Aç →</a>
-        </div>
-
-        <div class="step-card">
-          <a href="/araclar/yazboz.html" class="qp-thumb">
-            <img src="/assets/images/tools/yazboz.webp" alt="Online Yazboz" width="640" height="360" loading="lazy" decoding="async">
-          </a>
-          <span class="step-number" data-i18n="qp_c6_tag">DİJİTAL SKOR</span>
-          <h3 class="step-title" data-i18n="qp_c6_title">Online Yazboz</h3>
-          <p class="step-desc" style="margin-bottom: 14px;" data-i18n="qp_c6_desc">Gerçek masa başında Pişti, Konken ve Tavla oynarken el puanlarını tek dokunuşla tut.</p>
-          <a href="/araclar/yazboz.html" class="web-play-btn" style="display:inline-block;" data-i18n="qp_c6_btn">Yazbozu Aç →</a>
         </div>
       </div>
     </div>
@@ -2735,8 +2725,6 @@
             <li><a href="/pisti-oyna.html">Pişti Oyna (Web, iOS &amp; Android)</a></li>
             <li><a href="/konken-oyna.html">Konken Oyna (Web)</a></li>
             <li><a href="/solitaire-oyna.html">Solitaire Oyna (Web)</a></li>
-            <li><a href="/araclar/yazboz.html">Online Yazboz (Skor Tablosu)</a></li>
-            <li><a href="/araclar/tavla-olasilik.html">Tavla Olasılık Hesaplayıcı</a></li>
           </ul>
         </div>
 
@@ -2785,7 +2773,7 @@
         "qp_desc": "İndirme yok, bekleme yok. Tarayıcıda anında açılan günlük bulmaca ve zeka oyunları.",
         "tools_tag": "MASA & STRATEJİ ARAÇLARI",
         "tools_title": "Hesaplayıcılar & Araçlar",
-        "tools_desc": "Tavla, Pişti ve Konken masaları için strateji testi, kriptografik zar, olasılık hesaplayıcı ve dijital yazboz.",
+        "tools_desc": "Tavla, Pişti ve Konken masaları için 12 soruluk strateji testi ve kriptografik olarak adil sanal tavla zarı.",
         "qp_c1_tag": "GÜNLÜK BULMACA",
         "qp_c1_title": "Günlük Sudoku (9×9)",
         "qp_c1_desc": "Her gün tek çözümlü yeni bulmaca, Kolay/Orta/Zor serbest mod, kalem notları ve günlük seri.",
@@ -3028,7 +3016,7 @@
         "qp_desc": "Zero downloads, loads in milliseconds. Daily puzzles and logic games right in your browser.",
         "tools_tag": "TABLETOP & STRATEGY TOOLS",
         "tools_title": "Calculators & Tools",
-        "tools_desc": "Strategy quiz, cryptographic backgammon dice, hit odds calculator, and digital scorekeeper.",
+        "tools_desc": "Strategy quiz and cryptographically fair backgammon dice roller with 21 traditional names.",
         "qp_c1_tag": "DAILY PUZZLE",
         "qp_c1_title": "Daily Sudoku (9×9)",
         "qp_c1_desc": "Unique-solution daily grid synced worldwide, Easy/Medium/Hard practice, pencil notes, and streak.",
@@ -3269,7 +3257,7 @@
         "qp_desc": "Kein Download, blitzschnell geladen. Tägliche Rätsel und Logikspiele direkt im Browser.",
         "tools_tag": "TISCH- &amp; STRATEGIE-TOOLS",
         "tools_title": "Rechner &amp; Werkzeuge",
-        "tools_desc": "Strategie-Quiz, kryptografische Würfel, Wahrscheinlichkeitsrechner und digitaler Punkteblock.",
+        "tools_desc": "Strategie-Quiz und kryptografischer Backgammon-Würfel mit 21 traditionellen Namen.",
         "qp_c1_tag": "TAGESRÄTSEL",
         "qp_c1_title": "Tägliches Sudoku (9×9)",
         "qp_c1_desc": "Jeden Tag ein eindeutiges Rätsel, Leicht/Mittel/Schwer, Notizen und tägliche Serie.",
@@ -3510,7 +3498,7 @@
         "qp_desc": "Без скачивания, открываются за секунду. Ежедневные головоломки и игры прямо в браузере.",
         "tools_tag": "ИНСТРУМЕНТЫ ДЛЯ НАРД И КАРТ",
         "tools_title": "Калькуляторы и инструменты",
-        "tools_desc": "Тест стратегии, честные кости для нард, калькулятор вероятностей и цифровой счётчик.",
+        "tools_desc": "Тест стратегии и честные криптографические кости для нард с 21 названием бросков.",
         "qp_c1_tag": "ГОЛОВОЛОМКА ДНЯ",
         "qp_c1_title": "Ежедневное Судоку (9×9)",
         "qp_c1_desc": "Новое судоку с одним решением каждый день, заметки, подсказки и серия побед.",
@@ -3751,7 +3739,7 @@
         "qp_desc": "دون تحميل أو انتظار. ألغاز يومية وألعاب منطق تفتح فوراً في المتصفح.",
         "tools_tag": "أدوات الطاولة والورق",
         "tools_title": "الحاسبات والأدوات",
-        "tools_desc": "اختبار الاستراتيجية، نرد طاولة نزيه، حاسبة الاحتمالات ولوحة النتائج الرقمية.",
+        "tools_desc": "اختبار الاستراتيجية ونرد طاولة زهر نزيه مع 21 اسماً تقليدياً للرميات.",
         "qp_c1_tag": "لغز يومي",
         "qp_c1_title": "سودوكو اليومية (9×9)",
         "qp_c1_desc": "لغز يومي بحل وحيد، مستويات سهل/متوسط/صعب، ملاحظات القلم وسلسلة الإنجاز.",
@@ -4017,14 +4005,12 @@
       swap('a[href="/pisti-oyna.html"], a[href="/en/play-pishti.html"]', '/pisti-oyna.html', '/en/play-pishti.html');
       swap('a[href="/konken-oyna.html"], a[href="/en/play-konken.html"]', '/konken-oyna.html', '/en/play-konken.html');
       swap('a[href="/solitaire-oyna.html"], a[href="/en/play-solitaire.html"]', '/solitaire-oyna.html', '/en/play-solitaire.html');
-      swap('a[href="/araclar/tavla-olasilik.html"], a[href="/en/tools/backgammon-odds.html"]', '/araclar/tavla-olasilik.html', '/en/tools/backgammon-odds.html');
       swap('a[href="/araclar/sudoku.html"], a[href="/en/tools/sudoku.html"]', '/araclar/sudoku.html', '/en/tools/sudoku.html');
       swap('a[href="/araclar/2048.html"], a[href="/en/tools/2048.html"]', '/araclar/2048.html', '/en/tools/2048.html');
       swap('a[href="/araclar/mayin-tarlasi.html"], a[href="/en/tools/minesweeper.html"]', '/araclar/mayin-tarlasi.html', '/en/tools/minesweeper.html');
       swap('a[href="/araclar/hafiza-oyunu.html"], a[href="/en/tools/memory-match.html"]', '/araclar/hafiza-oyunu.html', '/en/tools/memory-match.html');
       swap('a[href="/araclar/strateji-testi.html"], a[href="/en/tools/strategy-quiz.html"]', '/araclar/strateji-testi.html', '/en/tools/strategy-quiz.html');
       swap('a[href="/araclar/tavla-zari.html"], a[href="/en/tools/backgammon-dice.html"]', '/araclar/tavla-zari.html', '/en/tools/backgammon-dice.html');
-      swap('a[href="/araclar/yazboz.html"], a[href="/en/tools/scorekeeper.html"]', '/araclar/yazboz.html', '/en/tools/scorekeeper.html');
 
       ['tavla', 'pisti', 'konken', 'solitaire'].forEach(game => {
         document.querySelectorAll('a[href^="/' + game + '/"]').forEach(el => {

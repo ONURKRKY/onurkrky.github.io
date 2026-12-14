@@ -633,6 +633,12 @@
       grid-template-columns: repeat(4, 1fr);
     }
 
+    .steps-grid.qp-grid-2 {
+      grid-template-columns: repeat(2, 1fr);
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
     @media (max-width: 1080px) {
       .steps-grid.qp-grid-4 {
         grid-template-columns: repeat(2, 1fr);
@@ -640,7 +646,8 @@
     }
 
     @media (max-width: 640px) {
-      .steps-grid.qp-grid-4 {
+      .steps-grid.qp-grid-4,
+      .steps-grid.qp-grid-2 {
         grid-template-columns: 1fr;
       }
     }
@@ -682,13 +689,16 @@
       transform: scale(1.04);
     }
 
-    .qp-grid-4 .step-card {
+    .qp-grid-4 .step-card,
+    .qp-grid-2 .step-card {
       display: flex;
       flex-direction: column;
     }
 
     .qp-grid-4 .step-card .primary-play-cta,
-    .qp-grid-4 .step-card .web-play-btn {
+    .qp-grid-4 .step-card .web-play-btn,
+    .qp-grid-2 .step-card .primary-play-cta,
+    .qp-grid-2 .step-card .web-play-btn {
       margin-top: auto;
       width: 100%;
       text-align: center;
@@ -2117,10 +2127,10 @@
       <div class="section-header">
         <span class="section-tag">TABLETOP &amp; STRATEGY TOOLS</span>
         <h2 class="section-title">Calculators &amp; Tools</h2>
-        <p class="section-desc">Strategy quiz, cryptographic backgammon dice, hit odds calculator, and digital scorekeeper.</p>
+        <p class="section-desc">Strategy quiz and cryptographically fair backgammon dice roller with 21 traditional names.</p>
       </div>
 
-      <div class="steps-grid qp-grid-4">
+      <div class="steps-grid qp-grid-2">
         <div class="step-card">
           <a href="/en/tools/strategy-quiz.html" class="qp-thumb">
             <img src="/assets/images/tools/strateji_testi.webp" alt="What's the Best Move?" width="640" height="360" loading="lazy" decoding="async">
@@ -2139,26 +2149,6 @@
           <h3 class="step-title">Backgammon Dice &amp; 21 Names</h3>
           <p class="step-desc" style="margin-bottom: 14px;">Roll unbiased dice, inspect 1–6 distribution stats, and explore Hep Yek to Düşeş.</p>
           <a href="/en/tools/backgammon-dice.html" class="web-play-btn" style="display:inline-block;">Open Dice Roller →</a>
-        </div>
-
-        <div class="step-card">
-          <a href="/en/tools/backgammon-odds.html" class="qp-thumb">
-            <img src="/assets/images/tools/tavla_olasilik.webp" alt="Hit Odds & Pip Calculator" width="640" height="360" loading="lazy" decoding="async">
-          </a>
-          <span class="step-number">BACKGAMMON MATH</span>
-          <h3 class="step-title">Hit Odds &amp; Pip Calculator</h3>
-          <p class="step-desc" style="margin-bottom: 14px;">36-roll hit percentages, intermediate blockers, bar re-entry odds, and pip race lead.</p>
-          <a href="/en/tools/backgammon-odds.html" class="web-play-btn" style="display:inline-block;">Open Calculator →</a>
-        </div>
-
-        <div class="step-card">
-          <a href="/en/tools/scorekeeper.html" class="qp-thumb">
-            <img src="/assets/images/tools/yazboz.webp" alt="Online Scorekeeper" width="640" height="360" loading="lazy" decoding="async">
-          </a>
-          <span class="step-number">DIGITAL SCOREBOARD</span>
-          <h3 class="step-title">Online Scorekeeper</h3>
-          <p class="step-desc" style="margin-bottom: 14px;">Track physical Pishti, Konken Rummy, and Backgammon sets with one-tap presets and undo.</p>
-          <a href="/en/tools/scorekeeper.html" class="web-play-btn" style="display:inline-block;">Open Scorekeeper →</a>
         </div>
       </div>
     </div>
@@ -2519,8 +2509,6 @@
             <li><a href="/en/play-pishti.html">Pishti (Web, iOS &amp; Android)</a></li>
             <li><a href="/en/play-konken.html">Konken Rummy (Web)</a></li>
             <li><a href="/en/play-solitaire.html">Klondike Solitaire (Web)</a></li>
-            <li><a href="/en/tools/scorekeeper.html">Online Scorekeeper</a></li>
-            <li><a href="/en/tools/backgammon-odds.html">Backgammon Odds Calculator</a></li>
           </ul>
         </div>
 

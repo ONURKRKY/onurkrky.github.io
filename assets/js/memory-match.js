@@ -25,12 +25,12 @@
   };
 
   var TXT_MAP = {
-    en: { moves: 'Moves', combo: 'Combo', best: 'Best', winTitle: 'All Pairs Matched!', winSub: 'Finished in {m} moves ({t}s).', easy: '4×3', medium: '4×4', hard: '6×4', copied: 'Result copied!', shareHeader: 'Darkrock Card Memory' },
+    en: { moves: 'Moves', combo: 'Combo', best: 'Best', winTitle: 'All Pairs Matched!', winSub: 'Finished in {m} moves ({t}s).', easy: '4×3', medium: '4×4', hard: '6×4', copied: 'Result copied!', shareHeader: 'Darkrock Royal Memory 3D' },
     es: { moves: 'Movimientos', combo: 'Racha', best: 'Récord', winTitle: '¡Todas las parejas!', winSub: 'Completado en {m} movimientos ({t}s).', easy: '4×3', medium: '4×4', hard: '6×4', copied: '¡Resultado copiado!', shareHeader: 'Darkrock Memoria' },
     de: { moves: 'Züge', combo: 'Serie', best: 'Rekord', winTitle: 'Alle Paare gefunden!', winSub: 'In {m} Zügen ({t}s) gelöst.', easy: '4×3', medium: '4×4', hard: '6×4', copied: 'Ergebnis kopiert!', shareHeader: 'Darkrock Memory' },
     pt: { moves: 'Jogadas', combo: 'Sequência', best: 'Recorde', winTitle: 'Todos os pares!', winSub: 'Concluído em {m} jogadas ({t}s).', easy: '4×3', medium: '4×4', hard: '6×4', copied: 'Resultado copiado!', shareHeader: 'Darkrock Memória' },
     ar: { moves: 'الحركات', combo: 'سلسلة', best: 'أفضل', winTitle: 'تمت مطابقة الكل!', winSub: 'اكتمل في {m} حركة ({t} ثانية).', easy: '4×3', medium: '4×4', hard: '6×4', copied: 'تم نسخ النتيجة!', shareHeader: 'Darkrock لعبة الذاكرة' },
-    tr: { moves: 'Hamle', combo: 'Seri', best: 'Rekor', winTitle: 'Tüm Çiftler Eşleşti!', winSub: '{m} hamlede ({t} saniye) tamamladınız.', easy: '4×3', medium: '4×4', hard: '6×4', copied: 'Sonuç kopyalandı!', shareHeader: 'Darkrock İskambil Hafıza' }
+    tr: { moves: 'Hamle', combo: 'Seri', best: 'Rekor', winTitle: 'Tüm Çiftler Eşleşti!', winSub: '{m} hamlede ({t} saniye) tamamladınız.', easy: '4×3', medium: '4×4', hard: '6×4', copied: 'Sonuç kopyalandı!', shareHeader: 'Darkrock 3D Hafıza' }
   };
   var TXT = TXT_MAP[LANG] || TXT_MAP.tr;
 

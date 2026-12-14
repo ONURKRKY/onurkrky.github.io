@@ -18,6 +18,12 @@
     return typeof v === 'number' && !isNaN(v);
   }
 
+  // Preloaded orthographic dark-warm walnut backboard texture
+  var woodBg = new Image();
+  var woodBgReady = false;
+  woodBg.onload = function () { woodBgReady = true; };
+  woodBg.src = '/assets/images/textures/bs_walnut_bg.webp';
+
   var lang = (document.documentElement.lang || 'tr').toLowerCase().slice(0, 2);
   var I18N = {
     tr: {
@@ -951,6 +957,17 @@
 
   function drawOrb(colorIdx, cx, cy, rad, now) {
     var d = rad * 2;
+    // Soft directional contact shadow on the walnut backboard
+    ctx.save();
+    var sh = ctx.createRadialGradient(cx + rad * 0.14, cy + rad * 0.22, rad * 0.25, cx + rad * 0.14, cy + rad * 0.22, rad * 1.15);
+    sh.addColorStop(0, 'rgba(10, 4, 1, 0.48)');
+    sh.addColorStop(1, 'rgba(10, 4, 1, 0)');
+    ctx.fillStyle = sh;
+    ctx.beginPath();
+    ctx.arc(cx + rad * 0.14, cy + rad * 0.22, rad * 1.15, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
     if (colorIdx === -1) {
       // Animated Rainbow Wild Orb
       ctx.save();
@@ -983,43 +1000,130 @@
   }
 
   function drawCannon(now) {
-    // Launcher brass base
+    // Launcher carved brass & walnut mechanism
     ctx.save();
     ctx.translate(cannonX, cannonY);
 
-    // Subtle brass halo under cannon
-    var bg = ctx.createRadialGradient(0, 0, R * 0.3, 0, 0, R * 1.9);
-    bg.addColorStop(0, 'rgba(200, 155, 75, 0.36)');
+    // Warm antique-brass halo under launcher mount
+    var bg = ctx.createRadialGradient(0, 0, R * 0.35, 0, 0, R * 2.75);
+    bg.addColorStop(0, 'rgba(212, 175, 55, 0.24)');
+    bg.addColorStop(0.65, 'rgba(200, 155, 75, 0.08)');
     bg.addColorStop(1, 'rgba(200, 155, 75, 0)');
     ctx.fillStyle = bg;
     ctx.beginPath();
-    ctx.arc(0, 0, R * 1.9, 0, Math.PI * 2);
+    ctx.arc(0, 0, R * 2.75, 0, Math.PI * 2);
     ctx.fill();
 
-    // Swivel barrel
+    // Sculpted Curved Brass Protractor Arc behind swivel cannon
+    var arcRad = R * 2.52;
+    var arcStart = -Math.PI * 0.87;
+    var arcEnd = -Math.PI * 0.13;
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(0, 0, arcRad, arcStart, arcEnd);
+    ctx.strokeStyle = 'rgba(12, 5, 2, 0.52)';
+    ctx.lineWidth = R * 0.34;
+    ctx.stroke();
+
+    var arcGrad = ctx.createLinearGradient(-arcRad, 0, arcRad, 0);
+    arcGrad.addColorStop(0, '#8E6120');
+    arcGrad.addColorStop(0.5, '#E2BE67');
+    arcGrad.addColorStop(1, '#8E6120');
+    ctx.beginPath();
+    ctx.arc(0, 0, arcRad, arcStart, arcEnd);
+    ctx.strokeStyle = arcGrad;
+    ctx.lineWidth = R * 0.24;
+    ctx.stroke();
+
+    // Fine brass degree ticks along the protractor arc
+    ctx.strokeStyle = 'rgba(28, 14, 6, 0.58)';
+    ctx.lineWidth = 1.2;
+    for (var ti = 0; ti <= 8; ti++) {
+      var ta = arcStart + ((arcEnd - arcStart) * ti) / 8;
+      var rIn = arcRad - R * 0.09;
+      var rOut = arcRad + R * 0.09;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(ta) * rIn, Math.sin(ta) * rIn);
+      ctx.lineTo(Math.cos(ta) * rOut, Math.sin(ta) * rOut);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Swivel antique-brass & carved walnut cannon barrel
     ctx.save();
     ctx.rotate(aimAngle + Math.PI / 2);
-    var barrelGrad = ctx.createLinearGradient(-R * 0.55, 0, R * 0.55, 0);
-    barrelGrad.addColorStop(0, '#78481D');
-    barrelGrad.addColorStop(0.5, '#D4AF37');
-    barrelGrad.addColorStop(1, '#6E4017');
-    ctx.fillStyle = barrelGrad;
-    ctx.strokeStyle = '#FFE082';
-    ctx.lineWidth = 1.5;
+
+    // Barrel cast shadow on walnut wood
+    ctx.fillStyle = 'rgba(10, 4, 1, 0.44)';
     ctx.beginPath();
-    ctx.roundRect(-R * 0.46, -R * 1.65, R * 0.92, R * 1.45, R * 0.25);
+    ctx.roundRect(-R * 0.50 + 3, -R * 1.98 + 4, R * 1.0, R * 1.9, R * 0.28);
+    ctx.fill();
+
+    // Main tapered brass sleeve
+    var barrelGrad = ctx.createLinearGradient(-R * 0.55, 0, R * 0.55, 0);
+    barrelGrad.addColorStop(0, '#6B4214');
+    barrelGrad.addColorStop(0.28, '#D7B15A');
+    barrelGrad.addColorStop(0.55, '#F5DC93');
+    barrelGrad.addColorStop(0.8, '#B8842E');
+    barrelGrad.addColorStop(1, '#58340E');
+    ctx.fillStyle = barrelGrad;
+    ctx.strokeStyle = '#FCE69B';
+    ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    ctx.roundRect(-R * 0.46, -R * 1.94, R * 0.92, R * 1.78, R * 0.26);
+    ctx.fill();
+    ctx.stroke();
+
+    // Carved dark walnut inlay grip inside barrel
+    var woodGrip = ctx.createLinearGradient(-R * 0.28, 0, R * 0.28, 0);
+    woodGrip.addColorStop(0, '#361B0B');
+    woodGrip.addColorStop(0.5, '#683A1C');
+    woodGrip.addColorStop(1, '#2B1408');
+    ctx.fillStyle = woodGrip;
+    ctx.beginPath();
+    ctx.roundRect(-R * 0.27, -R * 1.56, R * 0.54, R * 0.94, R * 0.14);
+    ctx.fill();
+
+    // Flared brass muzzle collar ring
+    ctx.fillStyle = barrelGrad;
+    ctx.beginPath();
+    ctx.roundRect(-R * 0.54, -R * 2.02, R * 1.08, R * 0.28, R * 0.12);
     ctx.fill();
     ctx.stroke();
     ctx.restore();
 
-    // Brass base ring
+    // Ornate walnut & antique-brass circular pivot plate
     ctx.beginPath();
-    ctx.arc(0, 0, R * 1.18, 0, Math.PI * 2);
-    ctx.fillStyle = '#3B1E0D';
+    ctx.arc(0, 2.5, R * 1.32, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(10, 4, 1, 0.52)';
     ctx.fill();
-    ctx.strokeStyle = '#D4AF37';
-    ctx.lineWidth = 2.5;
+
+    var ringGrad = ctx.createLinearGradient(-R * 1.25, -R * 1.25, R * 1.25, R * 1.25);
+    ringGrad.addColorStop(0, '#E9C872');
+    ringGrad.addColorStop(0.5, '#B07D2A');
+    ringGrad.addColorStop(1, '#6C4312');
+    ctx.beginPath();
+    ctx.arc(0, 0, R * 1.28, 0, Math.PI * 2);
+    ctx.fillStyle = ringGrad;
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(0, 0, R * 1.06, 0, Math.PI * 2);
+    ctx.fillStyle = '#2F1709';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255, 224, 130, 0.45)';
+    ctx.lineWidth = 1.2;
     ctx.stroke();
+
+    // 4 subtle corner mounting rivets on pivot rim
+    for (var rv = 0; rv < 4; rv++) {
+      var ra = Math.PI * 0.25 + (rv * Math.PI) / 2;
+      ctx.beginPath();
+      ctx.arc(Math.cos(ra) * R * 1.17, Math.sin(ra) * R * 1.17, Math.max(1.5, R * 0.08), 0, Math.PI * 2);
+      ctx.fillStyle = '#FFF0B8';
+      ctx.fill();
+    }
 
     ctx.restore();
 
@@ -1028,37 +1132,39 @@
       drawOrb(activeOrb, cannonX, cannonY, R, now);
     }
 
-    // Next orb preview at bottom-left
+    // Next orb recessed brass & walnut tray at bottom-left
     ctx.save();
     ctx.beginPath();
-    ctx.arc(nextX, nextY, R * 0.92, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(28, 15, 7, 0.85)';
+    ctx.arc(nextX, nextY, R * 1.02, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(18, 8, 3, 0.88)';
     ctx.fill();
-    ctx.strokeStyle = 'rgba(200, 155, 75, 0.65)';
-    ctx.lineWidth = 1.6;
+    ctx.strokeStyle = '#C89B4B';
+    ctx.lineWidth = 2;
     ctx.stroke();
     drawOrb(nextOrb, nextX, nextY, R * 0.74, now);
-    ctx.font = '700 ' + Math.max(9, Math.round(R * 0.46)) + 'px Outfit, sans-serif';
-    ctx.fillStyle = '#E6CFA8';
+    ctx.font = '800 ' + Math.max(9, Math.round(R * 0.44)) + 'px Outfit, sans-serif';
+    ctx.fillStyle = '#FFE8B0';
     ctx.textAlign = 'center';
-    ctx.fillText(T.nextLbl, nextX, nextY - R * 1.12);
+    ctx.shadowColor = 'rgba(0,0,0,0.75)';
+    ctx.shadowBlur = 3;
+    ctx.fillText(T.nextLbl, nextX, nextY - R * 1.22);
     ctx.restore();
 
-    // Brass miss pips at bottom-right
+    // Brass-ringed amber miss pips at bottom-right
     ctx.save();
-    var startPipX = W - pad - R * 3.8;
+    var startPipX = W - pad - R * 3.85;
     for (var i = 0; i < 5; i++) {
-      var px = startPipX + i * (R * 0.72);
+      var px = startPipX + i * (R * 0.74);
       ctx.beginPath();
-      ctx.arc(px, nextY, R * 0.24, 0, Math.PI * 2);
+      ctx.arc(px, nextY, R * 0.25, 0, Math.PI * 2);
       if (i < missesLeft) {
         ctx.fillStyle = '#F59E0B';
         ctx.strokeStyle = '#FEF08A';
       } else {
-        ctx.fillStyle = 'rgba(255, 240, 212, 0.14)';
-        ctx.strokeStyle = 'rgba(200, 155, 75, 0.32)';
+        ctx.fillStyle = 'rgba(24, 12, 5, 0.65)';
+        ctx.strokeStyle = 'rgba(200, 155, 75, 0.45)';
       }
-      ctx.lineWidth = 1.2;
+      ctx.lineWidth = 1.4;
       ctx.fill();
       ctx.stroke();
     }
@@ -1074,18 +1180,62 @@
       ctx.translate((Math.random() - 0.5) * shakeAmp, (Math.random() - 0.5) * shakeAmp);
     }
 
-    // Subtle radial spotlight inside cabinet
-    var bg = ctx.createRadialGradient(W / 2, H * 0.35, W * 0.08, W / 2, H * 0.45, W * 0.8);
-    bg.addColorStop(0, '#311A0C');
-    bg.addColorStop(1, '#180B04');
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, W, H);
+    // Photorealistic top-down walnut backboard texture + subtle soft vignette
+    if (woodBgReady) {
+      ctx.drawImage(woodBg, 0, 0, W, H);
+      var vig = ctx.createRadialGradient(W / 2, H * 0.36, W * 0.16, W / 2, H * 0.48, W * 0.76);
+      vig.addColorStop(0, 'rgba(18, 8, 3, 0.04)');
+      vig.addColorStop(1, 'rgba(12, 5, 2, 0.28)');
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, W, H);
+    } else {
+      var bgFallback = ctx.createRadialGradient(W / 2, H * 0.35, W * 0.08, W / 2, H * 0.45, W * 0.8);
+      bgFallback.addColorStop(0, '#442513');
+      bgFallback.addColorStop(1, '#1E0E06');
+      ctx.fillStyle = bgFallback;
+      ctx.fillRect(0, 0, W, H);
+    }
 
-    // Danger boundary line
+    // Delicate inlaid brass side guide rails (matching wooden tabletop mechanism)
     ctx.save();
-    ctx.setLineDash([6, 6]);
-    ctx.strokeStyle = 'rgba(239, 68, 68, 0.42)';
-    ctx.lineWidth = 1.5;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    var railTopY = dangerY + R * 0.55;
+    var railBotY = H - pad * 1.85;
+    var railLeftX = pad * 1.45;
+    var railRightX = W - pad * 1.45;
+    var railSwing = R * 2.6;
+
+    // Carved dark recess behind brass wires
+    ctx.strokeStyle = 'rgba(12, 5, 2, 0.52)';
+    ctx.lineWidth = 3.2;
+    ctx.beginPath();
+    ctx.moveTo(railLeftX, railTopY);
+    ctx.lineTo(railLeftX, railBotY - R * 1.2);
+    ctx.quadraticCurveTo(railLeftX, railBotY, railLeftX + railSwing, railBotY - R * 0.45);
+    ctx.moveTo(railRightX, railTopY);
+    ctx.lineTo(railRightX, railBotY - R * 1.2);
+    ctx.quadraticCurveTo(railRightX, railBotY, railRightX - railSwing, railBotY - R * 0.45);
+    ctx.stroke();
+
+    // Antique brass inlay wire
+    ctx.strokeStyle = 'rgba(216, 174, 84, 0.58)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(railLeftX, railTopY);
+    ctx.lineTo(railLeftX, railBotY - R * 1.2);
+    ctx.quadraticCurveTo(railLeftX, railBotY, railLeftX + railSwing, railBotY - R * 0.45);
+    ctx.moveTo(railRightX, railTopY);
+    ctx.lineTo(railRightX, railBotY - R * 1.2);
+    ctx.quadraticCurveTo(railRightX, railBotY, railRightX - railSwing, railBotY - R * 0.45);
+    ctx.stroke();
+    ctx.restore();
+
+    // Danger boundary inlaid brass-ruby dashed line
+    ctx.save();
+    ctx.setLineDash([7, 7]);
+    ctx.strokeStyle = 'rgba(248, 113, 113, 0.52)';
+    ctx.lineWidth = 1.6;
     ctx.beginPath();
     ctx.moveTo(pad, dangerY);
     ctx.lineTo(W - pad, dangerY);

@@ -1,0 +1,751 @@
+/* Darkrock Games Studio — Option A: Warm Ivory & Walnut Light Salon Theme */
+:root {
+  --bg-dark: #F5F2EB;
+  --bg-surface: #FAF7F0;
+  --bg-card: #FFFFFF;
+  --bg-elevated: #EFEAE0;
+  --gold-primary: #9A6B12;
+  --gold-light: #7C530A;
+  --gold-bright: #C67D08;
+  --gold-glow: rgba(154, 107, 18, 0.14);
+  --text-main: #1F1A17;
+  --text-muted: #544A42;
+  --text-subtle: #73685E;
+  --border-gold: rgba(138, 98, 28, 0.22);
+  --border-gold-hover: rgba(154, 107, 18, 0.55);
+}
+
+body {
+  background-color: #F5F2EB;
+  color: #1F1A17;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.09) 0%, transparent 55%),
+    radial-gradient(circle at 85% 40%, rgba(168, 148, 118, 0.08) 0%, transparent 50%);
+}
+
+/* HEADER & NAVBAR */
+.navbar,
+.site-header {
+  background: rgba(255, 253, 249, 0.95);
+  border-bottom: 1px solid rgba(138, 98, 28, 0.18);
+  box-shadow: 0 2px 16px rgba(31, 24, 18, 0.06);
+}
+
+.brand-title {
+  color: #2B180D;
+}
+
+.brand-subtitle {
+  color: #7A6552;
+}
+
+.brand-emblem {
+  border-color: rgba(138, 98, 28, 0.45);
+  box-shadow: 0 2px 10px rgba(31, 24, 18, 0.12);
+}
+
+.nav-link,
+.site-nav a {
+  color: #3E332B;
+}
+
+.nav-link:hover,
+.site-nav a:hover,
+.site-nav a.active {
+  color: #9A6B12;
+  border-bottom-color: #9A6B12;
+}
+
+.mobile-menu-btn,
+.lang-dropdown-btn,
+summary.lang-dropdown-btn {
+  background: #FAF7F0;
+  color: #2B180D;
+  border: 1px solid rgba(138, 98, 28, 0.28);
+}
+
+.mobile-menu-btn:hover,
+.lang-dropdown-btn:hover,
+summary.lang-dropdown-btn:hover {
+  background: #EFEAE0;
+  border-color: #9A6B12;
+}
+
+.mobile-menu-btn svg {
+  stroke: #2B180D;
+}
+
+.lang-dropdown-btn svg,
+summary.lang-dropdown-btn svg {
+  fill: #2B180D;
+}
+
+.lang-dropdown-menu {
+  background: #FFFFFF;
+  border: 1px solid rgba(138, 98, 28, 0.25);
+  box-shadow: 0 12px 28px rgba(31, 24, 18, 0.12);
+}
+
+.lang-option,
+.lang-dropdown-menu a.lang-option {
+  color: #2B180D;
+}
+
+.lang-option:hover,
+.lang-dropdown-menu a.lang-option:hover {
+  background: #FAF5E8;
+  color: #7C530A;
+}
+
+.lang-option.selected,
+.lang-dropdown-menu a.lang-option.selected {
+  background: #F4EBD3;
+  color: #7C530A;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .navbar.menu-open .nav-links,
+  .site-header.menu-open .site-nav {
+    background: #FFFDF9;
+    border-bottom: 1px solid rgba(138, 98, 28, 0.2);
+    box-shadow: 0 12px 24px rgba(31, 24, 18, 0.1);
+  }
+
+  .navbar.menu-open .nav-link,
+  .site-header.menu-open .site-nav a {
+    color: #3E332B;
+    border-bottom-color: rgba(138, 98, 28, 0.12);
+  }
+
+  .navbar.menu-open .nav-link:hover,
+  .site-header.menu-open .site-nav a:hover,
+  .site-header.menu-open .site-nav a.active {
+    color: #9A6B12;
+  }
+}
+
+/* HERO & SECTION HEADERS */
+.hero-title {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: #1F1A17;
+  color: #1F1A17;
+}
+
+.hero-desc {
+  color: #544A42;
+}
+
+.section-title,
+.article-hero h1,
+.game-landing-info h1,
+.related-heading,
+.shot-gallery-title,
+.video-showcase-title,
+.ge-heading,
+.hub-category-title h2 {
+  color: #1F1A17;
+}
+
+.section-desc,
+.ge-sub,
+.shot-gallery-sub,
+.video-showcase-sub,
+.game-landing-lead {
+  color: #544A42;
+}
+
+.hero-badge,
+.section-tag,
+.article-tag,
+.step-number,
+.feature-pill,
+.quiz-game-tag {
+  background: #F5EBD6;
+  color: #7C530A;
+  border: 1px solid rgba(154, 107, 18, 0.3);
+}
+
+.breadcrumb {
+  color: #73685E;
+}
+
+.breadcrumb a {
+  color: #8C5E0B;
+}
+
+.breadcrumb a:hover {
+  color: #5A3A05;
+}
+
+/* CARDS & CONTAINERS */
+.game-card-large,
+.step-card,
+.faq-card,
+.feature-card,
+.mini-game-card,
+.strategy-card,
+.guide-link-card,
+.article-card,
+.tool-panel,
+.info-panel,
+.privacy-box,
+.game-landing-hero,
+.shot-card,
+.faq-item,
+.trust-strip,
+.score-card,
+.stat-box,
+.quiz-card,
+.dist-bar-card,
+.diagram-figure,
+.yt-lite-player {
+  background: #FFFFFF;
+  border: 1px solid rgba(138, 98, 28, 0.18);
+  box-shadow: 0 6px 22px rgba(31, 24, 18, 0.06);
+}
+
+.game-card-large:hover,
+.step-card:hover,
+.faq-card:hover,
+.feature-card:hover,
+.mini-game-card:hover,
+.strategy-card:hover,
+.guide-link-card:hover,
+.shot-card:hover {
+  border-color: rgba(154, 107, 18, 0.45);
+  box-shadow: 0 12px 28px rgba(31, 24, 18, 0.1);
+}
+
+.features-section {
+  background: #EFEAE0;
+  border-top: 1px solid rgba(138, 98, 28, 0.15);
+  border-bottom: 1px solid rgba(138, 98, 28, 0.15);
+}
+
+.game-visual,
+.game-content {
+  background: transparent;
+}
+
+.game-title,
+.step-title,
+.faq-q,
+.feature-title,
+.strategy-card-title,
+.guide-link-card h3,
+.article-card h2,
+.article-card h3,
+.info-panel h3,
+.privacy-box h3,
+.faq-item h3,
+.quiz-q-title {
+  color: #1F1A17;
+}
+
+.game-desc,
+.step-desc,
+.faq-a,
+.feature-text,
+.strategy-card-excerpt,
+.guide-link-card p,
+.article-card p,
+.article-card ul,
+.article-card ol,
+.quiz-scenario,
+.shot-caption,
+.diagram-caption {
+  color: #544A42;
+}
+
+.article-card strong,
+.shot-caption strong,
+.diagram-caption strong,
+.faq-item strong {
+  color: #1F1A17;
+}
+
+.article-card a.inline-link {
+  color: #9A6B12;
+}
+
+.article-card a.inline-link:hover {
+  color: #5A3A05;
+}
+
+.article-meta-bar,
+.article-meta,
+.guide-card-meta,
+.strategy-read-time {
+  color: #73685E;
+}
+
+.article-meta-bar,
+.hub-category-title {
+  border-bottom-color: rgba(138, 98, 28, 0.18);
+}
+
+.game-tagline,
+.strategy-read-btn,
+.guide-read-more,
+.guide-card-badge,
+.strategy-tag {
+  color: #8C5E0B;
+}
+
+.status-live {
+  background: #E6F7F0;
+  color: #0B6E4F;
+  border-color: rgba(11, 110, 79, 0.25);
+}
+
+.status-soon {
+  background: #FEF3DC;
+  color: #925B06;
+  border-color: rgba(146, 91, 6, 0.25);
+}
+
+.feature-item {
+  color: #3E332B;
+}
+
+.feature-bullet {
+  color: #9A6B12;
+}
+
+.trust-item {
+  border-color: rgba(138, 98, 28, 0.15);
+}
+
+.trust-title {
+  color: #1F1A17;
+}
+
+.trust-sub {
+  color: #665B51;
+}
+
+.feature-icon-box,
+.guide-topic-badge {
+  background: #FAF3E3;
+  border: 1px solid rgba(154, 107, 18, 0.25);
+  color: #8C5E0B;
+}
+
+.guide-topic-badge svg path,
+.guide-topic-badge svg rect,
+.guide-topic-badge svg circle {
+  stroke: #8C5E0B;
+}
+
+.article-game-pill {
+  background: #FAF7F0;
+  border: 1px solid rgba(138, 98, 28, 0.25);
+  color: #2B180D;
+}
+
+/* BUTTONS & CTAS */
+.primary-play-cta,
+.btn-gold,
+.nav-btn {
+  background: linear-gradient(135deg, #D48806, #B46905);
+  color: #FFFFFF;
+  border: 1px solid #9A5804;
+  box-shadow: 0 6px 16px rgba(180, 105, 5, 0.22);
+}
+
+.primary-play-cta:hover,
+.btn-gold:hover,
+.nav-btn:hover {
+  background: linear-gradient(135deg, #DE920E, #BD7006);
+  color: #FFFFFF;
+  box-shadow: 0 10px 22px rgba(180, 105, 5, 0.32);
+}
+
+.btn-outline,
+.web-play-btn,
+.hero-game-btn {
+  background: #FAF7F0;
+  color: #2B180D;
+  border: 1px solid rgba(138, 98, 28, 0.35);
+}
+
+.btn-outline:hover,
+.web-play-btn:hover,
+.hero-game-btn:hover {
+  background: #F2E7CF;
+  border-color: #9A6B12;
+  color: #1F1A17;
+}
+
+.store-badge-btn {
+  background: #221711;
+  color: #FFFFFF;
+  border: 1px solid #3A271D;
+  box-shadow: 0 4px 12px rgba(31, 24, 18, 0.15);
+}
+
+.store-badge-btn:hover {
+  background: #33231A;
+  border-color: #9A6B12;
+}
+
+.store-badge-btn svg {
+  fill: #FFFFFF;
+}
+
+.store-badge-sub {
+  color: #D8CBB8;
+}
+
+.store-badge-main {
+  color: #FFFFFF;
+}
+
+/* TABLES, CALLOUTS, CTA BOXES, MODALS */
+.table-wrap {
+  background: #FFFFFF;
+  border: 1px solid rgba(138, 98, 28, 0.2);
+}
+
+.data-table th {
+  background: #F3ECDD;
+  color: #2B180D;
+  border-bottom: 1px solid rgba(138, 98, 28, 0.25);
+}
+
+.data-table td {
+  color: #3E332B;
+  border-bottom: 1px solid rgba(31, 24, 18, 0.08);
+}
+
+.data-table tr:hover td {
+  background: #FAF7F0;
+}
+
+.tip-box,
+.article-tip-box {
+  background: #FBF6E9;
+  border-left: 4px solid #C67D08;
+  color: #2F241B;
+}
+
+.tip-box strong,
+.article-tip-box strong {
+  color: #7C530A;
+}
+
+.cta-game-box {
+  background: linear-gradient(135deg, #FAF4E6, #F2E6CD);
+  border: 1.5px solid rgba(154, 107, 18, 0.35);
+}
+
+.cta-game-text h3 {
+  color: #1F1A17;
+}
+
+.cta-game-text p {
+  color: #544A42;
+}
+
+.contact-modal-card,
+.article-modal-card {
+  background: #FFFFFF;
+  color: #1F1A17;
+  border: 1px solid rgba(138, 98, 28, 0.25);
+  box-shadow: 0 24px 60px rgba(31, 24, 18, 0.22);
+}
+
+.contact-modal-title,
+.article-modal-body h4 {
+  color: #1F1A17;
+}
+
+.contact-modal-sub,
+.article-modal-body p,
+.article-modal-body ul {
+  color: #544A42;
+}
+
+.contact-channel-card {
+  background: #FAF7F0;
+  border-color: rgba(138, 98, 28, 0.2);
+}
+
+.contact-email-link {
+  color: #8C5E0B;
+}
+
+.contact-modal-close {
+  background: #FAF7F0;
+  color: #2B180D;
+  border-color: rgba(138, 98, 28, 0.25);
+}
+
+.contact-copy-btn {
+  background: #F4EBD3;
+  color: #7C530A;
+  border-color: rgba(154, 107, 18, 0.35);
+}
+
+.contact-store-tag {
+  background: #FFFFFF;
+  color: #2B180D;
+  border-color: rgba(138, 98, 28, 0.28);
+}
+
+/* GAME EMBED CARD */
+.game-embed {
+  background: #FFFFFF;
+  border: 1.5px solid rgba(138, 98, 28, 0.25);
+  box-shadow: 0 12px 30px rgba(31, 24, 18, 0.12);
+}
+
+.ge-tabs {
+  background: #FAF7F0;
+  border-bottom: 1px solid rgba(138, 98, 28, 0.18);
+}
+
+.ge-tab {
+  background: #FFFFFF;
+  color: #3E332B;
+  border-color: rgba(138, 98, 28, 0.25);
+}
+
+.ge-tab:hover {
+  border-color: #9A6B12;
+  color: #1F1A17;
+}
+
+.ge-tab.active {
+  background: linear-gradient(135deg, #D48806, #B46905);
+  color: #FFFFFF;
+  border-color: #9A5804;
+}
+
+/* JS BRAIN GAMES & TOOLS LIGHT CONTROLS */
+.pill-btn {
+  background: #FAF7F0;
+  color: #3E332B;
+  border: 1px solid rgba(138, 98, 28, 0.28);
+}
+
+.pill-btn:hover {
+  border-color: #9A6B12;
+  background: #F2E7CF;
+}
+
+.pill-btn.active {
+  background: linear-gradient(135deg, #D48806, #B46905);
+  color: #FFFFFF;
+  border-color: #9A5804;
+}
+
+.sudoku-stat-pill,
+.sudoku-meta-pill,
+.sudoku-mode-badge,
+.ms-pill,
+.mm-pill,
+.g2048-stat-card,
+.g2048-score-box {
+  background: #FAF7F0;
+  border: 1px solid rgba(138, 98, 28, 0.25);
+  color: #2B180D;
+}
+
+.g2048-stat-lbl,
+.g2048-score-box span,
+.stat-label {
+  color: #73685E;
+}
+
+.g2048-stat-val,
+.g2048-score-box strong,
+.stat-value,
+.score-total {
+  color: #8C5E0B;
+}
+
+.sd-act-btn,
+.sd-action-btn,
+.sd-num-btn,
+.g2048-dir-btn,
+.g2048-arrow-btn,
+.quick-chip,
+.tool-input,
+.quiz-opt-btn {
+  background: #FAF7F0;
+  border: 1.5px solid rgba(138, 98, 28, 0.28);
+  color: #1F1A17;
+}
+
+.sd-act-btn:hover,
+.sd-action-btn:hover,
+.sd-num-btn:hover:not(:disabled),
+.g2048-dir-btn:hover,
+.g2048-arrow-btn:hover,
+.quick-chip:hover,
+.quiz-opt-btn:hover:not(:disabled) {
+  background: #F2E7CF;
+  border-color: #9A6B12;
+  color: #1F1A17;
+}
+
+.sd-act-btn.active,
+.sd-action-btn.active {
+  background: #F2E1B8;
+  border-color: #9A6B12;
+  color: #6B4406;
+}
+
+.sd-num-rem {
+  color: #73685E;
+}
+
+.quiz-progress-track {
+  background: #EFEAE0;
+  border-color: rgba(138, 98, 28, 0.22);
+}
+
+.quiz-opt-btn.correct {
+  background: #E6F7F0;
+  border-color: #059669;
+  color: #065F46;
+}
+
+.quiz-opt-btn.wrong {
+  background: #FEECEC;
+  border-color: #DC2626;
+  color: #991B1B;
+}
+
+.quiz-feedback {
+  background: #FBF6E9;
+  color: #2F241B;
+}
+
+.ms-banner,
+.mm-banner,
+.sd-victory-box {
+  background: #FAF7F0;
+  border: 1.5px solid #059669;
+  color: #1F1A17;
+}
+
+#msBanTitle,
+#mmBanTitle,
+#sdVicTitle {
+  color: #065F46 !important;
+}
+
+#msBanSub,
+#mmBanSub,
+#sdVicDesc {
+  color: #3E332B !important;
+}
+
+/* Keep dark tabletop stages sharp with high-contrast ivory text inside */
+.dice-stage .roll-result-title {
+  color: #FFE082;
+}
+
+.dice-stage .roll-result-sub,
+.dice-stage .roll-opening-badge {
+  color: #F5EFE6;
+}
+
+.quiz-result-panel,
+.quiz-result-panel * {
+  color: #FFF8E7;
+}
+
+.quiz-result-panel .rank-badge {
+  color: #1A0E05;
+}
+
+.g2048-overlay {
+  background: rgba(24, 14, 7, 0.9);
+}
+
+.g2048-overlay #g2OvTitle {
+  color: #FFE082 !important;
+}
+
+.g2048-overlay .btn-outline {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFF8E7;
+  border-color: #FFE082;
+}
+
+/* BOARD TRACK & DICE MATRIX (Odds Calculator) */
+.board-track-wrap,
+.dice-matrix-wrap {
+  background: #FFFFFF;
+  border: 1px solid rgba(138, 98, 28, 0.22);
+}
+
+.board-track-head,
+.dm-head {
+  color: #7C530A;
+}
+
+.dm-miss {
+  background: #FAF7F0;
+  color: #73685E;
+  border-color: rgba(138, 98, 28, 0.18);
+}
+
+.dm-hit {
+  background: #E6F7F0;
+  color: #065F46;
+  border-color: rgba(5, 150, 105, 0.35);
+}
+
+.history-list {
+  background: #FAF7F0;
+  border-color: rgba(138, 98, 28, 0.2);
+  color: #3E332B;
+}
+
+.video-showcase-footer {
+  color: #544A42;
+}
+
+.video-yt-link {
+  color: #8C5E0B;
+}
+
+/* FOOTER — Warm Deep Walnut */
+.footer,
+.site-footer {
+  background: #221711;
+  border-top: 2px solid #9A6B12;
+  color: #E8DFD1;
+}
+
+.footer .brand-title,
+.site-footer .brand-title,
+.footer-col-title {
+  color: #FFE082;
+}
+
+.footer .brand-subtitle,
+.site-footer .brand-subtitle {
+  color: #C9B9A3;
+}
+
+.footer-brand-desc,
+.footer-links a,
+.footer-bottom {
+  color: #D7CBB8;
+}
+
+.footer-links a:hover {
+  color: #FFE082;
+}
+
+.footer-bottom {
+  border-top-color: rgba(255, 224, 130, 0.16);
+}

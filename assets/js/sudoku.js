@@ -494,18 +494,7 @@
     toggleNotes: function () { state.notesMode = !state.notesMode; renderAll(); },
     hint: doHint,
     newPractice: function () { startPuzzle('practice', state.diff); },
-    backDaily: function () { startPuzzle('daily', state.diff); },
-    share: function () {
-      var gridEmoji = state.mistakes === 0 ? '🟨🟨🟨' : '🟨🟩🟨';
-      var text = TXT.shareHeader + ' ' + state.date + ' (' + TXT[state.diff] + ')\n' +
-        gridEmoji + ' ⏱ ' + fmtTime(state.seconds) + ' • ' + TXT.mistakes + ': ' + state.mistakes + ' • 🔥 ' + streak.count + '\n' +
-        location.origin + location.pathname;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () {
-          document.getElementById('sdShareMsg').textContent = TXT.copied;
-        });
-      }
-    }
+    backDaily: function () { startPuzzle('daily', state.diff); }
   };
 
   init();

@@ -214,7 +214,6 @@
       ban.classList.add('show');
       document.getElementById('msBanTitle').textContent = st.won ? TXT.winTitle : TXT.loseTitle;
       document.getElementById('msBanSub').textContent = st.won ? TXT.winSub.replace('{t}', st.seconds) : TXT.loseSub;
-      document.getElementById('msShareBtn').style.display = st.won ? 'inline-block' : 'none';
     } else {
       ban.classList.remove('show');
     }
@@ -271,15 +270,7 @@
 
   window.msGame = {
     restart: function () { start(st.diff); },
-    toggleFlagMode: function () { st.flagMode = !st.flagMode; render(); },
-    share: function () {
-      var text = TXT.shareHeader + ' (' + TXT[st.diff] + ')\n💣 ' + st.seconds + 's\n' + location.origin + location.pathname;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () {
-          document.getElementById('msBanSub').textContent = TXT.copied;
-        });
-      }
-    }
+    toggleFlagMode: function () { st.flagMode = !st.flagMode; render(); }
   };
 
   loadBest();

@@ -192,15 +192,7 @@
   });
 
   window.mmGame = {
-    restart: function () { start(st.diff); },
-    share: function () {
-      var text = TXT.shareHeader + ' (' + TXT[st.diff] + ')\n🃏 ' + st.moves + ' ' + TXT.moves + ' • ⏱ ' + st.seconds + 's\n' + location.origin + location.pathname;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () {
-          document.getElementById('mmBanSub').textContent = TXT.copied;
-        });
-      }
-    }
+    restart: function () { start(st.diff); }
   };
 
   loadBest();

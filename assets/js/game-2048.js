@@ -236,17 +236,7 @@
     move: move,
     undo: undo,
     newGame: newGame,
-    keepPlaying: function () { state.wonAck = true; saveState(); render(); },
-    share: function () {
-      var text = TXT.shareHeader + ' (' + state.size + 'x' + state.size + ')\n' +
-        '🏆 ' + state.score + ' • Tile: ' + maxTile() + ' • Moves: ' + state.moves + '\n' +
-        location.origin + location.pathname;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () {
-          document.getElementById('g2ShareMsg').textContent = TXT.copied;
-        });
-      }
-    }
+    keepPlaying: function () { state.wonAck = true; saveState(); render(); }
   };
 
   loadState();

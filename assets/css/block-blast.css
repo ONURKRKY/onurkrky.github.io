@@ -1,0 +1,253 @@
+/* Darkrock Royal Block Blast 8x8 — Carved Walnut, Brass & Gemstone Blocks Theme */
+.bb-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.bb-stats {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bb-stat-card {
+  min-width: 82px;
+  padding: 7px 14px;
+  border-radius: 12px;
+  background: rgba(255, 253, 248, 0.96);
+  border: 1.5px solid #C6A472;
+  text-align: center;
+  box-shadow: inset 0 1px 2px rgba(60, 34, 14, 0.08);
+}
+
+.bb-stat-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #6B5742;
+}
+
+.bb-stat-val {
+  font-size: 1.22rem;
+  font-weight: 900;
+  color: #2B180D;
+  line-height: 1.2;
+}
+
+#bbStreakCard.hot {
+  border-color: #B46905;
+  background: linear-gradient(180deg, #FFFDF5 0%, #FBE7B7 100%);
+}
+
+#bbStreakCard.hot .bb-stat-val {
+  color: #9A5804;
+}
+
+.bb-stage-wrap {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) 260px;
+  gap: 18px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .bb-stage-wrap {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bb-board-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 470px;
+  margin: 0 auto;
+  padding: 10px;
+  border-radius: 18px;
+  background: linear-gradient(155deg, #542F17 0%, #2C1509 55%, #1D0D05 100%);
+  border: 2.5px solid #966B3B;
+  outline: 1.5px solid #3A1E0C;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 235, 190, 0.22),
+    0 16px 36px rgba(34, 16, 6, 0.34);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@media (max-width: 480px) {
+  .bb-board-wrap {
+    padding: 7px;
+    border-width: 2px;
+    border-radius: 15px;
+  }
+}
+
+#bbCanvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 440 / 566;
+  border-radius: 11px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.bb-board-wrap.dragging #bbCanvas {
+  cursor: grabbing;
+}
+
+.bb-overlay[hidden] {
+  display: none !important;
+}
+
+.bb-overlay {
+  position: absolute;
+  inset: 10px;
+  border-radius: 11px;
+  background: rgba(24, 12, 5, 0.88);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 6;
+}
+
+.bb-overlay-card {
+  width: 100%;
+  max-width: 330px;
+  background: linear-gradient(165deg, #2B170A 0%, #1E0F06 100%);
+  border: 1.8px solid #D4AF37;
+  border-radius: 16px;
+  padding: 22px 20px;
+  text-align: center;
+  color: #FFF8E7;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+}
+
+.bb-overlay-card h2 {
+  margin: 0 0 8px;
+  color: #FFE082;
+  font-size: clamp(1.3rem, 3.6vw, 1.65rem);
+}
+
+.bb-overlay-card p {
+  margin: 0 0 16px;
+  color: #F3E5CA;
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+
+.bb-overlay-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.bb-ov-box {
+  background: rgba(255, 248, 231, 0.08);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 10px;
+  padding: 9px 8px;
+}
+
+.bb-ov-lbl {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #E7C988;
+}
+
+.bb-ov-val {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #FFF8E7;
+}
+
+.bb-side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bb-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.bb-controls .btn-outline,
+.bb-controls .btn-gold {
+  width: 100%;
+  justify-content: center;
+  font-size: 0.86rem;
+  padding: 10px 10px;
+}
+
+.bb-legend {
+  padding: 14px 15px;
+  border-radius: 13px;
+  background: rgba(255, 251, 240, 0.94);
+  border: 1.5px solid rgba(122, 82, 38, 0.34);
+  color: #2B180D;
+  box-shadow: inset 0 1px 2px rgba(60, 34, 14, 0.06);
+}
+
+.bb-legend h3 {
+  margin: 0 0 10px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #7C5009;
+}
+
+.bb-legend-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 0.82rem;
+  color: #46372B;
+  line-height: 1.4;
+}
+
+.bb-legend-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.bb-legend-ico {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: #4A2B14;
+  border: 1px solid #C89B4B;
+  color: #FFE082;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+}
+
+.bb-toast {
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #7C5009;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.bb-toast.show {
+  opacity: 1;
+}

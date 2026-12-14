@@ -48,21 +48,21 @@
   grid-template-columns: repeat(9, 1fr);
   width: 100%;
   aspect-ratio: 1 / 1;
-  background: #5B371B;
-  border: 10px solid #5C351A;
+  background: #4A2711;
+  border: 11px solid #4E2B14;
   outline: 2px solid #C89B4B;
-  border-radius: 12px;
+  border-radius: 13px;
   overflow: hidden;
   box-shadow:
-    inset 0 0 0 2px #3B1F0D,
+    inset 0 0 0 2px #341A0A,
     0 0 0 2px #3A1E0C,
-    0 16px 34px rgba(42, 22, 9, 0.34);
+    0 18px 36px rgba(42, 22, 9, 0.36);
   user-select: none;
 }
 
 @media (max-width: 480px) {
   .sudoku-board {
-    border-width: 6px;
+    border-width: 7px;
   }
 }
 
@@ -73,7 +73,7 @@
   justify-content: center;
   border-right: 1px solid #D8C6A8;
   border-bottom: 1px solid #D8C6A8;
-  background: #FFFBF0;
+  background: linear-gradient(180deg, #FFFDF6 0%, #F8EED8 100%);
   color: #24160C;
   font-size: clamp(1.18rem, 3.6vw, 1.7rem);
   font-weight: 800;
@@ -85,11 +85,11 @@
 }
 
 .sd-cell.box-right {
-  border-right: 3px solid #5B371B;
+  border-right: 3px solid #4A2711;
 }
 
 .sd-cell.box-bottom {
-  border-bottom: 3px solid #5B371B;
+  border-bottom: 3px solid #4A2711;
 }
 
 .sd-cell:nth-child(9n) {
@@ -101,7 +101,7 @@
 }
 
 .sd-cell.given {
-  background: #F6ECD7;
+  background: linear-gradient(180deg, #F3E5C8 0%, #E9D7B2 100%);
   color: #1E120A;
   font-weight: 900;
 }

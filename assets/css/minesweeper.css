@@ -1,4 +1,4 @@
-/* Darkrock Minesweeper — Walnut & Gold Theme */
+/* Darkrock Minesweeper — Embossed Oak Tiles & Warm Parchment Tabletop Theme */
 .ms-top {
   display: flex;
   justify-content: space-between;
@@ -18,11 +18,12 @@
 .ms-pill {
   padding: 7px 13px;
   border-radius: 999px;
-  background: rgba(16, 20, 28, 0.75);
-  border: 1px solid rgba(212, 175, 55, 0.34);
-  color: var(--gold-light, #FFE082);
+  background: rgba(255, 251, 240, 0.92);
+  border: 1.5px solid rgba(122, 82, 38, 0.34);
+  color: #2B180D;
   font-size: 0.88rem;
   font-weight: 700;
+  box-shadow: inset 0 1px 2px rgba(60, 34, 14, 0.08);
 }
 
 .ms-toolbar {
@@ -31,88 +32,114 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .ms-board-wrap {
   width: 100%;
   overflow-x: auto;
-  padding-bottom: 4px;
+  padding: 4px 0 8px;
 }
 
 .ms-board {
   display: grid;
-  gap: 3px;
+  gap: 4px;
   margin: 0 auto;
   padding: 10px;
-  background: #241308;
-  border: 2.5px solid #D4AF37;
+  background: #4E2E16;
+  border: 8px solid #5C351A;
+  outline: 2px solid #C89B4B;
   border-radius: 14px;
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+  box-shadow:
+    inset 0 3px 10px rgba(20, 9, 3, 0.5),
+    0 0 0 2px #3A1E0C,
+    0 16px 34px rgba(42, 22, 9, 0.32);
   width: fit-content;
   max-width: 100%;
   user-select: none;
 }
 
+@media (max-width: 480px) {
+  .ms-board {
+    border-width: 6px;
+    padding: 7px;
+    gap: 3px;
+  }
+}
+
 .ms-cell {
-  width: clamp(24px, 5.4vw, 38px);
-  height: clamp(24px, 5.4vw, 38px);
+  width: clamp(26px, 5.6vw, 40px);
+  height: clamp(26px, 5.6vw, 40px);
   border-radius: 6px;
-  border: 1px solid rgba(212, 175, 55, 0.35);
-  background: linear-gradient(145deg, #4a2914, #2d1709);
-  color: #FFF8E7;
+  border: 1px solid #6F451E;
+  background: linear-gradient(155deg, #CFA46D 0%, #AE7C47 55%, #926232 100%);
+  box-shadow:
+    inset 1.5px 1.5px 0 rgba(255, 246, 224, 0.6),
+    inset -1.5px -2px 0 rgba(58, 32, 12, 0.55),
+    0 2px 3px rgba(28, 13, 5, 0.28);
+  color: #24150B;
   font-family: inherit;
-  font-weight: 800;
-  font-size: clamp(0.82rem, 2.5vw, 1.05rem);
+  font-weight: 900;
+  font-size: clamp(0.86rem, 2.6vw, 1.12rem);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   padding: 0;
-  transition: transform 0.08s ease, background 0.12s ease;
+  transition: transform 0.08s ease, background 0.12s ease, box-shadow 0.12s ease;
 }
 
 .ms-board.sz-16 .ms-cell {
   width: clamp(19px, 4.6vw, 30px);
   height: clamp(19px, 4.6vw, 30px);
-  font-size: clamp(0.7rem, 2vw, 0.92rem);
+  font-size: clamp(0.72rem, 2vw, 0.94rem);
 }
 
-.ms-cell:hover:not(.open) {
-  border-color: #FFE082;
+.ms-cell:hover:not(.open):not(.flagged) {
+  background: linear-gradient(155deg, #DCBA83 0%, #BD8B54 60%, #9E6C39 100%);
+  border-color: #8D5B16;
+}
+
+.ms-cell:active:not(.open) {
+  transform: translateY(1px);
 }
 
 .ms-cell.open {
-  background: #140b05;
-  border-color: rgba(212, 175, 55, 0.14);
+  background: #F7EEDB;
+  border: 1px solid #D8C5A3;
+  box-shadow: inset 0 1px 3px rgba(72, 46, 20, 0.16);
   cursor: default;
 }
 
 .ms-cell.flagged {
-  background: linear-gradient(145deg, #5c3317, #3a1f0d);
-  border-color: #F59E0B;
+  background: linear-gradient(155deg, #F8D170 0%, #D9961D 100%);
+  border-color: #9A5804;
+  box-shadow:
+    inset 1.5px 1.5px 0 rgba(255, 252, 235, 0.7),
+    inset -1.5px -2px 0 rgba(120, 66, 5, 0.45);
 }
 
 .ms-cell.mine {
-  background: rgba(220, 38, 38, 0.34);
-  border-color: #EF4444;
+  background: #FEE2E2;
+  border-color: #DC2626;
+  box-shadow: inset 0 0 0 1px rgba(220, 38, 38, 0.35);
 }
 
-.ms-n1 { color: #60A5FA; }
-.ms-n2 { color: #34D399; }
-.ms-n3 { color: #F87171; }
-.ms-n4 { color: #A78BFA; }
-.ms-n5 { color: #FBBF24; }
-.ms-n6 { color: #2DD4BF; }
-.ms-n7 { color: #F472B6; }
-.ms-n8 { color: #E5E7EB; }
+.ms-n1 { color: #1D4ED8; }
+.ms-n2 { color: #15803D; }
+.ms-n3 { color: #DC2626; }
+.ms-n4 { color: #6D28D9; }
+.ms-n5 { color: #9A3412; }
+.ms-n6 { color: #0F766E; }
+.ms-n7 { color: #1F2937; }
+.ms-n8 { color: #57534E; }
 
 .ms-banner {
   margin-top: 14px;
   padding: 14px 18px;
   border-radius: 12px;
-  background: rgba(16, 20, 28, 0.8);
-  border: 1.5px solid rgba(212, 175, 55, 0.4);
+  background: linear-gradient(180deg, #FFFDF8 0%, #F4EBD7 100%);
+  border: 1.5px solid #059669;
   display: none;
   justify-content: space-between;
   align-items: center;

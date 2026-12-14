@@ -526,6 +526,61 @@ summary.lang-dropdown-btn svg {
 }
 
 /* JS BRAIN GAMES & TOOLS LIGHT CONTROLS */
+/* Woven-linen tabletop stage for interactive JS game boards */
+.tool-panel:has(.sudoku-board, .g2048-board-frame, .ms-board, .mm-grid) {
+  background-color: #E3CEAA;
+  background-image:
+    radial-gradient(circle at 50% 35%, rgba(255, 251, 240, 0.48) 0%, rgba(154, 114, 64, 0.14) 100%),
+    repeating-linear-gradient(45deg, rgba(118, 82, 42, 0.07) 0 4px, transparent 4px 10px),
+    repeating-linear-gradient(-45deg, rgba(118, 82, 42, 0.07) 0 4px, transparent 4px 10px);
+  border: 2px solid #966B3B;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 238, 0.7),
+    0 14px 34px rgba(45, 26, 12, 0.14);
+  color: #2B180D;
+}
+
+.tool-panel:has(.sudoku-board, .g2048-board-frame, .ms-board, .mm-grid) .pill-btn {
+  background: linear-gradient(180deg, #FFFDF8 0%, #EFE1C3 100%);
+  border: 1.5px solid #B59262;
+  color: #2B180D;
+  box-shadow: 0 3px 0 #A98453, 0 3px 8px rgba(42, 22, 9, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.tool-panel:has(.sudoku-board, .g2048-board-frame, .ms-board, .mm-grid) .pill-btn:hover {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4E7CB 100%);
+  border-color: #8D5B16;
+}
+
+.tool-panel:has(.sudoku-board, .g2048-board-frame, .ms-board, .mm-grid) .pill-btn.active {
+  background: linear-gradient(180deg, #E89B14 0%, #B46905 100%);
+  color: #FFFDF7;
+  border-color: #8A4F04;
+  box-shadow: 0 3px 0 #7C4403, 0 4px 10px rgba(124, 68, 3, 0.28), inset 0 1px 0 rgba(255, 245, 214, 0.55);
+}
+
+.tool-panel:has(.sudoku-board, .g2048-board-frame, .ms-board, .mm-grid) .btn-outline {
+  background: linear-gradient(180deg, #FFFDF8 0%, #EFE1C3 100%);
+  border: 1.5px solid #B59262;
+  color: #2B180D;
+  box-shadow: 0 3px 0 #A98453, 0 4px 10px rgba(42, 22, 9, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.tool-panel:has(.sudoku-board, .g2048-board-frame, .ms-board, .mm-grid) .btn-outline:hover {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4E7CB 100%);
+  border-color: #8D5B16;
+}
+
+.tool-panel:has(.sudoku-board, .g2048-board-frame, .ms-board, .mm-grid) .btn-gold {
+  box-shadow: 0 3px 0 #7C4403, 0 5px 14px rgba(124, 68, 3, 0.25), inset 0 1px 0 rgba(255, 245, 214, 0.45);
+}
+
+.tool-panel:has(.sudoku-board, .g2048-board-frame, .ms-board, .mm-grid) .pill-btn:active,
+.tool-panel:has(.sudoku-board, .g2048-board-frame, .ms-board, .mm-grid) .btn-outline:active,
+.tool-panel:has(.sudoku-board, .g2048-board-frame, .ms-board, .mm-grid) .btn-gold:active {
+  transform: translateY(2px);
+}
+
 .pill-btn {
   background: #FAF7F0;
   color: #3E332B;
@@ -550,29 +605,24 @@ summary.lang-dropdown-btn svg {
 .mm-pill,
 .g2048-stat-card,
 .g2048-score-box {
-  background: #FAF7F0;
-  border: 1px solid rgba(138, 98, 28, 0.25);
+  background: rgba(255, 251, 240, 0.94);
+  border: 1.5px solid rgba(122, 82, 38, 0.34);
   color: #2B180D;
 }
 
 .g2048-stat-lbl,
 .g2048-score-box span,
 .stat-label {
-  color: #73685E;
+  color: #6B5742;
 }
 
 .g2048-stat-val,
 .g2048-score-box strong,
 .stat-value,
 .score-total {
-  color: #8C5E0B;
+  color: #7C5009;
 }
 
-.sd-act-btn,
-.sd-action-btn,
-.sd-num-btn,
-.g2048-dir-btn,
-.g2048-arrow-btn,
 .quick-chip,
 .tool-input,
 .quiz-opt-btn {
@@ -581,11 +631,6 @@ summary.lang-dropdown-btn svg {
   color: #1F1A17;
 }
 
-.sd-act-btn:hover,
-.sd-action-btn:hover,
-.sd-num-btn:hover:not(:disabled),
-.g2048-dir-btn:hover,
-.g2048-arrow-btn:hover,
 .quick-chip:hover,
 .quiz-opt-btn:hover:not(:disabled) {
   background: #F2E7CF;
@@ -593,15 +638,8 @@ summary.lang-dropdown-btn svg {
   color: #1F1A17;
 }
 
-.sd-act-btn.active,
-.sd-action-btn.active {
-  background: #F2E1B8;
-  border-color: #9A6B12;
-  color: #6B4406;
-}
-
 .sd-num-rem {
-  color: #73685E;
+  color: #7D5D36;
 }
 
 .quiz-progress-track {

@@ -1,0 +1,223 @@
+/* Darkrock Royal Mahjong Solitaire — Walnut, Brass, Emerald Felt & Ivory-Jade 3D Tiles */
+.mj-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.mj-stats {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mj-stat-card {
+  min-width: 78px;
+  padding: 7px 12px;
+  border-radius: 12px;
+  background: rgba(255, 253, 248, 0.96);
+  border: 1.5px solid #C6A472;
+  text-align: center;
+  box-shadow: inset 0 1px 2px rgba(60, 34, 14, 0.08);
+}
+
+.mj-stat-lbl {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #6B5742;
+}
+
+.mj-stat-val {
+  font-size: 1.18rem;
+  font-weight: 900;
+  color: #2B180D;
+  line-height: 1.2;
+}
+
+.mj-board-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto 14px;
+  padding: 6px;
+  border-radius: 16px;
+  background: linear-gradient(155deg, #6B3F20 0%, #462511 48%, #2B1508 100%);
+  border: 11px solid #4E2B14;
+  outline: 2px solid #C89B4B;
+  box-shadow:
+    inset 0 2px 5px rgba(255, 224, 150, 0.22),
+    inset 0 4px 14px rgba(0, 0, 0, 0.68),
+    0 0 0 2px #341A0A,
+    0 18px 38px rgba(42, 22, 9, 0.38);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.mj-board-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -11px;
+  border-radius: 16px;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    linear-gradient(135deg, #E8C56E 0%, #B8862D 50%, #7C5412 100%) top left / 22px 22px no-repeat,
+    linear-gradient(225deg, #E8C56E 0%, #B8862D 50%, #7C5412 100%) top right / 22px 22px no-repeat,
+    linear-gradient(45deg, #E8C56E 0%, #B8862D 50%, #7C5412 100%) bottom left / 22px 22px no-repeat,
+    linear-gradient(315deg, #E8C56E 0%, #B8862D 50%, #7C5412 100%) bottom right / 22px 22px no-repeat;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  padding: 5px;
+}
+
+@media (max-width: 480px) {
+  .mj-board-wrap {
+    padding: 4px;
+    border-width: 7px;
+    border-radius: 14px;
+  }
+
+  .mj-board-wrap::before {
+    inset: -7px;
+    padding: 4px;
+    border-radius: 14px;
+  }
+}
+
+#mjCanvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 10px;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+}
+
+@media (max-width: 620px) {
+  #mjCanvas {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+.mj-overlay[hidden] {
+  display: none !important;
+}
+
+.mj-overlay {
+  position: absolute;
+  inset: 6px;
+  border-radius: 10px;
+  background: rgba(24, 12, 5, 0.88);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 6;
+}
+
+.mj-overlay-card {
+  width: 100%;
+  max-width: 340px;
+  background: linear-gradient(165deg, #2B170A 0%, #1E0F06 100%);
+  border: 1.8px solid #D4AF37;
+  border-radius: 16px;
+  padding: 22px 20px;
+  text-align: center;
+  color: #FFF8E7;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+}
+
+.mj-overlay-card h2 {
+  margin: 0 0 8px;
+  color: #FFE082;
+  font-size: clamp(1.3rem, 3.6vw, 1.65rem);
+}
+
+.mj-overlay-card p {
+  margin: 0 0 16px;
+  color: #F3E5CA;
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+
+.mj-overlay-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.mj-ov-box {
+  background: rgba(255, 248, 231, 0.08);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 10px;
+  padding: 9px 8px;
+}
+
+.mj-ov-lbl {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #E7C988;
+}
+
+.mj-ov-val {
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: #FFF8E7;
+}
+
+.mj-overlay-btns {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.mj-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+}
+
+.mj-toolbar .btn-outline,
+.mj-toolbar .btn-gold {
+  padding: 9px 14px;
+  font-size: 0.85rem;
+}
+
+.mj-toolbar .btn-outline.active {
+  background: linear-gradient(180deg, #E89B14 0%, #B46905 100%);
+  color: #FFFDF7;
+  border-color: #8A4F04;
+}
+
+.mj-toast {
+  min-height: 28px;
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #7C5009;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.mj-toast.show {
+  opacity: 1;
+}

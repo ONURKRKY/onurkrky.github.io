@@ -2,6 +2,7 @@
 <html lang="tr">
 <head>
   <base href="/konken/">
+  <link rel="preload" href="main.dart.js" as="script">
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -59,7 +60,28 @@
   <link rel="icon" type="image/png" href="favicon.png"/>
 
   <link rel="manifest" href="manifest.json">
-  <style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;pointer-events:none;}</style>
+  <style>
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;pointer-events:none;}
+    html,body{margin:0;padding:0;width:100%;height:100%;background:#150904;overflow:hidden;}
+    #drSplash{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;background:radial-gradient(circle at 50% 38%,#42200E 0%,#210F06 60%,#120703 100%);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#FFF8E7;text-align:center;transition:opacity 0.28s ease;}
+    #drSplash.hide{opacity:0;pointer-events:none;}
+    .dr-back{position:absolute;top:16px;left:16px;padding:7px 14px;border-radius:999px;background:rgba(255,248,231,0.08);border:1px solid rgba(212,175,55,0.38);color:#FFE082;font-size:13px;font-weight:700;text-decoration:none;}
+    .dr-back:hover{background:rgba(212,175,55,0.2);}
+    .dr-brand{font-size:11px;font-weight:800;letter-spacing:3.2px;color:#D4AF37;text-transform:uppercase;}
+    .dr-title{margin:0;font-size:clamp(24px,5vw,32px);font-weight:800;color:#FFE082;text-shadow:0 2px 14px rgba(0,0,0,0.55);}
+    .dr-stage{position:relative;width:170px;height:96px;display:flex;align-items:center;justify-content:center;}
+    .dr-card{position:absolute;width:50px;height:72px;border-radius:8px;background:linear-gradient(155deg,#FFFDF8,#EDE0C8);border:1.8px solid #D4AF37;box-shadow:0 10px 18px rgba(0,0,0,0.52);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:17px;line-height:1.1;color:#B91C1C;}
+    .dr-card.r1{animation:drRunA 1.75s ease-in-out infinite;}
+    .dr-card.r2{z-index:2;animation:drRunB 1.75s ease-in-out infinite;}
+    .dr-card.r3{z-index:3;animation:drRunC 1.75s ease-in-out infinite;}
+    .dr-bar{width:min(240px,72vw);height:5px;border-radius:999px;background:rgba(255,248,231,0.12);border:1px solid rgba(212,175,55,0.28);overflow:hidden;}
+    .dr-bar-fill{width:42%;height:100%;border-radius:999px;background:linear-gradient(90deg,#B46905,#FFE082,#D4AF37);animation:drBarGlide 1.35s ease-in-out infinite;}
+    .dr-msg{margin:0;font-size:14px;font-weight:500;color:rgba(255,248,231,0.84);min-height:20px;}
+    @keyframes drRunA{0%,100%{transform:translateX(-46px) rotate(-4deg);}50%{transform:translateX(-38px) translateY(-5px) rotate(-1deg);}}
+    @keyframes drRunB{0%,100%{transform:translateX(0) translateY(-2px);}50%{transform:translateX(0) translateY(-8px);}}
+    @keyframes drRunC{0%,100%{transform:translateX(46px) rotate(4deg);}50%{transform:translateX(38px) translateY(-5px) rotate(1deg);}}
+    @keyframes drBarGlide{0%{transform:translateX(-110%);}100%{transform:translateX(260%);}}
+  </style>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-LPSH1RSVVZ"></script>
   <script>
@@ -71,6 +93,45 @@
 </head>
 <body>
   <h1 class="sr-only">Konken Rummy Oyna — 10 Kartlı Online ve Bot Düello</h1>
+  <div id="drSplash" role="status" aria-live="polite">
+    <a href="/" class="dr-back" id="drBack">← Darkrock</a>
+    <div class="dr-brand">DARKROCK STUDIO</div>
+    <h2 class="dr-title" id="drSplashTitle">Konken Rummy</h2>
+    <div class="dr-stage" dir="ltr" aria-hidden="true">
+      <div class="dr-card r1"><span>7</span><span>♥</span></div>
+      <div class="dr-card r2"><span>8</span><span>♥</span></div>
+      <div class="dr-card r3"><span>9</span><span>♥</span></div>
+    </div>
+    <div class="dr-bar"><div class="dr-bar-fill"></div></div>
+    <p class="dr-msg" id="drSplashMsg">105 kartlık deste karıştırılıyor...</p>
+  </div>
+  <script>
+    (function(){
+      var sp=document.getElementById('drSplash');if(!sp)return;
+      var q=(window.location.search||'').match(/[?&]lang=([a-z]{2})/i);
+      var l=(q?q[1]:(navigator.language||'tr')).toLowerCase().slice(0,2);
+      var map={
+        tr:{t:'Konken Rummy',b:'← Portal',s:['105 kartlık deste karıştırılıyor...','Per masası hazırlanıyor...','Masa açılıyor...']},
+        en:{t:'Konken Rummy',b:'← Portal',s:['Shuffling 105-card deck...','Setting up meld table...','Opening table...']},
+        es:{t:'Konken Rummy',b:'← Portal',s:['Barajando 105 cartas...','Preparando mesa de series...','Abriendo mesa...']},
+        de:{t:'Konken Rummy',b:'← Portal',s:['105 Karten werden gemischt...','Spieltisch wird vorbereitet...','Tisch öffnet...']},
+        pt:{t:'Konken Rummy',b:'← Portal',s:['Embaralhando 105 cartas...','Preparando mesa de sequências...','Abrindo mesa...']},
+        ar:{t:'كونكن رومي',b:'الرئيسية ←',s:['جاري خلط 105 بطاقات...','جاري تجهيز طاولة اللعب...','جاري فتح الطاولة...']},
+        ru:{t:'Конкен Рамми',b:'← Портал',s:['Тасуем колоду из 105 карт...','Подготовка стола...','Открытие стола...']}
+      };
+      var tx=map[l]||map.en;
+      if(l==='ar')sp.setAttribute('dir','rtl');
+      document.getElementById('drSplashTitle').textContent=tx.t;
+      document.getElementById('drBack').textContent=tx.b;
+      var msgEl=document.getElementById('drSplashMsg'),idx=0;
+      msgEl.textContent=tx.s[0];
+      var tmr=setInterval(function(){idx=Math.min(2,idx+1);msgEl.textContent=tx.s[idx];},1450);
+      var done=false;
+      function hideSplash(){if(done)return;done=true;clearInterval(tmr);sp.classList.add('hide');setTimeout(function(){if(sp&&sp.parentNode)sp.parentNode.removeChild(sp);},320);}
+      window.addEventListener('flutter-first-frame',hideSplash,{once:true});
+      setTimeout(hideSplash,15000);
+    })();
+  </script>
   <noscript>
     <h2>Konken Online — Darkrock Games</h2>
     <p>10 kartlı Konken Rummy oyununu tarayıcınızda 1v1 canlı online düello veya yapay zeka modunda oynamak için JavaScript'i etkinleştirin. <a href="https://darkrockstudio.net/">Darkrock Games Ana Sayfa</a></p>

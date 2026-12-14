@@ -15,6 +15,7 @@
     the `--base-href` argument provided to `flutter build`.
   -->
   <base href="/pisti/">
+  <link rel="preload" href="main.dart.js" as="script">
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -72,7 +73,30 @@
   <link rel="icon" type="image/png" href="favicon.png"/>
 
   <link rel="manifest" href="manifest.json">
-  <style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;pointer-events:none;}</style>
+  <style>
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;pointer-events:none;}
+    html,body{margin:0;padding:0;width:100%;height:100%;background:#071F14;overflow:hidden;}
+    #drSplash{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;background:radial-gradient(circle at 50% 38%,#165236 0%,#0B2E1E 60%,#05170E 100%);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#FFF8E7;text-align:center;transition:opacity 0.28s ease;}
+    #drSplash.hide{opacity:0;pointer-events:none;}
+    .dr-back{position:absolute;top:16px;left:16px;padding:7px 14px;border-radius:999px;background:rgba(255,248,231,0.08);border:1px solid rgba(212,175,55,0.38);color:#FFE082;font-size:13px;font-weight:700;text-decoration:none;}
+    .dr-back:hover{background:rgba(212,175,55,0.2);}
+    .dr-brand{font-size:11px;font-weight:800;letter-spacing:3.2px;color:#D4AF37;text-transform:uppercase;}
+    .dr-title{margin:0;font-size:clamp(24px,5vw,32px);font-weight:800;color:#FFE082;text-shadow:0 2px 14px rgba(0,0,0,0.55);}
+    .dr-stage{position:relative;width:136px;height:96px;display:flex;align-items:center;justify-content:center;}
+    .dr-card{position:absolute;width:54px;height:76px;border-radius:8px;background:linear-gradient(155deg,#FFFDF8,#EDE0C8);border:1.8px solid #D4AF37;box-shadow:0 10px 18px rgba(0,0,0,0.48);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:17px;line-height:1.1;transform-origin:50% 90%;}
+    .dr-card.b{color:#1B1917;}
+    .dr-card.r{color:#B91C1C;}
+    .dr-card.c1{animation:drFanL 1.8s ease-in-out infinite;}
+    .dr-card.c2{z-index:2;animation:drFanC 1.8s ease-in-out infinite;}
+    .dr-card.c3{z-index:3;animation:drFanR 1.8s ease-in-out infinite;}
+    .dr-bar{width:min(240px,72vw);height:5px;border-radius:999px;background:rgba(255,248,231,0.12);border:1px solid rgba(212,175,55,0.28);overflow:hidden;}
+    .dr-bar-fill{width:42%;height:100%;border-radius:999px;background:linear-gradient(90deg,#B46905,#FFE082,#D4AF37);animation:drBarGlide 1.35s ease-in-out infinite;}
+    .dr-msg{margin:0;font-size:14px;font-weight:500;color:rgba(255,248,231,0.84);min-height:20px;}
+    @keyframes drFanL{0%,100%{transform:translateX(-18px) rotate(-14deg);}50%{transform:translateX(-26px) rotate(-22deg);}}
+    @keyframes drFanC{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+    @keyframes drFanR{0%,100%{transform:translateX(18px) rotate(14deg);}50%{transform:translateX(26px) rotate(22deg);}}
+    @keyframes drBarGlide{0%{transform:translateX(-110%);}100%{transform:translateX(260%);}}
+  </style>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-LPSH1RSVVZ"></script>
   <script>
@@ -84,6 +108,45 @@
 </head>
 <body>
   <h1 class="sr-only">Pişti Online Oyna — 1v1 Canlı ve İnternetsiz Akıllı Bot</h1>
+  <div id="drSplash" role="status" aria-live="polite">
+    <a href="/" class="dr-back" id="drBack">← Darkrock</a>
+    <div class="dr-brand">DARKROCK STUDIO</div>
+    <h2 class="dr-title" id="drSplashTitle">Klasik Pişti</h2>
+    <div class="dr-stage" dir="ltr" aria-hidden="true">
+      <div class="dr-card b c1"><span>A</span><span>♠</span></div>
+      <div class="dr-card r c2"><span>10</span><span>♦</span></div>
+      <div class="dr-card r c3"><span>J</span><span>♥</span></div>
+    </div>
+    <div class="dr-bar"><div class="dr-bar-fill"></div></div>
+    <p class="dr-msg" id="drSplashMsg">52'lik deste karıştırılıyor...</p>
+  </div>
+  <script>
+    (function(){
+      var sp=document.getElementById('drSplash');if(!sp)return;
+      var q=(window.location.search||'').match(/[?&]lang=([a-z]{2})/i);
+      var l=(q?q[1]:(navigator.language||'tr')).toLowerCase().slice(0,2);
+      var map={
+        tr:{t:'Klasik Pişti',b:'← Portal',s:["52'lik deste karıştırılıyor...",'Zümrüt çuha hazırlanıyor...','Masa açılıyor...']},
+        en:{t:'Turkish Pishti',b:'← Portal',s:['Shuffling 52-card deck...','Preparing emerald felt...','Opening table...']},
+        es:{t:'Pishti Online',b:'← Portal',s:['Barajando el mazo...','Preparando tapete esmeralda...','Abriendo mesa...']},
+        de:{t:'Pishti Online',b:'← Portal',s:['Kartendeck wird gemischt...','Smaragd-Filztisch wird vorbereitet...','Tisch öffnet...']},
+        pt:{t:'Pishti Online',b:'← Portal',s:['Embaralhando cartas...','Preparando feltro esmeralda...','Abrindo mesa...']},
+        ar:{t:'بيشتي أونلاين',b:'الرئيسية ←',s:['جاري خلط أوراق اللعب...','جاري تجهيز الطاولة الزمردية...','جاري فتح الطاولة...']},
+        ru:{t:'Пишти Онлайн',b:'← Портал',s:['Тасуем колоду из 52 карт...','Подготовка изумрудного сукна...','Открытие стола...']}
+      };
+      var tx=map[l]||map.en;
+      if(l==='ar')sp.setAttribute('dir','rtl');
+      document.getElementById('drSplashTitle').textContent=tx.t;
+      document.getElementById('drBack').textContent=tx.b;
+      var msgEl=document.getElementById('drSplashMsg'),idx=0;
+      msgEl.textContent=tx.s[0];
+      var tmr=setInterval(function(){idx=Math.min(2,idx+1);msgEl.textContent=tx.s[idx];},1450);
+      var done=false;
+      function hideSplash(){if(done)return;done=true;clearInterval(tmr);sp.classList.add('hide');setTimeout(function(){if(sp&&sp.parentNode)sp.parentNode.removeChild(sp);},320);}
+      window.addEventListener('flutter-first-frame',hideSplash,{once:true});
+      setTimeout(hideSplash,15000);
+    })();
+  </script>
   <!--
     You can customize the "flutter_bootstrap.js?v=20261204_1545" script.
     This is useful to provide a custom configuration to the Flutter loader

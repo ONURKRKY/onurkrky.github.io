@@ -2,6 +2,7 @@
 <html lang="tr">
 <head>
   <base href="/solitaire/">
+  <link rel="preload" href="main.dart.js" as="script">
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -59,7 +60,30 @@
   <link rel="icon" type="image/png" href="favicon.png"/>
 
   <link rel="manifest" href="manifest.json">
-  <style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;pointer-events:none;}</style>
+  <style>
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;pointer-events:none;}
+    html,body{margin:0;padding:0;width:100%;height:100%;background:#071F14;overflow:hidden;}
+    #drSplash{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;background:radial-gradient(circle at 50% 38%,#165236 0%,#0B2E1E 60%,#05170E 100%);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#FFF8E7;text-align:center;transition:opacity 0.28s ease;}
+    #drSplash.hide{opacity:0;pointer-events:none;}
+    .dr-back{position:absolute;top:16px;left:16px;padding:7px 14px;border-radius:999px;background:rgba(255,248,231,0.08);border:1px solid rgba(212,175,55,0.38);color:#FFE082;font-size:13px;font-weight:700;text-decoration:none;}
+    .dr-back:hover{background:rgba(212,175,55,0.2);}
+    .dr-brand{font-size:11px;font-weight:800;letter-spacing:3.2px;color:#D4AF37;text-transform:uppercase;}
+    .dr-title{margin:0;font-size:clamp(24px,5vw,32px);font-weight:800;color:#FFE082;text-shadow:0 2px 14px rgba(0,0,0,0.55);}
+    .dr-stage{position:relative;width:166px;height:100px;display:flex;align-items:center;justify-content:center;}
+    .dr-card{position:absolute;width:48px;height:68px;border-radius:8px;background:linear-gradient(155deg,#FFFDF8,#EDE0C8);border:1.8px solid #D4AF37;box-shadow:0 10px 18px rgba(0,0,0,0.48);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:16px;line-height:1.1;}
+    .dr-card.b{color:#1B1917;}
+    .dr-card.r{color:#B91C1C;}
+    .dr-card.s1{animation:drCasc1 1.8s ease-in-out infinite;}
+    .dr-card.s2{z-index:2;animation:drCasc2 1.8s ease-in-out infinite;}
+    .dr-card.s3{z-index:3;animation:drCasc3 1.8s ease-in-out infinite;}
+    .dr-bar{width:min(240px,72vw);height:5px;border-radius:999px;background:rgba(255,248,231,0.12);border:1px solid rgba(212,175,55,0.28);overflow:hidden;}
+    .dr-bar-fill{width:42%;height:100%;border-radius:999px;background:linear-gradient(90deg,#B46905,#FFE082,#D4AF37);animation:drBarGlide 1.35s ease-in-out infinite;}
+    .dr-msg{margin:0;font-size:14px;font-weight:500;color:rgba(255,248,231,0.84);min-height:20px;}
+    @keyframes drCasc1{0%,100%{transform:translate(-34px,-10px);}50%{transform:translate(-34px,-4px);}}
+    @keyframes drCasc2{0%,100%{transform:translate(0,0);}50%{transform:translate(0,-6px);}}
+    @keyframes drCasc3{0%,100%{transform:translate(34px,10px);}50%{transform:translate(34px,3px);}}
+    @keyframes drBarGlide{0%{transform:translateX(-110%);}100%{transform:translateX(260%);}}
+  </style>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-LPSH1RSVVZ"></script>
   <script>
@@ -71,6 +95,45 @@
 </head>
 <body>
   <h1 class="sr-only">Klondike Solitaire Oyna — Ücretsiz ve Çözülebilir El Modu</h1>
+  <div id="drSplash" role="status" aria-live="polite">
+    <a href="/" class="dr-back" id="drBack">← Darkrock</a>
+    <div class="dr-brand">DARKROCK STUDIO</div>
+    <h2 class="dr-title" id="drSplashTitle">Solitaire</h2>
+    <div class="dr-stage" dir="ltr" aria-hidden="true">
+      <div class="dr-card b s1"><span>K</span><span>♠</span></div>
+      <div class="dr-card r s2"><span>Q</span><span>♥</span></div>
+      <div class="dr-card b s3"><span>J</span><span>♣</span></div>
+    </div>
+    <div class="dr-bar"><div class="dr-bar-fill"></div></div>
+    <p class="dr-msg" id="drSplashMsg">Çözülebilir deste hazırlanıyor...</p>
+  </div>
+  <script>
+    (function(){
+      var sp=document.getElementById('drSplash');if(!sp)return;
+      var q=(window.location.search||'').match(/[?&]lang=([a-z]{2})/i);
+      var l=(q?q[1]:(navigator.language||'tr')).toLowerCase().slice(0,2);
+      var map={
+        tr:{t:'Solitaire (Klondike)',b:'← Portal',s:['Çözülebilir deste hazırlanıyor...','Kartlar diziliyor...','Masa açılıyor...']},
+        en:{t:'Klondike Solitaire',b:'← Portal',s:['Preparing solvable deck...','Dealing tableau columns...','Opening table...']},
+        es:{t:'Solitario Klondike',b:'← Portal',s:['Preparando mano resoluble...','Repartiendo columnas...','Abriendo mesa...']},
+        de:{t:'Klondike Solitaire',b:'← Portal',s:['Lösbares Blatt wird vorbereitet...','Karten werden ausgelegt...','Tisch öffnet...']},
+        pt:{t:'Paciência Klondike',b:'← Portal',s:['Preparando mão solucionável...','Distribuindo cartas...','Abrindo mesa...']},
+        ar:{t:'سوليتير كلوندايك',b:'الرئيسية ←',s:['جاري تجهيز توزيع قابل للحل...','جاري ترتيب الأعمدة...','جاري فتح الطاولة...']},
+        ru:{t:'Косынка Солитер',b:'← Портал',s:['Подготовка решаемого расклада...','Раздача карт на сукно...','Открытие стола...']}
+      };
+      var tx=map[l]||map.en;
+      if(l==='ar')sp.setAttribute('dir','rtl');
+      document.getElementById('drSplashTitle').textContent=tx.t;
+      document.getElementById('drBack').textContent=tx.b;
+      var msgEl=document.getElementById('drSplashMsg'),idx=0;
+      msgEl.textContent=tx.s[0];
+      var tmr=setInterval(function(){idx=Math.min(2,idx+1);msgEl.textContent=tx.s[idx];},1450);
+      var done=false;
+      function hideSplash(){if(done)return;done=true;clearInterval(tmr);sp.classList.add('hide');setTimeout(function(){if(sp&&sp.parentNode)sp.parentNode.removeChild(sp);},320);}
+      window.addEventListener('flutter-first-frame',hideSplash,{once:true});
+      setTimeout(hideSplash,15000);
+    })();
+  </script>
   <noscript>
     <h2>Solitaire (Klondike) — Darkrock Games</h2>
     <p>Klasik Klondike Solitaire oyununu tarayıcınızda ücretsiz oynamak için JavaScript'i etkinleştirin. <a href="https://darkrockstudio.net/">Darkrock Games Ana Sayfa</a></p>

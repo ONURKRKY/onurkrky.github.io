@@ -680,21 +680,44 @@ summary.lang-dropdown-btn svg {
 }
 
 /* BOARD TRACK & DICE MATRIX (Odds Calculator) */
-.board-track-wrap,
+.board-track-wrap {
+  background: linear-gradient(160deg, #3A1D0D, #220F05);
+  border: 1.5px solid #9A6B12;
+}
+
+.board-track-head,
+.bt-tag {
+  color: #FFE082;
+}
+
+.bt-num {
+  color: #F5E9D3;
+}
+
 .dice-matrix-wrap {
   background: #FFFFFF;
   border: 1px solid rgba(138, 98, 28, 0.22);
 }
 
-.board-track-head,
 .dm-head {
   color: #7C530A;
+}
+
+.dice-chip {
+  background: #F5EBD6;
+  color: #7C530A;
+  border: 1px solid rgba(154, 107, 18, 0.3);
 }
 
 .dm-miss {
   background: #FAF7F0;
   color: #73685E;
   border-color: rgba(138, 98, 28, 0.18);
+}
+
+.dm-dot.miss {
+  background: #EFEAE0;
+  border: 1px solid rgba(138, 98, 28, 0.3);
 }
 
 .dm-hit {
@@ -707,6 +730,82 @@ summary.lang-dropdown-btn svg {
   background: #FAF7F0;
   border-color: rgba(138, 98, 28, 0.2);
   color: #3E332B;
+}
+
+/* DICE EXPLORER (21 Tavla Zar İsmi Gezgini) */
+.dist-track {
+  background: #EFEAE0;
+}
+
+.explorer-pill {
+  background: #FAF7F0;
+  border: 1px solid rgba(138, 98, 28, 0.28);
+  color: #1F1A17;
+}
+
+.explorer-pill strong {
+  color: #7C530A;
+}
+
+.explorer-pill span {
+  color: #544A42;
+}
+
+.explorer-pill:hover,
+.explorer-pill.active {
+  background: #F4EBD3;
+  border-color: #9A6B12;
+}
+
+.explorer-detail-box {
+  background: #FAF7F0;
+  border: 1.5px solid rgba(138, 98, 28, 0.35);
+  color: #1F1A17;
+}
+
+#expTitle {
+  color: #7C530A !important;
+}
+
+#expMeta {
+  color: #544A42 !important;
+}
+
+#expOpening,
+.explorer-detail-box p,
+.explorer-detail-box div {
+  color: #2F241B !important;
+}
+
+/* SCREENSHOT GALLERY, VIDEO SHOWCASE, HOME TRUST STRIP & CONTACT EMAIL */
+.shot-gallery-section,
+.video-showcase-section {
+  background: #FFFFFF;
+  border: 1px solid rgba(138, 98, 28, 0.18);
+  box-shadow: 0 6px 22px rgba(31, 24, 18, 0.06);
+}
+
+.yt-duration-badge {
+  background: rgba(18, 9, 4, 0.9);
+  color: #FFE082;
+}
+
+.trust-icon {
+  background: #FAF3E3;
+  border: 1px solid rgba(154, 107, 18, 0.25);
+  color: #8C5E0B;
+}
+
+.info-panel a[href^="mailto:"] {
+  color: #8C5E0B !important;
+}
+
+.article-card code,
+.tip-box code {
+  background: #F3ECDD;
+  color: #6B4406;
+  padding: 1px 6px;
+  border-radius: 5px;
 }
 
 .video-showcase-footer {

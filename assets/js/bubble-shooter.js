@@ -8,9 +8,15 @@
   var ROWS = 13;
   var DANGER_ROW = 11;
   var ORB_TYPES = 6;
+  var COLLIDE_RATIO = 1.56;
+  var STEP_RATIO = 0.25;
   var BEST_KEY = 'darkrock_bubble_best_v1';
   var STAGE_KEY = 'darkrock_bubble_stage_v1';
   var SOUND_KEY = 'darkrock_bubble_sound_v1';
+
+  function isOccupied(v) {
+    return typeof v === 'number' && !isNaN(v);
+  }
 
   var lang = (document.documentElement.lang || 'tr').toLowerCase().slice(0, 2);
   var I18N = {
@@ -406,7 +412,8 @@
     var seen = {};
     for (var r = 0; r < ROWS; r++) {
       for (var c = 0; c < maxColsForRow(r); c++) {
-        if (grid[r] && grid[r][c] >= 0) seen[grid[r][c]] = true;
+        var v = grid[r] && grid[r][c];
+        if (typeof v === 'number' && !isNaN(v) && v >= 0) seen[v] = true;
       }
     }
     var list = Object.keys(seen).map(Number);
@@ -445,7 +452,7 @@
     var n = 0;
     for (var r = 0; r < ROWS; r++) {
       for (var c = 0; c < maxColsForRow(r); c++) {
-        if (grid[r] && grid[r][c] !== null && grid[r][c] !== undefined) n++;
+        if (grid[r] && isOccupied(grid[r][c])) n++;
       }
     }
     return n;
@@ -598,7 +605,7 @@
     var anchored = {};
     var queue = [];
     for (var c = 0; c < maxColsForRow(0); c++) {
-      if (grid[0][c] !== null) {
+      if (isOccupied(grid[0][c])) {
         anchored['0,' + c] = true;
         queue.push([0, c]);
       }
@@ -609,7 +616,7 @@
       for (var i = 0; i < nb.length; i++) {
         var nr = nb[i][0], nc = nb[i][1];
         var k = nr + ',' + nc;
-        if (!anchored[k] && grid[nr][nc] !== null) {
+        if (!anchored[k] && isOccupied(grid[nr][nc])) {
           anchored[k] = true;
           queue.push([nr, nc]);
         }
@@ -621,7 +628,7 @@
     for (var r = 0; r < ROWS; r++) {
       for (var c2 = 0; c2 < maxColsForRow(r); c2++) {
         var col = grid[r][c2];
-        if (col !== null && !anchored[r + ',' + c2]) {
+        if (isOccupied(col) && !anchored[r + ',' + c2]) {
           var pt = cellCenter(r, c2);
           grid[r][c2] = null;
           fallingOrbs.push({
@@ -665,24 +672,51 @@
   function hasDangerCrossed() {
     for (var r = DANGER_ROW; r < ROWS; r++) {
       for (var c = 0; c < maxColsForRow(r); c++) {
-        if (grid[r][c] !== null) return true;
+        if (isOccupied(grid[r][c])) return true;
       }
     }
     return false;
   }
 
-  function snapToHex(x, y) {
+  function snapToHex(x, y, hitCell) {
     var best = null;
     var bestDist = Infinity;
+    var pt, d2;
+
+    if (hitCell) {
+      var nbs = neighbors(hitCell[0], hitCell[1]);
+      for (var i = 0; i < nbs.length; i++) {
+        var nr = nbs[i][0], nc = nbs[i][1];
+        if (isOccupied(grid[nr][nc])) continue;
+        pt = cellCenter(nr, nc);
+        d2 = (pt.x - x) * (pt.x - x) + (pt.y - y) * (pt.y - y);
+        if (d2 < bestDist) {
+          bestDist = d2;
+          best = [nr, nc];
+        }
+      }
+      if (best) return best;
+    } else {
+      for (var c0 = 0; c0 < maxColsForRow(0); c0++) {
+        if (isOccupied(grid[0][c0])) continue;
+        pt = cellCenter(0, c0);
+        d2 = (pt.x - x) * (pt.x - x) + (pt.y - y) * (pt.y - y);
+        if (d2 < bestDist) {
+          bestDist = d2;
+          best = [0, c0];
+        }
+      }
+      if (best) return best;
+    }
+
     for (var r = 0; r < ROWS; r++) {
       var mc = maxColsForRow(r);
       for (var c = 0; c < mc; c++) {
-        if (grid[r][c] !== null) continue;
-        // Must touch ceiling or at least 1 existing orb
-        var touches = r === 0 || neighbors(r, c).some(function (n) { return grid[n[0]][n[1]] !== null; });
+        if (isOccupied(grid[r][c])) continue;
+        var touches = r === 0 || neighbors(r, c).some(function (n) { return isOccupied(grid[n[0]][n[1]]); });
         if (!touches) continue;
-        var pt = cellCenter(r, c);
-        var d2 = (pt.x - x) * (pt.x - x) + (pt.y - y) * (pt.y - y);
+        pt = cellCenter(r, c);
+        d2 = (pt.x - x) * (pt.x - x) + (pt.y - y) * (pt.y - y);
         if (d2 < bestDist) {
           bestDist = d2;
           best = [r, c];
@@ -690,15 +724,19 @@
       }
     }
     if (!best) {
-      // Fallback nearest empty cell in row 0
-      for (var c0 = 0; c0 < maxColsForRow(0); c0++) {
-        if (grid[0][c0] === null) return [0, c0];
+      for (var c1 = 0; c1 < maxColsForRow(0); c1++) {
+        if (!isOccupied(grid[0][c1])) return [0, c1];
       }
     }
     return best;
   }
 
   function resolveLanding(r, c, color) {
+    if (!isOccupied(color)) {
+      phase = 'aim';
+      updateHUD();
+      return;
+    }
     grid[r][c] = color;
     var pt = cellCenter(r, c);
     var poppedCount = 0;
@@ -709,7 +747,7 @@
       var removed = [];
       for (var rr = 0; rr < ROWS; rr++) {
         for (var cc = 0; cc < maxColsForRow(rr); cc++) {
-          if (grid[rr][cc] === null) continue;
+          if (!isOccupied(grid[rr][cc])) continue;
           var cp = cellCenter(rr, cc);
           if (Math.hypot(cp.x - pt.x, cp.y - pt.y) <= blastR) {
             removed.push([rr, cc, grid[rr][cc], cp]);
@@ -862,11 +900,12 @@
     var vy = Math.sin(angle);
     var minX = pad + R;
     var maxX = W - pad - R;
-    var step = R * 0.35;
+    var step = R * STEP_RATIO;
+    var hitDistSq = (R * COLLIDE_RATIO) * (R * COLLIDE_RATIO);
     var points = [{ x: x, y: y }];
     var bounces = 0;
 
-    for (var s = 0; s < 190; s++) {
+    for (var s = 0; s < 420; s++) {
       x += vx * step;
       y += vy * step;
       if (x <= minX) {
@@ -881,24 +920,29 @@
         bounces++;
       }
       if (bounces > 2 || y <= pad + R) {
-        points.push({ x: x, y: Math.max(pad + R, y) });
-        return { points: points, hitX: x, hitY: Math.max(pad + R, y) };
+        var cyCeil = Math.max(pad + R, y);
+        points.push({ x: x, y: cyCeil });
+        var ceilSnap = snapToHex(x, cyCeil, null);
+        var ceilPt = ceilSnap ? cellCenter(ceilSnap[0], ceilSnap[1]) : { x: x, y: cyCeil };
+        return { points: points, hitX: ceilPt.x, hitY: ceilPt.y };
       }
 
-      var hit = false;
-      for (var r = 0; r < ROWS && !hit; r++) {
+      var hitCell = null;
+      for (var r = 0; r < ROWS && !hitCell; r++) {
         for (var c = 0; c < maxColsForRow(r); c++) {
-          if (grid[r][c] === null) continue;
+          if (!isOccupied(grid[r][c])) continue;
           var cp = cellCenter(r, c);
-          if ((cp.x - x) * (cp.x - x) + (cp.y - y) * (cp.y - y) <= (R * 1.88) * (R * 1.88)) {
-            hit = true;
+          if ((cp.x - x) * (cp.x - x) + (cp.y - y) * (cp.y - y) <= hitDistSq) {
+            hitCell = [r, c];
             break;
           }
         }
       }
-      if (hit) {
+      if (hitCell) {
         points.push({ x: x, y: y });
-        return { points: points, hitX: x, hitY: y };
+        var snap = snapToHex(x, y, hitCell);
+        var previewPt = snap ? cellCenter(snap[0], snap[1]) : { x: x, y: y };
+        return { points: points, hitX: previewPt.x, hitY: previewPt.y };
       }
     }
     points.push({ x: x, y: y });
@@ -1077,7 +1121,7 @@
     for (var r = 0; r < ROWS; r++) {
       for (var c = 0; c < maxColsForRow(r); c++) {
         var col = grid[r] && grid[r][c];
-        if (col === null || col === undefined) continue;
+        if (!isOccupied(col)) continue;
         var pt = cellCenter(r, c);
         drawOrb(col, pt.x, pt.y, R, now);
       }
@@ -1151,13 +1195,15 @@
     }
 
     if (phase === 'flying' && shot) {
-      var distStep = R * 0.28;
+      var distStep = R * STEP_RATIO;
+      var hitDistSq = (R * COLLIDE_RATIO) * (R * COLLIDE_RATIO);
       var moveLen = Math.hypot(shot.vx * dt, shot.vy * dt);
       var subSteps = Math.max(1, Math.ceil(moveLen / distStep));
       var sdt = dt / subSteps;
       var minX = pad + R;
       var maxX = W - pad - R;
       var collided = false;
+      var hitCell = null;
 
       for (var s = 0; s < subSteps && !collided; s++) {
         shot.x += shot.vx * sdt;
@@ -1171,15 +1217,18 @@
         }
 
         if (shot.y <= pad + R) {
+          shot.y = pad + R;
           collided = true;
+          hitCell = null;
           break;
         }
         for (var r = 0; r < ROWS && !collided; r++) {
           for (var c = 0; c < maxColsForRow(r); c++) {
-            if (grid[r][c] === null) continue;
+            if (!isOccupied(grid[r][c])) continue;
             var cp = cellCenter(r, c);
-            if ((cp.x - shot.x) * (cp.x - shot.x) + (cp.y - shot.y) * (cp.y - shot.y) <= (R * 1.82) * (R * 1.82)) {
+            if ((cp.x - shot.x) * (cp.x - shot.x) + (cp.y - shot.y) * (cp.y - shot.y) <= hitDistSq) {
               collided = true;
+              hitCell = [r, c];
               break;
             }
           }
@@ -1187,7 +1236,7 @@
       }
 
       if (collided) {
-        var landing = snapToHex(shot.x, shot.y);
+        var landing = snapToHex(shot.x, shot.y, hitCell);
         var landedColor = shot.color;
         shot = null;
         if (landing) resolveLanding(landing[0], landing[1], landedColor);

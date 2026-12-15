@@ -1152,16 +1152,21 @@ summary.lang-dropdown-btn svg {
 
   .portal-card-actions {
     flex-wrap: wrap;
+    gap: 5px;
   }
 
   .portal-play-btn {
-    padding: 7px 8px;
-    font-size: 0.8rem;
+    min-width: 0;
+    padding: 7px 6px;
+    font-size: 0.78rem;
+    white-space: nowrap;
   }
 
   .portal-info-btn {
-    padding: 7px 8px;
-    font-size: 0.75rem;
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 7px 6px;
+    font-size: 0.74rem;
   }
 
   .portal-store-links {
@@ -1216,6 +1221,7 @@ summary.lang-dropdown-btn svg {
 .howto-strip {
   margin: 0 0 24px;
   padding: 18px;
+  scroll-margin-top: 84px;
   border-radius: 14px;
   background: linear-gradient(180deg, #FDF9F0 0%, #F6ECDA 100%);
   border: 1.5px solid rgba(154, 107, 18, 0.34);

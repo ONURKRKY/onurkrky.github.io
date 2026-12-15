@@ -257,8 +257,8 @@
     } else if (state === "round") {
       const rank = getRank(lastMs);
       elPad.innerHTML =
-        '<div class="rt-big-ms">' + lastMs + " ms</div>" +
-        '<div class="rt-rank-pill">' + rank[1] + "</div>" +
+        '<div class="rt-big-ms dr-fx-pop">' + lastMs + " ms</div>" +
+        '<div class="rt-rank-pill dr-fx-stamp">' + rank[1] + "</div>" +
         '<p class="rt-sub" style="margin-top:12px;">' + t.roundSub + " (" + (results.length + 1) + "/" + TOTAL_ROUNDS + ")</p>";
     } else if (state === "done") {
       const avg = Math.round(results.reduce((a, b) => a + b, 0) / results.length);
@@ -266,13 +266,20 @@
       const pct = Math.max(2, Math.min(98, ((avg - 135) / (380 - 135)) * 100));
       elPad.innerHTML =
         '<div class="rt-sub" style="text-transform:uppercase;letter-spacing:1px;font-weight:700;color:#FFE082;">' + t.doneTitle + "</div>" +
-        '<div class="rt-big-ms">' + avg + " ms</div>" +
-        '<div class="rt-rank-pill">' + rank[1] + " • " + rank[2] + "</div>" +
+        '<div class="rt-big-ms" id="rtFinalMs">0 ms</div>' +
+        '<div class="rt-rank-pill dr-fx-stamp">' + rank[1] + " • " + rank[2] + "</div>" +
         '<div class="rt-bench" dir="ltr">' +
           '<div class="rt-bench-track"><div class="rt-bench-pin" style="left:' + pct.toFixed(1) + '%;"></div></div>' +
           '<div class="rt-bench-labels"><span>140ms F1</span><span>' + t.avgHuman + "</span><span>380ms</span></div>" +
         "</div>" +
         '<p class="rt-sub" style="margin-top:10px;">' + t.doneSub + "</p>";
+      if (window.DRReflexFX) {
+        window.DRReflexFX.countUp(document.getElementById("rtFinalMs"), avg, " ms", 580);
+        window.DRReflexFX.confetti(elPad, 38);
+      } else {
+        const fm = document.getElementById("rtFinalMs");
+        if (fm) fm.textContent = avg + " ms";
+      }
     }
     updateStats();
   }
@@ -281,13 +288,16 @@
     clearTimeout(timerId);
     state = "wait";
     renderPad();
-    playTone(340, 0.06, "triangle", 0.05);
+    if (window.DRReflexFX) window.DRReflexFX.playReady(soundEnabled);
     const delay = 1650 + Math.random() * 2850;
     timerId = setTimeout(function () {
       state = "go";
       goTimestamp = performance.now();
       renderPad();
-      playTone(880, 0.09, "sine", 0.09);
+      if (window.DRReflexFX) {
+        window.DRReflexFX.playGo(soundEnabled);
+        window.DRReflexFX.shockwave(elPad);
+      }
     }, delay);
   }
 
@@ -304,7 +314,7 @@
     if (state === "wait") {
       clearTimeout(timerId);
       state = "early";
-      playTone(150, 0.16, "sawtooth", 0.07);
+      if (window.DRReflexFX) window.DRReflexFX.playMiss(soundEnabled);
       renderPad();
       return;
     }
@@ -315,12 +325,11 @@
         const avg = Math.round(results.reduce((a, b) => a + b, 0) / results.length);
         saveBest(avg);
         state = "done";
-        playTone(660, 0.1, "sine", 0.08);
-        setTimeout(function () { playTone(990, 0.18, "sine", 0.09); }, 110);
+        if (window.DRReflexFX) window.DRReflexFX.playVictory(soundEnabled);
         renderPad(elapsed);
       } else {
         state = "round";
-        playTone(580, 0.08, "sine", 0.07);
+        if (window.DRReflexFX) window.DRReflexFX.playClick(soundEnabled, results.length * 35);
         renderPad(elapsed);
       }
     }

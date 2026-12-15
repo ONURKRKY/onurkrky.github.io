@@ -218,6 +218,11 @@
       elWord.textContent = t.names[wordObj.key];
       elWord.style.color = inkObj.hex;
     }
+    if (elWordCard) {
+      elWordCard.classList.remove("dr-fx-pop");
+      void elWordCard.offsetWidth;
+      elWordCard.classList.add("dr-fx-pop");
+    }
     itemStart = performance.now();
   }
 
@@ -246,7 +251,13 @@
       streak++;
       totalRt += Math.min(4000, performance.now() - itemStart);
       saveBest(score);
-      playTone(540 + Math.min(streak * 22, 360), 0.07, "sine", 0.07);
+      if (window.DRReflexFX) {
+        window.DRReflexFX.playClick(soundOn, Math.min(streak * 22, 340));
+        if (streak >= 3 && elWordCard && elWordCard.parentElement) {
+          const stg = elWordCard.parentElement;
+          window.DRReflexFX.burst(stg, stg.clientWidth / 2, stg.clientHeight / 2, 10, "#FFE082");
+        }
+      }
       updateStats();
       nextPrompt();
     } else {
@@ -262,7 +273,7 @@
         clearTimeout(penaltyTimer);
         penaltyTimer = setTimeout(function () { elPenalty.classList.remove("show"); }, 550);
       }
-      playTone(165, 0.14, "sawtooth", 0.07);
+      if (window.DRReflexFX) window.DRReflexFX.playMiss(soundOn);
       updateStats();
       if (timeLeft <= 0) finishGame();
     }
@@ -283,8 +294,7 @@
     clearInterval(timer);
     saveBest(score);
     updateStats();
-    playTone(520, 0.1, "triangle", 0.08);
-    setTimeout(function () { playTone(780, 0.18, "sine", 0.08); }, 110);
+    if (window.DRReflexFX) window.DRReflexFX.playVictory(soundOn);
 
     if (!elOverlay) return;
     const rank = getRank(score);
@@ -293,10 +303,17 @@
     elOverlay.hidden = false;
     elOverlay.innerHTML =
       '<div class="st-ov-title font-cinzel">' + t.doneTitle + "</div>" +
-      '<div class="st-ov-score">' + score + "</div>" +
-      '<div class="st-rank-pill">' + rank[1] + " • " + rank[2] + "</div>" +
+      '<div class="st-ov-score" id="stFinalScore">0</div>' +
+      '<div class="st-rank-pill dr-fx-stamp">' + rank[1] + " • " + rank[2] + "</div>" +
       '<p class="st-ov-sub">' + acc + "% • " + t.avgWord + ": " + (avgMs ? avgMs + " ms" : "—") + "</p>" +
       '<button type="button" class="btn-gold" onclick="stGame.start()">' + t.doneBtn + "</button>";
+    if (window.DRReflexFX) {
+      window.DRReflexFX.countUp(document.getElementById("stFinalScore"), score, "", 560);
+      window.DRReflexFX.confetti(elOverlay, 36);
+    } else {
+      const fs = document.getElementById("stFinalScore");
+      if (fs) fs.textContent = String(score);
+    }
   }
 
   window.stGame = {
@@ -312,7 +329,7 @@
       if (elOverlay) elOverlay.hidden = true;
       updateStats();
       nextPrompt();
-      playTone(500, 0.08, "sine", 0.07);
+      if (window.DRReflexFX) window.DRReflexFX.playReady(soundOn);
       timer = setInterval(function () {
         timeLeft -= 0.1;
         if (timeLeft <= 0) {

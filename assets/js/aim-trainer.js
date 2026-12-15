@@ -252,7 +252,12 @@
     hits++;
     remaining--;
     spawnRipple(x, y, hitMs);
-    playTone(620 + Math.min(hits * 12, 340), 0.06, "sine", 0.07);
+    if (window.DRReflexFX) window.DRReflexFX.playClick(soundOn, Math.min(hits * 12, 320));
+    if (elArena) {
+      elArena.classList.remove("dr-fx-kick");
+      void elArena.offsetWidth;
+      elArena.classList.add("dr-fx-kick");
+    }
 
     const avgMs = hits > 1 ? Math.round((now - startTime) / (hits - 1)) : 0;
     if (remaining <= 0) {
@@ -278,8 +283,7 @@
     clearTargets();
     saveBest(finalAvg);
     updateStats(finalAvg);
-    playTone(540, 0.1, "triangle", 0.08);
-    setTimeout(function () { playTone(840, 0.18, "sine", 0.08); }, 110);
+    if (window.DRReflexFX) window.DRReflexFX.playVictory(soundOn);
 
     if (!elOverlay) return;
     const rank = getRank(finalAvg);
@@ -287,10 +291,17 @@
     elOverlay.hidden = false;
     elOverlay.innerHTML =
       '<div class="at-ov-title font-cinzel">' + t.doneTitle + "</div>" +
-      '<div class="at-ov-score">' + finalAvg + " ms</div>" +
-      '<div class="at-rank-pill">' + rank[1] + " • " + rank[2] + "</div>" +
+      '<div class="at-ov-score" id="atFinalScore">0 ms</div>' +
+      '<div class="at-rank-pill dr-fx-stamp">' + rank[1] + " • " + rank[2] + "</div>" +
       '<p class="at-ov-sub">' + t.accWord + ": " + acc + "% (" + hits + "/" + shots + ")</p>" +
       '<button type="button" class="btn-gold" onclick="atGame.start()">' + t.doneBtn + "</button>";
+    if (window.DRReflexFX) {
+      window.DRReflexFX.countUp(document.getElementById("atFinalScore"), finalAvg, " ms", 580);
+      window.DRReflexFX.confetti(elOverlay, 38);
+    } else {
+      const fs = document.getElementById("atFinalScore");
+      if (fs) fs.textContent = finalAvg + " ms";
+    }
   }
 
   window.atGame = {
@@ -303,7 +314,7 @@
       if (elOverlay) elOverlay.hidden = true;
       updateStats(0);
       spawnTarget();
-      playTone(480, 0.07, "sine", 0.06);
+      if (window.DRReflexFX) window.DRReflexFX.playReady(soundOn);
     },
     toggleSound: function () {
       soundOn = !soundOn;
@@ -336,7 +347,7 @@
       shots++;
       elArena.classList.add("is-miss");
       setTimeout(function () { elArena.classList.remove("is-miss"); }, 160);
-      playTone(170, 0.09, "sawtooth", 0.05);
+      if (window.DRReflexFX) window.DRReflexFX.playMiss(soundOn);
       const avgMs = hits > 1 ? Math.round((performance.now() - startTime) / (hits - 1)) : 0;
       updateStats(avgMs);
     });

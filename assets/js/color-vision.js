@@ -243,7 +243,15 @@
       hits++;
       score++;
       saveBest(score);
-      playTone(540 + Math.min(score * 16, 420), 0.07, "sine", 0.07);
+      if (window.DRReflexFX) {
+        window.DRReflexFX.playClick(soundOn, Math.min(score * 16, 360));
+        const frame = elGrid && elGrid.parentElement;
+        if (frame && tileEl) {
+          const fr = frame.getBoundingClientRect();
+          const tr = tileEl.getBoundingClientRect();
+          window.DRReflexFX.burst(frame, tr.left - fr.left + tr.width / 2, tr.top - fr.top + tr.height / 2, 10, "#FFE082");
+        }
+      }
       updateStats();
       renderLevel();
     } else {
@@ -251,7 +259,7 @@
       tileEl.classList.remove("is-wrong");
       void tileEl.offsetWidth;
       tileEl.classList.add("is-wrong");
-      playTone(170, 0.14, "sawtooth", 0.07);
+      if (window.DRReflexFX) window.DRReflexFX.playMiss(soundOn);
       showPenalty();
       updateStats();
       if (timeLeft <= 0) finishGame();
@@ -278,8 +286,7 @@
     if (elGrid && elGrid.children[oddIndex]) {
       elGrid.children[oddIndex].classList.add("is-reveal");
     }
-    playTone(440, 0.12, "triangle", 0.08);
-    setTimeout(function () { playTone(660, 0.18, "sine", 0.08); }, 120);
+    if (window.DRReflexFX) window.DRReflexFX.playVictory(soundOn);
 
     setTimeout(function () {
       if (!elOverlay || running) return;
@@ -288,10 +295,17 @@
       elOverlay.hidden = false;
       elOverlay.innerHTML =
         '<div class="cv-ov-title font-cinzel">' + t.doneTitle + "</div>" +
-        '<div class="cv-ov-score">' + score + "</div>" +
-        '<div class="cv-rank-pill">' + rank[1] + " • " + rank[2] + "</div>" +
+        '<div class="cv-ov-score" id="cvFinalScore">0</div>' +
+        '<div class="cv-rank-pill dr-fx-stamp">' + rank[1] + " • " + rank[2] + "</div>" +
         '<p class="cv-ov-sub">' + t.levelWord + ": " + score + " • " + acc + "%</p>" +
         '<button type="button" class="btn-gold" onclick="cvGame.start()">' + t.doneBtn + "</button>";
+      if (window.DRReflexFX) {
+        window.DRReflexFX.countUp(document.getElementById("cvFinalScore"), score, "", 560);
+        window.DRReflexFX.confetti(elOverlay, 34);
+      } else {
+        const fs = document.getElementById("cvFinalScore");
+        if (fs) fs.textContent = String(score);
+      }
     }, 650);
   }
 
@@ -306,7 +320,7 @@
       if (elOverlay) elOverlay.hidden = true;
       updateStats();
       renderLevel();
-      playTone(520, 0.08, "sine", 0.07);
+      if (window.DRReflexFX) window.DRReflexFX.playReady(soundOn);
       const tickMs = 100;
       timer = setInterval(function () {
         timeLeft -= tickMs / 1000;

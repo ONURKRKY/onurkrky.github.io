@@ -705,6 +705,35 @@
       g.fillText(txt, w * 0.13, h * 0.08);
     }
 
+    if (face.indexOf('dr') === 0) {
+      if (face === 'drR') {
+        cornerBadge('C', RED);
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.font = '800 ' + Math.round(w * 0.56) + 'px serif';
+        g.fillStyle = RED;
+        g.fillText('中', cx, cy + h * 0.02);
+      } else if (face === 'drG') {
+        cornerBadge('F', GREEN);
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.font = '800 ' + Math.round(w * 0.54) + 'px serif';
+        g.fillStyle = GREEN;
+        g.fillText('發', cx, cy + h * 0.02);
+      } else {
+        cornerBadge('P', BLUE);
+        g.strokeStyle = BLUE;
+        g.lineWidth = Math.max(2.2, w * 0.075);
+        rrPath(g, w * 0.24, h * 0.24, w * 0.52, h * 0.54, 4);
+        g.stroke();
+        g.strokeStyle = GOLD;
+        g.lineWidth = Math.max(1, w * 0.03);
+        rrPath(g, w * 0.31, h * 0.30, w * 0.38, h * 0.42, 3);
+        g.stroke();
+      }
+      return;
+    }
+
     if (type === 'd') {
       var n = parseInt(sub, 10);
       cornerBadge(String(n), n === 1 ? RED : BLUE);
@@ -720,6 +749,7 @@
         9: [[-0.23, -0.26, 0.088, GREEN, GREEN], [0, -0.26, 0.088, GREEN, GREEN], [0.23, -0.26, 0.088, GREEN, GREEN], [-0.23, 0, 0.088, RED, RED], [0, 0, 0.088, RED, RED], [0.23, 0, 0.088, RED, RED], [-0.23, 0.26, 0.088, BLUE, BLUE], [0, 0.26, 0.088, BLUE, BLUE], [0.23, 0.26, 0.088, BLUE, BLUE]]
       };
       var dl = dotLayouts[n];
+      if (!dl) return;
       for (var di = 0; di < dl.length; di++) {
         drawCirclePip(g, cx + dl[di][0] * w, cy + dl[di][1] * h, dl[di][2] * w, dl[di][3], dl[di][4]);
       }
@@ -780,35 +810,6 @@
       g.font = '800 ' + Math.round(w * 0.56) + 'px serif';
       g.fillStyle = BLUE;
       g.fillText(windChars[sub] || sub, cx, cy + h * 0.02);
-      return;
-    }
-
-    if (face.indexOf('dr') === 0) {
-      if (face === 'drR') {
-        cornerBadge('C', RED);
-        g.textAlign = 'center';
-        g.textBaseline = 'middle';
-        g.font = '800 ' + Math.round(w * 0.56) + 'px serif';
-        g.fillStyle = RED;
-        g.fillText('中', cx, cy + h * 0.02);
-      } else if (face === 'drG') {
-        cornerBadge('F', GREEN);
-        g.textAlign = 'center';
-        g.textBaseline = 'middle';
-        g.font = '800 ' + Math.round(w * 0.54) + 'px serif';
-        g.fillStyle = GREEN;
-        g.fillText('發', cx, cy + h * 0.02);
-      } else {
-        cornerBadge('P', BLUE);
-        g.strokeStyle = BLUE;
-        g.lineWidth = Math.max(2.2, w * 0.075);
-        rrPath(g, w * 0.24, h * 0.24, w * 0.52, h * 0.54, 4);
-        g.stroke();
-        g.strokeStyle = GOLD;
-        g.lineWidth = Math.max(1, w * 0.03);
-        rrPath(g, w * 0.31, h * 0.30, w * 0.38, h * 0.42, 3);
-        g.stroke();
-      }
       return;
     }
 

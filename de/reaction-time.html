@@ -66,17 +66,22 @@
           <div class="brand-subtitle">GAMES STUDIO</div>
         </div>
       </a>
-      <nav class="site-nav" aria-label="Navigation">
+      <nav class="site-nav" aria-label="Menu">
         <a href="/de/">Startseite</a>
         <a href="/de/#games">Spiele</a>
+        <a href="/de/#quick-puzzles" class="active">Rätsel</a>
+        <a href="/de/#tools">Tools</a>
         <a href="/en/guides/">Ratgeber</a>
         <a href="/en/about.html">Über uns</a>
         <a href="/en/contact.html">Kontakt</a>
       </nav>
       <div class="header-actions">
-        <div class="lang-dropdown">
-          <button type="button" class="lang-switch" aria-haspopup="true" aria-expanded="false">🇩🇪 DE ▾</button>
-          <div class="lang-menu" role="menu">
+        <details class="lang-selector-wrap">
+          <summary class="lang-dropdown-btn" aria-label="Language">
+            <span>🇩🇪</span><span>DE</span>
+            <svg viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+          </summary>
+          <div class="lang-dropdown-menu">
             <a href="/araclar/tepki-suresi.html" class="lang-option" hreflang="tr">🇹🇷 Türkçe (TR)</a>
             <a href="/en/tools/reaction-time.html" class="lang-option" hreflang="en">🇬🇧 English (EN)</a>
             <a href="/es/reaction-time.html" class="lang-option" hreflang="es">🇪🇸 Español (ES)</a>
@@ -84,7 +89,10 @@
             <a href="/pt/reaction-time.html" class="lang-option" hreflang="pt">🇧🇷 Português (PT)</a>
             <a href="/ar/reaction-time.html" class="lang-option" hreflang="ar">🇸🇦 العربية (AR)</a>
           </div>
-        </div>
+        </details>
+        <button class="mobile-menu-btn" type="button" aria-label="Menu" aria-expanded="false">
+          <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg>
+        </button>
       </div>
     </div>
   </header>

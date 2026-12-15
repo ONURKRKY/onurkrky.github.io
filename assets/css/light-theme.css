@@ -953,6 +953,7 @@ summary.lang-dropdown-btn svg {
 .portal-card {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   background: #FFFFFF;
   border: 1.5px solid rgba(138, 98, 28, 0.2);
   border-radius: 14px;
@@ -992,37 +993,12 @@ summary.lang-dropdown-btn svg {
   transform: scale(1.04);
 }
 
-.portal-badge {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  padding: 3px 9px;
-  border-radius: 999px;
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.3px;
-  background: rgba(26, 14, 6, 0.86);
-  color: #FFE082;
-  border: 1px solid rgba(255, 224, 130, 0.45);
-  backdrop-filter: blur(4px);
-}
-
-.portal-badge.badge-instant {
-  background: rgba(6, 95, 70, 0.9);
-  color: #ECFDF5;
-  border-color: rgba(110, 231, 183, 0.55);
-}
-
-[dir="rtl"] .portal-badge {
-  left: auto;
-  right: 8px;
-}
-
 .portal-card-body {
   padding: 12px 13px 13px;
   display: flex;
   flex-direction: column;
   flex: 1;
+  min-width: 0;
   gap: 6px;
 }
 
@@ -1091,6 +1067,7 @@ summary.lang-dropdown-btn svg {
 
 .portal-store-links {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
   padding-top: 8px;
   margin-top: 4px;
@@ -1098,7 +1075,10 @@ summary.lang-dropdown-btn svg {
 }
 
 .portal-store-link {
-  flex: 1;
+  flex: 1 1 92px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1181,14 +1161,29 @@ summary.lang-dropdown-btn svg {
   }
 
   .portal-store-links {
-    gap: 4px;
-    padding-top: 6px;
+    flex-direction: column;
+    gap: 5px;
+    padding-top: 7px;
   }
 
   .portal-store-link {
-    font-size: 0.66rem;
-    padding: 4px 5px;
-    gap: 3px;
+    flex: none;
+    width: 100%;
+    font-size: 0.72rem;
+    padding: 6px 8px;
+    gap: 5px;
+  }
+}
+
+@media (max-width: 600px) and (min-width: 521px) {
+  .portal-store-links {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .portal-store-link {
+    flex: none;
+    width: 100%;
   }
 }
 

@@ -1,0 +1,295 @@
+/* Darkrock Studio — Royal Reaction Time Test (Walnut, Brass & Emerald Felt) */
+.rt-shell {
+  max-width: 900px;
+  margin: 0 auto 30px;
+  background: linear-gradient(160deg, #2B170B 0%, #1B0E06 100%);
+  border: 2px solid #9A6B12;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 18px 40px rgba(20, 10, 4, 0.32), inset 0 1px 0 rgba(255, 224, 130, 0.22);
+  color: #FFF8E7;
+  position: relative;
+}
+
+.rt-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.rt-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  flex: 1;
+  min-width: 260px;
+}
+
+.rt-stat-card {
+  background: rgba(15, 7, 3, 0.56);
+  border: 1px solid rgba(212, 175, 55, 0.34);
+  border-radius: 11px;
+  padding: 8px 10px;
+  text-align: center;
+}
+
+.rt-stat-lbl {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #D7CBB8;
+  margin-bottom: 2px;
+}
+
+.rt-stat-val {
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: #FFE082;
+  font-variant-numeric: tabular-nums;
+}
+
+.rt-arena-wrap {
+  position: relative;
+  border-radius: 16px;
+  padding: 6px;
+  background: linear-gradient(135deg, #6E451F 0%, #3E220D 50%, #5B3516 100%);
+  border: 1.5px solid #C6932C;
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.55);
+}
+
+.rt-pad {
+  position: relative;
+  min-height: 320px;
+  border-radius: 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 28px 20px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  transition: background 0.14s ease, box-shadow 0.14s ease, transform 0.08s ease;
+  outline: none;
+  overflow: hidden;
+}
+
+.rt-pad:active {
+  transform: scale(0.996);
+}
+
+/* Brass L-corners */
+.rt-pad::before,
+.rt-pad::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: rgba(255, 224, 130, 0.55);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.rt-pad::before {
+  top: 10px;
+  left: 10px;
+  border-width: 2px 0 0 2px;
+  border-top-left-radius: 4px;
+}
+
+.rt-pad::after {
+  bottom: 10px;
+  right: 10px;
+  border-width: 0 2px 2px 0;
+  border-bottom-right-radius: 4px;
+}
+
+/* States */
+.rt-pad.state-idle {
+  background: radial-gradient(circle at center, #145335 0%, #0A2E1D 72%, #061D12 100%);
+  box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.45);
+}
+
+.rt-pad.state-wait {
+  background: radial-gradient(circle at center, #991B1B 0%, #6B1111 72%, #450A0A 100%);
+  box-shadow: inset 0 0 42px rgba(0, 0, 0, 0.5);
+}
+
+.rt-pad.state-go {
+  background: radial-gradient(circle at center, #10B981 0%, #059669 65%, #047857 100%);
+  box-shadow: inset 0 0 32px rgba(255, 255, 255, 0.25), 0 0 28px rgba(16, 185, 129, 0.55);
+}
+
+.rt-pad.state-early {
+  background: radial-gradient(circle at center, #B45309 0%, #78350F 72%, #451A03 100%);
+}
+
+.rt-pad.state-round,
+.rt-pad.state-done {
+  background: radial-gradient(circle at center, #1C4532 0%, #10281D 75%, #091710 100%);
+}
+
+.rt-icon {
+  font-size: 3rem;
+  line-height: 1;
+  margin-bottom: 12px;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+}
+
+.rt-title {
+  font-size: clamp(1.45rem, 3.6vw, 2.2rem);
+  font-weight: 800;
+  color: #FFFDF5;
+  margin: 0 0 8px;
+  letter-spacing: 0.2px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.rt-big-ms {
+  font-size: clamp(2.6rem, 7vw, 4.1rem);
+  font-weight: 900;
+  color: #FFE082;
+  line-height: 1.05;
+  margin: 4px 0 8px;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+}
+
+.rt-sub {
+  font-size: 1rem;
+  color: #F3EAD8;
+  max-width: 520px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+.rt-rank-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(20, 10, 4, 0.65);
+  border: 1.5px solid #D4AF37;
+  color: #FFE082;
+  font-weight: 800;
+  font-size: 0.92rem;
+}
+
+/* Visual Benchmark Bar */
+.rt-bench {
+  width: 100%;
+  max-width: 480px;
+  margin: 18px auto 6px;
+  text-align: left;
+}
+
+.rt-bench-track {
+  position: relative;
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #10B981 0%, #34D399 28%, #FBBF24 58%, #F97316 82%, #EF4444 100%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+.rt-bench-pin {
+  position: absolute;
+  top: -5px;
+  width: 6px;
+  height: 22px;
+  border-radius: 4px;
+  background: #FFFFFF;
+  border: 1.5px solid #1B0E06;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+  transform: translateX(-50%);
+}
+
+.rt-bench-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: #D7CBB8;
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+/* Round chips */
+.rt-rounds {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.rt-round-chip {
+  background: rgba(15, 7, 3, 0.55);
+  border: 1px solid rgba(212, 175, 55, 0.26);
+  border-radius: 10px;
+  padding: 7px 6px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #C9B9A3;
+  font-variant-numeric: tabular-nums;
+}
+
+.rt-round-chip.is-done {
+  border-color: #10B981;
+  background: rgba(6, 78, 59, 0.45);
+  color: #ECFDF5;
+  font-weight: 700;
+}
+
+.rt-round-chip.is-current {
+  border-color: #FFE082;
+  color: #FFE082;
+}
+
+.rt-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.rt-toolbar .btn-outline {
+  color: #FFF8E7;
+  border-color: rgba(212, 175, 55, 0.5);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.rt-toolbar .btn-outline:hover {
+  background: rgba(212, 175, 55, 0.2);
+  border-color: #FFE082;
+}
+
+@media (max-width: 600px) {
+  .rt-shell {
+    padding: 14px;
+  }
+
+  .rt-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rt-pad {
+    min-height: 270px;
+    padding: 22px 14px;
+  }
+
+  .rt-rounds {
+    gap: 5px;
+  }
+
+  .rt-round-chip {
+    font-size: 0.72rem;
+    padding: 6px 3px;
+  }
+}

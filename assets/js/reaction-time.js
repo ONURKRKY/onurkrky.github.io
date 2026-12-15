@@ -1,0 +1,380 @@
+/* Darkrock Studio — Royal Reaction Time Engine (6 Languages, Sub-ms performance.now) */
+(function () {
+  const I18N = {
+    tr: {
+      idleTitle: "Tepki Süresi Testine Başla",
+      idleSub: "5 turluk profesyonel refleks ölçümü. Başlamak için alana dokunun veya Boşluk tuşuna basın.",
+      waitTitle: "Yeşil Işığı Bekle...",
+      waitSub: "Ekran zümrüt yeşiline döndüğü an hemen dokunun!",
+      goTitle: "ŞİMDİ DOKUN!",
+      goSub: "Hemen tıklayın!",
+      earlyTitle: "Çok Erken!",
+      earlySub: "Yeşil ışık yanmadan bastınız. Bu turu tekrarlamak için dokunun.",
+      roundSub: "Sonraki tur için dokunun",
+      doneTitle: "5 Tur Ortalamanız",
+      doneSub: "Tekrar denemek ve rekorunuzu kırmak için dokunun.",
+      roundWord: "Tur",
+      soundOn: "🔊 Ses: AÇIK",
+      soundOff: "🔇 Ses: KAPALI",
+      avgHuman: "İnsan Ort. 245ms",
+      ranks: [
+        [175, "🏆 E-Spor / F1 Refleksi", "En hızlı %3"],
+        [210, "⚡ Çok Hızlı Refleks", "En hızlı %12"],
+        [248, "✨ Ortalama Üstü", "En hızlı %35"],
+        [295, "👍 İnsan Ortalaması", "Ortalama %50"],
+        [9999, "🔥 Isınma Aşaması", "Pratikle hızlan!"]
+      ]
+    },
+    en: {
+      idleTitle: "Start Reaction Time Test",
+      idleSub: "5-round pro reflex benchmark. Tap anywhere here or press Spacebar to begin.",
+      waitTitle: "Wait for Green...",
+      waitSub: "Tap the instant the table turns emerald green!",
+      goTitle: "TAP NOW!",
+      goSub: "Click immediately!",
+      earlyTitle: "Too Soon!",
+      earlySub: "You tapped before green appeared. Tap to retry this round.",
+      roundSub: "Tap for the next round",
+      doneTitle: "Your 5-Round Average",
+      doneSub: "Tap anywhere to try again and beat your personal best.",
+      roundWord: "R",
+      soundOn: "🔊 Sound: ON",
+      soundOff: "🔇 Sound: OFF",
+      avgHuman: "Human Avg 245ms",
+      ranks: [
+        [175, "🏆 Pro Esports / F1 Reflex", "Top 3%"],
+        [210, "⚡ Lightning Fast", "Top 12%"],
+        [248, "✨ Above Average", "Top 35%"],
+        [295, "👍 Human Average", "Top 50%"],
+        [9999, "🔥 Warming Up", "Keep practicing!"]
+      ]
+    },
+    es: {
+      idleTitle: "Iniciar Test de Reflejos",
+      idleSub: "Prueba profesional de 5 rondas. Toca aquí o pulsa Espacio para comenzar.",
+      waitTitle: "Espera el Verde...",
+      waitSub: "¡Toca en el instante en que cambie a verde esmeralda!",
+      goTitle: "¡TOCA AHORA!",
+      goSub: "¡Haz clic ya!",
+      earlyTitle: "¡Demasiado Pronto!",
+      earlySub: "Tocaste antes del verde. Toca para repetir esta ronda.",
+      roundSub: "Toca para la siguiente ronda",
+      doneTitle: "Tu Promedio de 5 Rondas",
+      doneSub: "Toca de nuevo para superar tu récord personal.",
+      roundWord: "R",
+      soundOn: "🔊 Sonido: SÍ",
+      soundOff: "🔇 Sonido: NO",
+      avgHuman: "Media 245ms",
+      ranks: [
+        [175, "🏆 Reflejo Pro / F1", "Top 3%"],
+        [210, "⚡ Muy Rápido", "Top 12%"],
+        [248, "✨ Sobre la Media", "Top 35%"],
+        [295, "👍 Media Humana", "Top 50%"],
+        [9999, "🔥 Calentando", "¡Sigue practicando!"]
+      ]
+    },
+    de: {
+      idleTitle: "Reaktionstest Starten",
+      idleSub: "5-Runden-Profi-Messung. Hier tippen oder Leertaste drücken zum Starten.",
+      waitTitle: "Auf Grün warten...",
+      waitSub: "Tippe sofort, sobald das Feld smaragdgrün wird!",
+      goTitle: "JETZT TIPPEN!",
+      goSub: "Sofort klicken!",
+      earlyTitle: "Zu Früh!",
+      earlySub: "Du warst vor Grün dran. Tippe, um die Runde zu wiederholen.",
+      roundSub: "Tippen für die nächste Runde",
+      doneTitle: "Dein 5-Runden-Schnitt",
+      doneSub: "Tippe erneut, um deinen Bestwert zu schlagen.",
+      roundWord: "R",
+      soundOn: "🔊 Ton: AN",
+      soundOff: "🔇 Ton: AUS",
+      avgHuman: "Schnitt 245ms",
+      ranks: [
+        [175, "🏆 E-Sport / F1 Reflex", "Top 3%"],
+        [210, "⚡ Blitzschnell", "Top 12%"],
+        [248, "✨ Überdurchschnittlich", "Top 35%"],
+        [295, "👍 Durchschnitt", "Top 50%"],
+        [9999, "🔥 Aufwärmphase", "Weiter üben!"]
+      ]
+    },
+    pt: {
+      idleTitle: "Iniciar Teste de Reflexo",
+      idleSub: "Medição profissional de 5 rodadas. Toque aqui ou pressione Espaço.",
+      waitTitle: "Aguarde o Verde...",
+      waitSub: "Toque no exato instante em que ficar verde esmeralda!",
+      goTitle: "TOQUE AGORA!",
+      goSub: "Clique já!",
+      earlyTitle: "Cedo Demais!",
+      earlySub: "Você tocou antes do verde. Toque para repetir esta rodada.",
+      roundSub: "Toque para a próxima rodada",
+      doneTitle: "Sua Média em 5 Rodadas",
+      doneSub: "Toque para tentar novamente e bater seu recorde.",
+      roundWord: "R",
+      soundOn: "🔊 Som: ON",
+      soundOff: "🔇 Som: OFF",
+      avgHuman: "Média 245ms",
+      ranks: [
+        [175, "🏆 Reflexo Pro / F1", "Top 3%"],
+        [210, "⚡ Muito Rápido", "Top 12%"],
+        [248, "✨ Acima da Média", "Top 35%"],
+        [295, "👍 Média Humana", "Top 50%"],
+        [9999, "🔥 Aquecendo", "Continue treinando!"]
+      ]
+    },
+    ar: {
+      idleTitle: "ابدأ اختبار سرعة رد الفعل",
+      idleSub: "قياس احترافي من 5 جولات. اضغط هنا أو على مفتاح المسافة للبدء.",
+      waitTitle: "انتظر اللون الأخضر...",
+      waitSub: "اضغط فوراً لحظة تحول اللوحة إلى الأخضر الزمردي!",
+      goTitle: "اضغط الآن!",
+      goSub: "انقر فوراً!",
+      earlyTitle: "مبكر جداً!",
+      earlySub: "ضغطت قبل ظهور الأخضر. اضغط لإعادة هذه الجولة.",
+      roundSub: "اضغط للجولة التالية",
+      doneTitle: "متوسطك في 5 جولات",
+      doneSub: "اضغط مرة أخرى لتحطيم رقمك القياسي.",
+      roundWord: "ج",
+      soundOn: "🔊 الصوت: يعمل",
+      soundOff: "🔇 الصوت: صامت",
+      avgHuman: "المتوسط 245ms",
+      ranks: [
+        [175, "🏆 رد فعل احترافي / F1", "أسرع 3%"],
+        [210, "⚡ سريع جداً", "أسرع 12%"],
+        [248, "✨ فوق المتوسط", "أسرع 35%"],
+        [295, "👍 المتوسط البشري", "متوسط 50%"],
+        [9999, "🔥 مرحلة الإحماء", "تدرب لتتحسن!"]
+      ]
+    }
+  };
+
+  const STORAGE_KEY = "dr_reaction_best_avg_v1";
+  const TOTAL_ROUNDS = 5;
+
+  let lang = "tr";
+  let t = I18N.tr;
+  let state = "idle"; // idle | wait | go | early | round | done
+  let timerId = null;
+  let goTimestamp = 0;
+  let results = [];
+  let bestAvg = null;
+  let soundEnabled = true;
+  let audioCtx = null;
+
+  let elPad, elRound, elAvg, elBestRun, elBestEver, elRoundsWrap, elSoundBtn;
+
+  function playTone(freq, dur, type, vol) {
+    if (!soundEnabled) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type || "sine";
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(vol || 0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    } catch (_) {}
+  }
+
+  function loadBest() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const n = parseInt(raw, 10);
+        if (n >= 80 && n <= 2000) bestAvg = n;
+      }
+    } catch (_) {}
+  }
+
+  function saveBest(val) {
+    if (bestAvg === null || val < bestAvg) {
+      bestAvg = val;
+      try { localStorage.setItem(STORAGE_KEY, String(val)); } catch (_) {}
+    }
+  }
+
+  function getRank(ms) {
+    for (let i = 0; i < t.ranks.length; i++) {
+      if (ms <= t.ranks[i][0]) return t.ranks[i];
+    }
+    return t.ranks[t.ranks.length - 1];
+  }
+
+  function updateStats() {
+    if (elRound) elRound.textContent = Math.min(results.length + (state === "done" ? 0 : 1), TOTAL_ROUNDS) + "/" + TOTAL_ROUNDS;
+    if (results.length > 0) {
+      const avg = Math.round(results.reduce((a, b) => a + b, 0) / results.length);
+      const minVal = Math.min.apply(null, results);
+      if (elAvg) elAvg.textContent = avg + " ms";
+      if (elBestRun) elBestRun.textContent = minVal + " ms";
+    } else {
+      if (elAvg) elAvg.textContent = "—";
+      if (elBestRun) elBestRun.textContent = "—";
+    }
+    if (elBestEver) elBestEver.textContent = bestAvg !== null ? bestAvg + " ms" : "—";
+
+    if (elRoundsWrap) {
+      let html = "";
+      for (let i = 0; i < TOTAL_ROUNDS; i++) {
+        const val = results[i];
+        const cls = val !== undefined ? "is-done" : (i === results.length && state !== "done" ? "is-current" : "");
+        html += '<div class="rt-round-chip ' + cls + '">' + t.roundWord + (i + 1) + ": " + (val !== undefined ? val + "ms" : "—") + "</div>";
+      }
+      elRoundsWrap.innerHTML = html;
+    }
+  }
+
+  function renderPad(lastMs) {
+    if (!elPad) return;
+    elPad.className = "rt-pad state-" + state;
+
+    if (state === "idle") {
+      elPad.innerHTML =
+        '<div class="rt-icon">⚡</div>' +
+        '<div class="rt-title font-cinzel">' + t.idleTitle + "</div>" +
+        '<p class="rt-sub">' + t.idleSub + "</p>";
+    } else if (state === "wait") {
+      elPad.innerHTML =
+        '<div class="rt-icon">⏳</div>' +
+        '<div class="rt-title font-cinzel">' + t.waitTitle + "</div>" +
+        '<p class="rt-sub">' + t.waitSub + "</p>";
+    } else if (state === "go") {
+      elPad.innerHTML =
+        '<div class="rt-icon">🟢</div>' +
+        '<div class="rt-title font-cinzel">' + t.goTitle + "</div>" +
+        '<p class="rt-sub">' + t.goSub + "</p>";
+    } else if (state === "early") {
+      elPad.innerHTML =
+        '<div class="rt-icon">⚠️</div>' +
+        '<div class="rt-title font-cinzel">' + t.earlyTitle + "</div>" +
+        '<p class="rt-sub">' + t.earlySub + "</p>";
+    } else if (state === "round") {
+      const rank = getRank(lastMs);
+      elPad.innerHTML =
+        '<div class="rt-big-ms">' + lastMs + " ms</div>" +
+        '<div class="rt-rank-pill">' + rank[1] + "</div>" +
+        '<p class="rt-sub" style="margin-top:12px;">' + t.roundSub + " (" + (results.length + 1) + "/" + TOTAL_ROUNDS + ")</p>";
+    } else if (state === "done") {
+      const avg = Math.round(results.reduce((a, b) => a + b, 0) / results.length);
+      const rank = getRank(avg);
+      const pct = Math.max(2, Math.min(98, ((avg - 135) / (380 - 135)) * 100));
+      elPad.innerHTML =
+        '<div class="rt-sub" style="text-transform:uppercase;letter-spacing:1px;font-weight:700;color:#FFE082;">' + t.doneTitle + "</div>" +
+        '<div class="rt-big-ms">' + avg + " ms</div>" +
+        '<div class="rt-rank-pill">' + rank[1] + " • " + rank[2] + "</div>" +
+        '<div class="rt-bench" dir="ltr">' +
+          '<div class="rt-bench-track"><div class="rt-bench-pin" style="left:' + pct.toFixed(1) + '%;"></div></div>' +
+          '<div class="rt-bench-labels"><span>140ms F1</span><span>' + t.avgHuman + "</span><span>380ms</span></div>" +
+        "</div>" +
+        '<p class="rt-sub" style="margin-top:10px;">' + t.doneSub + "</p>";
+    }
+    updateStats();
+  }
+
+  function startWait() {
+    clearTimeout(timerId);
+    state = "wait";
+    renderPad();
+    playTone(340, 0.06, "triangle", 0.05);
+    const delay = 1650 + Math.random() * 2850;
+    timerId = setTimeout(function () {
+      state = "go";
+      goTimestamp = performance.now();
+      renderPad();
+      playTone(880, 0.09, "sine", 0.09);
+    }, delay);
+  }
+
+  function handleTrigger() {
+    if (state === "idle" || state === "done") {
+      results = [];
+      startWait();
+      return;
+    }
+    if (state === "early" || state === "round") {
+      startWait();
+      return;
+    }
+    if (state === "wait") {
+      clearTimeout(timerId);
+      state = "early";
+      playTone(150, 0.16, "sawtooth", 0.07);
+      renderPad();
+      return;
+    }
+    if (state === "go") {
+      const elapsed = Math.max(85, Math.round(performance.now() - goTimestamp));
+      results.push(elapsed);
+      if (results.length >= TOTAL_ROUNDS) {
+        const avg = Math.round(results.reduce((a, b) => a + b, 0) / results.length);
+        saveBest(avg);
+        state = "done";
+        playTone(660, 0.1, "sine", 0.08);
+        setTimeout(function () { playTone(990, 0.18, "sine", 0.09); }, 110);
+        renderPad(elapsed);
+      } else {
+        state = "round";
+        playTone(580, 0.08, "sine", 0.07);
+        renderPad(elapsed);
+      }
+    }
+  }
+
+  window.rtGame = {
+    reset: function () {
+      clearTimeout(timerId);
+      results = [];
+      state = "idle";
+      renderPad();
+    },
+    toggleSound: function () {
+      soundEnabled = !soundEnabled;
+      if (elSoundBtn) elSoundBtn.textContent = soundEnabled ? t.soundOn : t.soundOff;
+    }
+  };
+
+  function init() {
+    const app = document.getElementById("rtApp");
+    if (!app) return;
+    lang = (app.getAttribute("data-lang") || "tr").toLowerCase();
+    t = I18N[lang] || I18N.en;
+
+    elPad = document.getElementById("rtPad");
+    elRound = document.getElementById("rtRound");
+    elAvg = document.getElementById("rtAvg");
+    elBestRun = document.getElementById("rtBestRun");
+    elBestEver = document.getElementById("rtBestEver");
+    elRoundsWrap = document.getElementById("rtRounds");
+    elSoundBtn = document.getElementById("rtSoundBtn");
+
+    loadBest();
+    if (elSoundBtn) elSoundBtn.textContent = t.soundOn;
+    renderPad();
+
+    elPad.addEventListener("pointerdown", function (e) {
+      e.preventDefault();
+      handleTrigger();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.code === "Space" && !e.repeat) {
+        const tag = (e.target && e.target.tagName) || "";
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "BUTTON") return;
+        e.preventDefault();
+        handleTrigger();
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();

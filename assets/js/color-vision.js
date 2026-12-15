@@ -1,0 +1,354 @@
+/* Darkrock Studio — Hawk Eye Color Vision Test Engine (6 Languages) */
+(function () {
+  const I18N = {
+    tr: {
+      startTitle: "Şahin Gözü Renk Testi",
+      startSub: "60 saniye içinde tonu hafifçe farklı olan tek taşı bul! Her seviyede ızgara büyür ve renk farkı incelir. Yanlış dokunuş -2 sn ceza verir.",
+      startBtn: "👁️ Teste Başla",
+      doneTitle: "Süre Doldu!",
+      doneBtn: "🔄 Tekrar Dene",
+      levelWord: "Seviye",
+      soundOn: "🔊 Ses: AÇIK",
+      soundOff: "🔇 Ses: KAPALI",
+      ranks: [
+        [34, "🦅 Şahin Gözü", "Üst %1"],
+        [26, "🦁 Kartal Bakışı", "Üst %8"],
+        [19, "🦊 Keskin Göz", "Üst %25"],
+        [12, "👁️ Normal Algı", "Ortalama %50"],
+        [0, "🔥 Isınma Aşaması", "Tekrar dene!"]
+      ]
+    },
+    en: {
+      startTitle: "Hawk Eye Color Vision Test",
+      startSub: "Spot the single tile with a subtly different shade in 60 seconds! Each level expands the grid and narrows the tint difference. Wrong taps cost -2s.",
+      startBtn: "👁️ Start Test",
+      doneTitle: "Time's Up!",
+      doneBtn: "🔄 Try Again",
+      levelWord: "Level",
+      soundOn: "🔊 Sound: ON",
+      soundOff: "🔇 Sound: OFF",
+      ranks: [
+        [34, "🦅 Hawk Eye", "Top 1%"],
+        [26, "🦁 Eagle Vision", "Top 8%"],
+        [19, "🦊 Sharp Eye", "Top 25%"],
+        [12, "👁️ Average Vision", "Top 50%"],
+        [0, "🔥 Warming Up", "Try again!"]
+      ]
+    },
+    es: {
+      startTitle: "Test Ojo de Halcón",
+      startSub: "¡Encuentra la única ficha con un tono distinto en 60 segundos! Cada nivel amplía la cuadrícula y reduce la diferencia. Error: -2s.",
+      startBtn: "👁️ Iniciar Test",
+      doneTitle: "¡Tiempo Agotado!",
+      doneBtn: "🔄 Reintentar",
+      levelWord: "Nivel",
+      soundOn: "🔊 Sonido: SÍ",
+      soundOff: "🔇 Sonido: NO",
+      ranks: [
+        [34, "🦅 Ojo de Halcón", "Top 1%"],
+        [26, "🦁 Vista de Águila", "Top 8%"],
+        [19, "🦊 Vista Aguda", "Top 25%"],
+        [12, "👁️ Visión Media", "Top 50%"],
+        [0, "🔥 Calentando", "¡Intenta otra vez!"]
+      ]
+    },
+    de: {
+      startTitle: "Adlerauge Farbtest",
+      startSub: "Finde in 60 Sekunden das eine Feld mit leicht anderem Farbton! Jedes Level vergrößert das Raster und verfeinert den Unterschied. Fehler: -2s.",
+      startBtn: "👁️ Test starten",
+      doneTitle: "Zeit abgelaufen!",
+      doneBtn: "🔄 Nochmal",
+      levelWord: "Level",
+      soundOn: "🔊 Ton: AN",
+      soundOff: "🔇 Ton: AUS",
+      ranks: [
+        [34, "🦅 Falkenauge", "Top 1 %"],
+        [26, "🦁 Adlerblick", "Top 8 %"],
+        [19, "🦊 Scharfer Blick", "Top 25 %"],
+        [12, "👁️ Durchschnitt", "Top 50 %"],
+        [0, "🔥 Aufwärmphase", "Nochmal versuchen!"]
+      ]
+    },
+    pt: {
+      startTitle: "Teste Olho de Falcão",
+      startSub: "Encontre o único bloco com tom diferente em 60 segundos! A cada nível a grade cresce e a diferença fica mais sutil. Erro: -2s.",
+      startBtn: "👁️ Iniciar Teste",
+      doneTitle: "Tempo Esgotado!",
+      doneBtn: "🔄 Tentar Novamente",
+      levelWord: "Nível",
+      soundOn: "🔊 Som: ON",
+      soundOff: "🔇 Som: OFF",
+      ranks: [
+        [34, "🦅 Olho de Falcão", "Top 1%"],
+        [26, "🦁 Visão de Águia", "Top 8%"],
+        [19, "🦊 Olhar Afiado", "Top 25%"],
+        [12, "👁️ Visão Média", "Top 50%"],
+        [0, "🔥 Aquecendo", "Tente de novo!"]
+      ]
+    },
+    ar: {
+      startTitle: "اختبار عين الصقر للألوان",
+      startSub: "اعثر على المربع الوحيد ذي الدرجة اللونية المختلفة خلال 60 ثانية! كل مستوى يوسع الشبكة ويقلل الفارق اللوني. الخطأ يخصم ثانيتين.",
+      startBtn: "👁️ ابدأ الاختبار",
+      doneTitle: "انتهى الوقت!",
+      doneBtn: "🔄 حاول مجدداً",
+      levelWord: "المستوى",
+      soundOn: "🔊 الصوت: يعمل",
+      soundOff: "🔇 الصوت: صامت",
+      ranks: [
+        [34, "🦅 عين الصقر", "أفضل 1%"],
+        [26, "🦁 بصر النسر", "أفضل 8%"],
+        [19, "🦊 نظر حاد", "أفضل 25%"],
+        [12, "👁️ متوسط", "أفضل 50%"],
+        [0, "🔥 مرحلة الإحماء", "حاول مرة أخرى!"]
+      ]
+    }
+  };
+
+  const STORAGE_KEY = "dr_color_vision_best_v1";
+  const DURATION = 60;
+
+  let lang = "tr";
+  let t = I18N.tr;
+  let score = 0;
+  let hits = 0;
+  let clicks = 0;
+  let timeLeft = DURATION;
+  let running = false;
+  let timer = null;
+  let oddIndex = 0;
+  let bestScore = 0;
+  let soundOn = true;
+  let audioCtx = null;
+  let penaltyTimeout = null;
+
+  let elGrid, elScore, elTime, elAcc, elBest, elOverlay, elPenalty, elSoundBtn;
+
+  function playTone(freq, dur, type, vol) {
+    if (!soundOn) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = type || "sine";
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      g.gain.setValueAtTime(vol || 0.07, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+      osc.connect(g);
+      g.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    } catch (_) {}
+  }
+
+  function loadBest() {
+    try {
+      const v = parseInt(localStorage.getItem(STORAGE_KEY) || "0", 10);
+      if (v > 0 && v < 500) bestScore = v;
+    } catch (_) {}
+  }
+
+  function saveBest(v) {
+    if (v > bestScore) {
+      bestScore = v;
+      try { localStorage.setItem(STORAGE_KEY, String(v)); } catch (_) {}
+    }
+  }
+
+  function getGridSize(lvl) {
+    if (lvl < 2) return 2;
+    if (lvl < 5) return 3;
+    if (lvl < 10) return 4;
+    if (lvl < 17) return 5;
+    if (lvl < 26) return 6;
+    return 7;
+  }
+
+  function getDelta(lvl) {
+    // Starts at 17% lightness shift, smoothly narrows down to 2.8%
+    return Math.max(2.8, 17.5 * Math.pow(0.935, lvl));
+  }
+
+  function getRank(s) {
+    for (let i = 0; i < t.ranks.length; i++) {
+      if (s >= t.ranks[i][0]) return t.ranks[i];
+    }
+    return t.ranks[t.ranks.length - 1];
+  }
+
+  function updateStats() {
+    if (elScore) elScore.textContent = String(score);
+    if (elTime) {
+      elTime.textContent = Math.max(0, Math.ceil(timeLeft)) + "s";
+      elTime.className = "cv-stat-val" + (timeLeft <= 10 && running ? " is-warn" : "");
+    }
+    if (elAcc) {
+      const pct = clicks > 0 ? Math.round((hits / clicks) * 100) : 100;
+      elAcc.textContent = pct + "%";
+    }
+    if (elBest) elBest.textContent = String(bestScore);
+  }
+
+  function renderLevel() {
+    if (!elGrid) return;
+    const size = getGridSize(score);
+    const total = size * size;
+    oddIndex = Math.floor(Math.random() * total);
+
+    const hue = Math.floor(Math.random() * 360);
+    const sat = 46 + Math.floor(Math.random() * 34);
+    const baseL = 36 + Math.floor(Math.random() * 24);
+    const delta = getDelta(score);
+    const dir = baseL > 50 ? -1 : 1;
+    const oddL = Math.max(14, Math.min(86, baseL + dir * delta));
+    const oddHue = (hue + (score > 14 ? (Math.random() < 0.5 ? 2 : -2) : 0) + 360) % 360;
+
+    const baseColor = "hsl(" + hue + "," + sat + "%," + baseL + "%)";
+    const oddColor = "hsl(" + oddHue + "," + sat + "%," + oddL.toFixed(2) + "%)";
+
+    elGrid.style.gridTemplateColumns = "repeat(" + size + ", 1fr)";
+    elGrid.innerHTML = "";
+    for (let i = 0; i < total; i++) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cv-tile";
+      btn.style.background = i === oddIndex ? oddColor : baseColor;
+      btn.setAttribute("aria-label", "Tile " + (i + 1));
+      (function (idx, tileEl) {
+        tileEl.addEventListener("pointerdown", function (e) {
+          e.preventDefault();
+          handleTileTap(idx, tileEl);
+        });
+      })(i, btn);
+      elGrid.appendChild(btn);
+    }
+  }
+
+  function showPenalty() {
+    if (!elPenalty) return;
+    elPenalty.classList.add("show");
+    clearTimeout(penaltyTimeout);
+    penaltyTimeout = setTimeout(function () {
+      elPenalty.classList.remove("show");
+    }, 550);
+  }
+
+  function handleTileTap(idx, tileEl) {
+    if (!running) return;
+    clicks++;
+    if (idx === oddIndex) {
+      hits++;
+      score++;
+      saveBest(score);
+      playTone(540 + Math.min(score * 16, 420), 0.07, "sine", 0.07);
+      updateStats();
+      renderLevel();
+    } else {
+      timeLeft = Math.max(0, timeLeft - 2);
+      tileEl.classList.remove("is-wrong");
+      void tileEl.offsetWidth;
+      tileEl.classList.add("is-wrong");
+      playTone(170, 0.14, "sawtooth", 0.07);
+      showPenalty();
+      updateStats();
+      if (timeLeft <= 0) finishGame();
+    }
+  }
+
+  function showStartOverlay() {
+    if (!elOverlay) return;
+    elOverlay.hidden = false;
+    elOverlay.innerHTML =
+      '<div class="cv-ov-icon">👁️</div>' +
+      '<h2 class="cv-ov-title font-cinzel">' + t.startTitle + "</h2>" +
+      '<p class="cv-ov-sub">' + t.startSub + "</p>" +
+      '<button type="button" class="btn-gold" onclick="cvGame.start()">' + t.startBtn + "</button>";
+  }
+
+  function finishGame() {
+    running = false;
+    clearInterval(timer);
+    saveBest(score);
+    updateStats();
+
+    // Briefly highlight the missed odd tile before showing results
+    if (elGrid && elGrid.children[oddIndex]) {
+      elGrid.children[oddIndex].classList.add("is-reveal");
+    }
+    playTone(440, 0.12, "triangle", 0.08);
+    setTimeout(function () { playTone(660, 0.18, "sine", 0.08); }, 120);
+
+    setTimeout(function () {
+      if (!elOverlay || running) return;
+      const rank = getRank(score);
+      const acc = clicks > 0 ? Math.round((hits / clicks) * 100) : 100;
+      elOverlay.hidden = false;
+      elOverlay.innerHTML =
+        '<div class="cv-ov-title font-cinzel">' + t.doneTitle + "</div>" +
+        '<div class="cv-ov-score">' + score + "</div>" +
+        '<div class="cv-rank-pill">' + rank[1] + " • " + rank[2] + "</div>" +
+        '<p class="cv-ov-sub">' + t.levelWord + ": " + score + " • " + acc + "%</p>" +
+        '<button type="button" class="btn-gold" onclick="cvGame.start()">' + t.doneBtn + "</button>";
+    }, 650);
+  }
+
+  window.cvGame = {
+    start: function () {
+      clearInterval(timer);
+      score = 0;
+      hits = 0;
+      clicks = 0;
+      timeLeft = DURATION;
+      running = true;
+      if (elOverlay) elOverlay.hidden = true;
+      updateStats();
+      renderLevel();
+      playTone(520, 0.08, "sine", 0.07);
+      const tickMs = 100;
+      timer = setInterval(function () {
+        timeLeft -= tickMs / 1000;
+        if (timeLeft <= 0) {
+          timeLeft = 0;
+          finishGame();
+        } else {
+          updateStats();
+        }
+      }, tickMs);
+    },
+    toggleSound: function () {
+      soundOn = !soundOn;
+      if (elSoundBtn) elSoundBtn.textContent = soundOn ? t.soundOn : t.soundOff;
+    }
+  };
+
+  function init() {
+    const app = document.getElementById("cvApp");
+    if (!app) return;
+    lang = (app.getAttribute("data-lang") || "tr").toLowerCase();
+    t = I18N[lang] || I18N.en;
+
+    elGrid = document.getElementById("cvGrid");
+    elScore = document.getElementById("cvScore");
+    elTime = document.getElementById("cvTime");
+    elAcc = document.getElementById("cvAcc");
+    elBest = document.getElementById("cvBest");
+    elOverlay = document.getElementById("cvOverlay");
+    elPenalty = document.getElementById("cvPenalty");
+    elSoundBtn = document.getElementById("cvSoundBtn");
+
+    loadBest();
+    if (elSoundBtn) elSoundBtn.textContent = t.soundOn;
+    updateStats();
+    renderLevel();
+    showStartOverlay();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();

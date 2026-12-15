@@ -1,0 +1,372 @@
+/* Darkrock Studio — Stroop Effect Focus Test Engine (6 Languages) */
+(function () {
+  const COLORS = [
+    { key: "red", hex: "#EF4444" },
+    { key: "blue", hex: "#3B82F6" },
+    { key: "green", hex: "#10B981" },
+    { key: "yellow", hex: "#FACC15" }
+  ];
+
+  const I18N = {
+    tr: {
+      names: { red: "KIRMIZI", blue: "MAVİ", green: "YEŞİL", yellow: "SARI" },
+      rule: "KELİMEYİ DEĞİL, YAZI RENGİNİ SEÇ!",
+      startTitle: "Stroop Odak Testi",
+      startSub: "60 saniye içinde ekrandaki yazının anlamını değil, YAZI RENGİNİ seç! Yanlış seçim -2 sn ceza verir. Klavyede 1-4 tuşlarını da kullanabilirsin.",
+      startBtn: "🧠 Teste Başla",
+      doneTitle: "Süre Doldu!",
+      doneBtn: "🔄 Tekrar Dene",
+      streakPrefix: "🔥 Seri: ×",
+      avgWord: "Ort. Tepki",
+      soundOn: "🔊 Ses: AÇIK",
+      soundOff: "🔇 Ses: KAPALI",
+      ranks: [
+        [45, "🧠 Zihin Ustası", "Üst %2"],
+        [33, "⚡ Lazer Odak", "Üst %12"],
+        [22, "✨ Keskin Dikkat", "Üst %35"],
+        [12, "👍 Dengeli Odak", "Ortalama %50"],
+        [0, "🔥 Isınma Aşaması", "Tekrar dene!"]
+      ]
+    },
+    en: {
+      names: { red: "RED", blue: "BLUE", green: "GREEN", yellow: "YELLOW" },
+      rule: "SELECT THE INK COLOR, NOT THE WORD!",
+      startTitle: "Stroop Focus Test",
+      startSub: "In 60 seconds, tap the INK COLOR of each word — ignore what the word says! Wrong answers cost -2s. Desktop shortcut: keys 1–4.",
+      startBtn: "🧠 Start Test",
+      doneTitle: "Time's Up!",
+      doneBtn: "🔄 Try Again",
+      streakPrefix: "🔥 Streak: ×",
+      avgWord: "Avg Speed",
+      soundOn: "🔊 Sound: ON",
+      soundOff: "🔇 Sound: OFF",
+      ranks: [
+        [45, "🧠 Mind Master", "Top 2%"],
+        [33, "⚡ Laser Focus", "Top 12%"],
+        [22, "✨ Sharp Attention", "Top 35%"],
+        [12, "👍 Balanced Focus", "Top 50%"],
+        [0, "🔥 Warming Up", "Try again!"]
+      ]
+    },
+    es: {
+      names: { red: "ROJO", blue: "AZUL", green: "VERDE", yellow: "AMARILLO" },
+      rule: "¡ELIGE EL COLOR DE LA TINTA, NO LA PALABRA!",
+      startTitle: "Test de Enfoque Stroop",
+      startSub: "En 60 segundos elige el COLOR con el que está escrita la palabra, ignorando lo que dice. Cada error resta -2s.",
+      startBtn: "🧠 Iniciar Test",
+      doneTitle: "¡Tiempo Agotado!",
+      doneBtn: "🔄 Reintentar",
+      streakPrefix: "🔥 Racha: ×",
+      avgWord: "Media",
+      soundOn: "🔊 Sonido: SÍ",
+      soundOff: "🔇 Sonido: NO",
+      ranks: [
+        [45, "🧠 Maestro Mental", "Top 2%"],
+        [33, "⚡ Enfoque Láser", "Top 12%"],
+        [22, "✨ Atención Aguda", "Top 35%"],
+        [12, "👍 Enfoque Medio", "Top 50%"],
+        [0, "🔥 Calentando", "¡Intenta otra vez!"]
+      ]
+    },
+    de: {
+      names: { red: "ROT", blue: "BLAU", green: "GRÜN", yellow: "GELB" },
+      rule: "WÄHLE DIE SCHRIFTFARBE, NICHT DAS WORT!",
+      startTitle: "Stroop Fokus-Test",
+      startSub: "Wähle in 60 Sekunden die SCHRIFTFARBE des Wortes — ignoriere die Bedeutung! Fehler kosten -2s. Tastatur: Tasten 1–4.",
+      startBtn: "🧠 Test starten",
+      doneTitle: "Zeit abgelaufen!",
+      doneBtn: "🔄 Nochmal",
+      streakPrefix: "🔥 Serie: ×",
+      avgWord: "Schnitt",
+      soundOn: "🔊 Ton: AN",
+      soundOff: "🔇 Ton: AUS",
+      ranks: [
+        [45, "🧠 Fokus-Meister", "Top 2 %"],
+        [33, "⚡ Laser-Fokus", "Top 12 %"],
+        [22, "✨ Scharfe Aufmerksamkeit", "Top 35 %"],
+        [12, "👍 Durchschnitt", "Top 50 %"],
+        [0, "🔥 Aufwärmphase", "Nochmal versuchen!"]
+      ]
+    },
+    pt: {
+      names: { red: "VERMELHO", blue: "AZUL", green: "VERDE", yellow: "AMARELO" },
+      rule: "ESCOLHA A COR DA TINTA, NÃO A PALAVRA!",
+      startTitle: "Teste de Foco Stroop",
+      startSub: "Em 60 segundos toque na COR em que a palavra está escrita, ignorando o texto! Erros descontam -2s.",
+      startBtn: "🧠 Iniciar Teste",
+      doneTitle: "Tempo Esgotado!",
+      doneBtn: "🔄 Tentar Novamente",
+      streakPrefix: "🔥 Sequência: ×",
+      avgWord: "Média",
+      soundOn: "🔊 Som: ON",
+      soundOff: "🔇 Som: OFF",
+      ranks: [
+        [45, "🧠 Mestre do Foco", "Top 2%"],
+        [33, "⚡ Foco a Laser", "Top 12%"],
+        [22, "✨ Atenção Afiada", "Top 35%"],
+        [12, "👍 Foco Equilibrado", "Top 50%"],
+        [0, "🔥 Aquecendo", "Tente de novo!"]
+      ]
+    },
+    ar: {
+      names: { red: "أحمر", blue: "أزرق", green: "أخضر", yellow: "أصفر" },
+      rule: "اختر لون الخط وليس الكلمة المكتوبة!",
+      startTitle: "اختبار ستروب للتركيز",
+      startSub: "خلال 60 ثانية اختر لون الحبر الذي كُتبت به الكلمة وتجاهل معناها! كل خطأ يخصم ثانيتين.",
+      startBtn: "🧠 ابدأ الاختبار",
+      doneTitle: "انتهى الوقت!",
+      doneBtn: "🔄 حاول مجدداً",
+      streakPrefix: "🔥 سلسلة: ×",
+      avgWord: "المتوسط",
+      soundOn: "🔊 الصوت: يعمل",
+      soundOff: "🔇 الصوت: صامت",
+      ranks: [
+        [45, "🧠 سيد التركيز", "أفضل 2%"],
+        [33, "⚡ تركيز ليزري", "أفضل 12%"],
+        [22, "✨ انتباه حاد", "أفضل 35%"],
+        [12, "👍 تركيز متوازن", "متوسط 50%"],
+        [0, "🔥 مرحلة الإحماء", "حاول مجدداً!"]
+      ]
+    }
+  };
+
+  const STORAGE_KEY = "dr_stroop_best_v1";
+  const DURATION = 60;
+
+  let lang = "tr";
+  let t = I18N.tr;
+  let running = false;
+  let score = 0;
+  let streak = 0;
+  let hits = 0;
+  let clicks = 0;
+  let totalRt = 0;
+  let itemStart = 0;
+  let timeLeft = DURATION;
+  let timer = null;
+  let currentInk = "red";
+  let bestScore = 0;
+  let soundOn = true;
+  let audioCtx = null;
+  let penaltyTimer = null;
+
+  let elScore, elTime, elAcc, elBest, elRule, elWordCard, elWord, elStreak, elChoices, elOverlay, elPenalty, elSoundBtn;
+
+  function playTone(freq, dur, type, vol) {
+    if (!soundOn) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = type || "sine";
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      g.gain.setValueAtTime(vol || 0.07, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+      osc.connect(g);
+      g.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    } catch (_) {}
+  }
+
+  function loadBest() {
+    try {
+      const v = parseInt(localStorage.getItem(STORAGE_KEY) || "0", 10);
+      if (v > 0 && v < 500) bestScore = v;
+    } catch (_) {}
+  }
+
+  function saveBest(v) {
+    if (v > bestScore) {
+      bestScore = v;
+      try { localStorage.setItem(STORAGE_KEY, String(v)); } catch (_) {}
+    }
+  }
+
+  function getRank(s) {
+    for (let i = 0; i < t.ranks.length; i++) {
+      if (s >= t.ranks[i][0]) return t.ranks[i];
+    }
+    return t.ranks[t.ranks.length - 1];
+  }
+
+  function updateStats() {
+    if (elScore) elScore.textContent = String(score);
+    if (elTime) {
+      elTime.textContent = Math.max(0, Math.ceil(timeLeft)) + "s";
+      elTime.className = "st-stat-val" + (timeLeft <= 10 && running ? " is-warn" : "");
+    }
+    if (elAcc) elAcc.textContent = (clicks > 0 ? Math.round((hits / clicks) * 100) : 100) + "%";
+    if (elBest) elBest.textContent = String(bestScore);
+    if (elStreak) elStreak.textContent = streak >= 2 ? (t.streakPrefix + streak) : "";
+  }
+
+  function nextPrompt() {
+    const inkObj = COLORS[Math.floor(Math.random() * COLORS.length)];
+    let wordObj = COLORS[Math.floor(Math.random() * COLORS.length)];
+    // 80% incongruent Stroop conflict
+    if (Math.random() < 0.82) {
+      const others = COLORS.filter(function (c) { return c.key !== inkObj.key; });
+      wordObj = others[Math.floor(Math.random() * others.length)];
+    }
+    currentInk = inkObj.key;
+    if (elWord) {
+      elWord.textContent = t.names[wordObj.key];
+      elWord.style.color = inkObj.hex;
+    }
+    itemStart = performance.now();
+  }
+
+  function buildChoices() {
+    if (!elChoices) return;
+    elChoices.innerHTML = "";
+    COLORS.forEach(function (c) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "st-choice-btn";
+      btn.innerHTML = '<span class="st-dot" style="background:' + c.hex + ';"></span><span>' + t.names[c.key] + "</span>";
+      btn.addEventListener("pointerdown", function (e) {
+        e.preventDefault();
+        handleAnswer(c.key);
+      });
+      elChoices.appendChild(btn);
+    });
+  }
+
+  function handleAnswer(chosenKey) {
+    if (!running) return;
+    clicks++;
+    if (chosenKey === currentInk) {
+      hits++;
+      score++;
+      streak++;
+      totalRt += Math.min(4000, performance.now() - itemStart);
+      saveBest(score);
+      playTone(540 + Math.min(streak * 22, 360), 0.07, "sine", 0.07);
+      updateStats();
+      nextPrompt();
+    } else {
+      streak = 0;
+      timeLeft = Math.max(0, timeLeft - 2);
+      if (elWordCard) {
+        elWordCard.classList.remove("is-wrong");
+        void elWordCard.offsetWidth;
+        elWordCard.classList.add("is-wrong");
+      }
+      if (elPenalty) {
+        elPenalty.classList.add("show");
+        clearTimeout(penaltyTimer);
+        penaltyTimer = setTimeout(function () { elPenalty.classList.remove("show"); }, 550);
+      }
+      playTone(165, 0.14, "sawtooth", 0.07);
+      updateStats();
+      if (timeLeft <= 0) finishGame();
+    }
+  }
+
+  function showStartOverlay() {
+    if (!elOverlay) return;
+    elOverlay.hidden = false;
+    elOverlay.innerHTML =
+      '<div style="font-size:2.6rem;margin-bottom:8px;">🧠</div>' +
+      '<h2 class="st-ov-title font-cinzel">' + t.startTitle + "</h2>" +
+      '<p class="st-ov-sub">' + t.startSub + "</p>" +
+      '<button type="button" class="btn-gold" onclick="stGame.start()">' + t.startBtn + "</button>";
+  }
+
+  function finishGame() {
+    running = false;
+    clearInterval(timer);
+    saveBest(score);
+    updateStats();
+    playTone(520, 0.1, "triangle", 0.08);
+    setTimeout(function () { playTone(780, 0.18, "sine", 0.08); }, 110);
+
+    if (!elOverlay) return;
+    const rank = getRank(score);
+    const acc = clicks > 0 ? Math.round((hits / clicks) * 100) : 100;
+    const avgMs = hits > 0 ? Math.round(totalRt / hits) : 0;
+    elOverlay.hidden = false;
+    elOverlay.innerHTML =
+      '<div class="st-ov-title font-cinzel">' + t.doneTitle + "</div>" +
+      '<div class="st-ov-score">' + score + "</div>" +
+      '<div class="st-rank-pill">' + rank[1] + " • " + rank[2] + "</div>" +
+      '<p class="st-ov-sub">' + acc + "% • " + t.avgWord + ": " + (avgMs ? avgMs + " ms" : "—") + "</p>" +
+      '<button type="button" class="btn-gold" onclick="stGame.start()">' + t.doneBtn + "</button>";
+  }
+
+  window.stGame = {
+    start: function () {
+      clearInterval(timer);
+      score = 0;
+      streak = 0;
+      hits = 0;
+      clicks = 0;
+      totalRt = 0;
+      timeLeft = DURATION;
+      running = true;
+      if (elOverlay) elOverlay.hidden = true;
+      updateStats();
+      nextPrompt();
+      playTone(500, 0.08, "sine", 0.07);
+      timer = setInterval(function () {
+        timeLeft -= 0.1;
+        if (timeLeft <= 0) {
+          timeLeft = 0;
+          finishGame();
+        } else {
+          updateStats();
+        }
+      }, 100);
+    },
+    toggleSound: function () {
+      soundOn = !soundOn;
+      if (elSoundBtn) elSoundBtn.textContent = soundOn ? t.soundOn : t.soundOff;
+    }
+  };
+
+  function init() {
+    const app = document.getElementById("stApp");
+    if (!app) return;
+    lang = (app.getAttribute("data-lang") || "tr").toLowerCase();
+    t = I18N[lang] || I18N.en;
+
+    elScore = document.getElementById("stScore");
+    elTime = document.getElementById("stTime");
+    elAcc = document.getElementById("stAcc");
+    elBest = document.getElementById("stBest");
+    elRule = document.getElementById("stRule");
+    elWordCard = document.getElementById("stWordCard");
+    elWord = document.getElementById("stWord");
+    elStreak = document.getElementById("stStreak");
+    elChoices = document.getElementById("stChoices");
+    elOverlay = document.getElementById("stOverlay");
+    elPenalty = document.getElementById("stPenalty");
+    elSoundBtn = document.getElementById("stSoundBtn");
+
+    loadBest();
+    if (elRule) elRule.textContent = t.rule;
+    if (elSoundBtn) elSoundBtn.textContent = t.soundOn;
+    buildChoices();
+    updateStats();
+    nextPrompt();
+    showStartOverlay();
+
+    document.addEventListener("keydown", function (e) {
+      if (!running) return;
+      if (e.key === "1") handleAnswer("red");
+      else if (e.key === "2") handleAnswer("blue");
+      else if (e.key === "3") handleAnswer("green");
+      else if (e.key === "4") handleAnswer("yellow");
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();

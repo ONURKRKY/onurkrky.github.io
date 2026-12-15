@@ -1219,3 +1219,115 @@ summary.lang-dropdown-btn svg {
 .footer-bottom {
   border-top-color: rgba(255, 224, 130, 0.16);
 }
+
+/* 3-Step Visual "How to Play" Strip inside Game Articles */
+.howto-strip {
+  margin: 0 0 24px;
+  padding: 18px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #FDF9F0 0%, #F6ECDA 100%);
+  border: 1.5px solid rgba(154, 107, 18, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.howto-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.howto-heading {
+  margin: 0 !important;
+  font-size: 1.08rem !important;
+  font-weight: 800;
+  color: #2B180D !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.howto-meta {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #6B4D18;
+  background: rgba(212, 175, 55, 0.16);
+  border: 1px solid rgba(154, 107, 18, 0.28);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.howto-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.howto-card {
+  position: relative;
+  background: #FFFFFF;
+  border: 1px solid rgba(154, 107, 18, 0.26);
+  border-radius: 12px;
+  padding: 14px 13px;
+  box-shadow: 0 4px 12px rgba(42, 22, 9, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.howto-card-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.howto-step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #D48806, #9A5804);
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.howto-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.howto-title {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #1F1A17;
+  line-height: 1.25;
+}
+
+.howto-desc {
+  margin: 0 !important;
+  font-size: 0.84rem !important;
+  color: #4E443C !important;
+  line-height: 1.45 !important;
+}
+
+@media (max-width: 640px) {
+  .howto-strip {
+    padding: 13px 12px;
+    margin-bottom: 18px;
+  }
+
+  .howto-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .howto-card {
+    padding: 11px 12px;
+  }
+}

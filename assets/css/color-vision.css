@@ -268,19 +268,42 @@
 
 @media (max-width: 600px) {
   .cv-shell {
-    padding: 14px;
+    padding: 10px 8px;
+    border-radius: 15px;
   }
 
   .cv-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+    margin-bottom: 10px;
+  }
+
+  .cv-stat-card {
+    padding: 6px 3px;
+    border-radius: 9px;
+  }
+
+  .cv-stat-lbl {
+    font-size: 0.62rem;
+    letter-spacing: 0.2px;
+  }
+
+  .cv-stat-val {
+    font-size: 0.96rem;
   }
 
   .cv-board-frame {
-    padding: 9px;
+    max-width: 100%;
+    padding: 6px;
+    border-radius: 14px;
   }
 
   .cv-grid {
-    gap: 5px;
-    padding: 7px;
+    gap: 4px;
+    padding: 5px;
+  }
+
+  .cv-tile {
+    border-radius: 7px;
   }
 }

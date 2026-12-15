@@ -400,35 +400,63 @@
 
 @media (max-width: 600px) {
   .rt-shell {
-    padding: 14px;
+    padding: 10px 8px;
+    border-radius: 15px;
+  }
+
+  .rt-topbar {
+    margin-bottom: 10px;
   }
 
   .rt-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .rt-stat-card {
+    padding: 6px 3px;
+    border-radius: 9px;
+  }
+
+  .rt-stat-lbl {
+    font-size: 0.62rem;
+    letter-spacing: 0.2px;
+  }
+
+  .rt-stat-val {
+    font-size: 0.96rem;
+  }
+
+  .rt-arena-wrap {
+    padding: 6px;
+    border-radius: 14px;
   }
 
   .rt-pad {
-    min-height: 290px;
-    padding: 22px 14px;
+    min-height: 46dvh;
+    padding: 20px 12px;
   }
 
   .rt-lens-wrap {
-    width: 88px;
-    height: 88px;
+    width: 86px;
+    height: 86px;
+    margin-bottom: 12px;
   }
 
   .rt-brass-ring {
-    width: 84px;
-    height: 84px;
+    width: 82px;
+    height: 82px;
     padding: 7px;
   }
 
   .rt-rounds {
-    gap: 5px;
+    gap: 4px;
+    margin-top: 10px;
   }
 
   .rt-round-chip {
-    font-size: 0.72rem;
-    padding: 6px 3px;
+    font-size: 0.68rem;
+    padding: 5px 2px;
   }
 }

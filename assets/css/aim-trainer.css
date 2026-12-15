@@ -286,19 +286,42 @@
 
 @media (max-width: 600px) {
   .at-shell {
-    padding: 14px;
+    padding: 10px 8px;
+    border-radius: 15px;
   }
 
   .at-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+    margin-bottom: 10px;
+  }
+
+  .at-stat-card {
+    padding: 6px 3px;
+    border-radius: 9px;
+  }
+
+  .at-stat-lbl {
+    font-size: 0.62rem;
+    letter-spacing: 0.2px;
+  }
+
+  .at-stat-val {
+    font-size: 0.96rem;
+  }
+
+  .at-arena-frame {
+    padding: 6px;
+    border-radius: 14px;
   }
 
   .at-arena {
-    height: 350px;
+    height: 52dvh;
+    min-height: 340px;
   }
 
   .at-target {
-    width: 58px;
-    height: 58px;
+    width: 60px;
+    height: 60px;
   }
 }

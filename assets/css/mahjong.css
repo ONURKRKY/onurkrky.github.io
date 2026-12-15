@@ -104,8 +104,57 @@
 }
 
 @media (max-width: 620px) {
+  .mj-top {
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .mj-stats {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    width: 100%;
+    gap: 4px;
+  }
+
+  .mj-stat-card {
+    min-width: 0;
+    padding: 5px 3px;
+    border-radius: 9px;
+  }
+
+  .mj-stat-lbl {
+    font-size: 0.58rem;
+    letter-spacing: 0.2px;
+  }
+
+  .mj-stat-val {
+    font-size: 0.94rem;
+  }
+
+  .mj-board-wrap {
+    padding: 4px;
+    border-width: 6px;
+    border-radius: 14px;
+  }
+
+  .mj-board-wrap::before {
+    inset: -6px;
+    padding: 4px;
+    border-radius: 14px;
+  }
+
   #mjCanvas {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 10 / 9;
+  }
+
+  .mj-toolbar {
+    gap: 6px;
+  }
+
+  .mj-toolbar .btn-outline,
+  .mj-toolbar .btn-gold {
+    padding: 7px 10px;
+    font-size: 0.78rem;
   }
 }
 

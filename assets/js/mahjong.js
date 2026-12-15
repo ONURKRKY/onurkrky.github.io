@@ -1263,6 +1263,14 @@
     }
   };
 
-  startNewDeal('turtle', true);
+  var initialLayout = (window.innerWidth && window.innerWidth <= 620) ? 'pyramid' : 'turtle';
+  if (initialLayout !== 'turtle') {
+    var initBtns = document.querySelectorAll('.mj-layout-btn');
+    for (var ib = 0; ib < initBtns.length; ib++) {
+      if (initBtns[ib].getAttribute('data-layout') === initialLayout) initBtns[ib].classList.add('active');
+      else initBtns[ib].classList.remove('active');
+    }
+  }
+  startNewDeal(initialLayout, true);
   requestAnimationFrame(render);
 })();

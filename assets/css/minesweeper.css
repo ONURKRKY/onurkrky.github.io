@@ -38,7 +38,9 @@
 .ms-board-wrap {
   width: 100%;
   overflow-x: auto;
-  padding: 4px 0 8px;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  padding: 4px 2px 10px;
 }
 
 .ms-board {
@@ -83,16 +85,45 @@
   padding: 5px;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 640px) {
+  .ms-top {
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .ms-pill {
+    padding: 5px 10px;
+    font-size: 0.78rem;
+  }
+
+  .ms-toolbar {
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
   .ms-board {
-    border-width: 7px;
-    padding: 8px;
+    border-width: 6px;
+    padding: 7px;
     gap: 3px;
+    max-width: none;
   }
 
   .ms-board::before {
-    inset: -7px;
+    inset: -6px;
     padding: 4px;
+  }
+
+  .ms-cell {
+    width: 34px;
+    height: 34px;
+    font-size: 1rem;
+    touch-action: manipulation;
+  }
+
+  .ms-board.sz-16 .ms-cell {
+    width: 31px;
+    height: 31px;
+    font-size: 0.92rem;
   }
 }
 

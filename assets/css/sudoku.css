@@ -60,9 +60,50 @@
   user-select: none;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
+  .sudoku-top-bar,
+  .sudoku-topbar {
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .sudoku-stat-pill,
+  .sudoku-meta-pill,
+  .sudoku-mode-badge {
+    padding: 5px 9px;
+    font-size: 0.76rem;
+  }
+
+  .sudoku-layout {
+    gap: 12px;
+  }
+
   .sudoku-board {
-    border-width: 7px;
+    border-width: 5px;
+    border-radius: 10px;
+  }
+
+  .sudoku-controls {
+    gap: 10px;
+  }
+
+  .sd-act-btn,
+  .sd-action-btn {
+    padding: 8px 4px;
+    font-size: 0.75rem;
+  }
+
+  .sd-numpad,
+  .sudoku-numpad {
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .sd-num-btn {
+    padding: 10px 2px;
+    min-height: 48px;
+    border-radius: 9px;
+    font-size: 1.18rem;
   }
 }
 

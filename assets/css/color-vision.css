@@ -306,4 +306,26 @@
   .cv-tile {
     border-radius: 7px;
   }
+
+  .cv-overlay {
+    inset: 6px;
+    padding: 14px 12px;
+    overflow-y: auto;
+  }
+
+  .cv-ov-icon {
+    font-size: 2rem;
+    margin-bottom: 4px;
+  }
+
+  .cv-ov-title {
+    font-size: 1.26rem;
+    margin-bottom: 4px;
+  }
+
+  .cv-ov-sub {
+    font-size: 0.84rem;
+    line-height: 1.4;
+    margin: 0 auto 10px;
+  }
 }

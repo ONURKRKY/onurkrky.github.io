@@ -359,8 +359,41 @@
   }
 
   .st-stage {
-    min-height: 210px;
+    min-height: 268px;
     padding: 16px 10px;
+  }
+
+  .st-overlay {
+    padding: 14px 12px;
+    overflow-y: auto;
+  }
+
+  .st-overlay > div:first-child {
+    font-size: 2rem !important;
+    margin-bottom: 4px !important;
+    line-height: 1.1;
+  }
+
+  .st-ov-title {
+    font-size: 1.24rem;
+    margin-bottom: 4px;
+  }
+
+  .st-ov-score {
+    font-size: 2.35rem;
+    margin: 2px 0 6px;
+  }
+
+  .st-ov-sub {
+    font-size: 0.83rem;
+    line-height: 1.38;
+    margin: 0 auto 10px;
+  }
+
+  .st-rank-pill {
+    margin-bottom: 8px;
+    padding: 5px 12px;
+    font-size: 0.82rem;
   }
 
   .st-choices {

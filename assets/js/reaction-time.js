@@ -236,22 +236,22 @@
 
     if (state === "idle") {
       elPad.innerHTML =
-        '<div class="rt-icon">⚡</div>' +
+        '<div class="rt-lens-wrap"><div class="rt-brass-ring"><div class="rt-crystal lens-idle"></div></div></div>' +
         '<div class="rt-title font-cinzel">' + t.idleTitle + "</div>" +
         '<p class="rt-sub">' + t.idleSub + "</p>";
     } else if (state === "wait") {
       elPad.innerHTML =
-        '<div class="rt-icon">⏳</div>' +
+        '<div class="rt-lens-wrap"><div class="rt-brass-ring"><div class="rt-crystal lens-wait"><div class="rt-sweep"></div></div></div></div>' +
         '<div class="rt-title font-cinzel">' + t.waitTitle + "</div>" +
         '<p class="rt-sub">' + t.waitSub + "</p>";
     } else if (state === "go") {
       elPad.innerHTML =
-        '<div class="rt-icon">🟢</div>' +
+        '<div class="rt-lens-wrap"><div class="rt-brass-ring"><div class="rt-crystal lens-go"></div></div></div>' +
         '<div class="rt-title font-cinzel">' + t.goTitle + "</div>" +
         '<p class="rt-sub">' + t.goSub + "</p>";
     } else if (state === "early") {
       elPad.innerHTML =
-        '<div class="rt-icon">⚠️</div>' +
+        '<div class="rt-lens-wrap"><div class="rt-brass-ring"><div class="rt-crystal lens-early"></div></div></div>' +
         '<div class="rt-title font-cinzel">' + t.earlyTitle + "</div>" +
         '<p class="rt-sub">' + t.earlySub + "</p>";
     } else if (state === "round") {

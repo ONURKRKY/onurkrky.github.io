@@ -202,6 +202,7 @@
     if (elAcc) elAcc.textContent = (clicks > 0 ? Math.round((hits / clicks) * 100) : 100) + "%";
     if (elBest) elBest.textContent = String(bestScore);
     if (elStreak) elStreak.textContent = streak >= 2 ? (t.streakPrefix + streak) : "";
+    if (elWordCard) elWordCard.classList.toggle("is-hot", streak >= 3);
   }
 
   function nextPrompt() {

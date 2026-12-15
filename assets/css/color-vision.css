@@ -1,12 +1,17 @@
-/* Darkrock Studio — Hawk Eye Color Vision Test (Walnut, Brass & Emerald Felt) */
+/* Darkrock Studio — Hawk Eye Color Vision Test v2 (Walnut Tray, Brass Corners & 3D Enamel Gems) */
 .cv-shell {
   max-width: 780px;
   margin: 0 auto 30px;
-  background: linear-gradient(160deg, #2B170B 0%, #1B0E06 100%);
-  border: 2px solid #9A6B12;
-  border-radius: 18px;
-  padding: 20px;
-  box-shadow: 0 18px 40px rgba(20, 10, 4, 0.32), inset 0 1px 0 rgba(255, 224, 130, 0.22);
+  background:
+    linear-gradient(160deg, rgba(43, 23, 11, 0.92) 0%, rgba(22, 11, 4, 0.96) 100%),
+    url('/assets/images/textures/jm_walnut_velvet_bg.webp') center/cover no-repeat;
+  border: 2.5px solid #B58122;
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow:
+    0 22px 48px rgba(15, 7, 2, 0.45),
+    inset 0 1px 0 rgba(255, 224, 130, 0.3),
+    inset 0 -2px 8px rgba(0, 0, 0, 0.5);
   color: #FFF8E7;
 }
 
@@ -18,23 +23,24 @@
 }
 
 .cv-stat-card {
-  background: rgba(15, 7, 3, 0.56);
-  border: 1px solid rgba(212, 175, 55, 0.34);
-  border-radius: 11px;
-  padding: 8px 10px;
+  background: linear-gradient(180deg, rgba(24, 12, 5, 0.85) 0%, rgba(12, 6, 2, 0.9) 100%);
+  border: 1.2px solid rgba(212, 175, 55, 0.42);
+  border-radius: 12px;
+  padding: 9px 10px;
   text-align: center;
+  box-shadow: inset 0 1px 0 rgba(255, 224, 130, 0.14), 0 4px 10px rgba(0, 0, 0, 0.25);
 }
 
 .cv-stat-lbl {
   font-size: 0.72rem;
   text-transform: uppercase;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.7px;
   color: #D7CBB8;
   margin-bottom: 2px;
 }
 
 .cv-stat-val {
-  font-size: 1.18rem;
+  font-size: 1.2rem;
   font-weight: 800;
   color: #FFE082;
   font-variant-numeric: tabular-nums;
@@ -44,52 +50,107 @@
   color: #FCA5A5;
 }
 
+/* Handcrafted Solid Walnut & Brass Corner Tray */
 .cv-board-frame {
   position: relative;
-  max-width: 460px;
+  max-width: 470px;
   margin: 0 auto;
   aspect-ratio: 1 / 1;
-  border-radius: 16px;
-  padding: 10px;
-  background: linear-gradient(135deg, #6E451F 0%, #3E220D 50%, #5B3516 100%);
-  border: 1.5px solid #C6932C;
-  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.55);
+  border-radius: 18px;
+  padding: 13px;
+  background:
+    linear-gradient(135deg, rgba(118, 72, 30, 0.76) 0%, rgba(56, 28, 10, 0.88) 50%, rgba(92, 52, 20, 0.78) 100%),
+    url('/assets/images/textures/jm_walnut_velvet_bg.webp') center/cover no-repeat;
+  border: 2px solid #D4A438;
+  box-shadow:
+    inset 0 2px 6px rgba(255, 224, 130, 0.25),
+    inset 0 -3px 10px rgba(0, 0, 0, 0.65),
+    0 14px 30px rgba(0, 0, 0, 0.45);
+}
+
+.cv-board-frame::before,
+.cv-board-frame::after {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: #F2CB6B;
+  border-style: solid;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.cv-board-frame::before {
+  top: 5px;
+  left: 5px;
+  border-width: 3px 0 0 3px;
+  border-top-left-radius: 12px;
+}
+
+.cv-board-frame::after {
+  bottom: 5px;
+  right: 5px;
+  border-width: 0 3px 3px 0;
+  border-bottom-right-radius: 12px;
 }
 
 .cv-grid {
   width: 100%;
   height: 100%;
   display: grid;
-  gap: 7px;
-  padding: 8px;
-  border-radius: 10px;
-  background: #140A04;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 11px;
+  background:
+    radial-gradient(circle at center, rgba(20, 11, 5, 0.84) 0%, rgba(9, 5, 2, 0.96) 100%),
+    url('/assets/images/textures/emerald_felt_bg.webp') center/cover no-repeat;
+  box-shadow: inset 0 4px 16px rgba(0, 0, 0, 0.75);
+  border: 1px solid rgba(212, 175, 55, 0.35);
   box-sizing: border-box;
 }
 
+/* 3D Glossy Beveled Ceramic / Enamel Tile */
 .cv-tile {
-  border: none;
-  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
   cursor: pointer;
   padding: 0;
   position: relative;
-  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.28), inset 0 -3px 5px rgba(0, 0, 0, 0.25), 0 2px 6px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  box-shadow:
+    inset 0 3px 4px rgba(255, 255, 255, 0.35),
+    inset 0 -4px 6px rgba(0, 0, 0, 0.35),
+    inset 2px 0 3px rgba(255, 255, 255, 0.14),
+    0 4px 8px rgba(0, 0, 0, 0.45);
   transition: transform 0.08s ease, box-shadow 0.12s ease;
   touch-action: manipulation;
   outline: none;
 }
 
+/* Subtle Top Glass Sheen (uniform across all tiles so hue test stays 100% fair!) */
+.cv-tile::before {
+  content: "";
+  position: absolute;
+  top: 4%;
+  left: 8%;
+  right: 8%;
+  height: 36%;
+  border-radius: 6px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.02) 100%);
+  pointer-events: none;
+}
+
 .cv-tile:active {
-  transform: scale(0.94);
+  transform: scale(0.93);
 }
 
 .cv-tile.is-wrong {
   animation: cvShake 0.28s ease;
-  box-shadow: 0 0 0 2.5px #EF4444, inset 0 0 10px rgba(239, 68, 68, 0.5);
+  box-shadow: 0 0 0 2.5px #EF4444, inset 0 0 12px rgba(239, 68, 68, 0.6);
 }
 
 .cv-tile.is-reveal {
-  box-shadow: 0 0 0 3px #FFE082, 0 0 18px rgba(255, 224, 130, 0.9);
+  box-shadow: 0 0 0 3.5px #FFE082, 0 0 22px rgba(255, 224, 130, 0.95);
   z-index: 2;
 }
 
@@ -101,9 +162,11 @@
 
 .cv-overlay {
   position: absolute;
-  inset: 10px;
-  border-radius: 10px;
-  background: rgba(12, 22, 16, 0.9);
+  inset: 13px;
+  border-radius: 11px;
+  background:
+    radial-gradient(circle at center, rgba(14, 42, 28, 0.92) 0%, rgba(7, 20, 13, 0.96) 100%),
+    url('/assets/images/textures/emerald_felt_bg.webp') center/cover no-repeat;
   backdrop-filter: blur(5px);
   display: flex;
   flex-direction: column;
@@ -112,6 +175,7 @@
   text-align: center;
   padding: 22px 18px;
   z-index: 5;
+  border: 1px solid rgba(212, 175, 55, 0.45);
 }
 
 .cv-overlay[hidden] {
@@ -131,7 +195,7 @@
 }
 
 .cv-ov-score {
-  font-size: 2.8rem;
+  font-size: 2.9rem;
   font-weight: 900;
   color: #FFFFFF;
   line-height: 1.05;
@@ -152,10 +216,10 @@
   align-items: center;
   gap: 6px;
   margin-bottom: 12px;
-  padding: 6px 15px;
+  padding: 6px 16px;
   border-radius: 999px;
-  background: rgba(20, 10, 4, 0.72);
-  border: 1.5px solid #D4AF37;
+  background: rgba(20, 10, 4, 0.8);
+  border: 1.5px solid #E5BA54;
   color: #FFE082;
   font-weight: 800;
   font-size: 0.9rem;
@@ -163,13 +227,13 @@
 
 .cv-penalty {
   position: absolute;
-  top: 18px;
-  right: 18px;
-  background: rgba(185, 28, 28, 0.92);
+  top: 22px;
+  right: 22px;
+  background: rgba(185, 28, 28, 0.95);
   color: #FFF;
   font-weight: 800;
   font-size: 0.85rem;
-  padding: 4px 10px;
+  padding: 4px 11px;
   border-radius: 999px;
   opacity: 0;
   pointer-events: none;
@@ -193,12 +257,12 @@
 
 .cv-toolbar .btn-outline {
   color: #FFF8E7;
-  border-color: rgba(212, 175, 55, 0.5);
+  border-color: rgba(212, 175, 55, 0.55);
   background: rgba(255, 255, 255, 0.06);
 }
 
 .cv-toolbar .btn-outline:hover {
-  background: rgba(212, 175, 55, 0.2);
+  background: rgba(212, 175, 55, 0.22);
   border-color: #FFE082;
 }
 
@@ -211,8 +275,12 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .cv-board-frame {
+    padding: 9px;
+  }
+
   .cv-grid {
     gap: 5px;
-    padding: 6px;
+    padding: 7px;
   }
 }

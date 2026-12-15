@@ -115,6 +115,7 @@
   let hits = 0;
   let shots = 0;
   let startTime = 0;
+  let lastHitTime = 0;
   let bestAvg = null;
   let soundOn = true;
   let audioCtx = null;
@@ -176,7 +177,7 @@
     elArena.querySelectorAll(".at-target").forEach(function (el) { el.remove(); });
   }
 
-  function spawnRipple(xPct, yPct) {
+  function spawnRipple(xPct, yPct, hitMs) {
     if (!elArena) return;
     const r = document.createElement("div");
     r.className = "at-ripple";
@@ -184,6 +185,30 @@
     r.style.top = yPct + "%";
     elArena.appendChild(r);
     setTimeout(function () { r.remove(); }, 360);
+
+    // 8 golden spark particles
+    for (let i = 0; i < 8; i++) {
+      const ang = (Math.PI * 2 * i) / 8 + (Math.random() * 0.35 - 0.17);
+      const dist = 26 + Math.random() * 24;
+      const sp = document.createElement("div");
+      sp.className = "at-spark";
+      sp.style.left = xPct + "%";
+      sp.style.top = yPct + "%";
+      sp.style.setProperty("--dx", Math.round(Math.cos(ang) * dist) + "px");
+      sp.style.setProperty("--dy", Math.round(Math.sin(ang) * dist) + "px");
+      elArena.appendChild(sp);
+      setTimeout(function () { sp.remove(); }, 440);
+    }
+
+    if (hitMs && hitMs > 0) {
+      const fl = document.createElement("div");
+      fl.className = "at-float-ms";
+      fl.style.left = xPct + "%";
+      fl.style.top = yPct + "%";
+      fl.textContent = hitMs + " ms";
+      elArena.appendChild(fl);
+      setTimeout(function () { fl.remove(); }, 580);
+    }
   }
 
   function spawnTarget() {
@@ -214,16 +239,24 @@
 
   function handleHit(x, y) {
     if (!running) return;
-    if (hits === 0) startTime = performance.now();
+    const now = performance.now();
+    let hitMs = 0;
+    if (hits === 0) {
+      startTime = now;
+      lastHitTime = now;
+    } else {
+      hitMs = Math.round(now - lastHitTime);
+      lastHitTime = now;
+    }
     shots++;
     hits++;
     remaining--;
-    spawnRipple(x, y);
+    spawnRipple(x, y, hitMs);
     playTone(620 + Math.min(hits * 12, 340), 0.06, "sine", 0.07);
 
-    const avgMs = hits > 1 ? Math.round((performance.now() - startTime) / (hits - 1)) : 0;
+    const avgMs = hits > 1 ? Math.round((now - startTime) / (hits - 1)) : 0;
     if (remaining <= 0) {
-      finishGame(Math.round((performance.now() - startTime) / TOTAL_TARGETS));
+      finishGame(Math.round((now - startTime) / TOTAL_TARGETS));
     } else {
       updateStats(avgMs);
       spawnTarget();

@@ -944,10 +944,14 @@ summary.lang-dropdown-btn svg {
   color: #FFFFFF;
 }
 
+.hero.hero-portal .container {
+  max-width: 1200px;
+}
+
 .portal-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
 }
 
 .portal-card {
@@ -994,17 +998,17 @@ summary.lang-dropdown-btn svg {
 }
 
 .portal-card-body {
-  padding: 12px 13px 13px;
+  padding: 14px 15px 15px;
   display: flex;
   flex-direction: column;
   flex: 1;
   min-width: 0;
-  gap: 6px;
+  gap: 7px;
 }
 
 .portal-card-title {
   margin: 0;
-  font-size: 1.04rem;
+  font-size: 1.12rem;
   font-weight: 800;
   color: #1F1A17;
   line-height: 1.25;
@@ -1012,9 +1016,9 @@ summary.lang-dropdown-btn svg {
 
 .portal-card-desc {
   margin: 0 0 6px;
-  font-size: 0.83rem;
+  font-size: 0.87rem;
   color: #544A42;
-  line-height: 1.42;
+  line-height: 1.44;
   flex: 1;
 }
 
@@ -1113,14 +1117,14 @@ summary.lang-dropdown-btn svg {
   text-align: center;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 900px) {
   .portal-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+    gap: 15px;
   }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 600px) {
   .hero.hero-portal {
     padding: 86px 0 26px;
   }
@@ -1129,21 +1133,21 @@ summary.lang-dropdown-btn svg {
     gap: 10px;
   }
 
+  .portal-thumb {
+    aspect-ratio: 4 / 3;
+  }
+
   .portal-card-body {
-    padding: 10px;
-    gap: 5px;
+    padding: 9px 9px 10px;
+    gap: 7px;
   }
 
   .portal-card-title {
-    font-size: 0.95rem;
+    font-size: 0.94rem;
   }
 
   .portal-card-desc {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    font-size: 0.78rem;
+    display: none;
   }
 
   .portal-card-actions {
@@ -1172,18 +1176,6 @@ summary.lang-dropdown-btn svg {
     font-size: 0.72rem;
     padding: 6px 8px;
     gap: 5px;
-  }
-}
-
-@media (max-width: 600px) and (min-width: 521px) {
-  .portal-store-links {
-    flex-direction: column;
-    gap: 5px;
-  }
-
-  .portal-store-link {
-    flex: none;
-    width: 100%;
   }
 }
 

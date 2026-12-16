@@ -371,6 +371,7 @@
       if (window.DRReflexFX) window.DRReflexFX.playReady(soundOn);
       const tickMs = 100;
       timer = setInterval(function () {
+        if (typeof document !== "undefined" && document.hidden) return;
         timeLeft -= tickMs / 1000;
         if (timeLeft <= 0) {
           timeLeft = 0;

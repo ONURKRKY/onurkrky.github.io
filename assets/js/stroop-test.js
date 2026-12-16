@@ -388,6 +388,7 @@
       nextPrompt();
       if (window.DRReflexFX) window.DRReflexFX.playReady(soundOn);
       timer = setInterval(function () {
+        if (typeof document !== "undefined" && document.hidden) return;
         timeLeft -= 0.1;
         if (timeLeft <= 0) {
           timeLeft = 0;

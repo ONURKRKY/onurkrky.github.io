@@ -490,7 +490,7 @@
 
     if (timerId) clearInterval(timerId);
     timerId = setInterval(function () {
-      if (!state.won) {
+      if (!state.won && !(typeof document !== 'undefined' && document.hidden)) {
         state.seconds += 1;
         updateMeta();
         if (state.seconds % 5 === 0) saveState();

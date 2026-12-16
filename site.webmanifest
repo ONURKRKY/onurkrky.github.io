@@ -1,0 +1,21 @@
+{
+  "name": "Darkrock Games Studio",
+  "short_name": "Darkrock",
+  "description": "Free classic board, card, logic, arcade and reflex web games.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#160B04",
+  "theme_color": "#160B04",
+  "icons": [
+    {
+      "src": "/assets/images/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/images/dr_logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

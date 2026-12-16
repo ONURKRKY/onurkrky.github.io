@@ -1577,6 +1577,12 @@
         });
       });
     });
+
+    if (typeof document !== "undefined" && document.addEventListener) {
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden && state === "running") togglePause();
+      });
+    }
   }
 
   function init() {

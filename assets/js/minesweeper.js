@@ -285,7 +285,7 @@
     st.boomIdx = -1;
     if (timerId) clearInterval(timerId);
     timerId = setInterval(function () {
-      if (st.placed && !st.over) {
+      if (st.placed && !st.over && !(typeof document !== 'undefined' && document.hidden)) {
         st.seconds++;
         updateHeader();
       }

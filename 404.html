@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>404 — Page Not Found | Darkrock Games Studio</title>
+  <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: #FFF8E7;
+      background:
+        radial-gradient(circle at top, #1b432c 0%, #112418 42%, #160B04 100%);
+    }
+    .card {
+      width: 100%;
+      max-width: 560px;
+      background: linear-gradient(165deg, #2B170A 0%, #190D05 100%);
+      border: 1.8px solid #D4AF37;
+      border-radius: 22px;
+      padding: 36px 26px 30px;
+      text-align: center;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 224, 130, 0.2);
+    }
+    .logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      border: 1.5px solid #D4AF37;
+      margin-bottom: 14px;
+    }
+    .code {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(2.8rem, 8vw, 4rem);
+      font-weight: 800;
+      line-height: 1;
+      margin: 0 0 8px;
+      background: linear-gradient(180deg, #FFF9D6 0%, #F6C445 60%, #C78A19 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 1.35rem;
+      color: #FFE082;
+    }
+    p {
+      margin: 0 0 22px;
+      color: #E7DCC6;
+      font-size: 0.96rem;
+      line-height: 1.55;
+    }
+    .primary-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .btn-gold, .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: transform 0.14s ease;
+    }
+    .btn-gold {
+      background: linear-gradient(180deg, #F6C445 0%, #D99B16 100%);
+      color: #1A0E05;
+      border: 1.5px solid #FFE89A;
+      box-shadow: 0 4px 0 #7C4403;
+    }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFF8E7;
+      border: 1.5px solid rgba(212, 175, 55, 0.65);
+    }
+    .btn-gold:hover, .btn-outline:hover { transform: translateY(-1px); }
+    .quick-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #C7B28E;
+      margin-bottom: 10px;
+    }
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+    .chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: rgba(16, 48, 30, 0.72);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: #FFE082;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .chip:hover { border-color: #FFE082; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img src="/assets/images/dr_logo.webp" alt="Darkrock Games Studio" class="logo" width="68" height="68" />
+    <div class="code">404</div>
+    <h1 id="tHeading">Page Not Found / Sayfa Bulunamadı</h1>
+    <p id="tDesc">The table or page you are looking for moved or does not exist. Jump right back to our classic games below.</p>
+    <div class="primary-row">
+      <a href="/" class="btn-gold">🇹🇷 Türkçe Ana Sayfa</a>
+      <a href="/en/" class="btn-outline">🇬🇧 English Home</a>
+    </div>
+    <div class="quick-title">Popular Games</div>
+    <div class="quick-links">
+      <a href="/en/play-backgammon.html" class="chip">🎲 Backgammon</a>
+      <a href="/en/tools/sudoku.html" class="chip">🔢 Sudoku</a>
+      <a href="/en/tools/2048.html" class="chip">🟧 2048</a>
+      <a href="/en/tools/snake-game.html" class="chip">🐍 Royal Snake</a>
+      <a href="/en/tools/brick-breaker.html" class="chip">🏓 Brick Breaker</a>
+      <a href="/en/tools/block-blast.html" class="chip">🧱 Block Blast</a>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var l = (navigator.language || "").toLowerCase().slice(0, 2);
+      if (l === "tr") {
+        document.documentElement.lang = "tr";
+        document.getElementById("tHeading").textContent = "Sayfa Bulunamadı";
+        document.getElementById("tDesc").textContent = "Aradığınız masa veya sayfa taşınmış olabilir. Aşağıdan oyunlara hemen dönebilirsiniz.";
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -161,6 +161,29 @@
 
   var T = I18N[LANG] || I18N.en;
 
+  var STAT_LABELS = {
+    best:      { tr: "Rekor", en: "Best", es: "Récord", de: "Rekord", pt: "Recorde", ar: "الأفضل", fr: "Record", ja: "ベスト", ru: "Рекорд" },
+    rounds:    { tr: "Tur", en: "Rounds", es: "Rondas", de: "Runden", pt: "Rodadas", ar: "الجولات", fr: "Manches", ja: "ラウンド", ru: "Раунды" },
+    acc:       { tr: "İsabet", en: "Acc", es: "Precisión", de: "Treffer", pt: "Precisão", ar: "الدقة", fr: "Précision", ja: "命中率", ru: "Точность" },
+    mode:      { tr: "Mod", en: "Mode", es: "Modo", de: "Modus", pt: "Modo", ar: "الوضع", fr: "Mode", ja: "モード", ru: "Режим" },
+    level:     { tr: "Seviye", en: "Level", es: "Nivel", de: "Level", pt: "Nível", ar: "المستوى", fr: "Niveau", ja: "レベル", ru: "Уровень" },
+    stage:     { tr: "Aşama", en: "Stage", es: "Fase", de: "Stufe", pt: "Fase", ar: "المرحلة", fr: "Niveau", ja: "ステージ", ru: "Этап" },
+    time:      { tr: "Süre", en: "Time", es: "Tiempo", de: "Zeit", pt: "Tempo", ar: "الوقت", fr: "Temps", ja: "時間", ru: "Время" },
+    grid:      { tr: "Izgara", en: "Grid", es: "Tablero", de: "Gitter", pt: "Grade", ar: "الشبكة", fr: "Grille", ja: "盤面", ru: "Поле" },
+    "max tile":{ tr: "En Büyük", en: "Max Tile", es: "Ficha Máx", de: "Max Stein", pt: "Peça Máx", ar: "أعلى قطعة", fr: "Tuile Max", ja: "最大タイル", ru: "Макс. плитка" },
+    moves:     { tr: "Hamle", en: "Moves", es: "Jugadas", de: "Züge", pt: "Jogadas", ar: "الحركات", fr: "Coups", ja: "手数", ru: "Ходы" },
+    length:    { tr: "Uzunluk", en: "Length", es: "Largo", de: "Länge", pt: "Tamanho", ar: "الطول", fr: "Longueur", ja: "長さ", ru: "Длина" },
+    "max combo":{ tr: "Maks Seri", en: "Max Combo", es: "Combo Máx", de: "Max Kombo", pt: "Combo Máx", ar: "أقصى تتابع", fr: "Combo Max", ja: "最大コンボ", ru: "Макс. серия" },
+    avg:       { tr: "Ortalama", en: "Avg", es: "Media", de: "Schnitt", pt: "Média", ar: "المتوسط", fr: "Moyenne", ja: "平均", ru: "Среднее" }
+  };
+
+  function translateStatLabel(label) {
+    var raw = String(label || "").trim();
+    var entry = STAT_LABELS[raw.toLowerCase()];
+    if (entry && entry[LANG]) return entry[LANG];
+    return raw;
+  }
+
   function cleanGameTitle(fallback) {
     if (fallback && String(fallback).trim()) return String(fallback).trim();
     if (typeof document !== "undefined") {
@@ -239,6 +262,7 @@
       "body.dr-fs-active{overflow:hidden!important;}" +
       "body.dr-fs-active .site-header,body.dr-fs-active .breadcrumbs,body.dr-fs-active .article-header,body.dr-fs-active .article-card,body.dr-fs-active .howto-strip,body.dr-fs-active .site-footer,body.dr-fs-active .dr-ch-banner{display:none!important;}" +
       "body.dr-fs-active .dr-fs-shell,.dr-fs-shell:fullscreen,.dr-fs-shell:-webkit-full-screen{position:fixed!important;inset:0!important;z-index:9950!important;width:100vw!important;max-width:none!important;height:100dvh!important;margin:0!important;border-radius:0!important;border:none!important;overflow-y:auto!important;overflow-x:hidden!important;padding:54px 12px 20px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;background:radial-gradient(circle at top,#1c3627 0%,#0f1e16 55%,#140b05 100%)!important;box-sizing:border-box!important;}" +
+      "body.dr-fs-active section.tool-panel.dr-fs-shell,section.tool-panel.dr-fs-shell:fullscreen,section.tool-panel.dr-fs-shell:-webkit-full-screen{background:#E3CEAA!important;background-image:radial-gradient(circle at 50% 35%,rgba(255,251,240,.48) 0%,rgba(154,114,64,.14) 100%)!important;color:#141821!important;}" +
       ".dr-fs-shell > :not(.dr-fs-exit-fab):not(.ms-banner):not(.mm-banner):not(.sd-victory-box){width:100%;max-width:920px;}" +
       "body.dr-fs-active .rt-pad,.dr-fs-shell:fullscreen .rt-pad{min-height:62dvh!important;}" +
       "body.dr-fs-active .at-arena,.dr-fs-shell:fullscreen .at-arena{height:62dvh!important;}" +
@@ -432,7 +456,7 @@
         else { c.fillRect(px, sy, pillW, 92); c.strokeRect(px, sy, pillW, 92); }
         c.fillStyle = "#C7B89E";
         c.font = "700 20px sans-serif";
-        c.fillText(String(stItem.label || "").slice(0, 18), px + pillW / 2, sy + 32);
+        c.fillText(String(translateStatLabel(stItem.label)).slice(0, 18), px + pillW / 2, sy + 32);
         c.fillStyle = "#FFF8E7";
         c.font = "900 30px sans-serif";
         c.fillText(String(stItem.value || "").slice(0, 16), px + pillW / 2, sy + 68);
@@ -866,6 +890,7 @@
     shareChallenge: shareChallenge,
     downloadCard: downloadCard,
     initBanner: initBanner,
-    formatMetric: formatMetric
+    formatMetric: formatMetric,
+    translateStatLabel: translateStatLabel
   };
 })();

@@ -1,6 +1,5 @@
 (function () {
   var LANG = (document.documentElement.lang || 'tr').slice(0, 2).toLowerCase();
-  var IS_EN = LANG !== 'tr';
   var BEST_KEY = 'darkrock_memory_best_v1';
 
   var CARDS_POOL = [
@@ -241,7 +240,7 @@
 
     if (timerId) clearInterval(timerId);
     timerId = setInterval(function () {
-      if (st.started && !st.won) {
+      if (st.started && !st.won && !(typeof document !== 'undefined' && document.hidden)) {
         st.seconds++;
         updateStats();
       }
@@ -307,7 +306,7 @@
     grid.className = 'mm-grid cols-' + cfg.cols;
 
     grid.innerHTML = st.deck.map(function (c, i) {
-      var label = IS_EN ? c.en : c.tr;
+      var label = LANG === 'tr' ? c.tr : c.en;
       return '<button type="button" class="mm-card" data-idx="' + i + '" aria-label="' + label + '">' +
         '<span class="mm-inner">' +
         '<span class="mm-face mm-back"><span class="mm-back-frame"><span class="mm-back-medallion">✦</span></span></span>' +

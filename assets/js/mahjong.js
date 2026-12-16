@@ -671,7 +671,7 @@
   }
 
   setInterval(function () {
-    if (timerStarted && !gameFinished && (!elOverlay || elOverlay.hidden)) {
+    if (timerStarted && !gameFinished && (!elOverlay || elOverlay.hidden) && !(typeof document !== 'undefined' && document.hidden)) {
       elapsedSec++;
       if (elTime) elTime.textContent = formatTime(elapsedSec);
     }

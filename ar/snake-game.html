@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لعبة الأفعى الملكية (Snake 60 FPS) مجاناً | Darkrock Studio</title>
+  <meta name="description" content="العب لعبة الثعبان الكلاسيكية بسلاسة 60 إطاراً في الثانية مع تفاح الياقوت والتاج الذهبي وتتابع ×5 ووضع البوابات مجاناً.">
+  <link rel="canonical" href="https://darkrockstudio.net/ar/snake-game.html">
+  <link rel="alternate" hreflang="tr" href="https://darkrockstudio.net/araclar/yilan-oyunu.html">
+  <link rel="alternate" hreflang="en" href="https://darkrockstudio.net/en/tools/snake-game.html">
+  <link rel="alternate" hreflang="es" href="https://darkrockstudio.net/es/snake-game.html">
+  <link rel="alternate" hreflang="de" href="https://darkrockstudio.net/de/snake-game.html">
+  <link rel="alternate" hreflang="pt" href="https://darkrockstudio.net/pt/snake-game.html">
+  <link rel="alternate" hreflang="ar" href="https://darkrockstudio.net/ar/snake-game.html">
+  <link rel="alternate" hreflang="x-default" href="https://darkrockstudio.net/en/tools/snake-game.html">
+
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:site_name" content="Darkrock Games Studio">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="لعبة الأفعى الملكية (Snake 60 FPS) مجاناً | Darkrock Studio">
+  <meta property="og:description" content="العب لعبة الثعبان الكلاسيكية بسلاسة 60 إطاراً في الثانية مع تفاح الياقوت والتاج الذهبي وتتابع ×5 ووضع البوابات مجاناً.">
+  <meta property="og:url" content="https://darkrockstudio.net/ar/snake-game.html">
+  <meta property="og:image" content="https://darkrockstudio.net/assets/images/tools/yilan_oyunu.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="google-adsense-account" content="ca-pub-5059706166608811">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/editorial.css?v=4">
+  <link rel="stylesheet" href="/assets/css/light-theme.css?v=19">
+  <link rel="stylesheet" href="/assets/css/snake.css?v=1">
+
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "WebApplication", "name": "الأفعى الملكية (Royal Snake)", "url": "https://darkrockstudio.net/ar/snake-game.html", "applicationCategory": "GameApplication", "operatingSystem": "Web Browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5059706166608811" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LPSH1RSVVZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LPSH1RSVVZ');
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://darkrockstudio.net/ar/"}, {"@type": "ListItem", "position": 2, "name": "رد الفعل والمهارة", "item": "https://darkrockstudio.net/ar/#games"}, {"@type": "ListItem", "position": 3, "name": "الأفعى الملكية", "item": "https://darkrockstudio.net/ar/snake-game.html"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "هل تعمل بسلاسة على الجوال؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، تدعم السحب المستمر مباشرة فوق اللوحة بالإضافة إلى أزرار الاتجاه الخشبية في الأسفل."}}, {"@type": "Question", "name": "هل يُحفظ الرقم القياسي لكل وضع؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، يتم حفظ أفضل نتيجة لكل من الوضع الكلاسيكي ووضع البوابات بشكل منفصل."}}]}
+  </script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/ar/" class="brand-logo">
+        <div class="brand-emblem"><img src="/assets/images/dr_logo.webp" alt="Darkrock Studio Logo" width="40" height="40" decoding="async"></div>
+        <div>
+          <div class="brand-title font-cinzel">DARKROCK</div>
+          <div class="brand-subtitle">GAMES STUDIO</div>
+        </div>
+      </a>
+      <nav class="site-nav" aria-label="Menu">
+        <a href="/ar/">الرئيسية</a>
+        <a href="/ar/#games">الألعاب</a>
+        <a href="/ar/#quick-puzzles" class="active">الألغاز</a>
+        <a href="/ar/#tools">الأدوات</a>
+        <a href="/en/guides/">الأدلة</a>
+        <a href="/en/about.html">من نحن</a>
+        <a href="/en/contact.html">التواصل</a>
+      </nav>
+      <div class="header-actions">
+        <details class="lang-selector-wrap">
+          <summary class="lang-dropdown-btn" aria-label="Language">
+            <span>🇸🇦</span><span>AR</span>
+            <svg viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+          </summary>
+          <div class="lang-dropdown-menu">
+            <a href="/araclar/yilan-oyunu.html" class="lang-option" hreflang="tr">🇹🇷 Türkçe (TR)</a>
+            <a href="/en/tools/snake-game.html" class="lang-option" hreflang="en">🇬🇧 English (EN)</a>
+            <a href="/es/snake-game.html" class="lang-option" hreflang="es">🇪🇸 Español (ES)</a>
+            <a href="/de/snake-game.html" class="lang-option" hreflang="de">🇩🇪 Deutsch (DE)</a>
+            <a href="/pt/snake-game.html" class="lang-option" hreflang="pt">🇧🇷 Português (PT)</a>
+            <a href="/ar/snake-game.html" class="lang-option selected" aria-current="page">🇸🇦 العربية (AR)</a>
+          </div>
+        </details>
+        <button class="mobile-menu-btn" type="button" aria-label="Menu" aria-expanded="false">
+          <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/ar/">الرئيسية</a><span>›</span>
+        <a href="/ar/#games">رد الفعل والمهارة</a><span>›</span>
+        <span>الأفعى الملكية</span>
+      </nav>
+
+      <header class="article-header" style="margin-bottom: 18px;">
+        <div class="article-eyebrow">رد الفعل والمهارة</div>
+        <h1 class="font-cinzel">الأفعى الملكية (Royal Snake)</h1>
+        <p class="article-lead">تجوّل على الطاولة الزمردية، واجمع تفاح الياقوت والتاج الذهبي لرفع التتابع إلى ×5 في الوضع الكلاسيكي أو البوابات!</p>
+      </header>
+
+      <section class="sn-shell" id="snApp" data-lang="ar" tabindex="0" aria-label="الأفعى الملكية (Royal Snake)">
+        <div class="sn-stats">
+          <div class="sn-stat-card"><div class="sn-stat-lbl">النقاط</div><div class="sn-stat-val" id="snScore">0</div></div>
+          <div class="sn-stat-card"><div class="sn-stat-lbl">الطول</div><div class="sn-stat-val" id="snLen">4</div></div>
+          <div class="sn-stat-card"><div class="sn-stat-lbl">التتابع</div><div class="sn-stat-val" id="snCombo">×1</div></div>
+          <div class="sn-stat-card"><div class="sn-stat-lbl">القياسي</div><div class="sn-stat-val" id="snBest">0</div></div>
+        </div>
+
+        <div class="sn-mode-row">
+          <div class="sn-modes" role="group" aria-label="Game Mode">
+            <button type="button" class="sn-mode-btn active" data-mode="classic" aria-pressed="true" onclick="snGame.setMode('classic')">🏰 جدران كلاسيكية</button>
+            <button type="button" class="sn-mode-btn" data-mode="portal" aria-pressed="false" onclick="snGame.setMode('portal')">🌀 عبور البوابات</button>
+          </div>
+          <div class="sn-status-badges">
+            <span class="sn-chill-badge" id="snChillBadge">❄️ بطء</span>
+            <div class="sn-combo-wrap" title="Combo Timer">
+              <div class="sn-combo-track"><div class="sn-combo-fill" id="snComboFill"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sn-arena-frame" dir="ltr">
+          <div class="sn-canvas-wrap">
+            <canvas id="snCanvas" width="560" height="560"></canvas>
+            <div class="sn-overlay" id="snOverlay"></div>
+          </div>
+        </div>
+
+        <div class="sn-dpad" dir="ltr" aria-label="Directional Controls">
+          <button type="button" class="sn-dpad-btn sn-dpad-up" data-dir="up" aria-label="Up">▲</button>
+          <button type="button" class="sn-dpad-btn sn-dpad-left" data-dir="left" aria-label="Left">◀</button>
+          <div class="sn-dpad-center" aria-hidden="true">◆</div>
+          <button type="button" class="sn-dpad-btn sn-dpad-right" data-dir="right" aria-label="Right">▶</button>
+          <button type="button" class="sn-dpad-btn sn-dpad-down" data-dir="down" aria-label="Down">▼</button>
+        </div>
+
+        <div class="sn-toolbar">
+          <button type="button" class="btn-outline" id="snSoundBtn" onclick="snGame.toggleSound()">🔊</button>
+          <button type="button" class="btn-outline" id="snPauseBtn" onclick="snGame.togglePause()">⏸ إيقاف</button>
+          <button type="button" class="btn-gold" onclick="snGame.start()">🔄 إعادة</button>
+        </div>
+      </section>
+
+      <article class="article-card" style="max-width: 900px;">
+        <div class="howto-strip" id="rules">
+          <div class="howto-head">
+            <h2 class="howto-heading">🧭 كيف تلعب في 3 خطوات</h2>
+            <span class="howto-meta">⌨️ الأسهم/WASD • 📱 السحب و D-Pad</span>
+          </div>
+          <div class="howto-grid">
+            <div class="howto-card">
+              <div class="howto-card-top"><span class="howto-step-num">1</span><span class="howto-icon" aria-hidden="true">🍎</span><span class="howto-title">اجمع تفاح الياقوت</span></div>
+              <p class="howto-desc">تحكم بالأسهم أو WASD أو السحب المستمر بإصبعك أو أزرار الاتجاه الخشبية.</p>
+            </div>
+            <div class="howto-card">
+              <div class="howto-card-top"><span class="howto-step-num">2</span><span class="howto-icon" aria-hidden="true">👑</span><span class="howto-title">ارفع التتابع حتى ×5</span></div>
+              <p class="howto-desc">التقط التفاح متتالياً لمضاعفة النقاط حتى ×5 واحصل على التاج الذهبي (+50).</p>
+            </div>
+            <div class="howto-card">
+              <div class="howto-card-top"><span class="howto-step-num">3</span><span class="howto-icon" aria-hidden="true">🌀</span><span class="howto-title">كلاسيكي أو بوابات</span></div>
+              <p class="howto-desc">تجنب الجدران في الكلاسيكي أو اعبر من جهة لأخرى في وضع البوابات.</p>
+            </div>
+          </div>
+        </div>
+
+        <h2>لعبة الثعبان بسلاسة 60 إطاراً ومؤثرات صوتية غنية</h2>
+        <p>تقدم <strong>الأفعى الملكية</strong> حركة سلسة بسرعة <strong>60 إطاراً في الثانية</strong> مع طابور أوامر ذكي يمنع ضياع المنعطفات السريعة أو الارتطام العكسي بزاوية 180 درجة.</p>
+
+        <h3>الجواهر والمكافآت</h3>
+        <ul>
+          <li><strong>🍎 تفاحة الياقوت (+10 × التتابع):</strong> ترفع المضاعف حتى ×5 عند الالتقاط السريع.</li>
+          <li><strong>👑 تفاحة التاج الذهبي (+50 × التتابع):</strong> تظهر كل 5 تفاحات لفترة محدودة.</li>
+          <li><strong>❄️ جوهرة الجليد (+30 × التتابع):</strong> تبطئ السرعة مؤقتاً لمدة 5.5 ثوانٍ في المراحل السريعة.</li>
+        </ul>
+
+        <h3>نصيحة لتحقيق أعلى رقم</h3>
+        <p>حافظ على مسارات واسعة بمحاذاة الأطراف وتجنب إغلاق المساحات حول ذيلك مع زيادة طول الأفعى.</p>
+
+        <h3>الأسئلة الشائعة</h3>
+        <p><strong>هل تعمل بسلاسة على الجوال؟</strong> نعم، تدعم السحب المستمر مباشرة فوق اللوحة بالإضافة إلى أزرار الاتجاه الخشبية في الأسفل.</p>
+        <p><strong>هل يُحفظ الرقم القياسي لكل وضع؟</strong> نعم، يتم حفظ أفضل نتيجة لكل من الوضع الكلاسيكي ووضع البوابات بشكل منفصل.</p>
+
+        <div class="cta-game-box">
+          <div class="cta-game-text">
+            <h3>أكمل تحديات رد الفعل والمهارة</h3>
+            <p>جرّب أيضاً اختبار التصويب واختبار سرعة رد الفعل!</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="/ar/aim-trainer.html" class="btn-gold">🎯 اختبار التصويب ←</a>
+            <a href="/ar/reaction-time.html" class="btn-outline">⚡ سرعة رد الفعل</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom: 10px;">
+            <div class="brand-emblem"><img src="/assets/images/dr_logo.webp" alt="DR Logo" width="40" height="40" decoding="async"></div>
+            <div>
+              <div class="brand-title font-cinzel">DARKROCK</div>
+              <div class="brand-subtitle">GAMES STUDIO</div>
+            </div>
+          </div>
+          <p class="footer-brand-desc">ألعاب الطاولة والورق والذكاء ورد الفعل الكلاسيكية بتصميم فاخر وسرعة فورية في المتصفح.</p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">الألعاب ورد الفعل</h4>
+          <ul class="footer-links">
+            <li><a href="/ar/snake-game.html">الأفعى الملكية</a></li>
+            <li><a href="/ar/aim-trainer.html">اختبار التصويب</a></li>
+            <li><a href="/ar/reaction-time.html">سرعة رد الفعل</a></li>
+            <li><a href="/ar/sudoku.html">سودوكو اليومي</a></li>
+            <li><a href="/ar/backgammon.html">طاولة الزهر</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">الأدلة والاستوديو</h4>
+          <ul class="footer-links">
+            <li><a href="/en/guides/">أكاديمية الاستراتيجية</a></li>
+            <li><a href="/en/about.html">من نحن</a></li>
+            <li><a href="/en/contact.html">التواصل</a></li>
+            <li><a href="/en/privacy.html">الخصوصية</a></li>
+            <li><a href="/en/tools/snake-game.html">English (EN)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Darkrock Games Studio. جميع الحقوق محفوظة.</div>
+        <div>darkrockstudio.net • support@darkrockstudio.net</div>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/portal-ui.js?v=2" defer></script>
+  <script src="/assets/js/reflex-fx.js?v=3" defer></script>
+  <script src="/assets/js/snake.js?v=1" defer></script>
+</body>
+
+</html>

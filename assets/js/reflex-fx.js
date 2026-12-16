@@ -60,7 +60,7 @@
       "body.dr-focus-mode .site-header,body.dr-focus-mode .breadcrumbs,body.dr-focus-mode .article-header,body.dr-focus-mode .article-card,body.dr-focus-mode .site-footer{display:none!important;}" +
       "body.dr-focus-mode main{padding:6px 0!important;}" +
       "body.dr-focus-mode main>.container{padding:0 6px!important;max-width:960px!important;}" +
-      "body.dr-focus-mode .rt-shell,body.dr-focus-mode .cv-shell,body.dr-focus-mode .st-shell,body.dr-focus-mode .at-shell{margin:0 auto!important;min-height:calc(100dvh - 14px);display:flex;flex-direction:column;justify-content:center;}" +
+      "body.dr-focus-mode .rt-shell,body.dr-focus-mode .cv-shell,body.dr-focus-mode .st-shell,body.dr-focus-mode .at-shell,body.dr-focus-mode .sn-shell{margin:0 auto!important;min-height:calc(100dvh - 14px);display:flex;flex-direction:column;justify-content:center;}" +
       "body.dr-focus-mode .rt-pad{min-height:62dvh!important;}" +
       "body.dr-focus-mode .at-arena{height:64dvh!important;}" +
       "@media(max-width:600px){.breadcrumbs{margin-bottom:6px!important;font-size:.76rem!important;}.article-header{margin-bottom:10px!important;}.article-header h1{font-size:1.38rem!important;margin-bottom:4px!important;}.article-lead{font-size:.86rem!important;line-height:1.38!important;}main>.container{padding-left:8px!important;padding-right:8px!important;}}";
@@ -69,7 +69,7 @@
 
   function attachFocusButton() {
     injectStyles();
-    const toolbar = document.querySelector(".rt-toolbar, .cv-toolbar, .st-toolbar, .at-toolbar");
+    const toolbar = document.querySelector(".rt-toolbar, .cv-toolbar, .st-toolbar, .at-toolbar, .sn-toolbar");
     if (!toolbar || document.getElementById("drFocusBtn")) return;
     const lang = (document.documentElement.lang || "tr").toLowerCase().slice(0, 2);
     const labels = {

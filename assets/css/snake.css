@@ -1,0 +1,421 @@
+/* Darkrock Studio — Royal Emerald & Gold Snake (v1) */
+.sn-shell {
+  max-width: 820px;
+  margin: 0 auto 30px;
+  background:
+    linear-gradient(160deg, rgba(43, 23, 11, 0.92) 0%, rgba(22, 11, 4, 0.97) 100%),
+    url('/assets/images/textures/jm_walnut_velvet_bg.webp') center/cover no-repeat;
+  border: 2.5px solid #B58122;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow:
+    0 22px 48px rgba(15, 7, 2, 0.45),
+    inset 0 1px 0 rgba(255, 224, 130, 0.3),
+    inset 0 -2px 8px rgba(0, 0, 0, 0.5);
+  color: #FFF8E7;
+}
+
+.sn-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.sn-stat-card {
+  background: linear-gradient(180deg, rgba(24, 12, 5, 0.85) 0%, rgba(12, 6, 2, 0.9) 100%);
+  border: 1.2px solid rgba(212, 175, 55, 0.42);
+  border-radius: 12px;
+  padding: 8px 10px;
+  text-align: center;
+  box-shadow: inset 0 1px 0 rgba(255, 224, 130, 0.14), 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.sn-stat-lbl {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.65px;
+  color: #D7CBB8;
+  margin-bottom: 2px;
+}
+
+.sn-stat-val {
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: #FFE082;
+  font-variant-numeric: tabular-nums;
+}
+
+.sn-mode-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.sn-modes {
+  display: inline-flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.sn-mode-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.3px solid rgba(212, 175, 55, 0.42);
+  background: rgba(20, 10, 4, 0.72);
+  color: #E8DFD1;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sn-mode-btn:hover {
+  border-color: #FFE082;
+  color: #FFFFFF;
+}
+
+.sn-mode-btn.active {
+  background: linear-gradient(135deg, #FCE078 0%, #E5AA14 100%);
+  color: #141821;
+  border-color: #D69B0E;
+  box-shadow: 0 3px 10px rgba(234, 179, 34, 0.28);
+}
+
+.sn-status-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sn-combo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 132px;
+}
+
+.sn-combo-track {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(12, 6, 2, 0.85);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  overflow: hidden;
+}
+
+.sn-combo-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #F59E0B, #FFE082);
+  box-shadow: 0 0 10px rgba(255, 224, 130, 0.65);
+  transition: width 0.08s linear;
+}
+
+.sn-chill-badge {
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(14, 116, 144, 0.45);
+  border: 1px solid #38BDF8;
+  color: #E0F2FE;
+  display: none;
+}
+
+.sn-chill-badge.is-active {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Carved Walnut & Brass Board Frame */
+.sn-arena-frame {
+  position: relative;
+  max-width: 560px;
+  width: 100%;
+  margin: 0 auto;
+  border-radius: 18px;
+  padding: 10px;
+  background:
+    linear-gradient(135deg, rgba(118, 72, 30, 0.78) 0%, rgba(56, 28, 10, 0.9) 50%, rgba(92, 52, 20, 0.8) 100%),
+    url('/assets/images/textures/jm_walnut_velvet_bg.webp') center/cover no-repeat;
+  border: 2px solid #D4A438;
+  box-shadow:
+    inset 0 2px 6px rgba(255, 224, 130, 0.24),
+    inset 0 -3px 10px rgba(0, 0, 0, 0.65),
+    0 14px 30px rgba(0, 0, 0, 0.45);
+}
+
+.sn-canvas-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 11px;
+  overflow: hidden;
+  border: 1.5px solid rgba(212, 175, 55, 0.45);
+  background: #082817;
+  box-shadow: inset 0 0 38px rgba(0, 0, 0, 0.55);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.sn-canvas-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.sn-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 11px;
+  background:
+    radial-gradient(circle at center, rgba(12, 38, 25, 0.9) 0%, rgba(6, 18, 11, 0.96) 100%),
+    url('/assets/images/textures/emerald_felt_bg.webp') center/cover no-repeat;
+  backdrop-filter: blur(5px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px 18px;
+  z-index: 5;
+}
+
+.sn-overlay[hidden] {
+  display: none;
+}
+
+.sn-ov-title {
+  font-size: 1.52rem;
+  font-weight: 800;
+  color: #FFE082;
+  margin: 0 0 6px;
+}
+
+.sn-ov-score {
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: #FFFFFF;
+  line-height: 1.05;
+  margin: 4px 0 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sn-ov-sub {
+  font-size: 0.92rem;
+  color: #E8DFD1;
+  max-width: 410px;
+  margin: 0 auto 14px;
+  line-height: 1.48;
+}
+
+.sn-ov-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto 16px;
+}
+
+.sn-legend-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(16, 9, 4, 0.75);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #FFF8E7;
+}
+
+.sn-rank-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(20, 10, 4, 0.85);
+  border: 1.5px solid #E5BA54;
+  color: #FFE082;
+  font-weight: 800;
+  font-size: 0.88rem;
+}
+
+.sn-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.sn-toolbar .btn-outline {
+  color: #FFF8E7;
+  border-color: rgba(212, 175, 55, 0.55);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.sn-toolbar .btn-outline:hover {
+  background: rgba(212, 175, 55, 0.22);
+  border-color: #FFE082;
+}
+
+/* Tactile Walnut & Brass Mobile D-Pad */
+.sn-dpad {
+  display: none;
+  margin: 14px auto 0;
+  width: 196px;
+  grid-template-columns: repeat(3, 58px);
+  grid-template-rows: repeat(3, 48px);
+  gap: 8px;
+  justify-content: center;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.sn-dpad-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  border: 1.5px solid #D4A438;
+  background: linear-gradient(180deg, #4B2B15 0%, #271307 100%);
+  color: #FFE082;
+  font-size: 1.15rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 224, 130, 0.3),
+    0 3px 0 #140903,
+    0 6px 12px rgba(0, 0, 0, 0.4);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.1s ease;
+}
+
+.sn-dpad-btn:active,
+.sn-dpad-btn.is-pressed {
+  transform: translateY(2px);
+  background: linear-gradient(180deg, #FCE078 0%, #E5AA14 100%);
+  color: #141821;
+  box-shadow: 0 1px 0 #140903;
+}
+
+.sn-dpad-up { grid-column: 2; grid-row: 1; }
+.sn-dpad-left { grid-column: 1; grid-row: 2; }
+.sn-dpad-center {
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  background: radial-gradient(circle, rgba(255, 224, 130, 0.18), rgba(18, 9, 4, 0.7));
+  color: #FFE082;
+  font-size: 0.9rem;
+}
+.sn-dpad-right { grid-column: 3; grid-row: 2; }
+.sn-dpad-down { grid-column: 2; grid-row: 3; }
+
+body.dr-focus-mode .sn-arena-frame {
+  max-width: min(560px, 64dvh);
+}
+
+@media (max-width: 820px) {
+  .sn-dpad {
+    display: grid;
+  }
+}
+
+@media (max-width: 600px) {
+  .sn-shell {
+    padding: 10px 8px 14px;
+    border-radius: 15px;
+  }
+
+  .sn-stats {
+    gap: 5px;
+    margin-bottom: 9px;
+  }
+
+  .sn-stat-card {
+    padding: 6px 3px;
+    border-radius: 9px;
+  }
+
+  .sn-stat-lbl {
+    font-size: 0.6rem;
+    letter-spacing: 0.2px;
+  }
+
+  .sn-stat-val {
+    font-size: 0.96rem;
+  }
+
+  .sn-mode-row {
+    gap: 6px;
+    margin-bottom: 9px;
+  }
+
+  .sn-mode-btn {
+    padding: 5px 10px;
+    font-size: 0.76rem;
+  }
+
+  .sn-combo-wrap {
+    min-width: 96px;
+  }
+
+  .sn-arena-frame {
+    padding: 6px;
+    border-radius: 14px;
+  }
+
+  .sn-ov-title {
+    font-size: 1.24rem;
+  }
+
+  .sn-ov-score {
+    font-size: 2.2rem;
+  }
+
+  .sn-ov-sub {
+    font-size: 0.82rem;
+    margin-bottom: 10px;
+  }
+
+  .sn-ov-legend {
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+
+  .sn-legend-pill {
+    font-size: 0.72rem;
+    padding: 4px 8px;
+  }
+
+  .sn-dpad {
+    margin-top: 10px;
+    grid-template-columns: repeat(3, 54px);
+    grid-template-rows: repeat(3, 44px);
+    gap: 6px;
+  }
+
+  body.dr-focus-mode .sn-arena-frame {
+    max-width: min(500px, 52dvh);
+  }
+}

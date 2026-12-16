@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Juego de la Serpiente Real (Snake 60 FPS) | Darkrock Studio</title>
+  <meta name="description" content="Juega gratis al clásico Snake con animación fluida a 60 FPS, manzanas rubí, coronas doradas, rachas ×5 y modo Portal.">
+  <link rel="canonical" href="https://darkrockstudio.net/es/snake-game.html">
+  <link rel="alternate" hreflang="tr" href="https://darkrockstudio.net/araclar/yilan-oyunu.html">
+  <link rel="alternate" hreflang="en" href="https://darkrockstudio.net/en/tools/snake-game.html">
+  <link rel="alternate" hreflang="es" href="https://darkrockstudio.net/es/snake-game.html">
+  <link rel="alternate" hreflang="de" href="https://darkrockstudio.net/de/snake-game.html">
+  <link rel="alternate" hreflang="pt" href="https://darkrockstudio.net/pt/snake-game.html">
+  <link rel="alternate" hreflang="ar" href="https://darkrockstudio.net/ar/snake-game.html">
+  <link rel="alternate" hreflang="x-default" href="https://darkrockstudio.net/en/tools/snake-game.html">
+
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Darkrock Games Studio">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Juego de la Serpiente Real (Snake 60 FPS) | Darkrock Studio">
+  <meta property="og:description" content="Juega gratis al clásico Snake con animación fluida a 60 FPS, manzanas rubí, coronas doradas, rachas ×5 y modo Portal.">
+  <meta property="og:url" content="https://darkrockstudio.net/es/snake-game.html">
+  <meta property="og:image" content="https://darkrockstudio.net/assets/images/tools/yilan_oyunu.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="google-adsense-account" content="ca-pub-5059706166608811">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/editorial.css?v=4">
+  <link rel="stylesheet" href="/assets/css/light-theme.css?v=19">
+  <link rel="stylesheet" href="/assets/css/snake.css?v=1">
+
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "WebApplication", "name": "Serpiente Real (Royal Snake)", "url": "https://darkrockstudio.net/es/snake-game.html", "applicationCategory": "GameApplication", "operatingSystem": "Web Browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5059706166608811" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LPSH1RSVVZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LPSH1RSVVZ');
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://darkrockstudio.net/es/"}, {"@type": "ListItem", "position": 2, "name": "Reflejos y Habilidad", "item": "https://darkrockstudio.net/es/#games"}, {"@type": "ListItem", "position": 3, "name": "Serpiente Real", "item": "https://darkrockstudio.net/es/snake-game.html"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Funciona bien en móvil?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, admite deslizamiento continuo directamente sobre el tablero o botones D-Pad inferiores sin latencia."}}, {"@type": "Question", "name": "¿Se guardan los récords por modo?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, Muros Clásicos y Modo Portal conservan su mejor puntuación por separado."}}]}
+  </script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/es/" class="brand-logo">
+        <div class="brand-emblem"><img src="/assets/images/dr_logo.webp" alt="Darkrock Studio Logo" width="40" height="40" decoding="async"></div>
+        <div>
+          <div class="brand-title font-cinzel">DARKROCK</div>
+          <div class="brand-subtitle">GAMES STUDIO</div>
+        </div>
+      </a>
+      <nav class="site-nav" aria-label="Menu">
+        <a href="/es/">Inicio</a>
+        <a href="/es/#games">Juegos</a>
+        <a href="/es/#quick-puzzles" class="active">Puzles</a>
+        <a href="/es/#tools">Herramientas</a>
+        <a href="/en/guides/">Guías</a>
+        <a href="/en/about.html">Studio</a>
+        <a href="/en/contact.html">Contacto</a>
+      </nav>
+      <div class="header-actions">
+        <details class="lang-selector-wrap">
+          <summary class="lang-dropdown-btn" aria-label="Language">
+            <span>🇪🇸</span><span>ES</span>
+            <svg viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+          </summary>
+          <div class="lang-dropdown-menu">
+            <a href="/araclar/yilan-oyunu.html" class="lang-option" hreflang="tr">🇹🇷 Türkçe (TR)</a>
+            <a href="/en/tools/snake-game.html" class="lang-option" hreflang="en">🇬🇧 English (EN)</a>
+            <a href="/es/snake-game.html" class="lang-option selected" aria-current="page">🇪🇸 Español (ES)</a>
+            <a href="/de/snake-game.html" class="lang-option" hreflang="de">🇩🇪 Deutsch (DE)</a>
+            <a href="/pt/snake-game.html" class="lang-option" hreflang="pt">🇧🇷 Português (PT)</a>
+            <a href="/ar/snake-game.html" class="lang-option" hreflang="ar">🇸🇦 العربية (AR)</a>
+          </div>
+        </details>
+        <button class="mobile-menu-btn" type="button" aria-label="Menu" aria-expanded="false">
+          <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/es/">Inicio</a><span>›</span>
+        <a href="/es/#games">Reflejos y Habilidad</a><span>›</span>
+        <span>Serpiente Real</span>
+      </nav>
+
+      <header class="article-header" style="margin-bottom: 18px;">
+        <div class="article-eyebrow">REFLEJOS Y HABILIDAD</div>
+        <h1 class="font-cinzel">Serpiente Real (Royal Snake)</h1>
+        <p class="article-lead">Recoge manzanas rubí sobre el tapete esmeralda, encadena rachas ×5 y domina los modos Muros Clásicos o Portal.</p>
+      </header>
+
+      <section class="sn-shell" id="snApp" data-lang="es" tabindex="0" aria-label="Serpiente Real (Royal Snake)">
+        <div class="sn-stats">
+          <div class="sn-stat-card"><div class="sn-stat-lbl">Puntos</div><div class="sn-stat-val" id="snScore">0</div></div>
+          <div class="sn-stat-card"><div class="sn-stat-lbl">Largo</div><div class="sn-stat-val" id="snLen">4</div></div>
+          <div class="sn-stat-card"><div class="sn-stat-lbl">Racha</div><div class="sn-stat-val" id="snCombo">×1</div></div>
+          <div class="sn-stat-card"><div class="sn-stat-lbl">Récord</div><div class="sn-stat-val" id="snBest">0</div></div>
+        </div>
+
+        <div class="sn-mode-row">
+          <div class="sn-modes" role="group" aria-label="Game Mode">
+            <button type="button" class="sn-mode-btn active" data-mode="classic" aria-pressed="true" onclick="snGame.setMode('classic')">🏰 Muros Clásicos</button>
+            <button type="button" class="sn-mode-btn" data-mode="portal" aria-pressed="false" onclick="snGame.setMode('portal')">🌀 Modo Portal</button>
+          </div>
+          <div class="sn-status-badges">
+            <span class="sn-chill-badge" id="snChillBadge">❄️ LENTO</span>
+            <div class="sn-combo-wrap" title="Combo Timer">
+              <div class="sn-combo-track"><div class="sn-combo-fill" id="snComboFill"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sn-arena-frame" dir="ltr">
+          <div class="sn-canvas-wrap">
+            <canvas id="snCanvas" width="560" height="560"></canvas>
+            <div class="sn-overlay" id="snOverlay"></div>
+          </div>
+        </div>
+
+        <div class="sn-dpad" dir="ltr" aria-label="Directional Controls">
+          <button type="button" class="sn-dpad-btn sn-dpad-up" data-dir="up" aria-label="Up">▲</button>
+          <button type="button" class="sn-dpad-btn sn-dpad-left" data-dir="left" aria-label="Left">◀</button>
+          <div class="sn-dpad-center" aria-hidden="true">◆</div>
+          <button type="button" class="sn-dpad-btn sn-dpad-right" data-dir="right" aria-label="Right">▶</button>
+          <button type="button" class="sn-dpad-btn sn-dpad-down" data-dir="down" aria-label="Down">▼</button>
+        </div>
+
+        <div class="sn-toolbar">
+          <button type="button" class="btn-outline" id="snSoundBtn" onclick="snGame.toggleSound()">🔊</button>
+          <button type="button" class="btn-outline" id="snPauseBtn" onclick="snGame.togglePause()">⏸ Pausa</button>
+          <button type="button" class="btn-gold" onclick="snGame.start()">🔄 Reiniciar</button>
+        </div>
+      </section>
+
+      <article class="article-card" style="max-width: 900px;">
+        <div class="howto-strip" id="rules">
+          <div class="howto-head">
+            <h2 class="howto-heading">🧭 Cómo jugar en 3 pasos</h2>
+            <span class="howto-meta">⌨️ Flechas/WASD • 📱 Deslizar y D-Pad</span>
+          </div>
+          <div class="howto-grid">
+            <div class="howto-card">
+              <div class="howto-card-top"><span class="howto-step-num">1</span><span class="howto-icon" aria-hidden="true">🍎</span><span class="howto-title">Recoge Manzanas Rubí</span></div>
+              <p class="howto-desc">Controla con flechas, WASD, deslizando el dedo o con la cruceta táctil de nogal.</p>
+            </div>
+            <div class="howto-card">
+              <div class="howto-card-top"><span class="howto-step-num">2</span><span class="howto-icon" aria-hidden="true">👑</span><span class="howto-title">Rachas ×5 y Coronas</span></div>
+              <p class="howto-desc">Come antes de que baje la barra dorada para multiplicar ×5 y atrapa la Corona (+50).</p>
+            </div>
+            <div class="howto-card">
+              <div class="howto-card-top"><span class="howto-step-num">3</span><span class="howto-icon" aria-hidden="true">🌀</span><span class="howto-title">Clásico o Portal</span></div>
+              <p class="howto-desc">Evita los bordes en Clásico o cruza de un lado a otro en el modo Portal.</p>
+            </div>
+          </div>
+        </div>
+
+        <h2>Arcade Fluido a 60 FPS y Sin Errores de Giro</h2>
+        <p><strong>Serpiente Real</strong> incorpora cola de comandos FIFO y prevención de giros de 180°, garantizando que los giros rápidos en esquina nunca se pierdan ni provoquen choques injustos contra tu propio cuello.</p>
+
+        <h3>Objetos Especiales</h3>
+        <ul>
+          <li><strong>🍎 Manzana Rubí (+10 × Racha):</strong> Multiplica tu puntuación hasta ×5 si mantienes el ritmo.</li>
+          <li><strong>👑 Manzana Corona (+50 × Racha):</strong> Aparece cada 5 manzanas por tiempo limitado.</li>
+          <li><strong>❄️ Gema de Hielo (+30 × Racha):</strong> Reduce temporalmente la velocidad durante 5,5 segundos.</li>
+        </ul>
+
+        <h3>Consejo para Récord Alto</h3>
+        <p>Recorre el perímetro en espirales amplias para no encerrarte con tu propia cola a medida que superas los 40 segmentos.</p>
+
+        <h3>Preguntas Frecuentes</h3>
+        <p><strong>¿Funciona bien en móvil?</strong> Sí, admite deslizamiento continuo directamente sobre el tablero o botones D-Pad inferiores sin latencia.</p>
+        <p><strong>¿Se guardan los récords por modo?</strong> Sí, Muros Clásicos y Modo Portal conservan su mejor puntuación por separado.</p>
+
+        <div class="cta-game-box">
+          <div class="cta-game-text">
+            <h3>Sigue probando tus reflejos</h3>
+            <p>Completa tu entrenamiento con Entrenador de Puntería y Tiempo de Reacción.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="/es/aim-trainer.html" class="btn-gold">🎯 Puntería →</a>
+            <a href="/es/reaction-time.html" class="btn-outline">⚡ Reacción</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom: 10px;">
+            <div class="brand-emblem"><img src="/assets/images/dr_logo.webp" alt="DR Logo" width="40" height="40" decoding="async"></div>
+            <div>
+              <div class="brand-title font-cinzel">DARKROCK</div>
+              <div class="brand-subtitle">GAMES STUDIO</div>
+            </div>
+          </div>
+          <p class="footer-brand-desc">Juegos clásicos de mesa, cartas, lógica y reflejos con diseño de salón de lujo y carga instantánea.</p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Juegos y Reflejos</h4>
+          <ul class="footer-links">
+            <li><a href="/es/snake-game.html">Serpiente Real</a></li>
+            <li><a href="/es/aim-trainer.html">Entrenador de Puntería</a></li>
+            <li><a href="/es/reaction-time.html">Tiempo de Reacción</a></li>
+            <li><a href="/es/sudoku.html">Sudoku Diario</a></li>
+            <li><a href="/es/backgammon.html">Backgammon Online</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Guías y Estudio</h4>
+          <ul class="footer-links">
+            <li><a href="/en/guides/">Academia de Estrategia</a></li>
+            <li><a href="/en/about.html">Sobre Nosotros</a></li>
+            <li><a href="/en/contact.html">Contacto</a></li>
+            <li><a href="/en/privacy.html">Privacidad</a></li>
+            <li><a href="/en/tools/snake-game.html">English (EN)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Darkrock Games Studio. Todos los derechos reservados.</div>
+        <div>darkrockstudio.net • support@darkrockstudio.net</div>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/portal-ui.js?v=2" defer></script>
+  <script src="/assets/js/reflex-fx.js?v=3" defer></script>
+  <script src="/assets/js/snake.js?v=1" defer></script>
+</body>
+
+</html>

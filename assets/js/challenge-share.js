@@ -15,6 +15,7 @@
       beatTie: "🤝 Arkadaşınla Berabere Kaldın! ({my}) — Bir adım daha!",
       beatLose: "⚔️ Hedef: {target} — Çok yaklaştın, tekrar dene!",
       shareMsg: "⚔️ {game} oyununda {score} yaptım! Geçebilir misin? 👇",
+      inviteMsg: "⚔️ {game} oyununda sana meydan okuyorum! Bakalım kaç yapacaksın? 👇",
       copiedToast: "✅ Meydan okuma linki kopyalandı!",
       cardSavedToast: "🖼️ Skor kartı indirildi! Hikayende veya WhatsApp'ta paylaş.",
       posterCta: "GEÇEBİLİR MİSİN?",
@@ -32,6 +33,7 @@
       beatTie: "🤝 Tied with your friend! ({my}) — Try to edge ahead!",
       beatLose: "⚔️ Target: {target} — So close, try again!",
       shareMsg: "⚔️ I scored {score} in {game}! Can you beat me? 👇",
+      inviteMsg: "⚔️ I challenge you to play {game}! Let's see your score 👇",
       copiedToast: "✅ Challenge link copied to clipboard!",
       cardSavedToast: "🖼️ Score card saved! Share it on Stories or WhatsApp.",
       posterCta: "CAN YOU BEAT THIS?",
@@ -49,6 +51,7 @@
       beatTie: "🤝 ¡Empate con tu amigo! ({my}) — ¡Intenta superarlo!",
       beatLose: "⚔️ Meta: {target} — ¡Estuviste muy cerca, inténtalo de nuevo!",
       shareMsg: "⚔️ ¡Logré {score} en {game}! ¿Puedes superarme? 👇",
+      inviteMsg: "⚔️ ¡Te desafío a jugar {game}! Veamos tu puntuación 👇",
       copiedToast: "✅ ¡Enlace de desafío copiado!",
       cardSavedToast: "🖼️ ¡Tarjeta descargada! Compártela en Stories o WhatsApp.",
       posterCta: "¿PUEDES SUPERARLO?",
@@ -66,6 +69,7 @@
       beatTie: "🤝 Unentschieden! ({my}) — Noch ein Versuch zum Sieg!",
       beatLose: "⚔️ Ziel: {target} — Knapp daneben, versuch es nochmal!",
       shareMsg: "⚔️ Ich habe {score} bei {game} erreicht! Schaffst du mehr? 👇",
+      inviteMsg: "⚔️ Ich fordere dich bei {game} heraus! Schaffst du einen Rekord? 👇",
       copiedToast: "✅ Challenge-Link kopiert!",
       cardSavedToast: "🖼️ Scorekarte gespeichert! Teile sie in Stories oder WhatsApp.",
       posterCta: "SCHAFFST DU MEHR?",
@@ -83,6 +87,7 @@
       beatTie: "🤝 Empatou com seu amigo! ({my}) — Tente passar na frente!",
       beatLose: "⚔️ Alvo: {target} — Muito perto, tente de novo!",
       shareMsg: "⚔️ Marquei {score} em {game}! Consegue me bater? 👇",
+      inviteMsg: "⚔️ Eu te desafio a jogar {game}! Vamos ver sua pontuação 👇",
       copiedToast: "✅ Link do desafio copiado!",
       cardSavedToast: "🖼️ Cartão salvo! Compartilhe nos Stories ou WhatsApp.",
       posterCta: "CONSEGUE BATER?",
@@ -100,6 +105,7 @@
       beatTie: "🤝 تعادلت مع صديقك! ({my}) — حاول التقدم خطوة!",
       beatLose: "⚔️ الهدف: {target} — كنت قريباً جداً، حاول مجدداً!",
       shareMsg: "⚔️ حققت {score} في {game}! هل يمكنك التفوق علي؟ 👇",
+      inviteMsg: "⚔️ أتحداك في لعبة {game}! لنرَ نتيجتك 👇",
       copiedToast: "✅ تم نسخ رابط التحدي!",
       cardSavedToast: "🖼️ تم حفظ البطاقة! شاركها في القصص أو واتساب.",
       posterCta: "هل يمكنك التفوق؟",
@@ -117,6 +123,7 @@
       beatTie: "🤝 Égalité avec ton ami ! ({my}) — Encore un essai !",
       beatLose: "⚔️ Objectif : {target} — Si près du but, réessaie !",
       shareMsg: "⚔️ J'ai fait {score} à {game} ! Peux-tu me battre ? 👇",
+      inviteMsg: "⚔️ Je te défie à {game} ! Voyons ton score 👇",
       copiedToast: "✅ Lien du défi copié !",
       cardSavedToast: "🖼️ Carte téléchargée ! Partage-la en Story ou sur WhatsApp.",
       posterCta: "PEUX-TU BATTRE ÇA ?",
@@ -134,6 +141,7 @@
       beatTie: "🤝 友達と引き分け！ ({my}) — あと一歩！",
       beatLose: "⚔️ 目標：{target} — 惜しい！もう一度挑戦しよう！",
       shareMsg: "⚔️ {game} で {score} を記録！私を超えられる？ 👇",
+      inviteMsg: "⚔️ {game} で勝負しよう！あなたのスコアは？ 👇",
       copiedToast: "✅ 挑戦リンクをコピーしました！",
       cardSavedToast: "🖼️ スコアカードを保存しました！SNSやLINEでシェアしよう。",
       posterCta: "この記録を超えられる？",
@@ -151,6 +159,7 @@
       beatTie: "🤝 Ничья с другом! ({my}) — Попробуйте вырваться вперёд!",
       beatLose: "⚔️ Цель: {target} — Почти получилось, попробуйте ещё раз!",
       shareMsg: "⚔️ Мой результат в {game}: {score}! Сможешь побить? 👇",
+      inviteMsg: "⚔️ Бросаю тебе вызов в {game}! Посмотрим на твой результат 👇",
       copiedToast: "✅ Ссылка вызова скопирована!",
       cardSavedToast: "🖼️ Карточка сохранена! Поделитесь в Stories или мессенджере.",
       posterCta: "СМОЖЕШЬ ПОБИТЬ?",
@@ -256,7 +265,7 @@
       ".dr-ch-btn-wa{background:linear-gradient(180deg,#15803D 0%,#065F46 100%);color:#ECFDF5;border-color:#34D399;}" +
       ".dr-ch-toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:9999;padding:11px 18px;border-radius:999px;background:#17191F;border:1.5px solid #F6C445;color:#FFF8E7;font-weight:700;font-size:.9rem;box-shadow:0 12px 30px rgba(0,0,0,.45);pointer-events:none;}" +
       "@media(max-width:480px){.dr-ch-btn{font-size:.8rem;padding:8px 12px;}.dr-ch-banner{font-size:.84rem;padding:9px 12px;}}" +
-      ".g2048-overlay,.bb-overlay,.bs-overlay,.jm-overlay,.mj-overlay,.sn-overlay,.bk-overlay,.sk-overlay,.at-overlay,.cv-overlay,.st-overlay{overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch;}" +
+      ".g2048-overlay,.bb-overlay,.bs-overlay,.jm-overlay,.mj-overlay,.sn-overlay,.bk-overlay,.sk-overlay,.at-overlay,.cv-overlay,.st-overlay{overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch;justify-content:safe center;z-index:12;}" +
       ".bb-overlay-card,.mj-overlay-card{max-height:calc(100% - 12px);overflow-y:auto;}" +
       ".g2048-overlay .dr-ch-box,.sn-overlay .dr-ch-box,.bk-overlay .dr-ch-box,.sk-overlay .dr-ch-box,.at-overlay .dr-ch-box,.cv-overlay .dr-ch-box,.st-overlay .dr-ch-box,.bs-overlay .dr-ch-box,.jm-overlay .dr-ch-box,.bb-overlay .dr-ch-box,.mj-overlay .dr-ch-box{margin:8px auto 0;gap:6px;}" +
       "body.dr-fs-active{overflow:hidden!important;}" +
@@ -292,6 +301,10 @@
     }
   }
 
+  function hasPositiveScore(opts) {
+    return !!(opts && !opts.inviteOnly && isFinite(Number(opts.rawScore)) && Number(opts.rawScore) > 0);
+  }
+
   function buildChallengeUrl(opts) {
     var base = "https://darkrockstudio.net/";
     try {
@@ -302,6 +315,7 @@
         else if (window.location.href) base = window.location.href.split("?")[0].split("#")[0];
       }
     } catch (_) {}
+    if (!hasPositiveScore(opts)) return base;
     var scoreNum = Math.max(0, Math.round(Number(opts.rawScore) || 0));
     var q = "?beat=" + encodeURIComponent(String(scoreNum));
     if (opts.unit) q += "&unit=" + encodeURIComponent(String(opts.unit));
@@ -309,7 +323,10 @@
   }
 
   function buildShareText(opts) {
-    var gameName = cleanGameTitle(opts.game);
+    var gameName = cleanGameTitle(opts && opts.game);
+    if (!hasPositiveScore(opts)) {
+      return (T.inviteMsg || T.shareMsg).replace("{game}", gameName).replace("{score}", "");
+    }
     var disp = opts.displayScore || formatMetric(opts.rawScore, opts.unit);
     return T.shareMsg.replace("{game}", gameName).replace("{score}", disp);
   }
@@ -524,9 +541,21 @@
   function shareChallenge(opts) {
     var url = buildChallengeUrl(opts);
     var msg = buildShareText(opts);
-    var title = cleanGameTitle(opts.game);
+    var title = cleanGameTitle(opts && opts.game);
+    var withCard = hasPositiveScore(opts);
 
     if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      if (!withCard) {
+        try {
+          navigator.share({ title: title, text: msg, url: url }).catch(function (err) {
+            if (err && err.name === "AbortError") return;
+            fallbackCopy(msg + "\n" + url);
+          });
+        } catch (_) {
+          fallbackCopy(msg + "\n" + url);
+        }
+        return;
+      }
       var canvas = renderScoreCard(opts);
       canvasToBlob(canvas, function (blob) {
         var canFiles = false;
@@ -630,18 +659,14 @@
     if (!container || typeof document === "undefined" || !document.createElement) return;
     injectStyles();
     var host = (container.querySelector && container.querySelector(".bb-overlay-card, .mj-overlay-card")) || container;
-    var rawNum = Number(opts && opts.rawScore);
-    if (!isFinite(rawNum) || rawNum <= 0) {
-      clear(host);
-      return;
-    }
+    var hasScore = hasPositiveScore(opts);
     clear(host);
 
     var box = document.createElement("div");
     box.className = "dr-ch-box";
     stopBubble(box);
 
-    var verdict = evaluateBeat(opts || {});
+    var verdict = hasScore ? evaluateBeat(opts || {}) : null;
     if (verdict) {
       var vEl = document.createElement("div");
       vEl.className = "dr-ch-verdict " + verdict.cls;
@@ -663,16 +688,18 @@
     });
     row.appendChild(shareBtn);
 
-    var cardBtn = document.createElement("button");
-    cardBtn.type = "button";
-    cardBtn.className = "dr-ch-btn dr-ch-btn-card";
-    cardBtn.textContent = T.cardBtn;
-    stopBubble(cardBtn);
-    cardBtn.addEventListener("click", function (e) {
-      if (e && e.stopPropagation) e.stopPropagation();
-      downloadCard(opts || {});
-    });
-    row.appendChild(cardBtn);
+    if (hasScore) {
+      var cardBtn = document.createElement("button");
+      cardBtn.type = "button";
+      cardBtn.className = "dr-ch-btn dr-ch-btn-card";
+      cardBtn.textContent = T.cardBtn;
+      stopBubble(cardBtn);
+      cardBtn.addEventListener("click", function (e) {
+        if (e && e.stopPropagation) e.stopPropagation();
+        downloadCard(opts || {});
+      });
+      row.appendChild(cardBtn);
+    }
 
     var hasNativeShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
     if (!hasNativeShare) {

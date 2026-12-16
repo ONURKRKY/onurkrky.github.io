@@ -455,7 +455,11 @@
             ]
           });
         } else {
-          window.DRChallenge.clear(ban);
+          window.DRChallenge.mount(ban, {
+            gameId: 'minesweeper',
+            rawScore: 0,
+            inviteOnly: true
+          });
         }
       }
     } else {

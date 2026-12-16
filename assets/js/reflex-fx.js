@@ -244,10 +244,16 @@
     shimmer: function (el) {
       if (!el || typeof document === "undefined" || !document.createElement) return;
       injectStyles();
-      if (el.style && (!el.style.position || el.style.position === "static")) {
+      const computed = (typeof window !== "undefined" && window.getComputedStyle) ? window.getComputedStyle(el) : null;
+      const pos = computed ? computed.position : (el.style && el.style.position);
+      if (el.style && (!pos || pos === "static")) {
         el.style.position = "relative";
       }
-      if (el.style && !el.style.overflow) el.style.overflow = "hidden";
+      const ovY = computed ? computed.overflowY : "";
+      const isOverlay = !!(el.className && typeof el.className === "string" && /overlay/i.test(el.className));
+      if (el.style && !el.style.overflow && !isOverlay && ovY !== "auto" && ovY !== "scroll") {
+        el.style.overflow = "hidden";
+      }
       const bar = document.createElement("span");
       bar.className = "dr-fx-shimmer-bar";
       el.appendChild(bar);

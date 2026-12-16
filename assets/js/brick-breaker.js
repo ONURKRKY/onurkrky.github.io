@@ -918,6 +918,10 @@
 
   function showOverlay(kind, isBest) {
     if (!overlayEl) return;
+    if (overlayEl.style) {
+      overlayEl.style.position = "";
+      overlayEl.style.overflow = "";
+    }
     if (kind === "none") {
       overlayEl.hidden = true;
       overlayEl.innerHTML = "";
@@ -1386,8 +1390,9 @@
         const info = pendingOverlay;
         pendingOverlay = null;
         showOverlay(info.kind, info.isBest);
-        if (window.DRReflexFX && window.DRReflexFX.shimmer && overlayEl) {
-          window.DRReflexFX.shimmer(overlayEl);
+        if (window.DRReflexFX && window.DRReflexFX.shimmer && overlayEl && overlayEl.querySelector) {
+          const badge = overlayEl.querySelector(".bk-rank-pill, .bk-ov-title");
+          if (badge) window.DRReflexFX.shimmer(badge);
         }
       }
     }

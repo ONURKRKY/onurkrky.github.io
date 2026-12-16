@@ -1103,6 +1103,13 @@ summary.lang-dropdown-btn svg {
     0 2px 5px rgba(181, 126, 9, 0.18);
 }
 
+.qp-grid-2 .step-card .portal-play-btn,
+.qp-grid-4 .step-card .portal-play-btn {
+  margin-top: auto;
+  width: 100%;
+  flex: none;
+}
+
 .portal-info-btn {
   padding: 8px 10px;
   border-radius: 9px;

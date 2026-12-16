@@ -595,7 +595,10 @@
 
   function hideOverlay() {
     var ov = document.getElementById('bsOverlay');
-    if (ov) ov.classList.remove('show');
+    if (ov) {
+      ov.classList.remove('show');
+      if (window.DRChallenge) window.DRChallenge.clear(ov);
+    }
   }
 
   function initGrid(rowsFill) {

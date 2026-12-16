@@ -5,6 +5,8 @@
 
   var I18N = {
     tr: {
+      fsEnter: "⛶ Tam Ekran",
+      fsExit: "✕ Çık",
       challengeBtn: "⚔️ Arkadaşına Meydan Oku",
       cardBtn: "🖼️ Skor Kartı",
       waBtn: "WhatsApp",
@@ -20,6 +22,8 @@
       units: { ms: "ms", pts: "puan", s: "sn", moves: "hamle", lvl: "seviye", fl: "kat" }
     },
     en: {
+      fsEnter: "⛶ Fullscreen",
+      fsExit: "✕ Exit",
       challengeBtn: "⚔️ Challenge a Friend",
       cardBtn: "🖼️ Score Card",
       waBtn: "WhatsApp",
@@ -35,6 +39,8 @@
       units: { ms: "ms", pts: "pts", s: "s", moves: "moves", lvl: "lvl", fl: "floors" }
     },
     es: {
+      fsEnter: "⛶ Pantalla Completa",
+      fsExit: "✕ Salir",
       challengeBtn: "⚔️ Desafía a un Amigo",
       cardBtn: "🖼️ Tarjeta",
       waBtn: "WhatsApp",
@@ -50,6 +56,8 @@
       units: { ms: "ms", pts: "pts", s: "s", moves: "mov.", lvl: "nv.", fl: "pisos" }
     },
     de: {
+      fsEnter: "⛶ Vollbild",
+      fsExit: "✕ Beenden",
       challengeBtn: "⚔️ Freund herausfordern",
       cardBtn: "🖼️ Scorekarte",
       waBtn: "WhatsApp",
@@ -65,6 +73,8 @@
       units: { ms: "ms", pts: "Pkt.", s: "s", moves: "Züge", lvl: "Lv.", fl: "Etagen" }
     },
     pt: {
+      fsEnter: "⛶ Tela Cheia",
+      fsExit: "✕ Sair",
       challengeBtn: "⚔️ Desafie um Amigo",
       cardBtn: "🖼️ Cartão",
       waBtn: "WhatsApp",
@@ -80,6 +90,8 @@
       units: { ms: "ms", pts: "pts", s: "s", moves: "jog.", lvl: "nv.", fl: "andares" }
     },
     ar: {
+      fsEnter: "⛶ ملء الشاشة",
+      fsExit: "✕ خروج",
       challengeBtn: "⚔️ تحدَّ صديقك",
       cardBtn: "🖼️ بطاقة النتيجة",
       waBtn: "واتساب",
@@ -95,6 +107,8 @@
       units: { ms: "ms", pts: "نقطة", s: "ث", moves: "حركة", lvl: "مستوى", fl: "طوابق" }
     },
     fr: {
+      fsEnter: "⛶ Plein écran",
+      fsExit: "✕ Quitter",
       challengeBtn: "⚔️ Défier un Ami",
       cardBtn: "🖼️ Carte Score",
       waBtn: "WhatsApp",
@@ -110,6 +124,8 @@
       units: { ms: "ms", pts: "pts", s: "s", moves: "coups", lvl: "niv.", fl: "étages" }
     },
     ja: {
+      fsEnter: "⛶ 全画面",
+      fsExit: "✕ 終了",
       challengeBtn: "⚔️ 友達に挑戦する",
       cardBtn: "🖼️ スコアカード",
       waBtn: "WhatsApp",
@@ -125,6 +141,8 @@
       units: { ms: "ms", pts: "点", s: "秒", moves: "手", lvl: "Lv.", fl: "階" }
     },
     ru: {
+      fsEnter: "⛶ На весь экран",
+      fsExit: "✕ Выход",
       challengeBtn: "⚔️ Бросить вызов другу",
       cardBtn: "🖼️ Карточка",
       waBtn: "WhatsApp",
@@ -214,7 +232,24 @@
       ".dr-ch-btn-card{background:linear-gradient(180deg,#2C1B0E 0%,#1A0E06 100%);color:#FFF8E7;border-color:rgba(212,175,55,.65);}" +
       ".dr-ch-btn-wa{background:linear-gradient(180deg,#15803D 0%,#065F46 100%);color:#ECFDF5;border-color:#34D399;}" +
       ".dr-ch-toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:9999;padding:11px 18px;border-radius:999px;background:#17191F;border:1.5px solid #F6C445;color:#FFF8E7;font-weight:700;font-size:.9rem;box-shadow:0 12px 30px rgba(0,0,0,.45);pointer-events:none;}" +
-      "@media(max-width:480px){.dr-ch-btn{font-size:.8rem;padding:8px 12px;}.dr-ch-banner{font-size:.84rem;padding:9px 12px;}}";
+      "@media(max-width:480px){.dr-ch-btn{font-size:.8rem;padding:8px 12px;}.dr-ch-banner{font-size:.84rem;padding:9px 12px;}}" +
+      ".g2048-overlay,.bb-overlay,.bs-overlay,.jm-overlay,.mj-overlay,.sn-overlay,.bk-overlay,.sk-overlay,.at-overlay,.cv-overlay,.st-overlay{overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch;}" +
+      ".bb-overlay-card,.mj-overlay-card{max-height:calc(100% - 12px);overflow-y:auto;}" +
+      ".g2048-overlay .dr-ch-box,.sn-overlay .dr-ch-box,.bk-overlay .dr-ch-box,.sk-overlay .dr-ch-box,.at-overlay .dr-ch-box,.cv-overlay .dr-ch-box,.st-overlay .dr-ch-box,.bs-overlay .dr-ch-box,.jm-overlay .dr-ch-box,.bb-overlay .dr-ch-box,.mj-overlay .dr-ch-box{margin:8px auto 0;gap:6px;}" +
+      "body.dr-fs-active{overflow:hidden!important;}" +
+      "body.dr-fs-active .site-header,body.dr-fs-active .breadcrumbs,body.dr-fs-active .article-header,body.dr-fs-active .article-card,body.dr-fs-active .howto-strip,body.dr-fs-active .site-footer,body.dr-fs-active .dr-ch-banner{display:none!important;}" +
+      "body.dr-fs-active .dr-fs-shell,.dr-fs-shell:fullscreen,.dr-fs-shell:-webkit-full-screen{position:fixed!important;inset:0!important;z-index:9950!important;width:100vw!important;max-width:none!important;height:100dvh!important;margin:0!important;border-radius:0!important;border:none!important;overflow-y:auto!important;overflow-x:hidden!important;padding:54px 12px 20px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;background:radial-gradient(circle at top,#1c3627 0%,#0f1e16 55%,#140b05 100%)!important;box-sizing:border-box!important;}" +
+      ".dr-fs-shell > :not(.dr-fs-exit-fab):not(.ms-banner):not(.mm-banner):not(.sd-victory-box){width:100%;max-width:920px;}" +
+      "body.dr-fs-active .rt-pad,.dr-fs-shell:fullscreen .rt-pad{min-height:62dvh!important;}" +
+      "body.dr-fs-active .at-arena,.dr-fs-shell:fullscreen .at-arena{height:62dvh!important;}" +
+      "body.dr-fs-active .cv-board-frame,.dr-fs-shell:fullscreen .cv-board-frame{max-width:min(520px,68dvh)!important;width:100%!important;}" +
+      "body.dr-fs-active .sn-arena-frame,.dr-fs-shell:fullscreen .sn-arena-frame{max-width:min(560px,64dvh)!important;}" +
+      "body.dr-fs-active .bk-arena-frame,.dr-fs-shell:fullscreen .bk-arena-frame{max-width:min(540px,66dvh)!important;}" +
+      "body.dr-fs-active .sk-arena-frame,.dr-fs-shell:fullscreen .sk-arena-frame{max-width:min(500px,68dvh)!important;}" +
+      ".dr-fs-bar{display:flex;justify-content:flex-end;margin-bottom:8px;width:100%;}" +
+      ".dr-fs-exit-fab{display:none;}" +
+      "body.dr-fs-active .dr-fs-exit-fab,.dr-fs-shell:fullscreen .dr-fs-exit-fab,.dr-fs-shell:-webkit-full-screen .dr-fs-exit-fab{display:inline-flex!important;align-items:center;justify-content:center;position:fixed!important;top:10px;right:12px;z-index:9995;padding:7px 14px;border-radius:999px;background:rgba(20,11,5,0.92);color:#FFE082;border:1.5px solid #D4AF37;font-weight:800;font-size:0.84rem;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,0.45);}" +
+      "@media(max-width:480px){.g2048-overlay .dr-ch-btn,.sn-overlay .dr-ch-btn,.bk-overlay .dr-ch-btn,.sk-overlay .dr-ch-btn,.at-overlay .dr-ch-btn,.cv-overlay .dr-ch-btn,.st-overlay .dr-ch-btn,.bs-overlay .dr-ch-btn,.jm-overlay .dr-ch-btn,.bb-overlay .dr-ch-btn,.mj-overlay .dr-ch-btn{padding:6px 10px;font-size:.76rem;}}";
     document.head.appendChild(st);
   }
 
@@ -571,6 +606,11 @@
     if (!container || typeof document === "undefined" || !document.createElement) return;
     injectStyles();
     var host = (container.querySelector && container.querySelector(".bb-overlay-card, .mj-overlay-card")) || container;
+    var rawNum = Number(opts && opts.rawScore);
+    if (!isFinite(rawNum) || rawNum <= 0) {
+      clear(host);
+      return;
+    }
     clear(host);
 
     var box = document.createElement("div");
@@ -645,13 +685,177 @@
     target.parentElement.insertBefore(banner, target);
   }
 
-  if (typeof document !== "undefined") {
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", initBanner);
-    } else {
-      initBanner();
+  var fsActive = false;
+  var fsShellEl = null;
+  var fsBtnEl = null;
+  var fsFabEl = null;
+  var fsListenersBound = false;
+
+  function isNativeFs() {
+    if (typeof document === "undefined") return false;
+    return !!(document.fullscreenElement || document.webkitFullscreenElement);
+  }
+
+  function triggerResize() {
+    if (typeof window === "undefined" || !window.dispatchEvent || typeof Event !== "function") return;
+    try {
+      window.dispatchEvent(new Event("resize"));
+      if (typeof setTimeout === "function") {
+        setTimeout(function () {
+          try { window.dispatchEvent(new Event("resize")); } catch (_) {}
+        }, 120);
+      }
+    } catch (_) {}
+  }
+
+  function syncFsButtons() {
+    var lbl = fsActive ? (T.fsExit || "✕ Exit") : (T.fsEnter || "⛶ Fullscreen");
+    if (fsBtnEl) fsBtnEl.textContent = lbl;
+    if (fsFabEl) fsFabEl.textContent = T.fsExit || "✕ Exit";
+  }
+
+  function exitFs() {
+    if (!fsActive && !isNativeFs()) return;
+    fsActive = false;
+    if (typeof document !== "undefined" && document.body && document.body.classList) {
+      document.body.classList.remove("dr-fs-active");
+      document.body.classList.remove("dr-focus-mode");
+    }
+    if (fsShellEl && fsShellEl.classList) {
+      fsShellEl.classList.remove("dr-fs-shell");
+    }
+    if (isNativeFs() && typeof document !== "undefined") {
+      try {
+        var exitFn = document.exitFullscreen || document.webkitExitFullscreen;
+        if (exitFn) {
+          var p = exitFn.call(document);
+          if (p && typeof p.catch === "function") p.catch(function () {});
+        }
+      } catch (_) {}
+    }
+    syncFsButtons();
+    triggerResize();
+  }
+
+  function enterFs() {
+    if (typeof document === "undefined" || !document.querySelector) return;
+    injectStyles();
+    var shell = fsShellEl || document.querySelector(".rt-shell, .cv-shell, .st-shell, .at-shell, .sn-shell, .bk-shell, .sk-shell, section.tool-panel");
+    if (!shell) return;
+    fsShellEl = shell;
+    fsActive = true;
+    if (document.body && document.body.classList) {
+      document.body.classList.add("dr-fs-active");
+      document.body.classList.add("dr-focus-mode");
+    }
+    if (shell.classList) shell.classList.add("dr-fs-shell");
+    if (shell.scrollTop !== undefined) shell.scrollTop = 0;
+    if (typeof window !== "undefined" && window.scrollTo) window.scrollTo(0, 0);
+    try {
+      var reqFn = shell.requestFullscreen || shell.webkitRequestFullscreen;
+      if (reqFn) {
+        var p = reqFn.call(shell);
+        if (p && typeof p.catch === "function") p.catch(function () {});
+      }
+    } catch (_) {}
+    syncFsButtons();
+    triggerResize();
+  }
+
+  function toggleFs() {
+    if (fsActive) exitFs();
+    else enterFs();
+  }
+
+  function attachFullscreen() {
+    if (typeof document === "undefined" || !document.querySelector || !document.createElement) return;
+    var shell = document.querySelector(".rt-shell, .cv-shell, .st-shell, .at-shell, .sn-shell, .bk-shell, .sk-shell, section.tool-panel");
+    if (!shell) return;
+    fsShellEl = shell;
+    injectStyles();
+
+    if (!fsBtnEl && !document.getElementById("drFocusBtn")) {
+      var tb = shell.querySelector(
+        ".rt-toolbar, .cv-toolbar, .st-toolbar, .at-toolbar, .sn-toolbar, .bk-toolbar, .sk-toolbar, " +
+        ".ms-toolbar, .mj-toolbar, .bb-controls, .bs-actions-grid, .jm-actions-grid, .g2048-controls, .sudoku-top-bar, .mm-top"
+      );
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "drFocusBtn";
+      if (tb && tb.classList && tb.classList.contains("bs-actions-grid")) {
+        btn.className = "bs-act-btn dr-fs-trigger";
+      } else if (tb && tb.classList && tb.classList.contains("jm-actions-grid")) {
+        btn.className = "jm-act-btn dr-fs-trigger";
+      } else {
+        btn.className = "btn-outline dr-fs-trigger";
+      }
+      btn.textContent = T.fsEnter || "⛶ Fullscreen";
+      btn.addEventListener("click", function (e) {
+        if (e && e.stopPropagation) e.stopPropagation();
+        toggleFs();
+      });
+      if (tb) {
+        tb.appendChild(btn);
+      } else if (shell.insertBefore) {
+        var bar = document.createElement("div");
+        bar.className = "dr-fs-bar";
+        bar.appendChild(btn);
+        shell.insertBefore(bar, shell.firstChild || null);
+      }
+      fsBtnEl = btn;
+    }
+
+    if (!fsFabEl && !document.getElementById("drFsExitFab")) {
+      var fab = document.createElement("button");
+      fab.type = "button";
+      fab.id = "drFsExitFab";
+      fab.className = "dr-fs-exit-fab";
+      fab.textContent = T.fsExit || "✕ Exit";
+      fab.addEventListener("click", function (e) {
+        if (e && e.stopPropagation) e.stopPropagation();
+        exitFs();
+      });
+      shell.appendChild(fab);
+      fsFabEl = fab;
+    }
+
+    if (!fsListenersBound && document.addEventListener) {
+      fsListenersBound = true;
+      function onFsChange() {
+        if (fsActive && !isNativeFs()) {
+          exitFs();
+        }
+      }
+      document.addEventListener("fullscreenchange", onFsChange);
+      document.addEventListener("webkitfullscreenchange", onFsChange);
+      document.addEventListener("keydown", function (e) {
+        if (e && e.key === "Escape" && fsActive && !isNativeFs()) {
+          exitFs();
+        }
+      });
     }
   }
+
+  function onDomReady() {
+    initBanner();
+    attachFullscreen();
+  }
+
+  if (typeof document !== "undefined") {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", onDomReady);
+    } else {
+      onDomReady();
+    }
+  }
+
+  window.DRFullscreen = {
+    enter: enterFs,
+    exit: exitFs,
+    toggle: toggleFs,
+    isActive: function () { return fsActive; },
+    attach: attachFullscreen
+  };
 
   window.DRChallenge = {
     getIncoming: function () { return incomingChallenge; },

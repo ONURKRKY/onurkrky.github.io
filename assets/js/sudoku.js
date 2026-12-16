@@ -443,7 +443,10 @@
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
   }
 
+  var vicDismissed = false;
+
   function startPuzzle(mode, diff, customSeed) {
+    vicDismissed = false;
     var d = todayStr();
     var seed = mode === 'daily' ? ('daily:' + d) : (customSeed || ('prac:' + Date.now() + ':' + Math.random()));
     var gen = generatePuzzle(seed, diff);
@@ -673,7 +676,38 @@
 
     var vic = document.getElementById('sdVictory');
     if (state.won) {
-      vic.style.display = 'block';
+      if (!vicDismissed) {
+        vic.style.display = '';
+        vic.classList.add('show');
+        if (!vic.querySelector('.dr-modal-close')) {
+          var closeBtn = document.createElement('button');
+          closeBtn.type = 'button';
+          closeBtn.className = 'dr-modal-close';
+          closeBtn.setAttribute('aria-label', 'Close');
+          closeBtn.textContent = '✕';
+          closeBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            vicDismissed = true;
+            vic.classList.remove('show');
+            vic.style.display = 'none';
+          });
+          vic.appendChild(closeBtn);
+        }
+        if (!vic.querySelector('.dr-sd-new-btn')) {
+          var actionsWrap = vic.querySelector('div');
+          if (actionsWrap) {
+            var newBtn = document.createElement('button');
+            newBtn.type = 'button';
+            newBtn.className = 'btn-gold dr-sd-new-btn';
+            newBtn.textContent = '🎯 ' + TXT.newPractice;
+            newBtn.addEventListener('click', function (e) {
+              e.stopPropagation();
+              if (window.sudokuActions) window.sudokuActions.newPractice();
+            });
+            actionsWrap.insertBefore(newBtn, actionsWrap.firstChild || null);
+          }
+        }
+      }
       document.getElementById('sdVicTitle').textContent = TXT.wonTitle;
       document.getElementById('sdVicDesc').textContent = TXT.wonBody.replace('{time}', fmtTime(state.seconds)).replace('{mistakes}', state.mistakes);
       if (window.DRChallenge) {
@@ -691,6 +725,7 @@
         });
       }
     } else {
+      vic.classList.remove('show');
       vic.style.display = 'none';
       if (window.DRChallenge) window.DRChallenge.clear(vic);
     }

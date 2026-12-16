@@ -13,6 +13,7 @@
       roundSub: "Sonraki tur için dokunun",
       doneTitle: "5 Tur Ortalamanız",
       doneSub: "Tekrar denemek ve rekorunuzu kırmak için dokunun.",
+      againBtn: "🔄 Tekrar Oyna",
       roundWord: "Tur",
       soundOn: "🔊 Ses: AÇIK",
       soundOff: "🔇 Ses: KAPALI",
@@ -37,6 +38,7 @@
       roundSub: "Tap for the next round",
       doneTitle: "Your 5-Round Average",
       doneSub: "Tap anywhere to try again and beat your personal best.",
+      againBtn: "🔄 Play Again",
       roundWord: "R",
       soundOn: "🔊 Sound: ON",
       soundOff: "🔇 Sound: OFF",
@@ -61,6 +63,7 @@
       roundSub: "Toca para la siguiente ronda",
       doneTitle: "Tu Promedio de 5 Rondas",
       doneSub: "Toca de nuevo para superar tu récord personal.",
+      againBtn: "🔄 Jugar de nuevo",
       roundWord: "R",
       soundOn: "🔊 Sonido: SÍ",
       soundOff: "🔇 Sonido: NO",
@@ -85,6 +88,7 @@
       roundSub: "Tippen für die nächste Runde",
       doneTitle: "Dein 5-Runden-Schnitt",
       doneSub: "Tippe erneut, um deinen Bestwert zu schlagen.",
+      againBtn: "🔄 Nochmal spielen",
       roundWord: "R",
       soundOn: "🔊 Ton: AN",
       soundOff: "🔇 Ton: AUS",
@@ -109,6 +113,7 @@
       roundSub: "Toque para a próxima rodada",
       doneTitle: "Sua Média em 5 Rodadas",
       doneSub: "Toque para tentar novamente e bater seu recorde.",
+      againBtn: "🔄 Jogar de novo",
       roundWord: "R",
       soundOn: "🔊 Som: ON",
       soundOff: "🔇 Som: OFF",
@@ -133,6 +138,7 @@
       roundSub: "اضغط للجولة التالية",
       doneTitle: "متوسطك في 5 جولات",
       doneSub: "اضغط مرة أخرى لتحطيم رقمك القياسي.",
+      againBtn: "🔄 العب مجدداً",
       roundWord: "ج",
       soundOn: "🔊 الصوت: يعمل",
       soundOff: "🔇 الصوت: صامت",
@@ -157,6 +163,7 @@
       roundSub: "Touchez pour la manche suivante",
       doneTitle: "Votre Moyenne sur 5 Manches",
       doneSub: "Touchez pour rejouer et battre votre record personnel.",
+      againBtn: "🔄 Rejouer",
       roundWord: "M",
       soundOn: "🔊 Son : OUI",
       soundOff: "🔇 Son : NON",
@@ -181,6 +188,7 @@
       roundSub: "タップして次のラウンドへ",
       doneTitle: "5ラウンド平均タイム",
       doneSub: "もう一度挑戦して自己ベストを更新しよう。",
+      againBtn: "🔄 もう一度プレイ",
       roundWord: "R",
       soundOn: "🔊 音: ON",
       soundOff: "🔇 音: OFF",
@@ -205,6 +213,7 @@
       roundSub: "Нажмите для следующего раунда",
       doneTitle: "Среднее за 5 раундов",
       doneSub: "Нажмите ещё раз, чтобы побить личный рекорд.",
+      againBtn: "🔄 Играть снова",
       roundWord: "Р",
       soundOn: "🔊 Звук: ВКЛ",
       soundOff: "🔇 Звук: ВЫКЛ",
@@ -344,7 +353,16 @@
           '<div class="rt-bench-track"><div class="rt-bench-pin" style="left:' + pct.toFixed(1) + '%;"></div></div>' +
           '<div class="rt-bench-labels"><span>140ms F1</span><span>' + t.avgHuman + "</span><span>380ms</span></div>" +
         "</div>" +
-        '<p class="rt-sub" style="margin-top:10px;">' + t.doneSub + "</p>";
+        '<p class="rt-sub" style="margin-top:10px;">' + t.doneSub + "</p>" +
+        '<button type="button" class="btn-gold" id="rtReplayBtn" style="margin-top:8px;">' + (t.againBtn || "🔄 Play Again") + "</button>";
+      const replayBtn = document.getElementById("rtReplayBtn");
+      if (replayBtn) {
+        replayBtn.addEventListener("pointerdown", function (ev) { if (ev && ev.stopPropagation) ev.stopPropagation(); });
+        replayBtn.addEventListener("click", function (ev) {
+          if (ev && ev.stopPropagation) ev.stopPropagation();
+          if (window.rtGame) window.rtGame.reset();
+        });
+      }
       if (window.DRReflexFX) {
         window.DRReflexFX.countUp(document.getElementById("rtFinalMs"), avg, " ms", 580);
         (window.DRReflexFX.bloom || window.DRReflexFX.confetti)(elPad, 34);

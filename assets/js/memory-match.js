@@ -217,7 +217,10 @@
     return arr;
   }
 
+  var bannerDismissed = false;
+
   function start(diff) {
+    bannerDismissed = false;
     st.diff = diff || st.diff;
     var cfg = LEVELS[st.diff] || LEVELS.medium;
     var chosen = shuffle(CARDS_POOL.slice()).slice(0, cfg.pairs);
@@ -330,7 +333,22 @@
 
     var ban = document.getElementById('mmBanner');
     if (st.won) {
-      ban.classList.add('show');
+      if (!bannerDismissed) {
+        ban.classList.add('show');
+        if (!ban.querySelector('.dr-modal-close')) {
+          var closeBtn = document.createElement('button');
+          closeBtn.type = 'button';
+          closeBtn.className = 'dr-modal-close';
+          closeBtn.setAttribute('aria-label', 'Close');
+          closeBtn.textContent = '✕';
+          closeBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            bannerDismissed = true;
+            ban.classList.remove('show');
+          });
+          ban.appendChild(closeBtn);
+        }
+      }
       document.getElementById('mmBanTitle').textContent = TXT.winTitle;
       document.getElementById('mmBanSub').textContent = TXT.winSub.replace('{m}', st.moves).replace('{t}', st.seconds);
       if (window.DRChallenge) {

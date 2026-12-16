@@ -264,7 +264,11 @@
     st.placed = true;
   }
 
+  var timerId = null;
+  var bannerDismissed = false;
+
   function start(diff) {
+    bannerDismissed = false;
     var cfg = LEVELS[diff || st.diff] || LEVELS.easy;
     st.diff = diff || st.diff;
     st.size = cfg.size;
@@ -412,9 +416,31 @@
 
     var ban = document.getElementById('msBanner');
     if (st.over) {
-      ban.classList.add('show');
+      if (!bannerDismissed) {
+        ban.classList.add('show');
+        if (!ban.querySelector('.dr-modal-close')) {
+          var closeBtn = document.createElement('button');
+          closeBtn.type = 'button';
+          closeBtn.className = 'dr-modal-close';
+          closeBtn.setAttribute('aria-label', 'Close');
+          closeBtn.textContent = '✕';
+          closeBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            bannerDismissed = true;
+            ban.classList.remove('show');
+          });
+          ban.appendChild(closeBtn);
+        }
+      }
       document.getElementById('msBanTitle').textContent = st.won ? TXT.winTitle : TXT.loseTitle;
-      document.getElementById('msBanSub').textContent = st.won ? TXT.winSub.replace('{t}', st.seconds) : TXT.loseSub;
+      var openedSafe = 0;
+      for (var oi = 0; oi < st.open.length; oi++) {
+        if (st.open[oi] && st.board[oi] !== -1) openedSafe++;
+      }
+      var totalSafe = st.board.length - st.mines;
+      document.getElementById('msBanSub').textContent = st.won
+        ? TXT.winSub.replace('{t}', st.seconds)
+        : (TXT.loseSub + ' • ' + openedSafe + '/' + totalSafe + ' (' + st.seconds + 's)');
       if (window.DRChallenge) {
         if (st.won) {
           window.DRChallenge.mount(ban, {

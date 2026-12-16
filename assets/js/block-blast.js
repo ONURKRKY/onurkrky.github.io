@@ -1018,7 +1018,10 @@
     shakeAmp = 0;
     shakeTime = 0;
     if (boardWrap) boardWrap.classList.remove('dragging');
-    if (elOverlay) elOverlay.hidden = true;
+    if (elOverlay) {
+      elOverlay.hidden = true;
+      if (window.DRChallenge) window.DRChallenge.clear(elOverlay);
+    }
     generateBatch();
     updateHUD();
     saveState();

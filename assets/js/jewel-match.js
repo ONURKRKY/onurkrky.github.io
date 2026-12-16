@@ -552,7 +552,10 @@
 
   function hideOverlay() {
     var ov = document.getElementById('jmOverlay');
-    if (ov) ov.classList.remove('show');
+    if (ov) {
+      ov.classList.remove('show');
+      if (window.DRChallenge) window.DRChallenge.clear(ov);
+    }
   }
 
   function showOverlay(won, bonus) {

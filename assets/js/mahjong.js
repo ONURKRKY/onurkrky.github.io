@@ -1037,7 +1037,10 @@
     particles = [];
     floatTexts = [];
 
-    if (elOverlay) elOverlay.hidden = true;
+    if (elOverlay) {
+      elOverlay.hidden = true;
+      if (window.DRChallenge) window.DRChallenge.clear(elOverlay);
+    }
     computeLayoutMetrics();
     updateHUD();
     if (!silent) showToast(T.newDeal);
@@ -1065,7 +1068,10 @@
     });
 
     assignSolvableFaces(act, pairList);
-    if (elOverlay) elOverlay.hidden = true;
+    if (elOverlay) {
+      elOverlay.hidden = true;
+      if (window.DRChallenge) window.DRChallenge.clear(elOverlay);
+    }
     playTileClick();
     updateHUD();
     showToast(T.shuffled);
@@ -1079,7 +1085,10 @@
     score = Math.max(0, score - step.pts);
     selectedTile = null;
     hintPair = null;
-    if (elOverlay) elOverlay.hidden = true;
+    if (elOverlay) {
+      elOverlay.hidden = true;
+      if (window.DRChallenge) window.DRChallenge.clear(elOverlay);
+    }
     playTileClick();
     updateHUD();
     showToast(T.undone);

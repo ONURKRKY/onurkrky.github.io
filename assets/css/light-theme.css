@@ -1,18 +1,19 @@
-/* Darkrock Games Studio — Modern Crisp Studio Light Theme */
+/* Darkrock Games Studio — Modern Classic Club Light Theme */
 :root {
   --bg-dark: #EFF1F5;
   --bg-surface: #F7F8FA;
   --bg-card: #FFFFFF;
   --bg-elevated: #E6E9EF;
-  --gold-primary: #A66A0B;
-  --gold-light: #855207;
-  --gold-bright: #C67D08;
-  --gold-glow: rgba(180, 105, 5, 0.14);
+  --gold-primary: #059669;
+  --gold-light: #047857;
+  --gold-bright: #10B981;
+  --accent-gold: #059669;
+  --gold-glow: rgba(5, 150, 105, 0.14);
   --text-main: #141821;
   --text-muted: #475569;
   --text-subtle: #64748B;
   --border-gold: rgba(15, 23, 42, 0.12);
-  --border-gold-hover: rgba(180, 105, 5, 0.55);
+  --border-gold-hover: rgba(5, 150, 105, 0.5);
 }
 
 body {
@@ -40,7 +41,7 @@ body {
 }
 
 .brand-emblem {
-  border-color: rgba(180, 105, 5, 0.45);
+  border-color: rgba(15, 23, 42, 0.16);
   box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
 }
 
@@ -52,8 +53,8 @@ body {
 .nav-link:hover,
 .site-nav a:hover,
 .site-nav a.active {
-  color: #B46905;
-  border-bottom-color: #B46905;
+  color: #047857;
+  border-bottom-color: #059669;
 }
 
 .mobile-menu-btn,
@@ -68,7 +69,7 @@ summary.lang-dropdown-btn {
 .lang-dropdown-btn:hover,
 summary.lang-dropdown-btn:hover {
   background: #EEF1F6;
-  border-color: #B46905;
+  border-color: #059669;
 }
 
 .mobile-menu-btn svg {
@@ -93,14 +94,14 @@ summary.lang-dropdown-btn svg {
 
 .lang-option:hover,
 .lang-dropdown-menu a.lang-option:hover {
-  background: #F4F6FA;
-  color: #855207;
+  background: #F1F5F9;
+  color: #047857;
 }
 
 .lang-option.selected,
 .lang-dropdown-menu a.lang-option.selected {
-  background: #FEF3DC;
-  color: #855207;
+  background: #E6F5EF;
+  color: #065F46;
   font-weight: 700;
 }
 
@@ -121,7 +122,7 @@ summary.lang-dropdown-btn svg {
   .navbar.menu-open .nav-link:hover,
   .site-header.menu-open .site-nav a:hover,
   .site-header.menu-open .site-nav a.active {
-    color: #B46905;
+    color: #047857;
   }
 }
 
@@ -157,15 +158,21 @@ summary.lang-dropdown-btn svg {
   color: #475569;
 }
 
-.hero-badge,
+.hero-badge {
+  background: #FFFFFF;
+  color: #1E293B;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
 .section-tag,
 .article-tag,
 .step-number,
 .feature-pill,
 .quiz-game-tag {
-  background: #FEF6E4;
-  color: #855207;
-  border: 1px solid rgba(180, 105, 5, 0.28);
+  background: #E6F5EF;
+  color: #065F46;
+  border: 1px solid rgba(5, 150, 105, 0.22);
 }
 
 .breadcrumb {
@@ -173,11 +180,11 @@ summary.lang-dropdown-btn svg {
 }
 
 .breadcrumb a {
-  color: #9A5804;
+  color: #047857;
 }
 
 .breadcrumb a:hover {
-  color: #704004;
+  color: #065F46;
 }
 
 /* CARDS & CONTAINERS */
@@ -215,7 +222,7 @@ summary.lang-dropdown-btn svg {
 .strategy-card:hover,
 .guide-link-card:hover,
 .shot-card:hover {
-  border-color: rgba(198, 125, 8, 0.5);
+  border-color: rgba(5, 150, 105, 0.45);
   box-shadow: 0 12px 28px rgba(15, 23, 42, 0.11);
 }
 
@@ -268,11 +275,11 @@ summary.lang-dropdown-btn svg {
 }
 
 .article-card a.inline-link {
-  color: #9A5804;
+  color: #047857;
 }
 
 .article-card a.inline-link:hover {
-  color: #704004;
+  color: #065F46;
 }
 
 .article-meta-bar,
@@ -292,7 +299,7 @@ summary.lang-dropdown-btn svg {
 .guide-read-more,
 .guide-card-badge,
 .strategy-tag {
-  color: #9A5804;
+  color: #047857;
 }
 
 .status-live {
@@ -312,7 +319,7 @@ summary.lang-dropdown-btn svg {
 }
 
 .feature-bullet {
-  color: #A66A0B;
+  color: #059669;
 }
 
 .trust-item {
@@ -329,15 +336,15 @@ summary.lang-dropdown-btn svg {
 
 .feature-icon-box,
 .guide-topic-badge {
-  background: #FEF6E4;
-  border: 1px solid rgba(180, 105, 5, 0.25);
-  color: #9A5804;
+  background: #E6F5EF;
+  border: 1px solid rgba(5, 150, 105, 0.22);
+  color: #047857;
 }
 
 .guide-topic-badge svg path,
 .guide-topic-badge svg rect,
 .guide-topic-badge svg circle {
-  stroke: #9A5804;
+  stroke: #047857;
 }
 
 .article-game-pill {
@@ -350,18 +357,18 @@ summary.lang-dropdown-btn svg {
 .primary-play-cta,
 .btn-gold,
 .nav-btn {
-  background: linear-gradient(135deg, #D48806, #B46905);
+  background: linear-gradient(135deg, #0D9468, #047857);
   color: #FFFFFF;
-  border: 1px solid #9A5804;
-  box-shadow: 0 6px 16px rgba(180, 105, 5, 0.22);
+  border: 1px solid #047857;
+  box-shadow: 0 5px 14px rgba(5, 150, 105, 0.24);
 }
 
 .primary-play-cta:hover,
 .btn-gold:hover,
 .nav-btn:hover {
-  background: linear-gradient(135deg, #DE920E, #BD7006);
+  background: linear-gradient(135deg, #10A876, #05855F);
   color: #FFFFFF;
-  box-shadow: 0 10px 22px rgba(180, 105, 5, 0.32);
+  box-shadow: 0 9px 20px rgba(5, 150, 105, 0.34);
 }
 
 .btn-outline,
@@ -376,7 +383,7 @@ summary.lang-dropdown-btn svg {
 .web-play-btn:hover,
 .hero-game-btn:hover {
   background: #EEF1F6;
-  border-color: #B46905;
+  border-color: #059669;
   color: #141821;
 }
 
@@ -389,7 +396,7 @@ summary.lang-dropdown-btn svg {
 
 .store-badge-btn:hover {
   background: #252932;
-  border-color: #C67D08;
+  border-color: #10B981;
 }
 
 .store-badge-btn svg {
@@ -427,19 +434,19 @@ summary.lang-dropdown-btn svg {
 
 .tip-box,
 .article-tip-box {
-  background: #F7F8FA;
-  border-left: 4px solid #C67D08;
+  background: #F4F9F7;
+  border-left: 4px solid #059669;
   color: #1E293B;
 }
 
 .tip-box strong,
 .article-tip-box strong {
-  color: #855207;
+  color: #065F46;
 }
 
 .cta-game-box {
-  background: linear-gradient(135deg, #F8F9FB, #ECEFF5);
-  border: 1.5px solid rgba(180, 105, 5, 0.32);
+  background: linear-gradient(135deg, #F8FAFC, #EAF4F0);
+  border: 1.5px solid rgba(5, 150, 105, 0.28);
 }
 
 .cta-game-text h3 {
@@ -475,7 +482,7 @@ summary.lang-dropdown-btn svg {
 }
 
 .contact-email-link {
-  color: #9A5804;
+  color: #047857;
 }
 
 .contact-modal-close {
@@ -485,9 +492,9 @@ summary.lang-dropdown-btn svg {
 }
 
 .contact-copy-btn {
-  background: #FEF3DC;
-  color: #855207;
-  border-color: rgba(180, 105, 5, 0.32);
+  background: #E6F5EF;
+  color: #065F46;
+  border-color: rgba(5, 150, 105, 0.28);
 }
 
 .contact-store-tag {
@@ -515,14 +522,14 @@ summary.lang-dropdown-btn svg {
 }
 
 .ge-tab:hover {
-  border-color: #B46905;
+  border-color: #059669;
   color: #141821;
 }
 
 .ge-tab.active {
-  background: linear-gradient(135deg, #D48806, #B46905);
+  background: linear-gradient(135deg, #0D9468, #047857);
   color: #FFFFFF;
-  border-color: #9A5804;
+  border-color: #047857;
 }
 
 /* JS BRAIN GAMES & TOOLS LIGHT CONTROLS */
@@ -588,14 +595,14 @@ summary.lang-dropdown-btn svg {
 }
 
 .pill-btn:hover {
-  border-color: #B46905;
+  border-color: #059669;
   background: #EEF1F6;
 }
 
 .pill-btn.active {
-  background: linear-gradient(135deg, #D48806, #B46905);
+  background: linear-gradient(135deg, #0D9468, #047857);
   color: #FFFFFF;
-  border-color: #9A5804;
+  border-color: #047857;
 }
 
 .sudoku-stat-pill,
@@ -634,7 +641,7 @@ summary.lang-dropdown-btn svg {
 .quick-chip:hover,
 .quiz-opt-btn:hover:not(:disabled) {
   background: #EEF1F6;
-  border-color: #B46905;
+  border-color: #059669;
   color: #141821;
 }
 
@@ -738,13 +745,13 @@ summary.lang-dropdown-btn svg {
 }
 
 .dm-head {
-  color: #855207;
+  color: #047857;
 }
 
 .dice-chip {
-  background: #FEF3DC;
-  color: #855207;
-  border: 1px solid rgba(180, 105, 5, 0.28);
+  background: #E6F5EF;
+  color: #065F46;
+  border: 1px solid rgba(5, 150, 105, 0.25);
 }
 
 .dm-miss {
@@ -782,7 +789,7 @@ summary.lang-dropdown-btn svg {
 }
 
 .explorer-pill strong {
-  color: #855207;
+  color: #047857;
 }
 
 .explorer-pill span {
@@ -791,8 +798,8 @@ summary.lang-dropdown-btn svg {
 
 .explorer-pill:hover,
 .explorer-pill.active {
-  background: #FEF3DC;
-  border-color: #B46905;
+  background: #E6F5EF;
+  border-color: #059669;
 }
 
 .explorer-detail-box {
@@ -802,7 +809,7 @@ summary.lang-dropdown-btn svg {
 }
 
 #expTitle {
-  color: #855207 !important;
+  color: #047857 !important;
 }
 
 #expMeta {
@@ -829,19 +836,19 @@ summary.lang-dropdown-btn svg {
 }
 
 .trust-icon {
-  background: #FEF6E4;
-  border: 1px solid rgba(180, 105, 5, 0.25);
-  color: #9A5804;
+  background: #E6F5EF;
+  border: 1px solid rgba(5, 150, 105, 0.22);
+  color: #047857;
 }
 
 .info-panel a[href^="mailto:"] {
-  color: #9A5804 !important;
+  color: #047857 !important;
 }
 
 .article-card code,
 .tip-box code {
   background: #EEF1F6;
-  color: #855207;
+  color: #065F46;
   padding: 1px 6px;
   border-radius: 5px;
 }
@@ -851,7 +858,7 @@ summary.lang-dropdown-btn svg {
 }
 
 .video-yt-link {
-  color: #9A5804;
+  color: #047857;
 }
 
 /* SCALABLE PORTAL GAME LOBBY */
@@ -920,15 +927,15 @@ summary.lang-dropdown-btn svg {
 
 .portal-filter-btn:hover {
   background: #F7F8FA;
-  border-color: #B46905;
+  border-color: #059669;
   color: #141821;
 }
 
 .portal-filter-btn.active {
-  background: linear-gradient(135deg, #D48806, #B46905);
+  background: #17191F;
   color: #FFFFFF;
-  border-color: #9A5804;
-  box-shadow: 0 4px 12px rgba(180, 105, 5, 0.28);
+  border-color: #17191F;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
 }
 
 .portal-count {
@@ -940,7 +947,7 @@ summary.lang-dropdown-btn svg {
 }
 
 .portal-filter-btn.active .portal-count {
-  background: rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.18);
   color: #FFFFFF;
 }
 
@@ -972,7 +979,7 @@ summary.lang-dropdown-btn svg {
 
 .portal-card:hover {
   transform: translateY(-4px);
-  border-color: #C67D08;
+  border-color: rgba(5, 150, 105, 0.55);
   box-shadow: 0 14px 28px rgba(15, 23, 42, 0.13);
 }
 
@@ -1036,18 +1043,19 @@ summary.lang-dropdown-btn svg {
   justify-content: center;
   padding: 8px 10px;
   border-radius: 9px;
-  background: linear-gradient(135deg, #D48806, #B46905);
+  background: linear-gradient(135deg, #0D9468, #047857);
   color: #FFFFFF;
   font-size: 0.84rem;
   font-weight: 700;
   text-decoration: none;
-  border: 1px solid #9A5804;
-  transition: filter 0.15s ease, box-shadow 0.15s ease;
+  border: 1px solid #047857;
+  box-shadow: 0 3px 10px rgba(5, 150, 105, 0.22);
+  transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
 
 .portal-play-btn:hover {
-  filter: brightness(1.06);
-  box-shadow: 0 4px 12px rgba(180, 105, 5, 0.28);
+  background: linear-gradient(135deg, #10A876, #05855F);
+  box-shadow: 0 6px 14px rgba(5, 150, 105, 0.32);
 }
 
 .portal-info-btn {
@@ -1065,7 +1073,7 @@ summary.lang-dropdown-btn svg {
 
 .portal-info-btn:hover {
   background: #EEF1F6;
-  border-color: #B46905;
+  border-color: #059669;
   color: #141821;
 }
 
@@ -1101,8 +1109,8 @@ summary.lang-dropdown-btn svg {
 
 .portal-store-link:hover {
   background: #252932;
-  border-color: #C67D08;
-  color: #FFE082;
+  border-color: #10B981;
+  color: #FFFFFF;
 }
 
 .portal-store-link svg {
@@ -1188,14 +1196,17 @@ summary.lang-dropdown-btn svg {
 .footer,
 .site-footer {
   background: #17191F;
-  border-top: 2px solid #C67D08;
+  border-top: 2px solid #059669;
   color: #E2E8F0;
 }
 
 .footer .brand-title,
-.site-footer .brand-title,
+.site-footer .brand-title {
+  color: #FFFFFF;
+}
+
 .footer-col-title {
-  color: #FFE082;
+  color: #34D399;
 }
 
 .footer .brand-subtitle,
@@ -1210,11 +1221,11 @@ summary.lang-dropdown-btn svg {
 }
 
 .footer-links a:hover {
-  color: #FFE082;
+  color: #34D399;
 }
 
 .footer-bottom {
-  border-top-color: rgba(255, 224, 130, 0.16);
+  border-top-color: rgba(255, 255, 255, 0.1);
 }
 
 /* 3-Step Visual "How to Play" Strip inside Game Articles */
@@ -1250,9 +1261,9 @@ summary.lang-dropdown-btn svg {
 .howto-meta {
   font-size: 0.78rem;
   font-weight: 700;
-  color: #855207;
-  background: #FEF3DC;
-  border: 1px solid rgba(180, 105, 5, 0.25);
+  color: #065F46;
+  background: #E6F5EF;
+  border: 1px solid rgba(5, 150, 105, 0.22);
   padding: 4px 10px;
   border-radius: 999px;
 }
@@ -1285,7 +1296,7 @@ summary.lang-dropdown-btn svg {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #D48806, #9A5804);
+  background: linear-gradient(135deg, #0D9468, #047857);
   color: #FFFFFF;
   font-size: 0.78rem;
   font-weight: 900;

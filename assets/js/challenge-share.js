@@ -93,6 +93,51 @@
       posterCta: "هل يمكنك التفوق؟",
       scoreLabel: "النتيجة",
       units: { ms: "ms", pts: "نقطة", s: "ث", moves: "حركة", lvl: "مستوى", fl: "طوابق" }
+    },
+    fr: {
+      challengeBtn: "⚔️ Défier un Ami",
+      cardBtn: "🖼️ Carte Score",
+      waBtn: "WhatsApp",
+      bannerText: "⚔️ Défi : Ton ami a fait {score} ici — Peux-tu le battre ?",
+      beatWin: "🏆 Défi remporté ! ({my} vs {target}) — À son tour !",
+      beatTie: "🤝 Égalité avec ton ami ! ({my}) — Encore un essai !",
+      beatLose: "⚔️ Objectif : {target} — Si près du but, réessaie !",
+      shareMsg: "⚔️ J'ai fait {score} à {game} ! Peux-tu me battre ? 👇",
+      copiedToast: "✅ Lien du défi copié !",
+      cardSavedToast: "🖼️ Carte téléchargée ! Partage-la en Story ou sur WhatsApp.",
+      posterCta: "PEUX-TU BATTRE ÇA ?",
+      scoreLabel: "SCORE",
+      units: { ms: "ms", pts: "pts", s: "s", moves: "coups", lvl: "niv.", fl: "étages" }
+    },
+    ja: {
+      challengeBtn: "⚔️ 友達に挑戦する",
+      cardBtn: "🖼️ スコアカード",
+      waBtn: "WhatsApp",
+      bannerText: "⚔️ 挑戦状：友達の記録は {score} です — 超えられるか？",
+      beatWin: "🏆 挑戦勝利！ ({my} vs {target}) — 記録を送り返そう！",
+      beatTie: "🤝 友達と引き分け！ ({my}) — あと一歩！",
+      beatLose: "⚔️ 目標：{target} — 惜しい！もう一度挑戦しよう！",
+      shareMsg: "⚔️ {game} で {score} を記録！私を超えられる？ 👇",
+      copiedToast: "✅ 挑戦リンクをコピーしました！",
+      cardSavedToast: "🖼️ スコアカードを保存しました！SNSやLINEでシェアしよう。",
+      posterCta: "この記録を超えられる？",
+      scoreLabel: "スコア",
+      units: { ms: "ms", pts: "点", s: "秒", moves: "手", lvl: "Lv.", fl: "階" }
+    },
+    ru: {
+      challengeBtn: "⚔️ Бросить вызов другу",
+      cardBtn: "🖼️ Карточка",
+      waBtn: "WhatsApp",
+      bannerText: "⚔️ Вызов: Ваш друг набрал {score} — Сможете побить рекорд?",
+      beatWin: "🏆 Вызов принят и выигран! ({my} vs {target}) — Отправьте ответ!",
+      beatTie: "🤝 Ничья с другом! ({my}) — Попробуйте вырваться вперёд!",
+      beatLose: "⚔️ Цель: {target} — Почти получилось, попробуйте ещё раз!",
+      shareMsg: "⚔️ Мой результат в {game}: {score}! Сможешь побить? 👇",
+      copiedToast: "✅ Ссылка вызова скопирована!",
+      cardSavedToast: "🖼️ Карточка сохранена! Поделитесь в Stories или мессенджере.",
+      posterCta: "СМОЖЕШЬ ПОБИТЬ?",
+      scoreLabel: "СЧЁТ",
+      units: { ms: "мс", pts: "очк.", s: "с", moves: "ход.", lvl: "ур.", fl: "эт." }
     }
   };
 

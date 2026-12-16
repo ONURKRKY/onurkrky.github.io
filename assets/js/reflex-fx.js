@@ -143,7 +143,10 @@
       es: ["⛶ Pantalla Completa", "✕ Salir"],
       de: ["⛶ Vollbild", "✕ Beenden"],
       pt: ["⛶ Tela Cheia", "✕ Sair"],
-      ar: ["⛶ ملء الشاشة", "✕ خروج"]
+      ar: ["⛶ ملء الشاشة", "✕ خروج"],
+      fr: ["⛶ Plein écran", "✕ Quitter"],
+      ja: ["⛶ 全画面", "✕ 終了"],
+      ru: ["⛶ На весь экран", "✕ Выход"]
     };
     const pair = labels[lang] || labels.en;
     const btn = document.createElement("button");

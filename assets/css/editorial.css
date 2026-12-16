@@ -1488,10 +1488,12 @@ details.lang-selector-wrap[open] > summary.lang-dropdown-btn svg {
   border-radius: var(--radius-sm);
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
   min-width: 168px;
+  max-height: 72vh;
   display: flex;
   flex-direction: column;
   z-index: 120;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   backdrop-filter: blur(10px);
 }
 

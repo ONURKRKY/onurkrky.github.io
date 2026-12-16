@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Darkrock Games | バックギャモン・スネーク・ブロック崩し・数独・反射神経</title>
+  <meta name="description" content="バックギャモン、ソリティア、ロイヤルスネーク、ブロック崩し、スタックタワー3D、麻雀ソリティア、数独、2048、反射神経テストをブラウザで無料・登録不要でプレイ。">
+  <link rel="canonical" href="https://darkrockstudio.net/ja/">
+  <link rel="alternate" hreflang="tr" href="https://darkrockstudio.net/" />
+  <link rel="alternate" hreflang="en" href="https://darkrockstudio.net/en/" />
+  <link rel="alternate" hreflang="es" href="https://darkrockstudio.net/es/" />
+  <link rel="alternate" hreflang="de" href="https://darkrockstudio.net/de/" />
+  <link rel="alternate" hreflang="pt" href="https://darkrockstudio.net/pt/" />
+  <link rel="alternate" hreflang="ar" href="https://darkrockstudio.net/ar/" />
+  <link rel="alternate" hreflang="fr" href="https://darkrockstudio.net/fr/" />
+  <link rel="alternate" hreflang="ja" href="https://darkrockstudio.net/ja/" />
+  <link rel="alternate" hreflang="ru" href="https://darkrockstudio.net/ru/" />
+  <link rel="alternate" hreflang="x-default" href="https://darkrockstudio.net/" />
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+
+  <meta name="google-adsense-account" content="ca-pub-5059706166608811">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5059706166608811" crossorigin="anonymous"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/editorial.css?v=5">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LPSH1RSVVZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LPSH1RSVVZ');
+  </script>
+  <link rel="stylesheet" href="/assets/css/light-theme.css?v=19">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="Darkrock Games Studio">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/ja/" class="brand-logo">
+        <div class="brand-emblem"><img src="/assets/images/dr_logo.webp" alt="Darkrock Studio Logo" width="40" height="40" decoding="async"></div>
+        <div>
+          <div class="brand-title font-cinzel">DARKROCK</div>
+          <div class="brand-subtitle">GAMES STUDIO</div>
+        </div>
+      </a>
+      <nav class="site-nav" aria-label="Menu">
+        <a href="/ja/" class="active">ホーム</a>
+        <a href="/ja/#games">ゲーム</a>
+        <a href="/ja/#quick-puzzles">パズル</a>
+        <a href="/ja/#tools">ツール</a>
+        <a href="/en/guides/">ガイド</a>
+        <a href="/en/about.html">スタジオ</a>
+        <a href="/en/contact.html">お問い合わせ</a>
+      </nav>
+      <div class="header-actions">
+        <details class="lang-selector-wrap">
+          <summary class="lang-dropdown-btn" aria-label="Language">
+            <span>🇯🇵</span><span>JA</span>
+            <svg viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+          </summary>
+          <div class="lang-dropdown-menu">
+            <a href="/" class="lang-option" hreflang="tr">Türkçe (TR)</a>
+            <a href="/en/" class="lang-option" hreflang="en">English (EN)</a>
+            <a href="/es/" class="lang-option" hreflang="es">Español (ES)</a>
+            <a href="/de/" class="lang-option" hreflang="de">Deutsch (DE)</a>
+            <a href="/pt/" class="lang-option" hreflang="pt">Português (PT)</a>
+            <a href="/ar/" class="lang-option" hreflang="ar">العربية (AR)</a>
+            <a href="/fr/" class="lang-option" hreflang="fr">Français (FR)</a>
+            <a href="/ja/" class="lang-option selected" aria-current="page" hreflang="ja">日本語 (JA)</a>
+            <a href="/ru/" class="lang-option" hreflang="ru">Русский (RU)</a>
+          </div>
+        </details>
+        <button class="mobile-menu-btn" type="button" aria-label="Menu" aria-expanded="false">
+          <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      <div class="article-hero" style="max-width: 100%; margin-bottom: 22px;">
+        <span class="article-tag">定番ボードゲーム・カード・ロジックパズル</span>
+        <h1>定番ボードゲーム＆デイリーパズル</h1>
+        <p style="color: var(--text-muted); max-width: 780px; font-size: 1.05rem;">バックギャモン、ピシュティ、ソリティアからデイリー数独、2048、マインスイーパーまで：ブラウザ・iOS・Androidで登録不要ですぐに遊べます。</p>
+      </div>
+
+      <span id="games" class="portal-anchor"></span>
+      <span id="quick-puzzles" class="portal-anchor"></span>
+
+      <div class="portal-lobby" style="margin-bottom: 36px;" aria-label="ゲームカタログ">
+        <div class="portal-filter-bar" role="group" aria-label="カテゴリーフィルター">
+          <button type="button" class="portal-filter-btn active" data-filter="all" aria-pressed="true">
+            <span>すべて</span> <span class="portal-count" data-count-for="all">19</span>
+          </button>
+          <button type="button" class="portal-filter-btn" data-filter="table" aria-pressed="false">
+            <span>ボード・カード</span> <span class="portal-count" data-count-for="table">4</span>
+          </button>
+          <button type="button" class="portal-filter-btn" data-filter="puzzle" aria-pressed="false">
+            <span>ロジック・パズル</span> <span class="portal-count" data-count-for="puzzle">8</span>
+          </button>
+          <button type="button" class="portal-filter-btn" data-filter="reflex" aria-pressed="false">
+            <span>反射神経・スキル</div> <span class="portal-count" data-count-for="reflex">7</span>
+          </button>
+        </div>
+
+        <div class="portal-grid">
+          <article class="portal-card" data-cat="table">
+            <a href="/tavla/?lang=en" class="portal-thumb">
+              <img src="/assets/images/tavla_banner.webp" alt="クラシック・バックギャモン" width="960" height="536" fetchpriority="high" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">クラシック・バックギャモン</h2>
+              <p class="portal-card-desc">リンク招待で1対1のリアルタイム対戦、またはオフラインでスマートAIとクルミ材ボードで対局。</p>
+              <div class="portal-card-actions">
+                <a href="/tavla/?lang=en" class="portal-play-btn">プレイ</a>
+              </div>
+              <div class="portal-store-links">
+                <a href="https://play.google.com/store/apps/details?id=com.darkrock.tavla" target="_blank" rel="noopener" class="portal-store-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 1.8c-.4.4-.6 1-.6 1.8v16.8c0 .8.2 1.4.6 1.8l.1.1 9.4-9.4v-.2L3.7 1.7l-.1.1zm12.5 12.6l-3.1-3.1v-.6l3.1-3.1.1.1 3.7 2.1c1 .6 1 1.6 0 2.2l-3.7 2.1-.1.1zM13.2 13l-9.5 9.5c.4.4 1 .4 1.7 0l10.9-6.2L13.2 13zm0-2l3.1-3.3L5.4 1.5c-.7-.4-1.3-.4-1.7 0L13.2 11z"/></svg><span>Google Play</span></a>
+                <a href="https://apps.apple.com/app/klasik-tavla/id6835437604" target="_blank" rel="noopener" class="portal-store-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.05.62-2.71 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.07-.52 2.71-1.3z"/></svg><span>App Store</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="puzzle">
+            <a href="/ja/jewel-match.html" class="portal-thumb">
+              <img src="/assets/images/tools/mucevher_eslestirme.webp" alt="ジュエル・マッチ3" width="640" height="360" fetchpriority="high" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">ジュエル・マッチ3</h2>
+              <p class="portal-card-desc">8×8のボードで宝石をマッチ！レーザー、スターボム、プリズムクラウンで爽快連鎖。</p>
+              <div class="portal-card-actions">
+                <a href="/ja/jewel-match.html" class="portal-play-btn">プレイ</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="puzzle">
+            <a href="/ja/sudoku.html" class="portal-thumb">
+              <img src="/assets/images/tools/sudoku.webp" alt="デイリー数独 (9×9)" width="640" height="360" fetchpriority="high" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">デイリー数独 (9×9)</h2>
+              <p class="portal-card-desc">毎日更新のデイリーチャレンジ、初級・中級・上級の練習モード、メモ機能と連勝記録。</p>
+              <div class="portal-card-actions">
+                <a href="/ja/sudoku.html" class="portal-play-btn">プレイ</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="table">
+            <a href="/pisti/?lang=en" class="portal-thumb">
+              <img src="/assets/images/pisti_banner.webp" alt="Pishti Online" width="960" height="536" fetchpriority="high" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">Pishti Online</h2>
+              <p class="portal-card-desc">エメラルドフェルトの卓と2.5D物理演出で楽しむトルコの定番カードゲーム。</p>
+              <div class="portal-card-actions">
+                <a href="/pisti/?lang=en" class="portal-play-btn">プレイ</a>
+              </div>
+              <div class="portal-store-links">
+                <a href="https://play.google.com/store/apps/details?id=com.darkrock.pisti" target="_blank" rel="noopener" class="portal-store-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 1.8c-.4.4-.6 1-.6 1.8v16.8c0 .8.2 1.4.6 1.8l.1.1 9.4-9.4v-.2L3.7 1.7l-.1.1zm12.5 12.6l-3.1-3.1v-.6l3.1-3.1.1.1 3.7 2.1c1 .6 1 1.6 0 2.2l-3.7 2.1-.1.1zM13.2 13l-9.5 9.5c.4.4 1 .4 1.7 0l10.9-6.2L13.2 13zm0-2l3.1-3.3L5.4 1.5c-.7-.4-1.3-.4-1.7 0L13.2 11z"/></svg><span>Google Play</span></a>
+                <a href="https://apps.apple.com/app/klasik-pi%C5%9Fti-online/id6835895552" target="_blank" rel="noopener" class="portal-store-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.05.62-2.71 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.07-.52 2.71-1.3z"/></svg><span>App Store</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="puzzle">
+            <a href="/ja/bubble-shooter.html" class="portal-thumb">
+              <img src="/assets/images/tools/balon_patlatma.webp" alt="Bubble Shooter" width="640" height="360" fetchpriority="high" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">Bubble Shooter</h2>
+              <p class="portal-card-desc">壁反射を活かしてクリスタルバブルを3つ以上揃え、上部の塊ごと一気に落とそう。</p>
+              <div class="portal-card-actions">
+                <a href="/ja/bubble-shooter.html" class="portal-play-btn">プレイ</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="puzzle">
+            <a href="/ja/block-blast.html" class="portal-thumb">
+              <img src="/assets/images/tools/blok_bulmaca.webp" alt="Block Blast 8×8" width="640" height="360" fetchpriority="high" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">Block Blast 8×8</h2>
+              <p class="portal-card-desc">8×8のクルミ材ボードに木製ブロックを配置して縦横のラインを消し、連鎖コンボを狙おう。</p>
+              <div class="portal-card-actions">
+                <a href="/ja/block-blast.html" class="portal-play-btn">プレイ</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="puzzle">
+            <a href="/ja/mahjong.html" class="portal-thumb">
+              <img src="/assets/images/tools/mahjong.webp" alt="Mahjong Solitaire" width="640" height="360" fetchpriority="high" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">Mahjong Solitaire</h2>
+              <p class="portal-card-desc">エメラルド卓上で144枚の象牙＆翡翠3D牌をペア消去。全盤面100%クリア保証。</p>
+              <div class="portal-card-actions">
+                <a href="/ja/mahjong.html" class="portal-play-btn">プレイ</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="puzzle">
+            <a href="/ja/2048.html" class="portal-thumb">
+              <img src="/assets/images/tools/2048.webp" alt="2048 (4×4 y 5×5)" width="640" height="360" fetchpriority="high" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">2048 (4×4 y 5×5)</h2>
+              <p class="portal-card-desc">滑らかなスライド操作、15回まで戻る機能、4096エンドレスモード、ベストスコア保存。</p>
+              <div class="portal-card-actions">
+                <a href="/ja/2048.html" class="portal-play-btn">プレイ</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="table">
+            <a href="/konken/?lang=en" class="portal-thumb">
+              <img src="/assets/images/konken_banner.webp" alt="Konken Rummy" width="960" height="536" loading="lazy" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">Konken Rummy</h2>
+              <p class="portal-card-desc">順子や組を作って競う1対1のターン制ラミー。相互一時停止機能付き。</p>
+              <div class="portal-card-actions">
+                <a href="/konken/?lang=en" class="portal-play-btn">プレイ</a>
+              </div>
+              <div class="portal-store-links">
+                <a href="https://apps.apple.com/app/id6843964228" target="_blank" rel="noopener" class="portal-store-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.05.62-2.71 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.07-.52 2.71-1.3z"/></svg><span>App Store</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="puzzle">
+            <a href="/ja/minesweeper.html" class="portal-thumb">
+              <img src="/assets/images/tools/mayin_tarlasi.webp" alt="マインスイーパー (9×9 – 16×16)" width="640" height="360" loading="lazy" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">マインスイーパー (9×9 – 16×16)</h2>
+              <p class="portal-card-desc">初手セーフ、モバイル長押し旗立て、数字タップの高速オープン、タイム記録に対応。</p>
+              <div class="portal-card-actions">
+                <a href="/ja/minesweeper.html" class="portal-play-btn">プレイ</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="table">
+            <a href="/solitaire/?lang=en" class="portal-thumb">
+              <img src="/assets/images/solitaire_banner.webp" alt="クロンダイク・ソリティア" width="960" height="536" loading="lazy" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">クロンダイク・ソリティア</h2>
+              <p class="portal-card-desc">100%クリア可能なディールとクラシックランダム配り、5種類のクラブテーマを搭載。</p>
+              <div class="portal-card-actions">
+                <a href="/solitaire/?lang=en" class="portal-play-btn">プレイ</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="puzzle">
+            <a href="/ja/memory.html" class="portal-thumb">
+              <img src="/assets/images/tools/hafiza_oyunu.webp" alt="3Dサロン神経衰弱" width="640" height="360" loading="lazy" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">3Dサロン神経衰弱</h2>
+              <p class="portal-card-desc">4×3・4×4・6×4の盤面で高級3Dエンブレムを揃える記憶力ゲーム。連続一致コンボ対応。</p>
+              <div class="portal-card-actions">
+                <a href="/ja/memory.html" class="portal-play-btn">プレイ</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="reflex">
+            <a href="/ja/stack-tower.html" class="portal-thumb">
+              <img src="/assets/images/tools/kule_dizme.webp" alt="スタックタワー 3D" width="640" height="360" loading="lazy" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">スタックタワー 3D</h2>
+              <p class="portal-card-desc">2:1アイソメトリック3Dブロック、5連続パーフェクトで幅回復、音階が上がる快感。</p>
+              <div class="portal-card-actions">
+                <a href="/ja/stack-tower.html" class="portal-play-btn">プレイ</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="reflex">
+            <a href="/ja/brick-breaker.html" class="portal-thumb">
+              <img src="/assets/images/tools/tugla_kirma.webp" alt="ロイヤル・ブロック崩し" width="640" height="360" loading="lazy" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">ロイヤル・ブロック崩し</h2>
+              <p class="portal-card-desc">60 FPS精密物理、3倍マルチボール、ファイアボール、連鎖爆弾、無限ステージ。</p>
+              <div class="portal-card-actions">
+                <a href="/ja/brick-breaker.html" class="portal-play-btn">プレイ</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="reflex">
+            <a href="/ja/snake-game.html" class="portal-thumb">
+              <img src="/assets/images/tools/yilan_oyunu.webp" alt="ロイヤル・スネーク" width="640" height="360" loading="lazy" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">ロイヤル・スネーク</h2>
+              <p class="portal-card-desc">60 FPSの滑らかなスネーク。5倍コンボ、黄金の王冠、氷の宝石、ポータルモード搭載。</p>
+              <div class="portal-card-actions">
+                <a href="/ja/snake-game.html" class="portal-play-btn">プレイ</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="reflex">
+            <a href="/ja/reaction-time.html" class="portal-thumb">
+              <img src="/assets/images/tools/tepki_suresi.webp" alt="反応速度テスト" width="640" height="360" loading="lazy" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">反応速度テスト</h2>
+              <p class="portal-card-desc">プロ仕様5ラウンド測定：画面がエメラルドグリーンに変わった瞬間にタップ（ms計測）。</p>
+              <div class="portal-card-actions">
+                <a href="/ja/reaction-time.html" class="portal-play-btn">テスト開始</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="reflex">
+            <a href="/ja/color-vision.html" class="portal-thumb">
+              <img src="/assets/images/tools/renk_algisi.webp" alt="ホークアイ色彩テスト" width="640" height="360" loading="lazy" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">ホークアイ色彩テスト</h2>
+              <p class="portal-card-desc">60秒以内に1枚だけ色が違うタイルを発見。2×2から最大7×7まで難化します。</p>
+              <div class="portal-card-actions">
+                <a href="/ja/color-vision.html" class="portal-play-btn">テスト開始</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="reflex">
+            <a href="/ja/stroop-test.html" class="portal-thumb">
+              <img src="/assets/images/tools/stroop_odak.webp" alt="ストループ集中テスト" width="640" height="360" loading="lazy" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">ストループ集中テスト</h2>
+              <p class="portal-card-desc">文字の意味ではなく『インクの色』を選択！60秒で選択的注意力を測定します。</p>
+              <div class="portal-card-actions">
+                <a href="/ja/stroop-test.html" class="portal-play-btn">テスト開始</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="reflex">
+            <a href="/ja/aim-trainer.html" class="portal-thumb">
+              <img src="/assets/images/tools/hedef_isabet.webp" alt="エイムトレーナー" width="640" height="360" loading="lazy" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">エイムトレーナー</h2>
+              <p class="portal-card-desc">30個の黄金ターゲットを最速で射抜け！1的あたりの平均反応速度をmsで計測。</p>
+              <div class="portal-card-actions">
+                <a href="/ja/aim-trainer.html" class="portal-play-btn">テスト開始</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <section id="tools" class="hub-category-block">
+        <div class="hub-category-title"><h2>戦略クイズ＆ツール</h2></div>
+        <div class="hub-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+          <div class="guide-link-card" style="display:flex; flex-direction:column;">
+            <a href="/en/tools/strategy-quiz.html" style="display:block; aspect-ratio:16/9; border-radius:10px; overflow:hidden; margin-bottom:12px; border:1px solid rgba(212,175,55,0.35);">
+              <img src="/assets/images/tools/strateji_testi.webp" alt="戦略クイズ" width="640" height="360" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover; display:block;">
+            </a>
+            <h3 style="margin-top:0;">戦略クイズ</h3>
+            <p style="flex:1;">バックギャモン・ピシュティ・コンケンの実戦12問に挑戦。</p>
+            <a href="/en/tools/strategy-quiz.html" class="btn-outline" style="margin-top:12px; text-align:center;">ルールと詳細 →</a>
+          </div>
+          <div class="guide-link-card" style="display:flex; flex-direction:column;">
+            <a href="/en/tools/backgammon-dice.html" style="display:block; aspect-ratio:16/9; border-radius:10px; overflow:hidden; margin-bottom:12px; border:1px solid rgba(212,175,55,0.35);">
+              <img src="/assets/images/tools/tavla_zari.webp" alt="バックギャモン・ダイス" width="640" height="360" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover; display:block;">
+            </a>
+            <h3 style="margin-top:0;">バックギャモン・ダイス</h3>
+            <p style="flex:1;">暗号学的乱数による公平ダイス＆全21通りの出目辞典。</p>
+            <a href="/en/tools/backgammon-dice.html" class="btn-outline" style="margin-top:12px; text-align:center;">ルールと詳細 →</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom: 10px;">
+            <div class="brand-emblem"><img src="/assets/images/dr_logo.webp" alt="DR Logo" width="40" height="40" decoding="async"></div>
+            <div>
+              <div class="brand-title font-cinzel">DARKROCK</div>
+              <div class="brand-subtitle">GAMES STUDIO</div>
+            </div>
+          </div>
+          <p class="footer-brand-desc">バックギャモン、ピシュティ、ソリティアからデイリー数独、2048、マインスイーパーまで：ブラウザ・iOS・Androidで登録不要ですぐに遊べます。</p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">ゲーム＆パズル</a>
+          <ul class="footer-links">
+            <li><a href="/ja/backgammon.html">Backgammon</a></li>
+            <li><a href="/ja/sudoku.html">Sudoku</a></li>
+            <li><a href="/ja/2048.html">2048</a></li>
+            <li><a href="/ja/jewel-match.html">ジュエル・マッチ3</a></li>
+            <li><a href="/ja/bubble-shooter.html">Bubble Shooter</a></li>
+            <li><a href="/ja/block-blast.html">Block Blast 8×8</a></li>
+            <li><a href="/ja/mahjong.html">Mahjong Solitaire</a></li>
+            <li><a href="/ja/minesweeper.html">マインスイーパー</a></li>
+            <li><a href="/ja/memory.html">神経衰弱 3D</a></li>
+            <li><a href="/ja/stack-tower.html">スタックタワー 3D</a></li>
+            <li><a href="/ja/brick-breaker.html">ロイヤル・ブロック崩し</a></li>
+            <li><a href="/ja/snake-game.html">ロイヤル・スネーク</a></li>
+            <li><a href="/ja/reaction-time.html">反応速度テスト</a></li>
+            <li><a href="/ja/color-vision.html">ホークアイ色彩テスト</a></li>
+            <li><a href="/ja/stroop-test.html">ストループテスト</a></li>
+            <li><a href="/ja/aim-trainer.html">エイムトレーナー</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">ガイド＆お問い合わせ</a>
+          <ul class="footer-links">
+            <li><a href="/en/guides/">ガイド</a></li>
+            <li><a href="/en/about.html">スタジオ</a></li>
+            <li><a href="/en/contact.html">お問い合わせ</a></li>
+            <li><a href="/en/privacy.html">プライバシー</a></li>
+            <li><a href="/">Türkçe (TR)</a></li>
+            <li><a href="/en/">English (EN)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Darkrock Games Studio. All rights reserved.</div>
+        <div>darkrockstudio.net • support@darkrockstudio.net</div>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/portal-ui.js?v=2" defer></script>
+</body>
+
+</html>

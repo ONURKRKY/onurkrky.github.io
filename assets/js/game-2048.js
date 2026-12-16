@@ -8,7 +8,10 @@
     de: { wonTitle: '2048 erreicht!', wonDesc: 'Spiele weiter bis 4096 oder starte neu.', overTitle: 'Spiel vorbei!', overDesc: 'Keine Züge mehr möglich. Endstand: {score}', copied: 'Ergebnis kopiert!', shareHeader: 'Darkrock 2048' },
     pt: { wonTitle: 'Você alcançou 2048!', wonDesc: 'Continue até 4096 ou comece um novo jogo.', overTitle: 'Fim de jogo!', overDesc: 'Sem movimentos restantes. Pontuação final: {score}', copied: 'Pontuação copiada!', shareHeader: 'Darkrock 2048' },
     ar: { wonTitle: 'وصلت إلى 2048!', wonDesc: 'واصل نحو 4096 أو ابدأ لوحة جديدة.', overTitle: 'انتهت اللعبة!', overDesc: 'لا توجد حركات متبقية. النتيجة النهائية: {score}', copied: 'تم نسخ النتيجة!', shareHeader: 'Darkrock 2048' },
-    tr: { wonTitle: '2048\'e Ulaştınız!', wonDesc: '4096 için devam edebilir veya yeni oyun başlatabilirsiniz.', overTitle: 'Oyun Bitti!', overDesc: 'Yapılacak hamle kalmadı. Skorunuz: {score}', copied: 'Skor kartı panoya kopyalandı!', shareHeader: 'Darkrock 2048' }
+    tr: { wonTitle: '2048\'e Ulaştınız!', wonDesc: '4096 için devam edebilir veya yeni oyun başlatabilirsiniz.', overTitle: 'Oyun Bitti!', overDesc: 'Yapılacak hamle kalmadı. Skorunuz: {score}', copied: 'Skor kartı panoya kopyalandı!', shareHeader: 'Darkrock 2048' },
+    fr: { wonTitle: '2048 Atteint !', wonDesc: 'Continuez vers 4096 ou lancez une nouvelle partie.', overTitle: 'Partie Terminée !', overDesc: 'Plus aucun coup possible. Score final : {score}', copied: 'Score copié !', shareHeader: 'Darkrock 2048' },
+    ja: { wonTitle: '2048 達成！', wonDesc: '4096を目指して続けるか、新しいゲームを始めましょう。', overTitle: 'ゲームオーバー！', overDesc: '動かせるタイルがありません。最終スコア: {score}', copied: 'スコアをコピーしました！', shareHeader: 'Darkrock 2048' },
+    ru: { wonTitle: 'Вы собрали 2048!', wonDesc: 'Продолжайте до 4096 или начните новую игру.', overTitle: 'Игра окончена!', overDesc: 'Ходов больше нет. Итоговый счёт: {score}', copied: 'Результат скопирован!', shareHeader: 'Darkrock 2048' }
   };
   var TXT = TXT_MAP[LANG] || TXT_MAP.tr;
 

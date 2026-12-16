@@ -116,6 +116,57 @@
       streakTag: 'سلسلة',
       restarted: 'لوحة الجوز 8×8 الجديدة جاهزة.',
       hintTap: 'تم اختيار القطعة: المس أي خانة صالحة على اللوحة لوضعها.'
+    },
+    fr: {
+      soundOn: '🔊 Son : OUI',
+      soundOff: '🔇 Son : NON',
+      combo: 'COMBO',
+      doubleClear: 'DOUBLE !',
+      tripleClear: 'TRIPLE !',
+      quadClear: 'QUADRUPLE !',
+      megaClear: 'MÉGA LIGNE !',
+      allClear: 'PLATEAU VIDE ! +500',
+      noMoves: 'Aucun coup possible',
+      gameOverTitle: 'Partie Terminée !',
+      newRecord: 'Nouveau Record ! Stratégie magistrale.',
+      gameOverDesc: 'Aucune pièce restante ne rentre sur la grille 8×8. Rejouez !',
+      streakTag: 'Série',
+      restarted: 'Nouveau plateau en noyer 8×8 prêt.',
+      hintTap: 'Pièce sélectionnée : touchez une case libre du plateau pour la poser.'
+    },
+    ja: {
+      soundOn: '🔊 音: ON',
+      soundOff: '🔇 音: OFF',
+      combo: 'コンボ',
+      doubleClear: 'ダブル！',
+      tripleClear: 'トリプル！',
+      quadClear: '4ライン消し！',
+      megaClear: 'メガクリア！',
+      allClear: '全消し！ +500',
+      noMoves: '置ける場所がありません',
+      gameOverTitle: 'ゲームオーバー！',
+      newRecord: '新記録達成！見事なブロック戦略です。',
+      gameOverDesc: '8×8ボードに置けるピースがなくなりました。もう一度挑戦！',
+      streakTag: '連続',
+      restarted: '新しい8×8ウォールナット盤面を用意しました。',
+      hintTap: 'ピース選択中：盤面の置きたいマスをタップしてください。'
+    },
+    ru: {
+      soundOn: '🔊 Звук: ВКЛ',
+      soundOff: '🔇 Звук: ВЫКЛ',
+      combo: 'КОМБО',
+      doubleClear: 'ДВОЙНАЯ!',
+      tripleClear: 'ТРОЙНАЯ!',
+      quadClear: 'ЧЕТВЕРНАЯ!',
+      megaClear: 'МЕГА ОЧИСТКА!',
+      allClear: 'ВСЁ ЧИСТО! +500',
+      noMoves: 'Нет ходов',
+      gameOverTitle: 'Игра окончена!',
+      newRecord: 'Новый рекорд! Мастерская стратегия.',
+      gameOverDesc: 'Оставшиеся фигуры не помещаются на поле 8×8. Начните заново!',
+      streakTag: 'Серия',
+      restarted: 'Новое ореховое поле 8×8 готово.',
+      hintTap: 'Фигура выбрана: нажмите на свободную клетку поля, чтобы поставить её.'
     }
   };
   var T = I18N[LANG] || I18N.en;

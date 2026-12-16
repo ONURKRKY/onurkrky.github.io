@@ -109,6 +109,54 @@
       deadTitle: 'لا توجد أزواج متاحة',
       deadDesc: 'لا تتوفر قطع متطابقة مفتوحة حالياً. يمكنك خلط الباقي أو بدء جولة جديدة.',
       bonusTxt: '+100'
+    },
+    fr: {
+      soundOn: '🔊 Son : OUI',
+      soundOff: '🔇 Son : NON',
+      freeOn: '✨ Libres : OUI',
+      freeOff: '✨ Libres : NON',
+      blocked: 'Tuile bloquée — elle doit être libre au-dessus et sur au moins un côté.',
+      noHints: 'Aucune paire libre ! Mélangez les tuiles restantes.',
+      shuffled: 'Tuiles restantes mélangées de façon résoluble !',
+      undone: 'Dernière paire annulée.',
+      newDeal: 'Nouvelle donne résoluble prête.',
+      winTitle: 'Plateau Terminé !',
+      winDesc: 'Toutes les tuiles associées en {t} avec {score} points !',
+      deadTitle: 'Plus de Paires Libres',
+      deadDesc: 'Aucune paire ouverte disponible pour l\'instant. Mélangez ou recommencez.',
+      bonusTxt: '+100'
+    },
+    ja: {
+      soundOn: '🔊 音: ON',
+      soundOff: '🔇 音: OFF',
+      freeOn: '✨ 選択可強調: ON',
+      freeOff: '✨ 選択可強調: OFF',
+      blocked: 'この牌はロック中 — 上に牌がなく左右どちらかが空いている必要があります。',
+      noHints: '取れるペアがありません！シャッフルしてください。',
+      shuffled: '残りの牌をクリア可能な配置にシャッフルしました！',
+      undone: '直前の手を取り消しました。',
+      newDeal: '新しいクリア可能な配置を配りました。',
+      winTitle: '盤面クリア！',
+      winDesc: '{t} で全牌を揃え、スコア {score}点を達成！',
+      deadTitle: '手詰まりです',
+      deadDesc: '現在取れるペアがありません。シャッフルするか新しく配り直してください。',
+      bonusTxt: '+100'
+    },
+    ru: {
+      soundOn: '🔊 Звук: ВКЛ',
+      soundOff: '🔇 Звук: ВЫКЛ',
+      freeOn: '✨ Подсветка: ВКЛ',
+      freeOff: '✨ Подсветка: ВЫКЛ',
+      blocked: 'Кость заблокирована — сверху должно быть пусто и хотя бы один край свободен.',
+      noHints: 'Открытых пар нет! Попробуйте перемешать оставшиеся кости.',
+      shuffled: 'Оставшиеся кости перемешаны с гарантией решения!',
+      undone: 'Последний ход отменён.',
+      newDeal: 'Новый решаемый расклад готов.',
+      winTitle: 'Расклад разобран!',
+      winDesc: 'Все кости собраны за {t}, ваш счёт: {score}!',
+      deadTitle: 'Нет открытых пар',
+      deadDesc: 'Доступных пар больше нет. Перемешайте оставшиеся кости или начните новую партию.',
+      bonusTxt: '+100'
     }
   };
   var T = I18N[LANG] || I18N.en;

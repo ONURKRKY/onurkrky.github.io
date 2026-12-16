@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ロイヤル・スネーク (Snake 60 FPS) 無料ゲーム | Darkrock Studio</title>
+  <meta name="description" content="60 FPSで滑らかに動く無料スネークゲーム！ルビーリンゴ、黄金の王冠、5倍コンボ、ポータルモード搭載。">
+  <link rel="canonical" href="https://darkrockstudio.net/ja/snake-game.html">
+  <link rel="alternate" hreflang="tr" href="https://darkrockstudio.net/araclar/yilan-oyunu.html" />
+  <link rel="alternate" hreflang="en" href="https://darkrockstudio.net/en/tools/snake-game.html" />
+  <link rel="alternate" hreflang="es" href="https://darkrockstudio.net/es/snake-game.html" />
+  <link rel="alternate" hreflang="de" href="https://darkrockstudio.net/de/snake-game.html" />
+  <link rel="alternate" hreflang="pt" href="https://darkrockstudio.net/pt/snake-game.html" />
+  <link rel="alternate" hreflang="ar" href="https://darkrockstudio.net/ar/snake-game.html" />
+  <link rel="alternate" hreflang="fr" href="https://darkrockstudio.net/fr/snake-game.html" />
+  <link rel="alternate" hreflang="ja" href="https://darkrockstudio.net/ja/snake-game.html" />
+  <link rel="alternate" hreflang="ru" href="https://darkrockstudio.net/ru/snake-game.html" />
+  <link rel="alternate" hreflang="x-default" href="https://darkrockstudio.net/araclar/yilan-oyunu.html" />
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="Darkrock Games Studio">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ロイヤル・スネーク (Snake 60 FPS) 無料ゲーム | Darkrock Studio">
+  <meta property="og:description" content="60 FPSで滑らかに動く無料スネークゲーム！ルビーリンゴ、黄金の王冠、5倍コンボ、ポータルモード搭載。">
+  <meta property="og:url" content="https://darkrockstudio.net/ja/snake-game.html">
+  <meta property="og:image" content="https://darkrockstudio.net/assets/images/tools/yilan_oyunu.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="google-adsense-account" content="ca-pub-5059706166608811">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@300;400;500;600;700;800&family=Noto+Sans+JP:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/editorial.css?v=5">
+  <link rel="stylesheet" href="/assets/css/light-theme.css?v=19">
+  <link rel="stylesheet" href="/assets/css/snake.css?v=1">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "ロイヤル・スネーク (Royal Snake)",
+  "url": "https://darkrockstudio.net/ja/snake-game.html",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Web Browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5059706166608811" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LPSH1RSVVZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LPSH1RSVVZ');
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ホーム",
+      "item": "https://darkrockstudio.net/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "反射神経・スキル",
+      "item": "https://darkrockstudio.net/ja/#games"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "ロイヤル・スネーク",
+      "item": "https://darkrockstudio.net/ja/snake-game.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "スマートフォンでも快適に遊べますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。盤面上の直接スワイプと下部のDパッドの両方に低遅延で対応しています。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "モード別にハイスコアは保存されますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。クラシック壁モードとポータルモードで別々にベストスコアが記録されます。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/ja/" class="brand-logo">
+        <div class="brand-emblem"><img src="/assets/images/dr_logo.webp" alt="Darkrock Studio Logo" width="40" height="40" decoding="async"></div>
+        <div>
+          <div class="brand-title font-cinzel">DARKROCK</div>
+          <div class="brand-subtitle">GAMES STUDIO</div>
+        </div>
+      </a>
+      <nav class="site-nav" aria-label="Menu">
+        <a href="/ja/">ホーム</a>
+        <a href="/ja/#games">ゲーム</a>
+        <a href="/ja/#quick-puzzles" class="active">パズル</a>
+        <a href="/ja/#tools">ツール</a>
+        <a href="/en/guides/">ガイド</a>
+        <a href="/en/about.html">Studio</a>
+        <a href="/en/contact.html">お問い合わせ</a>
+      </nav>
+      <div class="header-actions">
+        <details class="lang-selector-wrap">
+          <summary class="lang-dropdown-btn" aria-label="Language">
+            <span>🇯🇵</span><span>JA</span>
+            <svg viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+          </summary>
+          <div class="lang-dropdown-menu">
+            <a href="/araclar/yilan-oyunu.html" class="lang-option" hreflang="tr">Türkçe (TR)</a>
+            <a href="/en/tools/snake-game.html" class="lang-option" hreflang="en">English (EN)</a>
+            <a href="/es/snake-game.html" class="lang-option" hreflang="es">Español (ES)</a>
+            <a href="/de/snake-game.html" class="lang-option" hreflang="de">Deutsch (DE)</a>
+            <a href="/pt/snake-game.html" class="lang-option" hreflang="pt">Português (PT)</a>
+            <a href="/ar/snake-game.html" class="lang-option" hreflang="ar">العربية (AR)</a>
+            <a href="/fr/snake-game.html" class="lang-option" hreflang="fr">Français (FR)</a>
+            <a href="/ja/snake-game.html" class="lang-option selected" aria-current="page" hreflang="ja">日本語 (JA)</a>
+            <a href="/ru/snake-game.html" class="lang-option" hreflang="ru">Русский (RU)</a>
+          </div>
+        </details>
+        <button class="mobile-menu-btn" type="button" aria-label="Menu" aria-expanded="false">
+          <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/ja/">ホーム</a><span>›</span>
+        <a href="/ja/#games">反射神経・スキル</a><span>›</span>
+        <span>ロイヤル・スネーク</span>
+      </nav>
+
+      <header class="article-header" style="margin-bottom: 18px;">
+        <div class="article-eyebrow">反射神経・スキル</div>
+        <h1 class="font-cinzel">ロイヤル・スネーク (Royal Snake)</h1>
+        <p class="article-lead">エメラルド盤面でルビーリンゴを食べて5倍コンボを繋ぎ、クラシック壁モードとポータルモードを制覇しよう。</p>
+      </header>
+
+      <section class="sn-shell" id="snApp" data-lang="ja" tabindex="0" aria-label="ロイヤル・スネーク">
+        <div class="sn-stats">
+          <div class="sn-stat-card"><div class="sn-stat-lbl">スコア</div><div class="sn-stat-val" id="snScore">0</div></div>
+          <div class="sn-stat-card"><div class="sn-stat-lbl">長さ</div><div class="sn-stat-val" id="snLen">4</div></div>
+          <div class="sn-stat-card"><div class="sn-stat-lbl">コンボ</div><div class="sn-stat-val" id="snCombo">×1</div></div>
+          <div class="sn-stat-card"><div class="sn-stat-lbl">ベスト</div><div class="sn-stat-val" id="snBest">0</div></div>
+        </div>
+
+        <div class="sn-mode-row">
+          <div class="sn-modes" role="group" aria-label="Game Mode">
+            <button type="button" class="sn-mode-btn active" data-mode="classic" aria-pressed="true" onclick="snGame.setMode('classic')">🏰 クラシック壁</button>
+            <button type="button" class="sn-mode-btn" data-mode="portal" aria-pressed="false" onclick="snGame.setMode('portal')">🌀 ポータル</button>
+          </div>
+          <div class="sn-status-badges">
+            <span class="sn-chill-badge" id="snChillBadge">❄️ スロー</span>
+            <div class="sn-combo-wrap" title="Combo Timer">
+              <div class="sn-combo-track"><div class="sn-combo-fill" id="snComboFill"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sn-arena-frame" dir="ltr">
+          <div class="sn-canvas-wrap">
+            <canvas id="snCanvas" width="560" height="560"></canvas>
+            <div class="sn-overlay" id="snOverlay"></div>
+          </div>
+        </div>
+
+        <div class="sn-dpad" dir="ltr" aria-label="Directional Controls">
+          <button type="button" class="sn-dpad-btn sn-dpad-up" data-dir="up" aria-label="Up">▲</button>
+          <button type="button" class="sn-dpad-btn sn-dpad-left" data-dir="left" aria-label="Left">◀</button>
+          <div class="sn-dpad-center" aria-hidden="true">◆</div>
+          <button type="button" class="sn-dpad-btn sn-dpad-right" data-dir="right" aria-label="Right">▶</button>
+          <button type="button" class="sn-dpad-btn sn-dpad-down" data-dir="down" aria-label="Down">▼</button>
+        </div>
+
+        <div class="sn-toolbar">
+          <button type="button" class="btn-outline" id="snSoundBtn" onclick="snGame.toggleSound()">🔊</button>
+          <button type="button" class="btn-outline" id="snPauseBtn" onclick="snGame.togglePause()">⏸ 一時停止</button>
+          <button type="button" class="btn-gold" onclick="snGame.start()">🔄 リセット</button>
+        </div>
+      </section>
+
+      <article class="article-card" style="max-width: 900px;">
+        <div class="howto-strip" id="rules">
+          <div class="howto-head">
+            <h2 class="howto-heading">🧭 3ステップで遊ぶ方法</h2>
+            <span class="howto-meta">⌨️ 矢印/WASD • 📱 スワイプ＆Dパッド</span>
+          </div>
+          <div class="howto-grid">
+            <div class="howto-card">
+              <div class="howto-card-top"><span class="howto-step-num">1</span><span class="howto-icon" aria-hidden="true">🍎</span><span class="howto-title">ルビーリンゴを集める</span></div>
+              <p class="howto-desc">矢印キー・WASD・スワイプ・クルミ材Dパッドで操作できます。</p>
+            </div>
+            <div class="howto-card">
+              <div class="howto-card-top"><span class="howto-step-num">2</span><span class="howto-icon" aria-hidden="true">👑</span><span class="howto-title">5倍コンボ＆王冠</span></div>
+              <p class="howto-desc">黄金ゲージが消える前に食べて5倍コンボを維持し、王冠(+50)も獲得しましょう。</p>
+            </div>
+            <div class="howto-card">
+              <div class="howto-card-top"><span class="howto-step-num">3</span><span class="howto-icon" aria-hidden="true">🌀</span><span class="howto-title">クラシック＆ポータル</span></div>
+              <p class="howto-desc">クラシックでは壁を避け、ポータルでは端から反対側へワープできます。</p>
+            </div>
+          </div>
+        </div>
+
+        <h2>60 FPSの滑らかな操作と入力ミス防止</h2>
+        <p><strong>ロイヤル・スネーク</strong>はFIFOコマンドキューと180度Uターン誤爆防止を搭載し、素早い連続ターンでも操作が抜けたり自爆したりしません。</p>
+
+        <h3>スペシャルアイテム</h3>
+        <ul>
+          <li><strong>🍎 ルビーリンゴ (+10 × コンボ):</strong> リズムを保てば最大5倍のスコアを獲得。</li>
+          <li><strong>👑 黄金の王冠 (+50 × コンボ):</strong> リンゴ5個ごとに期間限定で出現します。</li>
+          <li><strong>❄️ 氷の宝石 (+30 × コンボ):</strong> 5.5秒間だけ移動スピードをゆっくりにします。</li>
+        </ul>
+
+        <h3>ハイスコアを狙うコツ</h3>
+        <p>長さが40を超えたら外周を大きく渦巻き状に巡回し、自分の尾に閉じ込められないよう進路を確保しましょう。</p>
+
+        <h3>よくある質問</h3>
+        <p><strong>スマートフォンでも快適に遊べますか？</strong> はい。盤面上の直接スワイプと下部のDパッドの両方に低遅延で対応しています。</p>
+        <p><strong>モード別にハイスコアは保存されますか？</strong> はい。クラシック壁モードとポータルモードで別々にベストスコアが記録されます。</p>
+
+        <div class="cta-game-box">
+          <div class="cta-game-text">
+            <h3>他の反射テストにも挑戦しよう</h3>
+            <p>エイムトレーナーと反応速度テストでさらに記録を伸ばしましょう。</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="/ja/aim-trainer.html" class="btn-gold">🎯 エイム測定 →</a>
+            <a href="/ja/reaction-time.html" class="btn-outline">⚡ 反応速度</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom: 10px;">
+            <div class="brand-emblem"><img src="/assets/images/dr_logo.webp" alt="DR Logo" width="40" height="40" decoding="async"></div>
+            <div>
+              <div class="brand-title font-cinzel">DARKROCK</div>
+              <div class="brand-subtitle">GAMES STUDIO</div>
+            </div>
+          </div>
+          <p class="footer-brand-desc">ラグジュアリーなサロン仕様のデザインと高速ロードで楽しむ定番ボード・パズル・反射ゲーム。</p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">ゲーム＆反射テスト</a>
+          <ul class="footer-links">
+            <li><a href="/ja/snake-game.html">ロイヤル・スネーク</a></li>
+            <li><a href="/ja/aim-trainer.html">エイムトレーナー</a></li>
+            <li><a href="/ja/reaction-time.html">反応速度テスト</a></li>
+            <li><a href="/ja/sudoku.html">デイリー数独</a></li>
+            <li><a href="/ja/backgammon.html">オンライン・バックギャモン</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">ガイド＆スタジオ</a>
+          <ul class="footer-links">
+            <li><a href="/en/guides/">戦略アカデミー</a></li>
+            <li><a href="/en/about.html">スタジオ紹介</a></li>
+            <li><a href="/en/contact.html">お問い合わせ</a></li>
+            <li><a href="/en/privacy.html">プライバシー</a></li>
+            <li><a href="/en/tools/snake-game.html">English (EN)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Darkrock Games Studio. All rights reserved.</div>
+        <div>darkrockstudio.net • support@darkrockstudio.net</div>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/portal-ui.js?v=2" defer></script>
+  <script src="/assets/js/reflex-fx.js?v=7" defer></script>
+  <script src="/assets/js/challenge-share.js?v=2" defer></script>
+  <script src="/assets/js/snake.js?v=5" defer></script>
+</body>
+
+</html>

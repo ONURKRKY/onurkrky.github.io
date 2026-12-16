@@ -109,6 +109,48 @@
       soundOn: '🔊 الصوت: مفعّل',
       soundOff: '🔇 الصوت: صامت',
       nextLbl: 'التالي'
+    },
+    fr: {
+      winTitle: 'Niveau {n} Terminé !',
+      winBody: 'Score total : {score} pts (+1000 bonus de niveau inclus) !',
+      loseTitle: 'Ligne Franchie !',
+      loseBody: 'Les bulles ont atteint la ligne limite au niveau {n}. Score : {score}.',
+      dropFmt: '+{pts} CHUTE !',
+      stageBonus: '+1000 BONUS !',
+      powerReady: '✨ Sphère Spéciale Prête !',
+      swapped: 'Sphères échangées',
+      pushed: 'Le plafond descend de 1 rangée !',
+      soundOn: '🔊 Son : OUI',
+      soundOff: '🔇 Son : NON',
+      nextLbl: 'SUIV.'
+    },
+    ja: {
+      winTitle: 'ステージ {n} クリア！',
+      winBody: '合計スコア: {score}点（+1000 クリアボーナス含む）！',
+      loseTitle: 'ライン到達！',
+      loseBody: 'ステージ {n} でバブルが危険ラインに達しました。スコア: {score}。',
+      dropFmt: '+{pts} 落下！',
+      stageBonus: '+1000 クリア！',
+      powerReady: '✨ パワーオーブ準備完了！',
+      swapped: 'オーブを入れ替えました',
+      pushed: '天井が1段下がりました！',
+      soundOn: '🔊 音: ON',
+      soundOff: '🔇 音: OFF',
+      nextLbl: '次へ'
+    },
+    ru: {
+      winTitle: 'Этап {n} пройден!',
+      winBody: 'Итоговый счёт: {score} очк. (включая бонус +1000)!',
+      loseTitle: 'Линия пересечена!',
+      loseBody: 'Шары достигли опасной черты на этапе {n}. Счёт: {score}.',
+      dropFmt: '+{pts} СБРОС!',
+      stageBonus: '+1000 БОНУС!',
+      powerReady: '✨ Особый шар готов!',
+      swapped: 'Шары заменены',
+      pushed: 'Потолок опустился на 1 ряд!',
+      soundOn: '🔊 Звук: ВКЛ',
+      soundOff: '🔇 Звук: ВЫКЛ',
+      nextLbl: 'СЛЕД.'
     }
   };
   var T = I18N[lang] || I18N.tr;

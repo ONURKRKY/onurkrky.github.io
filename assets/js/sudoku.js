@@ -81,6 +81,45 @@
       copied: 'Sonuç panoya kopyalandı!',
       shareHeader: 'Darkrock Günlük Sudoku',
       days: 'gün'
+    },
+    fr: {
+      easy: 'Facile', medium: 'Moyen', hard: 'Difficile',
+      daily: 'Quotidien', practice: 'Libre',
+      time: 'Temps', mistakes: 'Erreurs', streak: 'Série',
+      undo: 'Annuler', erase: 'Effacer', notes: 'Notes', hint: 'Indice',
+      newPractice: 'Nouvelle Grille Libre', backDaily: 'Grille du Jour',
+      wonTitle: 'Sudoku Résolu !',
+      wonBody: 'Terminé en {time} avec {mistakes} erreurs.',
+      shareBtn: 'Copier le résultat',
+      copied: 'Résultat copié !',
+      shareHeader: 'Darkrock Sudoku Quotidien',
+      days: 'j'
+    },
+    ja: {
+      easy: '初級', medium: '中級', hard: '上級',
+      daily: 'デイリー', practice: 'フリー',
+      time: '時間', mistakes: 'ミス', streak: '連続',
+      undo: '戻す', erase: '消す', notes: 'メモ', hint: 'ヒント',
+      newPractice: '新しい問題', backDaily: '今日の問題',
+      wonTitle: '数独クリア！',
+      wonBody: '{time}、ミス {mistakes}回でクリアしました。',
+      shareBtn: '結果をコピー',
+      copied: '結果をコピーしました！',
+      shareHeader: 'Darkrock 毎日の数独',
+      days: '日'
+    },
+    ru: {
+      easy: 'Легко', medium: 'Средне', hard: 'Сложно',
+      daily: 'Ежедневный', practice: 'Свободный',
+      time: 'Время', mistakes: 'Ошибки', streak: 'Серия',
+      undo: 'Отмена', erase: 'Стереть', notes: 'Заметки', hint: 'Подсказка',
+      newPractice: 'Новая игра', backDaily: 'Задача дня',
+      wonTitle: 'Судоку решено!',
+      wonBody: 'Время: {time}, ошибок: {mistakes}.',
+      shareBtn: 'Скопировать результат',
+      copied: 'Результат скопирован!',
+      shareHeader: 'Darkrock Ежедневное Судоку',
+      days: 'дн.'
     }
   };
   var TXT = TXT_MAP[LANG] || TXT_MAP.tr;

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Играть в 2048 онлайн бесплатно (4×4 и 5×5) | Darkrock Studio</title>
+  <meta name="description" content="Играйте в 2048 бесплатно: до 15 отмен хода, поля 4×4 и 5×5 и бесконечный режим до 4096.">
+  <link rel="canonical" href="https://darkrockstudio.net/ru/2048.html">
+  <link rel="alternate" hreflang="tr" href="https://darkrockstudio.net/araclar/2048.html" />
+  <link rel="alternate" hreflang="en" href="https://darkrockstudio.net/en/tools/2048.html" />
+  <link rel="alternate" hreflang="es" href="https://darkrockstudio.net/es/2048.html" />
+  <link rel="alternate" hreflang="de" href="https://darkrockstudio.net/de/2048.html" />
+  <link rel="alternate" hreflang="pt" href="https://darkrockstudio.net/pt/2048.html" />
+  <link rel="alternate" hreflang="ar" href="https://darkrockstudio.net/ar/2048.html" />
+  <link rel="alternate" hreflang="fr" href="https://darkrockstudio.net/fr/2048.html" />
+  <link rel="alternate" hreflang="ja" href="https://darkrockstudio.net/ja/2048.html" />
+  <link rel="alternate" hreflang="ru" href="https://darkrockstudio.net/ru/2048.html" />
+  <link rel="alternate" hreflang="x-default" href="https://darkrockstudio.net/araclar/2048.html" />
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+
+  <meta name="google-adsense-account" content="ca-pub-5059706166608811">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5059706166608811" crossorigin="anonymous"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/editorial.css?v=5">
+  <link rel="stylesheet" href="/assets/css/game-2048.css?v=4">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LPSH1RSVVZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LPSH1RSVVZ');
+  </script>
+  <link rel="stylesheet" href="/assets/css/light-theme.css?v=19">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Darkrock Games Studio">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Заканчивается ли игра после сборки 2048?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Нет, вы можете продолжить в бесконечном режиме, чтобы дойти до 4096 и побить свой рекорд."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "В чём разница между полями 4×4 и 5×5?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Сетка 4×4 — это классический формат, а 5×5 даёт больше простора для длинных цепочек и рекордных очков."
+      }
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/ru/" class="brand-logo">
+        <div class="brand-emblem"><img src="/assets/images/dr_logo.webp" alt="Darkrock Studio Logo" width="40" height="40" decoding="async"></div>
+        <div>
+          <div class="brand-title font-cinzel">DARKROCK</div>
+          <div class="brand-subtitle">GAMES STUDIO</div>
+        </div>
+      </a>
+      <nav class="site-nav" aria-label="Menu">
+        <a href="/ru/">Главная</a>
+        <a href="/ru/#games">Игры</a>
+        <a href="/ru/#quick-puzzles" class="active">Головоломки</a>
+        <a href="/ru/#tools">Инструменты</a>
+        <a href="/en/guides/">Гайды</a>
+        <a href="/en/about.html">О студии</a>
+        <a href="/en/contact.html">Контакты</a>
+      </nav>
+      <div class="header-actions">
+        <details class="lang-selector-wrap">
+          <summary class="lang-dropdown-btn" aria-label="Language">
+            <span>🇷🇺</span><span>RU</span>
+            <svg viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+          </summary>
+          <div class="lang-dropdown-menu">
+            <a href="/araclar/2048.html" class="lang-option" hreflang="tr">Türkçe (TR)</a>
+            <a href="/en/tools/2048.html" class="lang-option" hreflang="en">English (EN)</a>
+            <a href="/es/2048.html" class="lang-option" hreflang="es">Español (ES)</a>
+            <a href="/de/2048.html" class="lang-option" hreflang="de">Deutsch (DE)</a>
+            <a href="/pt/2048.html" class="lang-option" hreflang="pt">Português (PT)</a>
+            <a href="/ar/2048.html" class="lang-option" hreflang="ar">العربية (AR)</a>
+            <a href="/fr/2048.html" class="lang-option" hreflang="fr">Français (FR)</a>
+            <a href="/ja/2048.html" class="lang-option" hreflang="ja">日本語 (JA)</a>
+            <a href="/ru/2048.html" class="lang-option selected" aria-current="page" hreflang="ru">Русский (RU)</a>
+          </div>
+        </details>
+        <button class="mobile-menu-btn" type="button" aria-label="Menu" aria-expanded="false">
+          <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      <div class="article-hero" style="max-width: 920px;">
+        <span class="article-tag">2048 PUZZLE</span>
+        <h1>Играть в 2048 онлайн (4×4 и 5×5)</h1>
+        <p style="color: var(--text-muted); font-size: 1.02rem;">Проводите пальцем или нажимайте стрелки на клавиатуре, объединяя плитки до 2048 и 4096.</p>
+      </div>
+
+      <section class="tool-panel" aria-label="2048">
+        <div class="g2048-top">
+          <div class="pill-toggle">
+            <button type="button" class="pill-btn g2-size-btn active" data-size="4" onclick="g2048.newGame(4)">4×4</button>
+            <button type="button" class="pill-btn g2-size-btn" data-size="5" onclick="g2048.newGame(5)">5×5</button>
+          </div>
+          <div class="g2048-scores" dir="ltr">
+            <div class="g2048-score-box"><span>Очки</span><strong id="g2Score">0</strong></div>
+            <div class="g2048-score-box"><span>Рекорд</span><strong id="g2Best">0</strong></div>
+            <div class="g2048-score-box"><span>Макс</span><strong id="g2Max">2</strong></div>
+            <div class="g2048-score-box"><span>Ходы</span><strong id="g2Moves">0</strong></div>
+          </div>
+        </div>
+
+        <div class="g2048-actions" style="margin-bottom:14px;">
+          <button type="button" class="btn-outline" onclick="g2048.undo()">↩ Отмена</button>
+          <button type="button" class="btn-gold" onclick="g2048.newGame()">🔄 Новая игра</button>
+        </div>
+
+        <div class="g2048-stage-wrap">
+          <div class="g2048-board-frame" id="g2Frame" dir="ltr">
+            <div class="g2048-grid size-4" id="g2Grid"></div>
+            <div class="g2048-overlay" id="g2Overlay">
+              <h2 class="font-cinzel" id="g2OvTitle" style="color:var(--gold-light); margin:0;">2048!</h2>
+              <p id="g2OvDesc" style="margin:0; color:#FFF5D6;"></p>
+              <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+                <button type="button" class="btn-gold" id="g2ContBtn" onclick="g2048.keepPlaying()">Продолжить до 4096</button>
+                <button type="button" class="btn-outline" onclick="g2048.newGame()">🔄 Новая игра</button>
+                <a href="/ru/minesweeper.html" class="btn-outline">Далее: Сапёр →</a>
+              </div>
+            </div>
+          </div>
+          <div class="g2048-arrows" dir="ltr">
+            <div></div><button type="button" class="g2048-arrow-btn" onclick="g2048.move('up')" aria-label="Up">▲</button><div></div>
+            <button type="button" class="g2048-arrow-btn" onclick="g2048.move('left')" aria-label="Left">◀</button>
+            <button type="button" class="g2048-arrow-btn" onclick="g2048.move('down')" aria-label="Down">▼</button>
+            <button type="button" class="g2048-arrow-btn" onclick="g2048.move('right')" aria-label="Right">▶</button>
+          </div>
+        </div>
+      </section>
+
+      <article class="article-card" style="max-width: 920px;">
+                <div class="howto-strip" id="rules">
+          <div class="howto-head">
+            <h2 class="howto-heading">🧭 Как играть за 3 шага</h2>
+            <span class="howto-meta">🖱️ Мышь и 📱 Тач • Бесплатно</span>
+          </div>
+          <div class="howto-grid">
+            <div class="howto-card">
+              <div class="howto-card-top"><span class="howto-step-num">1</span><span class="howto-icon" aria-hidden="true">⬆️</span><span class="howto-title">Двигайте плитки</span></div>
+              <p class="howto-desc">Используйте стрелки или свайпы для сдвига всех плиток.</p>
+            </div>
+            <div class="howto-card">
+              <div class="howto-card-top"><span class="howto-step-num">2</span><span class="howto-icon" aria-hidden="true">✨</span><span class="howto-title">Сливайте одинаковые</span></div>
+              <p class="howto-desc">Две одинаковые плитки объединяются, удваиваясь вплоть до 2048 и 4096.</p>
+            </div>
+            <div class="howto-card">
+              <div class="howto-card-top"><span class="howto-step-num">3</span><span class="howto-icon" aria-hidden="true">📐</span><span class="howto-title">Держите угол</span></div>
+              <p class="howto-desc">Фиксируйте самую крупную плитку в одном углу для цепочки слияний.</p>
+            </div>
+          </div>
+        </div>
+
+<h2>Стратегия угла для победы в 2048</h2>
+        <p>Удерживайте максимальную плитку в выбранном углу (например, внизу слева), заполните крайний ряд и выстраивайте числа по убыванию.</p>
+      <h3>Как работает механика слияния</h3>
+        <p>В <strong>классической 2048</strong> вы сдвигаете все плитки вверх, вниз, влево или вправо. Одинаковые числа при столкновении сливаются (2+2=4, 4+4=8… до 2048 и 4096). После каждого хода появляется новая плитка 2 или 4.</p>
+        <h3>Тактика угла для достижения 2048</h3>
+        <ul>
+          <li><strong>Закрепите старшую плитку в углу:</strong> Выберите угол (например, нижний левый) и избегайте свайпов в противоположную сторону.</li>
+          <li><strong>Выстраивайте змейку:</strong> Упорядочивайте плитки по убыванию вдоль нижней линии (512 → 256 → 128 → 64) для каскадных слияний за один ход.</li>
+          <li><strong>Используйте отмену хода с умом:</strong> Если новая плитка появилась в неудобном месте, скорректируйте ход заранее.</li>
+        </ul>
+        <h3>Частые вопросы</h3>
+        <p><strong>Заканчивается ли игра после сборки 2048?</strong> Нет, вы можете продолжить в бесконечном режиме, чтобы дойти до 4096 и побить свой рекорд.</p>
+        <p><strong>В чём разница между полями 4×4 и 5×5?</strong> Сетка 4×4 — это классический формат, а 5×5 даёт больше простора для длинных цепочек и рекордных очков.</p>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom: 10px;">
+            <div class="brand-emblem"><img src="/assets/images/dr_logo.webp" alt="DR Logo" width="40" height="40" decoding="async"></div>
+            <div>
+              <div class="brand-title font-cinzel">DARKROCK</div>
+              <div class="brand-subtitle">GAMES STUDIO</div>
+            </div>
+          </div>
+          <p class="footer-brand-desc">От классических нард, Пишти и Пасьянса до Судоку, 2048 и Сапёра: играйте мгновенно и без регистрации в браузере, на iOS и Android.</p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Игры и головоломки</a>
+          <ul class="footer-links">
+            <li><a href="/ru/backgammon.html">Backgammon</a></li>
+            <li><a href="/ru/sudoku.html">Sudoku</a></li>
+            <li><a href="/ru/2048.html">2048</a></li>
+            <li><a href="/ru/minesweeper.html">Сапёр</a></li>
+            <li><a href="/ru/memory.html">Мемори 3D</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Гайды и контакты</a>
+          <ul class="footer-links">
+            <li><a href="/en/guides/">Гайды</a></li>
+            <li><a href="/en/about.html">О студии</a></li>
+            <li><a href="/en/contact.html">Контакты</a></li>
+            <li><a href="/en/privacy.html">Конфиденциальность</a></li>
+            <li><a href="/">Türkçe (TR)</a></li>
+            <li><a href="/en/">English (EN)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Darkrock Games Studio. Все права защищены.</div>
+        <div>darkrockstudio.net • support@darkrockstudio.net</div>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/portal-ui.js?v=2" defer></script>
+  <script src="/assets/js/challenge-share.js?v=2" defer></script>
+  <script src="/assets/js/game-2048.js?v=6" defer></script>
+</body>
+
+</html>

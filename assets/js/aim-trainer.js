@@ -102,6 +102,57 @@
         [700, "👍 دقة متوازنة", "متوسط 55%"],
         [99999, "🔥 مرحلة الإحماء", "تدرب لتتحسن!"]
       ]
+    },
+    fr: {
+      startTitle: "Entraîneur de Visée",
+      startSub: "Touchez 30 cibles dorées aléatoires le plus vite et précisément possible ! Mesure le temps moyen (ms) et la précision.",
+      startBtn: "🎯 Démarrer",
+      doneTitle: "30 Cibles Touchées !",
+      doneBtn: "🔄 Rejouer",
+      accWord: "Précision",
+      soundOn: "🔊 Son : OUI",
+      soundOff: "🔇 Son : NON",
+      ranks: [
+        [360, "🎯 Tireur d'Élite Pro", "Top 3 %"],
+        [450, "⚡ Coordination Rapide", "Top 15 %"],
+        [560, "✨ Au-dessus de la moyenne", "Top 40 %"],
+        [700, "👍 Bonne Précision", "Top 55 %"],
+        [99999, "🔥 Échauffement", "Continuez à pratiquer !"]
+      ]
+    },
+    ja: {
+      startTitle: "精密エイムトレーナー",
+      startSub: "ランダムに現れる30個の黄金ターゲットを最速かつ正確に撃ち抜け！平均反応(ms)と命中率を計測します。",
+      startBtn: "🎯 テスト開始",
+      doneTitle: "30ターゲット達成！",
+      doneBtn: "🔄 もう一度",
+      accWord: "命中率",
+      soundOn: "🔊 音: ON",
+      soundOff: "🔇 音: OFF",
+      ranks: [
+        [360, "🎯 プロ・スナイパー", "上位 3%"],
+        [450, "⚡ 高速エイム", "上位 15%"],
+        [560, "✨ 平均以上", "上位 40%"],
+        [700, "👍 安定した精度", "上位 55%"],
+        [99999, "🔥 ウォームアップ", "練習で上達しよう！"]
+      ]
+    },
+    ru: {
+      startTitle: "Тренажёр точности (Aim)",
+      startSub: "Поразите 30 золотых мишеней как можно быстрее и точнее! Замеряет среднее время на цель (мс) и точность.",
+      startBtn: "🎯 Начать тест",
+      doneTitle: "Все 30 целей поражены!",
+      doneBtn: "🔄 Ещё раз",
+      accWord: "Точность",
+      soundOn: "🔊 Звук: ВКЛ",
+      soundOff: "🔇 Звук: ВЫКЛ",
+      ranks: [
+        [360, "🎯 Про-снайпер", "Топ 3%"],
+        [450, "⚡ Быстрая координация", "Топ 15%"],
+        [560, "✨ Выше среднего", "Топ 40%"],
+        [700, "👍 Хорошая точность", "Топ 55%"],
+        [99999, "🔥 Разминка", "Тренируйтесь дальше!"]
+      ]
     }
   };
 

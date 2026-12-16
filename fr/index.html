@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Darkrock Games | Backgammon, Snake, Casse-Briques, Sudoku &amp; Réflexes</title>
+  <meta name="description" content="Jouez gratuitement au Backgammon, Solitaire, Serpent Royal, Casse-Briques, Tour 3D, Mahjong, Sudoku, 2048 et aux tests de réflexes en ligne sans inscription.">
+  <link rel="canonical" href="https://darkrockstudio.net/fr/">
+  <link rel="alternate" hreflang="tr" href="https://darkrockstudio.net/" />
+  <link rel="alternate" hreflang="en" href="https://darkrockstudio.net/en/" />
+  <link rel="alternate" hreflang="es" href="https://darkrockstudio.net/es/" />
+  <link rel="alternate" hreflang="de" href="https://darkrockstudio.net/de/" />
+  <link rel="alternate" hreflang="pt" href="https://darkrockstudio.net/pt/" />
+  <link rel="alternate" hreflang="ar" href="https://darkrockstudio.net/ar/" />
+  <link rel="alternate" hreflang="fr" href="https://darkrockstudio.net/fr/" />
+  <link rel="alternate" hreflang="ja" href="https://darkrockstudio.net/ja/" />
+  <link rel="alternate" hreflang="ru" href="https://darkrockstudio.net/ru/" />
+  <link rel="alternate" hreflang="x-default" href="https://darkrockstudio.net/" />
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+
+  <meta name="google-adsense-account" content="ca-pub-5059706166608811">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5059706166608811" crossorigin="anonymous"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/editorial.css?v=5">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LPSH1RSVVZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LPSH1RSVVZ');
+  </script>
+  <link rel="stylesheet" href="/assets/css/light-theme.css?v=19">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Darkrock Games Studio">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/fr/" class="brand-logo">
+        <div class="brand-emblem"><img src="/assets/images/dr_logo.webp" alt="Darkrock Studio Logo" width="40" height="40" decoding="async"></div>
+        <div>
+          <div class="brand-title font-cinzel">DARKROCK</div>
+          <div class="brand-subtitle">GAMES STUDIO</div>
+        </div>
+      </a>
+      <nav class="site-nav" aria-label="Menu">
+        <a href="/fr/" class="active">Accueil</a>
+        <a href="/fr/#games">Jeux</a>
+        <a href="/fr/#quick-puzzles">Puzzles</a>
+        <a href="/fr/#tools">Outils</a>
+        <a href="/en/guides/">Guides</a>
+        <a href="/en/about.html">Studio</a>
+        <a href="/en/contact.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <details class="lang-selector-wrap">
+          <summary class="lang-dropdown-btn" aria-label="Language">
+            <span>🇫🇷</span><span>FR</span>
+            <svg viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+          </summary>
+          <div class="lang-dropdown-menu">
+            <a href="/" class="lang-option" hreflang="tr">Türkçe (TR)</a>
+            <a href="/en/" class="lang-option" hreflang="en">English (EN)</a>
+            <a href="/es/" class="lang-option" hreflang="es">Español (ES)</a>
+            <a href="/de/" class="lang-option" hreflang="de">Deutsch (DE)</a>
+            <a href="/pt/" class="lang-option" hreflang="pt">Português (PT)</a>
+            <a href="/ar/" class="lang-option" hreflang="ar">العربية (AR)</a>
+            <a href="/fr/" class="lang-option selected" aria-current="page" hreflang="fr">Français (FR)</a>
+            <a href="/ja/" class="lang-option" hreflang="ja">日本語 (JA)</a>
+            <a href="/ru/" class="lang-option" hreflang="ru">Русский (RU)</a>
+          </div>
+        </details>
+        <button class="mobile-menu-btn" type="button" aria-label="Menu" aria-expanded="false">
+          <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      <div class="article-hero" style="max-width: 100%; margin-bottom: 22px;">
+        <span class="article-tag">JEUX CLASSIQUES DE PLATEAU, CARTES ET LOGIQUE</span>
+        <h1>Jeux de Société Classiques &amp; Puzzles Quotidiens</h1>
+        <p style="color: var(--text-muted); max-width: 780px; font-size: 1.05rem;">Du Backgammon, Pishti et Solitaire au Sudoku Quotidien, 2048 et Démineur : jouez instantanément sans inscription sur navigateur, iOS et Android.</p>
+      </div>
+
+      <span id="games" class="portal-anchor"></span>
+      <span id="quick-puzzles" class="portal-anchor"></span>
+
+      <div class="portal-lobby" style="margin-bottom: 36px;" aria-label="Catalogue des Jeux">
+        <div class="portal-filter-bar" role="group" aria-label="Filtrer par catégorie">
+          <button type="button" class="portal-filter-btn active" data-filter="all" aria-pressed="true">
+            <span>Tous</span> <span class="portal-count" data-count-for="all">19</span>
+          </button>
+          <button type="button" class="portal-filter-btn" data-filter="table" aria-pressed="false">
+            <span>Plateau &amp; Cartes</span> <span class="portal-count" data-count-for="table">4</span>
+          </button>
+          <button type="button" class="portal-filter-btn" data-filter="puzzle" aria-pressed="false">
+            <span>Logique &amp; Puzzles</span> <span class="portal-count" data-count-for="puzzle">8</span>
+          </button>
+          <button type="button" class="portal-filter-btn" data-filter="reflex" aria-pressed="false">
+            <span>Réflexes &amp; Adresse</span> <span class="portal-count" data-count-for="reflex">7</span>
+          </button>
+        </div>
+
+        <div class="portal-grid">
+          <article class="portal-card" data-cat="table">
+            <a href="/tavla/?lang=en" class="portal-thumb">
+              <img src="/assets/images/tavla_banner.webp" alt="Backgammon Classique" width="960" height="536" fetchpriority="high" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">Backgammon Classique</h2>
+              <p class="portal-card-desc">Duels 1c1 en direct par lien ou hors ligne contre une IA intelligente sur plateau en noyer.</p>
+              <div class="portal-card-actions">
+                <a href="/tavla/?lang=en" class="portal-play-btn">Jouer</a>
+              </div>
+              <div class="portal-store-links">
+                <a href="https://play.google.com/store/apps/details?id=com.darkrock.tavla" target="_blank" rel="noopener" class="portal-store-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 1.8c-.4.4-.6 1-.6 1.8v16.8c0 .8.2 1.4.6 1.8l.1.1 9.4-9.4v-.2L3.7 1.7l-.1.1zm12.5 12.6l-3.1-3.1v-.6l3.1-3.1.1.1 3.7 2.1c1 .6 1 1.6 0 2.2l-3.7 2.1-.1.1zM13.2 13l-9.5 9.5c.4.4 1 .4 1.7 0l10.9-6.2L13.2 13zm0-2l3.1-3.3L5.4 1.5c-.7-.4-1.3-.4-1.7 0L13.2 11z"/></svg><span>Google Play</span></a>
+                <a href="https://apps.apple.com/app/klasik-tavla/id6835437604" target="_blank" rel="noopener" class="portal-store-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.05.62-2.71 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.07-.52 2.71-1.3z"/></svg><span>App Store</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="puzzle">
+            <a href="/fr/jewel-match.html" class="portal-thumb">
+              <img src="/assets/images/tools/mucevher_eslestirme.webp" alt="Joyaux Match-3" width="640" height="360" fetchpriority="high" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">Joyaux Match-3</h2>
+              <p class="portal-card-desc">Alignez des gemmes étincelantes sur un plateau 8×8 avec lasers, bombes étoiles et prismes.</p>
+              <div class="portal-card-actions">
+                <a href="/fr/jewel-match.html" class="portal-play-btn">Jouer</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="puzzle">
+            <a href="/fr/sudoku.html" class="portal-thumb">
+              <img src="/assets/images/tools/sudoku.webp" alt="Sudoku Quotidien (9×9)" width="640" height="360" fetchpriority="high" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">Sudoku Quotidien (9×9)</h2>
+              <p class="portal-card-desc">Défi quotidien synchronisé, mode entraînement Facile/Moyen/Difficile, notes et série.</p>
+              <div class="portal-card-actions">
+                <a href="/fr/sudoku.html" class="portal-play-btn">Jouer</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="table">
+            <a href="/pisti/?lang=en" class="portal-thumb">
+              <img src="/assets/images/pisti_banner.webp" alt="Pishti Online" width="960" height="536" fetchpriority="high" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">Pishti Online</h2>
+              <p class="portal-card-desc">Le grand classique turc de cartes sur tapis émeraude avec physique 2.5D.</p>
+              <div class="portal-card-actions">
+                <a href="/pisti/?lang=en" class="portal-play-btn">Jouer</a>
+              </div>
+              <div class="portal-store-links">
+                <a href="https://play.google.com/store/apps/details?id=com.darkrock.pisti" target="_blank" rel="noopener" class="portal-store-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 1.8c-.4.4-.6 1-.6 1.8v16.8c0 .8.2 1.4.6 1.8l.1.1 9.4-9.4v-.2L3.7 1.7l-.1.1zm12.5 12.6l-3.1-3.1v-.6l3.1-3.1.1.1 3.7 2.1c1 .6 1 1.6 0 2.2l-3.7 2.1-.1.1zM13.2 13l-9.5 9.5c.4.4 1 .4 1.7 0l10.9-6.2L13.2 13zm0-2l3.1-3.3L5.4 1.5c-.7-.4-1.3-.4-1.7 0L13.2 11z"/></svg><span>Google Play</span></a>
+                <a href="https://apps.apple.com/app/klasik-pi%C5%9Fti-online/id6835895552" target="_blank" rel="noopener" class="portal-store-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.05.62-2.71 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.07-.52 2.71-1.3z"/></svg><span>App Store</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="puzzle">
+            <a href="/fr/bubble-shooter.html" class="portal-thumb">
+              <img src="/assets/images/tools/balon_patlatma.webp" alt="Bubble Shooter" width="640" height="360" fetchpriority="high" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">Bubble Shooter</h2>
+              <p class="portal-card-desc">Rebondissez sur les parois, éclatez les bulles de cristal et faites chuter des grappes entières.</p>
+              <div class="portal-card-actions">
+                <a href="/fr/bubble-shooter.html" class="portal-play-btn">Jouer</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="puzzle">
+            <a href="/fr/block-blast.html" class="portal-thumb">
+              <img src="/assets/images/tools/blok_bulmaca.webp" alt="Block Blast 8×8" width="640" height="360" fetchpriority="high" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">Block Blast 8×8</h2>
+              <p class="portal-card-desc">Placez les blocs en bois sur la grille 8×8 en noyer, effacez des lignes et enchaînez les combos.</p>
+              <div class="portal-card-actions">
+                <a href="/fr/block-blast.html" class="portal-play-btn">Jouer</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="puzzle">
+            <a href="/fr/mahjong.html" class="portal-thumb">
+              <img src="/assets/images/tools/mahjong.webp" alt="Mahjong Solitaire" width="640" height="360" fetchpriority="high" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">Mahjong Solitaire</h2>
+              <p class="portal-card-desc">Associez 144 tuiles 3D en ivoire et jade sur tapis émeraude, 100 % solubles.</p>
+              <div class="portal-card-actions">
+                <a href="/fr/mahjong.html" class="portal-play-btn">Jouer</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="puzzle">
+            <a href="/fr/2048.html" class="portal-thumb">
+              <img src="/assets/images/tools/2048.webp" alt="2048 (4×4 y 5×5)" width="640" height="360" fetchpriority="high" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">2048 (4×4 y 5×5)</h2>
+              <p class="portal-card-desc">Glissement fluide, annulation jusqu'à 15 coups, mode infini 4096 et record local.</p>
+              <div class="portal-card-actions">
+                <a href="/fr/2048.html" class="portal-play-btn">Jouer</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="table">
+            <a href="/konken/?lang=en" class="portal-thumb">
+              <img src="/assets/images/konken_banner.webp" alt="Konken Rummy" width="960" height="536" loading="lazy" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">Konken Rummy</h2>
+              <p class="portal-card-desc">Formez suites et brelans en duels 1c1 au tour par tour avec pause mutuelle.</p>
+              <div class="portal-card-actions">
+                <a href="/konken/?lang=en" class="portal-play-btn">Jouer</a>
+              </div>
+              <div class="portal-store-links">
+                <a href="https://apps.apple.com/app/id6843964228" target="_blank" rel="noopener" class="portal-store-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.05.62-2.71 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.07-.52 2.71-1.3z"/></svg><span>App Store</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="puzzle">
+            <a href="/fr/minesweeper.html" class="portal-thumb">
+              <img src="/assets/images/tools/mayin_tarlasi.webp" alt="Démineur (9×9 – 16×16)" width="640" height="360" loading="lazy" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">Démineur (9×9 – 16×16)</h2>
+              <p class="portal-card-desc">Premier clic sûr, appui long sur mobile, ouverture rapide par chiffre et records.</p>
+              <div class="portal-card-actions">
+                <a href="/fr/minesweeper.html" class="portal-play-btn">Jouer</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="table">
+            <a href="/solitaire/?lang=en" class="portal-thumb">
+              <img src="/assets/images/solitaire_banner.webp" alt="Solitaire Klondike" width="960" height="536" loading="lazy" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">Solitaire Klondike</h2>
+              <p class="portal-card-desc">Donnes 100 % gagnables ou mélange classique avec 5 thèmes de club.</p>
+              <div class="portal-card-actions">
+                <a href="/solitaire/?lang=en" class="portal-play-btn">Jouer</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="puzzle">
+            <a href="/fr/memory.html" class="portal-thumb">
+              <img src="/assets/images/tools/hafiza_oyunu.webp" alt="Mémoire de Salon 3D" width="640" height="360" loading="lazy" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">Mémoire de Salon 3D</h2>
+              <p class="portal-card-desc">Emblèmes 3D de luxe sur grilles 4×3, 4×4 et 6×4 avec multiplicateur de série.</p>
+              <div class="portal-card-actions">
+                <a href="/fr/memory.html" class="portal-play-btn">Jouer</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="reflex">
+            <a href="/fr/stack-tower.html" class="portal-thumb">
+              <img src="/assets/images/tools/kule_dizme.webp" alt="Tour Royale Stack 3D" width="640" height="360" loading="lazy" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">Tour Royale 3D</h2>
+              <p class="portal-card-desc">Blocs isométriques 3D, séries 5× Parfait qui élargissent la base et notes montantes.</p>
+              <div class="portal-card-actions">
+                <a href="/fr/stack-tower.html" class="portal-play-btn">Jouer</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="reflex">
+            <a href="/fr/brick-breaker.html" class="portal-thumb">
+              <img src="/assets/images/tools/tugla_kirma.webp" alt="Casse-Briques Royal" width="640" height="360" loading="lazy" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">Casse-Briques Royal</h2>
+              <p class="portal-card-desc">Physique à 60 FPS, multiballe ×3, boule de feu, bombes en chaîne et niveaux infinis.</p>
+              <div class="portal-card-actions">
+                <a href="/fr/brick-breaker.html" class="portal-play-btn">Jouer</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="reflex">
+            <a href="/fr/snake-game.html" class="portal-thumb">
+              <img src="/assets/images/tools/yilan_oyunu.webp" alt="Serpent Royal (Snake)" width="640" height="360" loading="lazy" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">Serpent Royal</h2>
+              <p class="portal-card-desc">Snake fluide à 60 FPS avec séries ×5, Pomme Couronne, Gemme de Glace et mode Portail.</p>
+              <div class="portal-card-actions">
+                <a href="/fr/snake-game.html" class="portal-play-btn">Jouer</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="reflex">
+            <a href="/fr/reaction-time.html" class="portal-thumb">
+              <img src="/assets/images/tools/tepki_suresi.webp" alt="Test de Temps de Réaction" width="640" height="360" loading="lazy" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">Temps de Réaction</h2>
+              <p class="portal-card-desc">Test pro en 5 manches : touchez dès que le panneau passe au vert émeraude (ms).</p>
+              <div class="portal-card-actions">
+                <a href="/fr/reaction-time.html" class="portal-play-btn">Lancer le test</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="reflex">
+            <a href="/fr/color-vision.html" class="portal-thumb">
+              <img src="/assets/images/tools/renk_algisi.webp" alt="Test Œil de Faucon" width="640" height="360" loading="lazy" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">Œil de Faucon</h2>
+              <p class="portal-card-desc">Repérez en 60 secondes l'unique tuile à la nuance différente. Grille de 2×2 jusqu'à 7×7.</p>
+              <div class="portal-card-actions">
+                <a href="/fr/color-vision.html" class="portal-play-btn">Lancer le test</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="reflex">
+            <a href="/fr/stroop-test.html" class="portal-thumb">
+              <img src="/assets/images/tools/stroop_odak.webp" alt="Test de Concentration Stroop" width="640" height="360" loading="lazy" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">Test de Focus Stroop</h2>
+              <p class="portal-card-desc">Choisissez la couleur de l'encre, pas le mot ! Mesurez votre attention sélective en 60 s.</p>
+              <div class="portal-card-actions">
+                <a href="/fr/stroop-test.html" class="portal-play-btn">Lancer le test</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="reflex">
+            <a href="/fr/aim-trainer.html" class="portal-thumb">
+              <img src="/assets/images/tools/hedef_isabet.webp" alt="Entraîneur de Précision (Aim)" width="640" height="360" loading="lazy" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">Entraîneur de Précision</h2>
+              <p class="portal-card-desc">Touchez 30 cibles dorées le plus vite possible et mesurez votre temps moyen en ms.</p>
+              <div class="portal-card-actions">
+                <a href="/fr/aim-trainer.html" class="portal-play-btn">Lancer le test</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <section id="tools" class="hub-category-block">
+        <div class="hub-category-title"><h2>Calculateurs &amp; Outils</h2></div>
+        <div class="hub-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+          <div class="guide-link-card" style="display:flex; flex-direction:column;">
+            <a href="/en/tools/strategy-quiz.html" style="display:block; aspect-ratio:16/9; border-radius:10px; overflow:hidden; margin-bottom:12px; border:1px solid rgba(212,175,55,0.35);">
+              <img src="/assets/images/tools/strateji_testi.webp" alt="Quiz de Stratégie" width="640" height="360" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover; display:block;">
+            </a>
+            <h3 style="margin-top:0;">Quiz de Stratégie</h3>
+            <p style="flex:1;">12 questions réelles de Backgammon, Pishti et Konken.</p>
+            <a href="/en/tools/strategy-quiz.html" class="btn-outline" style="margin-top:12px; text-align:center;">Règles &amp; détails →</a>
+          </div>
+          <div class="guide-link-card" style="display:flex; flex-direction:column;">
+            <a href="/en/tools/backgammon-dice.html" style="display:block; aspect-ratio:16/9; border-radius:10px; overflow:hidden; margin-bottom:12px; border:1px solid rgba(212,175,55,0.35);">
+              <img src="/assets/images/tools/tavla_zari.webp" alt="Dés de Backgammon" width="640" height="360" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover; display:block;">
+            </a>
+            <h3 style="margin-top:0;">Dés de Backgammon</h3>
+            <p style="flex:1;">Simulateur cryptographique équitable et dictionnaire de 21 lancers.</p>
+            <a href="/en/tools/backgammon-dice.html" class="btn-outline" style="margin-top:12px; text-align:center;">Règles &amp; détails →</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom: 10px;">
+            <div class="brand-emblem"><img src="/assets/images/dr_logo.webp" alt="DR Logo" width="40" height="40" decoding="async"></div>
+            <div>
+              <div class="brand-title font-cinzel">DARKROCK</div>
+              <div class="brand-subtitle">GAMES STUDIO</div>
+            </div>
+          </div>
+          <p class="footer-brand-desc">Du Backgammon, Pishti et Solitaire au Sudoku Quotidien, 2048 et Démineur : jouez instantanément sans inscription sur navigateur, iOS et Android.</p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Jeux &amp; Puzzles</a>
+          <ul class="footer-links">
+            <li><a href="/fr/backgammon.html">Backgammon</a></li>
+            <li><a href="/fr/sudoku.html">Sudoku</a></li>
+            <li><a href="/fr/2048.html">2048</a></li>
+            <li><a href="/fr/jewel-match.html">Joyaux Match-3</a></li>
+            <li><a href="/fr/bubble-shooter.html">Bubble Shooter</a></li>
+            <li><a href="/fr/block-blast.html">Block Blast 8×8</a></li>
+            <li><a href="/fr/mahjong.html">Mahjong Solitaire</a></li>
+            <li><a href="/fr/minesweeper.html">Démineur</a></li>
+            <li><a href="/fr/memory.html">Mémoire 3D</a></li>
+            <li><a href="/fr/stack-tower.html">Tour Royale 3D</a></li>
+            <li><a href="/fr/brick-breaker.html">Casse-Briques Royal</a></li>
+            <li><a href="/fr/snake-game.html">Serpent Royal</a></li>
+            <li><a href="/fr/reaction-time.html">Temps de Réaction</a></li>
+            <li><a href="/fr/color-vision.html">Œil de Faucon</a></li>
+            <li><a href="/fr/stroop-test.html">Test de Stroop</a></li>
+            <li><a href="/fr/aim-trainer.html">Test de Précision</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Guides &amp; Contact</a>
+          <ul class="footer-links">
+            <li><a href="/en/guides/">Guides</a></li>
+            <li><a href="/en/about.html">Studio</a></li>
+            <li><a href="/en/contact.html">Contact</a></li>
+            <li><a href="/en/privacy.html">Confidentialité</a></li>
+            <li><a href="/">Türkçe (TR)</a></li>
+            <li><a href="/en/">English (EN)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Darkrock Games Studio. Tous droits réservés.</div>
+        <div>darkrockstudio.net • support@darkrockstudio.net</div>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/portal-ui.js?v=2" defer></script>
+</body>
+
+</html>

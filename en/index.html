@@ -15,13 +15,16 @@
   <meta name="author" content="Darkrock Games">
   <meta name="theme-color" content="#232A36">
   <link rel="canonical" href="https://darkrockstudio.net/en/">
-  <link rel="alternate" hreflang="tr" href="https://darkrockstudio.net/">
-  <link rel="alternate" hreflang="en" href="https://darkrockstudio.net/en/">
-    <link rel="alternate" hreflang="es" href="https://darkrockstudio.net/es/">
-  <link rel="alternate" hreflang="de" href="https://darkrockstudio.net/de/">
-  <link rel="alternate" hreflang="pt" href="https://darkrockstudio.net/pt/">
-  <link rel="alternate" hreflang="ar" href="https://darkrockstudio.net/ar/">
-  <link rel="alternate" hreflang="x-default" href="https://darkrockstudio.net/">
+  <link rel="alternate" hreflang="tr" href="https://darkrockstudio.net/" />
+  <link rel="alternate" hreflang="en" href="https://darkrockstudio.net/en/" />
+  <link rel="alternate" hreflang="es" href="https://darkrockstudio.net/es/" />
+  <link rel="alternate" hreflang="de" href="https://darkrockstudio.net/de/" />
+  <link rel="alternate" hreflang="pt" href="https://darkrockstudio.net/pt/" />
+  <link rel="alternate" hreflang="ar" href="https://darkrockstudio.net/ar/" />
+  <link rel="alternate" hreflang="fr" href="https://darkrockstudio.net/fr/" />
+  <link rel="alternate" hreflang="ja" href="https://darkrockstudio.net/ja/" />
+  <link rel="alternate" hreflang="ru" href="https://darkrockstudio.net/ru/" />
+  <link rel="alternate" hreflang="x-default" href="https://darkrockstudio.net/" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/images/favicon-48x48.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
@@ -209,7 +212,9 @@
       display: none;
       flex-direction: column;
       z-index: 120;
-      overflow: hidden;
+      max-height: 72vh;
+      overflow-x: hidden;
+      overflow-y: auto;
       backdrop-filter: blur(10px);
     }
 
@@ -1817,11 +1822,15 @@
             </svg>
           </button>
           <div id="langMenu" class="lang-dropdown-menu">
-            <button class="lang-option" onclick="switchLanguage('tr')">🇹🇷 Türkçe (TR)</button>
-            <button class="lang-option selected" onclick="switchLanguage('en')">🇬🇧 English (EN)</button>
-            <button class="lang-option" onclick="switchLanguage('de')">🇩🇪 Deutsch (DE)</button>
-            <button class="lang-option" onclick="switchLanguage('ru')">🇷🇺 Русский (RU)</button>
-            <button class="lang-option" onclick="switchLanguage('ar')">🇸🇦 العربية (AR)</button>
+            <button class="lang-option" onclick="switchLanguage('tr')">Türkçe (TR)</button>
+            <button class="lang-option selected" onclick="switchLanguage('en')">English (EN)</button>
+            <button class="lang-option" onclick="switchLanguage('es')">Español (ES)</button>
+            <button class="lang-option" onclick="switchLanguage('de')">Deutsch (DE)</button>
+            <button class="lang-option" onclick="switchLanguage('pt')">Português (PT)</button>
+            <button class="lang-option" onclick="switchLanguage('ar')">العربية (AR)</button>
+            <button class="lang-option" onclick="switchLanguage('fr')">Français (FR)</button>
+            <button class="lang-option" onclick="switchLanguage('ja')">日本語 (JA)</button>
+            <button class="lang-option" onclick="switchLanguage('ru')">Русский (RU)</button>
           </div>
         </div>
         <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="primaryNav">
@@ -2569,6 +2578,14 @@
         return;
       }
       localStorage.setItem('onur_games_lang', lang);
+      if (lang === 'tr') {
+        window.location.href = '/';
+        return;
+      }
+      if (lang === 'es' || lang === 'de' || lang === 'pt' || lang === 'ar' || lang === 'fr' || lang === 'ja' || lang === 'ru') {
+        window.location.href = '/' + lang + '/';
+        return;
+      }
       window.location.href = '/?lang=' + encodeURIComponent(lang);
     }
 

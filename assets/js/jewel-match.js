@@ -101,6 +101,48 @@
       soundOff: '🔇 الصوت: صامت',
       bonusFmt: '+{b}',
       combos: ['رائع!', 'ممتاز!', 'خارق!', 'مذهل!', 'ملكي!']
+    },
+    fr: {
+      endless: 'Infini',
+      targetFmt: 'Objectif : {score} / {target}',
+      endlessText: 'Mode Infini — Battez votre record !',
+      winTitle: 'Niveau {n} Terminé !',
+      winBody: '{score} points atteints (dont +{bonus} bonus de coups) !',
+      loseTitle: 'Plus de Coups !',
+      loseBody: 'L\'objectif du niveau {n} était {target}. Score : {score}.',
+      shuffled: 'Aucun coup — plateau mélangé !',
+      soundOn: '🔊 Son : OUI',
+      soundOff: '🔇 Son : NON',
+      bonusFmt: '+{b} BONUS',
+      combos: ['BIEN !', 'GÉNIAL !', 'SUPER !', 'ÉPIQUE !', 'ROYAL !']
+    },
+    ja: {
+      endless: 'エンドレス',
+      targetFmt: '目標: {score} / {target}',
+      endlessText: 'エンドレスモード — ハイスコアを目指そう！',
+      winTitle: 'レベル {n} クリア！',
+      winBody: '{score}点達成（残り手数ボーナス +{bonus}含む）！',
+      loseTitle: '手数切れ！',
+      loseBody: 'レベル {n} の目標は {target} でした。スコア: {score}。',
+      shuffled: '手詰まり — 盤面をシャッフルしました！',
+      soundOn: '🔊 音: ON',
+      soundOff: '🔇 音: OFF',
+      bonusFmt: '+{b} BONUS',
+      combos: ['NICE!', 'GREAT!', 'SUPER!', 'AMAZING!', 'ROYAL!']
+    },
+    ru: {
+      endless: 'Бесконечный',
+      targetFmt: 'Цель: {score} / {target}',
+      endlessText: 'Бесконечный режим — бейте свой рекорд!',
+      winTitle: 'Уровень {n} пройден!',
+      winBody: 'Набрано {score} очк. (включая бонус +{bonus} за ходы)!',
+      loseTitle: 'Ходы закончились!',
+      loseBody: 'Цель уровня {n} была {target}. Ваш счёт: {score}.',
+      shuffled: 'Нет ходов — доска перемешана!',
+      soundOn: '🔊 Звук: ВКЛ',
+      soundOff: '🔇 Звук: ВЫКЛ',
+      bonusFmt: '+{b} БОНУС',
+      combos: ['ОТЛИЧНО!', 'СУПЕР!', 'БЛЕСК!', 'ЛЕГЕНДА!', 'КОРОЛЬ!']
     }
   };
   var T = I18N[lang] || I18N.tr;

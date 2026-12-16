@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2048 無料オンラインゲーム (4×4・5×5) | Darkrock Studio</title>
+  <meta name="description" content="最大15回のやり直し機能、4×4＆5×5ボード、4096エンドレスモード搭載の無料2048パズル。">
+  <link rel="canonical" href="https://darkrockstudio.net/ja/2048.html">
+  <link rel="alternate" hreflang="tr" href="https://darkrockstudio.net/araclar/2048.html" />
+  <link rel="alternate" hreflang="en" href="https://darkrockstudio.net/en/tools/2048.html" />
+  <link rel="alternate" hreflang="es" href="https://darkrockstudio.net/es/2048.html" />
+  <link rel="alternate" hreflang="de" href="https://darkrockstudio.net/de/2048.html" />
+  <link rel="alternate" hreflang="pt" href="https://darkrockstudio.net/pt/2048.html" />
+  <link rel="alternate" hreflang="ar" href="https://darkrockstudio.net/ar/2048.html" />
+  <link rel="alternate" hreflang="fr" href="https://darkrockstudio.net/fr/2048.html" />
+  <link rel="alternate" hreflang="ja" href="https://darkrockstudio.net/ja/2048.html" />
+  <link rel="alternate" hreflang="ru" href="https://darkrockstudio.net/ru/2048.html" />
+  <link rel="alternate" hreflang="x-default" href="https://darkrockstudio.net/araclar/2048.html" />
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+
+  <meta name="google-adsense-account" content="ca-pub-5059706166608811">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5059706166608811" crossorigin="anonymous"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/editorial.css?v=5">
+  <link rel="stylesheet" href="/assets/css/game-2048.css?v=4">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LPSH1RSVVZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LPSH1RSVVZ');
+  </script>
+  <link rel="stylesheet" href="/assets/css/light-theme.css?v=19">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="Darkrock Games Studio">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "2048を達成するとゲームは終了しますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "いいえ。そのままエンドレスモードを続けて4096や自己ベスト更新に挑戦できます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "4×4と5×5の違いは何ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "4×4は定番のクラシックルール、5×5は広い盤面で長大な連鎖とハイスコアを狙えるモードです。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/ja/" class="brand-logo">
+        <div class="brand-emblem"><img src="/assets/images/dr_logo.webp" alt="Darkrock Studio Logo" width="40" height="40" decoding="async"></div>
+        <div>
+          <div class="brand-title font-cinzel">DARKROCK</div>
+          <div class="brand-subtitle">GAMES STUDIO</div>
+        </div>
+      </a>
+      <nav class="site-nav" aria-label="Menu">
+        <a href="/ja/">ホーム</a>
+        <a href="/ja/#games">ゲーム</a>
+        <a href="/ja/#quick-puzzles" class="active">パズル</a>
+        <a href="/ja/#tools">ツール</a>
+        <a href="/en/guides/">ガイド</a>
+        <a href="/en/about.html">スタジオ</a>
+        <a href="/en/contact.html">お問い合わせ</a>
+      </nav>
+      <div class="header-actions">
+        <details class="lang-selector-wrap">
+          <summary class="lang-dropdown-btn" aria-label="Language">
+            <span>🇯🇵</span><span>JA</span>
+            <svg viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+          </summary>
+          <div class="lang-dropdown-menu">
+            <a href="/araclar/2048.html" class="lang-option" hreflang="tr">Türkçe (TR)</a>
+            <a href="/en/tools/2048.html" class="lang-option" hreflang="en">English (EN)</a>
+            <a href="/es/2048.html" class="lang-option" hreflang="es">Español (ES)</a>
+            <a href="/de/2048.html" class="lang-option" hreflang="de">Deutsch (DE)</a>
+            <a href="/pt/2048.html" class="lang-option" hreflang="pt">Português (PT)</a>
+            <a href="/ar/2048.html" class="lang-option" hreflang="ar">العربية (AR)</a>
+            <a href="/fr/2048.html" class="lang-option" hreflang="fr">Français (FR)</a>
+            <a href="/ja/2048.html" class="lang-option selected" aria-current="page" hreflang="ja">日本語 (JA)</a>
+            <a href="/ru/2048.html" class="lang-option" hreflang="ru">Русский (RU)</a>
+          </div>
+        </details>
+        <button class="mobile-menu-btn" type="button" aria-label="Menu" aria-expanded="false">
+          <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      <div class="article-hero" style="max-width: 920px;">
+        <span class="article-tag">2048 PUZZLE</span>
+        <h1>2048 オンラインプレイ (4×4・5×5)</h1>
+        <p style="color: var(--text-muted); font-size: 1.02rem;">スワイプまたは矢印キーで同じ数字のタイルを合体させ、2048や4096を目指しましょう。</p>
+      </div>
+
+      <section class="tool-panel" aria-label="2048">
+        <div class="g2048-top">
+          <div class="pill-toggle">
+            <button type="button" class="pill-btn g2-size-btn active" data-size="4" onclick="g2048.newGame(4)">4×4</button>
+            <button type="button" class="pill-btn g2-size-btn" data-size="5" onclick="g2048.newGame(5)">5×5</button>
+          </div>
+          <div class="g2048-scores" dir="ltr">
+            <div class="g2048-score-box"><span>スコア</span><strong id="g2Score">0</strong></div>
+            <div class="g2048-score-box"><span>ベスト</span><strong id="g2Best">0</strong></div>
+            <div class="g2048-score-box"><span>最大</span><strong id="g2Max">2</strong></div>
+            <div class="g2048-score-box"><span>手数</span><strong id="g2Moves">0</strong></div>
+          </div>
+        </div>
+
+        <div class="g2048-actions" style="margin-bottom:14px;">
+          <button type="button" class="btn-outline" onclick="g2048.undo()">↩ 元に戻す</button>
+          <button type="button" class="btn-gold" onclick="g2048.newGame()">🔄 新しいゲーム</button>
+        </div>
+
+        <div class="g2048-stage-wrap">
+          <div class="g2048-board-frame" id="g2Frame" dir="ltr">
+            <div class="g2048-grid size-4" id="g2Grid"></div>
+            <div class="g2048-overlay" id="g2Overlay">
+              <h2 class="font-cinzel" id="g2OvTitle" style="color:var(--gold-light); margin:0;">2048!</h2>
+              <p id="g2OvDesc" style="margin:0; color:#FFF5D6;"></p>
+              <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+                <button type="button" class="btn-gold" id="g2ContBtn" onclick="g2048.keepPlaying()">4096まで続ける</button>
+                <button type="button" class="btn-outline" onclick="g2048.newGame()">🔄 新しいゲーム</button>
+                <a href="/ja/minesweeper.html" class="btn-outline">次へ：マインスイーパー →</a>
+              </div>
+            </div>
+          </div>
+          <div class="g2048-arrows" dir="ltr">
+            <div></div><button type="button" class="g2048-arrow-btn" onclick="g2048.move('up')" aria-label="Up">▲</button><div></div>
+            <button type="button" class="g2048-arrow-btn" onclick="g2048.move('left')" aria-label="Left">◀</button>
+            <button type="button" class="g2048-arrow-btn" onclick="g2048.move('down')" aria-label="Down">▼</button>
+            <button type="button" class="g2048-arrow-btn" onclick="g2048.move('right')" aria-label="Right">▶</button>
+          </div>
+        </div>
+      </section>
+
+      <article class="article-card" style="max-width: 920px;">
+                <div class="howto-strip" id="rules">
+          <div class="howto-head">
+            <h2 class="howto-heading">🧭 3ステップで遊ぶ方法</h2>
+            <span class="howto-meta">🖱️ マウス・📱 タッチ対応 • 無料</span>
+          </div>
+          <div class="howto-grid">
+            <div class="howto-card">
+              <div class="howto-card-top"><span class="howto-step-num">1</span><span class="howto-icon" aria-hidden="true">⬆️</span><span class="howto-title">タイルをスライド</span></div>
+              <p class="howto-desc">矢印キーまたはスワイプで盤面全体を動かします。</p>
+            </div>
+            <div class="howto-card">
+              <div class="howto-card-top"><span class="howto-step-num">2</span><span class="howto-icon" aria-hidden="true">✨</span><span class="howto-title">同じ数字を合体</span></div>
+              <p class="howto-desc">同じ数字のタイルがぶつかると倍増し、2048や4096へ成長します。</p>
+            </div>
+            <div class="howto-card">
+              <div class="howto-card-top"><span class="howto-step-num">3</span><span class="howto-icon" aria-hidden="true">📐</span><span class="howto-title">角に最大値を固定</span></div>
+              <p class="howto-desc">最大のタイルを四隅のひとつに固定して連鎖合体を繋げましょう。</p>
+            </div>
+          </div>
+        </div>
+
+<h2>2048攻略：角固定（コーナー）戦略</h2>
+        <p>最大のタイルを角（例：左下）に固定し、その列を埋めて降順に数字を並べるのが必勝法です。</p>
+      <h3>合体メカニクスの仕組み</h3>
+        <p><strong>クラシック2048</strong>では盤面の全タイルを上下左右に動かします。同じ数字がぶつかると合算（2+2=4、4+4=8…2048や4096）され、毎ターン空きマスに2または4が1枚出現するため盤面整理が鍵になります。</p>
+        <h3>2048を超えるための実践テクニック</h3>
+        <ul>
+          <li><strong>最大タイルを角に固定する：</strong>角（例：左下）を決め、反対方向へのスワイプを避けて主役タイルが動かないようにします。</li>
+          <li><strong>蛇行チェーンを組む：</strong>最下段に大きい順（512 → 256 → 128 → 64）に並べると、1手で連続合体が決まります。</li>
+          <li><strong>「元に戻す」を賢く使う：</strong>不利な位置に新タイルが出た時は、詰まる前にやり直しボタンで軌道修正しましょう。</li>
+        </ul>
+        <h3>よくある質問</h3>
+        <p><strong>2048を達成するとゲームは終了しますか？</strong> いいえ。そのままエンドレスモードを続けて4096や自己ベスト更新に挑戦できます。</p>
+        <p><strong>4×4と5×5の違いは何ですか？</strong> 4×4は定番のクラシックルール、5×5は広い盤面で長大な連鎖とハイスコアを狙えるモードです。</p>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom: 10px;">
+            <div class="brand-emblem"><img src="/assets/images/dr_logo.webp" alt="DR Logo" width="40" height="40" decoding="async"></div>
+            <div>
+              <div class="brand-title font-cinzel">DARKROCK</div>
+              <div class="brand-subtitle">GAMES STUDIO</div>
+            </div>
+          </div>
+          <p class="footer-brand-desc">バックギャモン、ピシュティ、ソリティアからデイリー数独、2048、マインスイーパーまで：ブラウザ・iOS・Androidで登録不要ですぐに遊べます。</p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">ゲーム＆パズル</a>
+          <ul class="footer-links">
+            <li><a href="/ja/backgammon.html">Backgammon</a></li>
+            <li><a href="/ja/sudoku.html">Sudoku</a></li>
+            <li><a href="/ja/2048.html">2048</a></li>
+            <li><a href="/ja/minesweeper.html">マインスイーパー</a></li>
+            <li><a href="/ja/memory.html">神経衰弱 3D</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">ガイド＆お問い合わせ</a>
+          <ul class="footer-links">
+            <li><a href="/en/guides/">ガイド</a></li>
+            <li><a href="/en/about.html">スタジオ</a></li>
+            <li><a href="/en/contact.html">お問い合わせ</a></li>
+            <li><a href="/en/privacy.html">プライバシー</a></li>
+            <li><a href="/">Türkçe (TR)</a></li>
+            <li><a href="/en/">English (EN)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Darkrock Games Studio. All rights reserved.</div>
+        <div>darkrockstudio.net • support@darkrockstudio.net</div>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/portal-ui.js?v=2" defer></script>
+  <script src="/assets/js/challenge-share.js?v=2" defer></script>
+  <script src="/assets/js/game-2048.js?v=6" defer></script>
+</body>
+
+</html>

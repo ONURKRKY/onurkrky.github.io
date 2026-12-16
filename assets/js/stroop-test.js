@@ -127,6 +127,66 @@
         [12, "👍 تركيز متوازن", "متوسط 50%"],
         [0, "🔥 مرحلة الإحماء", "حاول مجدداً!"]
       ]
+    },
+    fr: {
+      names: { red: "ROUGE", blue: "BLEU", green: "VERT", yellow: "JAUNE" },
+      rule: "CHOISISSEZ LA COULEUR DE L'ENCRE, PAS LE MOT !",
+      startTitle: "Test de Concentration Stroop",
+      startSub: "En 60 secondes, choisissez la COULEUR d'écriture du mot en ignorant sa signification ! Erreur : -2s. Touches 1–4.",
+      startBtn: "🧠 Démarrer",
+      doneTitle: "Temps Écoulé !",
+      doneBtn: "🔄 Rejouer",
+      streakPrefix: "🔥 Série : ×",
+      avgWord: "Moy.",
+      soundOn: "🔊 Son : OUI",
+      soundOff: "🔇 Son : NON",
+      ranks: [
+        [45, "🧠 Maître de l'Esprit", "Top 2 %"],
+        [33, "⚡ Focus Laser", "Top 12 %"],
+        [22, "✨ Attention Vive", "Top 35 %"],
+        [12, "👍 Focus Moyen", "Top 50 %"],
+        [0, "🔥 Échauffement", "Réessayez !"]
+      ]
+    },
+    ja: {
+      names: { red: "あか", blue: "あお", green: "みどり", yellow: "きいろ" },
+      rule: "文字の意味ではなく「文字の色」を選ぼう！",
+      startTitle: "ストループ集中力テスト",
+      startSub: "60秒以内に言葉の意味に惑わされず文字の「色」を選択！ミスは-2秒。キー1〜4でも操作可能。",
+      startBtn: "🧠 テスト開始",
+      doneTitle: "タイムアップ！",
+      doneBtn: "🔄 もう一度",
+      streakPrefix: "🔥 連続: ×",
+      avgWord: "平均",
+      soundOn: "🔊 音: ON",
+      soundOff: "🔇 音: OFF",
+      ranks: [
+        [45, "🧠 集中の達人", "上位 2%"],
+        [33, "⚡ レーザー集中", "上位 12%"],
+        [22, "✨ 鋭い注意力", "上位 35%"],
+        [12, "👍 標準バランス", "上位 50%"],
+        [0, "🔥 ウォームアップ", "もう一度挑戦！"]
+      ]
+    },
+    ru: {
+      names: { red: "КРАСНЫЙ", blue: "СИНИЙ", green: "ЗЕЛЁНЫЙ", yellow: "ЖЁЛТЫЙ" },
+      rule: "ВЫБЕРИТЕ ЦВЕТ ШРИФТА, А НЕ СЛОВО!",
+      startTitle: "Тест внимания Струпа",
+      startSub: "За 60 секунд выбирайте ЦВЕТ текста, игнорируя смысл слова! Ошибка отнимает -2с. Клавиши 1–4.",
+      startBtn: "🧠 Начать тест",
+      doneTitle: "Время вышло!",
+      doneBtn: "🔄 Ещё раз",
+      streakPrefix: "🔥 Серия: ×",
+      avgWord: "Средн.",
+      soundOn: "🔊 Звук: ВКЛ",
+      soundOff: "🔇 Звук: ВЫКЛ",
+      ranks: [
+        [45, "🧠 Мастер разума", "Топ 2%"],
+        [33, "⚡ Лазерный фокус", "Топ 12%"],
+        [22, "✨ Острое внимание", "Топ 35%"],
+        [12, "👍 Хороший фокус", "Топ 50%"],
+        [0, "🔥 Разминка", "Попробуйте ещё!"]
+      ]
     }
   };
 

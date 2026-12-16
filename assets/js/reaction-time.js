@@ -144,6 +144,78 @@
         [295, "👍 المتوسط البشري", "متوسط 50%"],
         [9999, "🔥 مرحلة الإحماء", "تدرب لتتحسن!"]
       ]
+    },
+    fr: {
+      idleTitle: "Démarrer le Test de Réflexes",
+      idleSub: "Mesure pro en 5 manches. Touchez ici ou appuyez sur Espace pour commencer.",
+      waitTitle: "Attendez le Vert...",
+      waitSub: "Cliquez dès que la table devient vert émeraude !",
+      goTitle: "CLIQUEZ !",
+      goSub: "Maintenant !",
+      earlyTitle: "Trop Tôt !",
+      earlySub: "Vous avez cliqué avant le vert. Touchez pour réessayer cette manche.",
+      roundSub: "Touchez pour la manche suivante",
+      doneTitle: "Votre Moyenne sur 5 Manches",
+      doneSub: "Touchez pour rejouer et battre votre record personnel.",
+      roundWord: "M",
+      soundOn: "🔊 Son : OUI",
+      soundOff: "🔇 Son : NON",
+      avgHuman: "Moy. 245ms",
+      ranks: [
+        [175, "🏆 Réflexe Pro / F1", "Top 3 %"],
+        [210, "⚡ Éclair", "Top 12 %"],
+        [248, "✨ Au-dessus de la moyenne", "Top 35 %"],
+        [295, "👍 Moyenne humaine", "Top 50 %"],
+        [9999, "🔥 Échauffement", "Continuez à pratiquer !"]
+      ]
+    },
+    ja: {
+      idleTitle: "反応速度テストを開始",
+      idleSub: "5ラウンドのプロ仕様計測。ここをタップするかスペースキーで開始します。",
+      waitTitle: "緑を待って…",
+      waitSub: "画面がエメラルドグリーンになった瞬間にタップ！",
+      goTitle: "今すぐタップ！",
+      goSub: "すぐクリック！",
+      earlyTitle: "フライング！",
+      earlySub: "緑になる前に押しました。タップしてやり直してください。",
+      roundSub: "タップして次のラウンドへ",
+      doneTitle: "5ラウンド平均タイム",
+      doneSub: "もう一度挑戦して自己ベストを更新しよう。",
+      roundWord: "R",
+      soundOn: "🔊 音: ON",
+      soundOff: "🔇 音: OFF",
+      avgHuman: "平均 245ms",
+      ranks: [
+        [175, "🏆 プロ / F1級反射", "上位 3%"],
+        [210, "⚡ 電光石火", "上位 12%"],
+        [248, "✨ 平均以上", "上位 35%"],
+        [295, "👍 一般平均", "上位 50%"],
+        [9999, "🔥 ウォームアップ", "練習でさらに速く！"]
+      ]
+    },
+    ru: {
+      idleTitle: "Начать тест на реакцию",
+      idleSub: "Про-замер из 5 раундов. Нажмите сюда или пробел, чтобы начать.",
+      waitTitle: "Ждите зелёного...",
+      waitSub: "Нажмите мгновенно, как только поле станет изумрудным!",
+      goTitle: "ЖМИ СЕЙЧАС!",
+      goSub: "Кликай быстрее!",
+      earlyTitle: "Слишком рано!",
+      earlySub: "Вы нажали до зелёного сигнала. Нажмите, чтобы повторить раунд.",
+      roundSub: "Нажмите для следующего раунда",
+      doneTitle: "Среднее за 5 раундов",
+      doneSub: "Нажмите ещё раз, чтобы побить личный рекорд.",
+      roundWord: "Р",
+      soundOn: "🔊 Звук: ВКЛ",
+      soundOff: "🔇 Звук: ВЫКЛ",
+      avgHuman: "Средн. 245мс",
+      ranks: [
+        [175, "🏆 Про / Реакция F1", "Топ 3%"],
+        [210, "⚡ Молниеносно", "Топ 12%"],
+        [248, "✨ Выше среднего", "Топ 35%"],
+        [295, "👍 Средняя реакция", "Топ 50%"],
+        [9999, "🔥 Разминка", "Тренируйтесь дальше!"]
+      ]
     }
   };
 

@@ -102,6 +102,57 @@
         [12, "👁️ متوسط", "أفضل 50%"],
         [0, "🔥 مرحلة الإحماء", "حاول مرة أخرى!"]
       ]
+    },
+    fr: {
+      startTitle: "Test Vision Œil de Faucon",
+      startSub: "Repérez l'unique tuile à la teinte subtilement différente en 60 secondes ! Erreur : -2s.",
+      startBtn: "👁️ Démarrer",
+      doneTitle: "Temps Écoulé !",
+      doneBtn: "🔄 Rejouer",
+      levelWord: "Niveau",
+      soundOn: "🔊 Son : OUI",
+      soundOff: "🔇 Son : NON",
+      ranks: [
+        [34, "🦅 Œil de Faucon", "Top 1 %"],
+        [26, "🦁 Vue d'Aigle", "Top 8 %"],
+        [19, "🦊 Regard Aiguisé", "Top 25 %"],
+        [12, "👁️ Vision Moyenne", "Top 50 %"],
+        [0, "🔥 Échauffement", "Réessayez !"]
+      ]
+    },
+    ja: {
+      startTitle: "ホークアイ色彩感覚テスト",
+      startSub: "60秒以内に1つだけ色味がわずかに違うタイルを見抜け！レベルごとに細かくなります。ミスは-2秒。",
+      startBtn: "👁️ テスト開始",
+      doneTitle: "タイムアップ！",
+      doneBtn: "🔄 もう一度",
+      levelWord: "レベル",
+      soundOn: "🔊 音: ON",
+      soundOff: "🔇 音: OFF",
+      ranks: [
+        [34, "🦅 ホークアイ", "上位 1%"],
+        [26, "🦁 イーグルアイ", "上位 8%"],
+        [19, "🦊 鋭い色彩眼", "上位 25%"],
+        [12, "👁️ 平均的", "上位 50%"],
+        [0, "🔥 ウォームアップ", "もう一度挑戦！"]
+      ]
+    },
+    ru: {
+      startTitle: "Тест остроты цветового зрения",
+      startSub: "Найдите за 60 секунд единственную плитку с едва заметным отличием оттенка! Ошибка отнимает -2с.",
+      startBtn: "👁️ Начать тест",
+      doneTitle: "Время вышло!",
+      doneBtn: "🔄 Ещё раз",
+      levelWord: "Уровень",
+      soundOn: "🔊 Звук: ВКЛ",
+      soundOff: "🔇 Звук: ВЫКЛ",
+      ranks: [
+        [34, "🦅 Соколиный глаз", "Топ 1%"],
+        [26, "🦁 Орлиное зрение", "Топ 8%"],
+        [19, "🦊 Острый взгляд", "Топ 25%"],
+        [12, "👁️ Среднее зрение", "Топ 50%"],
+        [0, "🔥 Разминка", "Попробуйте ещё!"]
+      ]
     }
   };
 

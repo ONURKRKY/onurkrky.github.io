@@ -170,6 +170,98 @@
 
   var T = I18N[LANG] || I18N.en;
 
+  var DR_SVG_MAP = {
+    swords: '<polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><line x1="19" y1="21" x2="21" y2="19"/><polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"/><line x1="5" y1="14" x2="9" y2="18"/><line x1="7" y1="17" x2="4" y2="20"/><line x1="3" y1="19" x2="5" y2="21"/>',
+    scoreCard: '<rect x="4" y="2.5" width="13" height="18" rx="2.5"/><path d="m10.5 7.2 1.1 2.2 2.4.35-1.75 1.7.42 2.4-2.17-1.15-2.17 1.15.42-2.4-1.75-1.7 2.4-.35Z"/><line x1="7.5" y1="16.5" x2="13.5" y2="16.5"/><path d="M19 14v7m0 0-2.5-2.5M19 21l2.5-2.5"/>',
+    whatsapp: '<path fill="currentColor" stroke="none" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.97-.31-1.67-.61-2.94-1.27-4.86-4.23-5.01-4.43-.15-.2-1.2-1.59-1.2-3.04 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12.99 2.06 1.3 2.36 1.45.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.49.22.57.35.07.12.07.72-.17 1.4z"/>',
+    soundOn: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>',
+    soundOff: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/>',
+    restart: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+    fullscreen: '<path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/>',
+    exitFs: '<path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/>',
+    pause: '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>',
+    play: '<polygon points="6 4 20 12 6 20 6 4"/>',
+    undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"/>',
+    shuffle: '<path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/>',
+    swap: '<path d="M7 10h14l-4-4"/><path d="M17 14H3l4 4"/>',
+    hint: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
+    sparkles: '<path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/><path d="m19 16 .9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9Z"/>',
+    flag: '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>',
+    eraser: '<path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/>',
+    pencil: '<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/>',
+    calendar: '<rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+    trophy: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+    shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+    portal: '<path d="M21 12a9 9 0 1 1-6.22-8.56"/><path d="M17 12a5 5 0 1 1-3.46-4.76"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/>',
+    layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+    pyramid: '<path d="M12 2 2 19h20L12 2Z"/><line x1="12" y1="2" x2="12" y2="19"/>',
+    dice: '<rect width="18" height="18" x="3" y="3" rx="3"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    close: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>'
+  };
+
+  function stripLeadEmoji(str) {
+    return String(str || "").replace(/^[\s\u2190-\u2BFF\u2600-\u27BF\uFE0F\uD83C-\uDBFF\uDC00-\uDFFF]+/, "").trim();
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function svgIcon(name) {
+    var body = DR_SVG_MAP[name];
+    if (!body) return "";
+    return '<svg class="dr-ico dr-ico-' + name + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + "</svg>";
+  }
+
+  function iconHtml(name, label) {
+    var clean = label !== undefined && label !== null ? stripLeadEmoji(label) : "";
+    var svg = svgIcon(name);
+    if (!clean) return svg;
+    return svg + "<span>" + escapeHtml(clean) + "</span>";
+  }
+
+  function setIconContent(el, name, label) {
+    if (!el) return;
+    var clean = label !== undefined && label !== null ? stripLeadEmoji(label) : "";
+    el.textContent = clean;
+    el.innerHTML = iconHtml(name, clean);
+  }
+
+  function setSoundBtnState(el, enabled, withTextLabel) {
+    if (!el) return;
+    var iconName = enabled ? "soundOn" : "soundOff";
+    var cleanLabel = withTextLabel ? stripLeadEmoji(withTextLabel) : "";
+    if (!cleanLabel) {
+      if (el.classList && el.classList.add) el.classList.add("dr-sound-icon-only");
+    }
+    if (el.classList && el.classList.toggle) {
+      el.classList.toggle("dr-sound-muted", !enabled);
+    }
+    if (el.setAttribute) {
+      var aria = cleanLabel || (enabled ? stripLeadEmoji(T.soundAriaOn || "Sound On") : stripLeadEmoji(T.soundAriaOff || "Muted"));
+      el.setAttribute("aria-label", aria);
+      el.setAttribute("aria-pressed", enabled ? "true" : "false");
+    }
+    el.textContent = cleanLabel;
+    el.innerHTML = iconHtml(iconName, cleanLabel);
+  }
+
+  if (typeof window !== "undefined") {
+    window.DRIcons = {
+      svg: svgIcon,
+      html: iconHtml,
+      set: setIconContent,
+      setSound: setSoundBtnState,
+      strip: stripLeadEmoji
+    };
+  }
+
   var STAT_LABELS = {
     best:      { tr: "Rekor", en: "Best", es: "Récord", de: "Rekord", pt: "Recorde", ar: "الأفضل", fr: "Record", ja: "ベスト", ru: "Рекорд" },
     rounds:    { tr: "Tur", en: "Rounds", es: "Rondas", de: "Runden", pt: "Rodadas", ar: "الجولات", fr: "Manches", ja: "ラウンド", ru: "Раунды" },
@@ -251,7 +343,14 @@
     var st = document.createElement("style");
     st.id = "drChallengeStyle";
     st.textContent =
-      ".dr-ch-banner{max-width:860px;margin:0 auto 14px;padding:11px 16px;border-radius:14px;background:linear-gradient(135deg,#17191F 0%,#241409 100%);border:1.5px solid #D4AF37;color:#FFF8E7;font-size:.94rem;font-weight:700;text-align:center;box-shadow:0 8px 22px rgba(15,7,2,.22),inset 0 1px 0 rgba(255,224,130,.24);line-height:1.4;}" +
+      ".dr-ico{width:1.08em;height:1.08em;min-width:15px;min-height:15px;display:inline-block;vertical-align:-.17em;flex-shrink:0;transition:transform .2s cubic-bezier(.22,1,.36,1),opacity .15s ease;}" +
+      "button:has(> .dr-ico),a:has(> .dr-ico){display:inline-flex;align-items:center;justify-content:center;gap:7px;}" +
+      ".sd-act-btn:has(> .dr-ico),.bs-act-btn:has(> .dr-ico),.jm-act-btn:has(> .dr-ico){gap:5px;}" +
+      "button:hover > .dr-ico-restart{transform:rotate(-42deg);}" +
+      "button.dr-sound-icon-only{min-width:40px;padding-left:11px;padding-right:11px;}" +
+      "button.dr-sound-icon-only > .dr-ico{width:18px;height:18px;}" +
+      "button.dr-sound-muted{opacity:.74;}" +
+      ".dr-ch-banner{max-width:860px;margin:0 auto 14px;padding:11px 16px;border-radius:14px;background:linear-gradient(135deg,#17191F 0%,#241409 100%);border:1.5px solid #D4AF37;color:#FFF8E7;font-size:.94rem;font-weight:700;text-align:center;box-shadow:0 8px 22px rgba(15,7,2,.22),inset 0 1px 0 rgba(255,224,130,.24);line-height:1.4;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;}" +
       ".dr-ch-box{width:100%;max-width:420px;margin:12px auto 2px;display:flex;flex-direction:column;align-items:center;gap:9px;z-index:8;}" +
       ".dr-ch-verdict{padding:8px 14px;border-radius:999px;font-size:.86rem;font-weight:800;letter-spacing:.2px;text-align:center;line-height:1.35;}" +
       ".dr-ch-verdict.is-win{background:linear-gradient(135deg,rgba(16,185,129,.22) 0%,rgba(5,150,105,.32) 100%);border:1.4px solid #34D399;color:#ECFDF5;box-shadow:0 0 16px rgba(16,185,129,.35);}" +
@@ -263,7 +362,7 @@
       ".dr-ch-btn:active{transform:translateY(1px);}" +
       ".dr-ch-btn-card{background:linear-gradient(180deg,#2C1B0E 0%,#1A0E06 100%);color:#FFF8E7;border-color:rgba(212,175,55,.65);}" +
       ".dr-ch-btn-wa{background:linear-gradient(180deg,#15803D 0%,#065F46 100%);color:#ECFDF5;border-color:#34D399;}" +
-      ".dr-ch-toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:9999;padding:11px 18px;border-radius:999px;background:#17191F;border:1.5px solid #F6C445;color:#FFF8E7;font-weight:700;font-size:.9rem;box-shadow:0 12px 30px rgba(0,0,0,.45);pointer-events:none;}" +
+      ".dr-ch-toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:9999;padding:11px 18px;border-radius:999px;background:#17191F;border:1.5px solid #F6C445;color:#FFF8E7;font-weight:700;font-size:.9rem;box-shadow:0 12px 30px rgba(0,0,0,.45);pointer-events:none;display:inline-flex;align-items:center;gap:8px;}" +
       "@media(max-width:480px){.dr-ch-btn{font-size:.8rem;padding:8px 12px;}.dr-ch-banner{font-size:.84rem;padding:9px 12px;}}" +
       ".g2048-overlay,.bb-overlay,.bs-overlay,.jm-overlay,.mj-overlay,.sn-overlay,.bk-overlay,.sk-overlay,.at-overlay,.cv-overlay,.st-overlay{overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch;justify-content:safe center;z-index:12;}" +
       ".bb-overlay-card,.mj-overlay-card{max-height:calc(100% - 12px);overflow-y:auto;}" +
@@ -286,7 +385,7 @@
     document.head.appendChild(st);
   }
 
-  function showToast(msg) {
+  function showToast(msg, iconName) {
     if (typeof document === "undefined" || !document.body) return;
     injectStyles();
     var old = document.getElementById("drChToast");
@@ -294,7 +393,7 @@
     var el = document.createElement("div");
     el.id = "drChToast";
     el.className = "dr-ch-toast";
-    el.textContent = msg;
+    setIconContent(el, iconName || "check", msg);
     document.body.appendChild(el);
     if (typeof setTimeout === "function") {
       setTimeout(function () { if (el.remove) el.remove(); }, 2500);
@@ -487,7 +586,7 @@
     c.fillStyle = "#141821";
     c.font = "900 30px sans-serif";
     c.textBaseline = "middle";
-    c.fillText("⚔️  " + T.posterCta, W / 2, 907);
+    c.fillText("◆  " + T.posterCta + "  ◆", W / 2, 907);
 
     c.fillStyle = "rgba(255, 224, 130, 0.72)";
     c.font = "700 22px sans-serif";
@@ -612,7 +711,7 @@
       if (blob && URL.revokeObjectURL && typeof setTimeout === "function") {
         setTimeout(function () { URL.revokeObjectURL(href); }, 4000);
       }
-      showToast(T.cardSavedToast);
+      showToast(T.cardSavedToast, "scoreCard");
     });
   }
 
@@ -670,7 +769,7 @@
     if (verdict) {
       var vEl = document.createElement("div");
       vEl.className = "dr-ch-verdict " + verdict.cls;
-      vEl.textContent = verdict.text;
+      setIconContent(vEl, verdict.won ? "trophy" : "swords", verdict.text);
       box.appendChild(vEl);
     }
 
@@ -680,7 +779,7 @@
     var shareBtn = document.createElement("button");
     shareBtn.type = "button";
     shareBtn.className = "dr-ch-btn";
-    shareBtn.textContent = T.challengeBtn;
+    setIconContent(shareBtn, "swords", T.challengeBtn);
     stopBubble(shareBtn);
     shareBtn.addEventListener("click", function (e) {
       if (e && e.stopPropagation) e.stopPropagation();
@@ -692,7 +791,7 @@
       var cardBtn = document.createElement("button");
       cardBtn.type = "button";
       cardBtn.className = "dr-ch-btn dr-ch-btn-card";
-      cardBtn.textContent = T.cardBtn;
+      setIconContent(cardBtn, "scoreCard", T.cardBtn);
       stopBubble(cardBtn);
       cardBtn.addEventListener("click", function (e) {
         if (e && e.stopPropagation) e.stopPropagation();
@@ -709,7 +808,7 @@
       waLink.rel = "noopener noreferrer";
       var fullText = buildShareText(opts || {}) + " " + buildChallengeUrl(opts || {});
       waLink.href = "https://wa.me/?text=" + encodeURIComponent(fullText);
-      waLink.textContent = "💬 " + T.waBtn;
+      setIconContent(waLink, "whatsapp", T.waBtn);
       stopBubble(waLink);
       waLink.addEventListener("click", function (e) { if (e && e.stopPropagation) e.stopPropagation(); });
       row.appendChild(waLink);
@@ -732,7 +831,7 @@
     var banner = document.createElement("div");
     banner.id = "drChBanner";
     banner.className = "dr-ch-banner";
-    banner.textContent = T.bannerText.replace("{score}", formatMetric(incomingChallenge.score, incomingChallenge.unit));
+    setIconContent(banner, "swords", T.bannerText.replace("{score}", formatMetric(incomingChallenge.score, incomingChallenge.unit)));
     target.parentElement.insertBefore(banner, target);
   }
 
@@ -760,9 +859,12 @@
   }
 
   function syncFsButtons() {
-    var lbl = fsActive ? (T.fsExit || "✕ Exit") : (T.fsEnter || "⛶ Fullscreen");
-    if (fsBtnEl) fsBtnEl.textContent = lbl;
-    if (fsFabEl) fsFabEl.textContent = T.fsExit || "✕ Exit";
+    if (fsBtnEl) {
+      setIconContent(fsBtnEl, fsActive ? "exitFs" : "fullscreen", fsActive ? (T.fsExit || "Exit") : (T.fsEnter || "Fullscreen"));
+    }
+    if (fsFabEl) {
+      setIconContent(fsFabEl, "exitFs", T.fsExit || "Exit");
+    }
   }
 
   function exitFs() {
@@ -840,7 +942,7 @@
       } else {
         btn.className = "btn-outline dr-fs-trigger";
       }
-      btn.textContent = T.fsEnter || "⛶ Fullscreen";
+      setIconContent(btn, "fullscreen", T.fsEnter || "Fullscreen");
       btn.addEventListener("click", function (e) {
         if (e && e.stopPropagation) e.stopPropagation();
         toggleFs();
@@ -861,7 +963,7 @@
       fab.type = "button";
       fab.id = "drFsExitFab";
       fab.className = "dr-fs-exit-fab";
-      fab.textContent = T.fsExit || "✕ Exit";
+      setIconContent(fab, "exitFs", T.fsExit || "Exit");
       fab.addEventListener("click", function (e) {
         if (e && e.stopPropagation) e.stopPropagation();
         exitFs();

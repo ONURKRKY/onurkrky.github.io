@@ -678,7 +678,10 @@
       if (streak > 0) elStreakCard.classList.add('hot');
       else elStreakCard.classList.remove('hot');
     }
-    if (elSoundBtn) elSoundBtn.textContent = soundEnabled ? T.soundOn : T.soundOff;
+    if (elSoundBtn) {
+      if (window.DRIcons) window.DRIcons.setSound(elSoundBtn, soundEnabled, soundEnabled ? T.soundOn : T.soundOff);
+      else elSoundBtn.textContent = soundEnabled ? T.soundOn : T.soundOff;
+    }
   }
 
   function showToast(msg) {

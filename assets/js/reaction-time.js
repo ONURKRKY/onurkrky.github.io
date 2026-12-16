@@ -354,7 +354,7 @@
           '<div class="rt-bench-labels"><span>140ms F1</span><span>' + t.avgHuman + "</span><span>380ms</span></div>" +
         "</div>" +
         '<p class="rt-sub" style="margin-top:10px;">' + t.doneSub + "</p>" +
-        '<button type="button" class="btn-gold" id="rtReplayBtn" style="margin-top:8px;">' + (t.againBtn || "🔄 Play Again") + "</button>";
+        '<button type="button" class="btn-gold" id="rtReplayBtn" style="margin-top:8px;">' + (window.DRIcons ? window.DRIcons.html("restart", t.againBtn || "Play Again") : (t.againBtn || "Play Again")) + "</button>";
       const replayBtn = document.getElementById("rtReplayBtn");
       if (replayBtn) {
         replayBtn.addEventListener("pointerdown", function (ev) { if (ev && ev.stopPropagation) ev.stopPropagation(); });
@@ -453,7 +453,14 @@
     },
     toggleSound: function () {
       soundEnabled = !soundEnabled;
-      if (elSoundBtn) elSoundBtn.textContent = soundEnabled ? t.soundOn : t.soundOff;
+      if (elSoundBtn) {
+        if (window.DRIcons) {
+          window.DRIcons.setSound(elSoundBtn, soundEnabled);
+          elSoundBtn.setAttribute("aria-label", window.DRIcons.strip(soundEnabled ? t.soundOn : t.soundOff));
+        } else {
+          elSoundBtn.textContent = soundEnabled ? t.soundOn : t.soundOff;
+        }
+      }
     }
   };
 
@@ -472,7 +479,14 @@
     elSoundBtn = document.getElementById("rtSoundBtn");
 
     loadBest();
-    if (elSoundBtn) elSoundBtn.textContent = t.soundOn;
+    if (elSoundBtn) {
+      if (window.DRIcons) {
+        window.DRIcons.setSound(elSoundBtn, soundEnabled);
+        elSoundBtn.setAttribute("aria-label", window.DRIcons.strip(t.soundOn));
+      } else {
+        elSoundBtn.textContent = t.soundOn;
+      }
+    }
     renderPad();
 
     elPad.addEventListener("pointerdown", function (e) {

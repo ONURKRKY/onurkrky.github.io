@@ -38,7 +38,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/editorial.css?v=5">
+  <link rel="stylesheet" href="/assets/css/editorial.css?v=6">
   <link rel="stylesheet" href="/assets/css/mahjong.css?v=2">
 
   <script type="application/ld+json">
@@ -142,9 +142,9 @@
       <section class="tool-panel" aria-label="Mahjong Solitaire Table">
         <div class="mj-top">
           <div class="pill-toggle">
-            <button type="button" class="pill-btn mj-layout-btn active" data-layout="turtle" onclick="mjGame.setLayout('turtle')">🐢 Classic Turtle (144)</button>
-            <button type="button" class="pill-btn mj-layout-btn" data-layout="pyramid" onclick="mjGame.setLayout('pyramid')">🔺 Royal Pyramid (84)</button>
-            <button type="button" class="pill-btn mj-layout-btn" data-layout="fortress" onclick="mjGame.setLayout('fortress')">🏰 Twin Fortress (108)</button>
+            <button type="button" class="pill-btn mj-layout-btn active" data-layout="turtle" onclick="mjGame.setLayout('turtle')"><svg class="dr-ico dr-ico-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span>Classic Turtle (144)</span></button>
+            <button type="button" class="pill-btn mj-layout-btn" data-layout="pyramid" onclick="mjGame.setLayout('pyramid')"><svg class="dr-ico dr-ico-pyramid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 19h20L12 2Z"/><line x1="12" y1="2" x2="12" y2="19"/></svg><span>Royal Pyramid (84)</span></button>
+            <button type="button" class="pill-btn mj-layout-btn" data-layout="fortress" onclick="mjGame.setLayout('fortress')"><svg class="dr-ico dr-ico-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Twin Fortress (108)</span></button>
           </div>
           <div class="mj-stats" dir="ltr">
             <div class="mj-stat-card"><div class="mj-stat-lbl">Tiles</div><div class="mj-stat-val" id="mjTiles">144</div></div>
@@ -166,20 +166,20 @@
                 <div class="mj-ov-box"><div class="mj-ov-lbl">Time</div><div class="mj-ov-val" id="mjOvTime">00:00</div></div>
               </div>
               <div class="mj-overlay-btns">
-                <button type="button" class="btn-gold" id="mjOvShuffleBtn" onclick="mjGame.shuffle()">🔀 Shuffle</button>
-                <button type="button" class="btn-outline" onclick="mjGame.restart()">🔄 New Deal</button>
+                <button type="button" class="btn-gold" id="mjOvShuffleBtn" onclick="mjGame.shuffle()"><svg class="dr-ico dr-ico-shuffle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg><span>Shuffle</span></button>
+                <button type="button" class="btn-outline" onclick="mjGame.restart()"><svg class="dr-ico dr-ico-restart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>New Deal</span></button>
               </div>
             </div>
           </div>
         </div>
 
         <div class="mj-toolbar">
-          <button type="button" class="btn-outline" onclick="mjGame.hint()">💡 Hint</button>
-          <button type="button" class="btn-outline" onclick="mjGame.undo()">↩️ Undo</button>
-          <button type="button" class="btn-outline" onclick="mjGame.shuffle()">🔀 Shuffle</button>
-          <button type="button" class="btn-outline" id="mjFreeBtn" onclick="mjGame.toggleFree()">✨ Free Highlight: OFF</button>
-          <button type="button" class="btn-outline" id="mjSoundBtn" onclick="mjGame.toggleSound()">🔊 Sound: ON</button>
-          <button type="button" class="btn-gold" onclick="mjGame.restart()">🔄 New Deal</button>
+          <button type="button" class="btn-outline" onclick="mjGame.hint()"><svg class="dr-ico dr-ico-hint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>Hint</span></button>
+          <button type="button" class="btn-outline" onclick="mjGame.undo()"><svg class="dr-ico dr-ico-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"/></svg><span>Undo</span></button>
+          <button type="button" class="btn-outline" onclick="mjGame.shuffle()"><svg class="dr-ico dr-ico-shuffle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg><span>Shuffle</span></button>
+          <button type="button" class="btn-outline" id="mjFreeBtn" onclick="mjGame.toggleFree()"><svg class="dr-ico dr-ico-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/><path d="m19 16 .9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9Z"/></svg><span>Free Highlight: OFF</span></button>
+          <button type="button" class="btn-outline" id="mjSoundBtn" onclick="mjGame.toggleSound()"><svg class="dr-ico dr-ico-soundOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span>Sound: ON</span></button>
+          <button type="button" class="btn-gold" onclick="mjGame.restart()"><svg class="dr-ico dr-ico-restart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>New Deal</span></button>
         </div>
         <div class="mj-toast" id="mjToast" role="status" aria-live="polite"></div>
       </section>
@@ -292,8 +292,8 @@
     </div>
   </footer>
   <script src="/assets/js/portal-ui.js?v=2" defer></script>
-  <script src="/assets/js/challenge-share.js?v=5" defer></script>
-  <script src="/assets/js/mahjong.js?v=8" defer></script>
+  <script src="/assets/js/challenge-share.js?v=6" defer></script>
+  <script src="/assets/js/mahjong.js?v=9" defer></script>
 </body>
 
 </html>

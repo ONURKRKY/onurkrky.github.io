@@ -899,7 +899,12 @@
     if (levelEl) levelEl.textContent = String(level);
     if (livesEl) livesEl.textContent = "♥".repeat(Math.max(0, lives)) || "0";
     if (bestEl) bestEl.textContent = String(Math.max(getBest(), score));
-    if (pauseBtnEl) pauseBtnEl.textContent = state === "paused" ? t("resumeShort") : t("pauseBtn");
+    if (pauseBtnEl) {
+      const pLbl = state === "paused" ? t("resumeShort") : t("pauseBtn");
+      const pIco = state === "paused" ? "play" : "pause";
+      if (window.DRIcons) window.DRIcons.set(pauseBtnEl, pIco, pLbl);
+      else pauseBtnEl.textContent = pLbl;
+    }
 
     if (powerBarEl) {
       const pills = [];
@@ -939,18 +944,18 @@
           '<span class="bk-legend-pill">' + t("legWide") + "</span>" +
           '<span class="bk-legend-pill">' + t("legMagnet") + "</span>" +
         "</div>" +
-        '<button type="button" class="btn-gold" onclick="bkGame.start()">▶ ' + t("startBtn") + "</button>";
+        '<button type="button" class="btn-gold" onclick="bkGame.start()">' + (window.DRIcons ? window.DRIcons.html("play", t("startBtn")) : t("startBtn")) + "</button>";
     } else if (kind === "paused") {
       overlayEl.innerHTML =
         '<div class="bk-ov-title font-cinzel">' + t("pauseTitle") + "</div>" +
         '<p class="bk-ov-sub">' + t("pauseSub") + "</p>" +
-        '<button type="button" class="btn-gold" onclick="bkGame.togglePause()">▶ ' + t("resumeBtn") + "</button>";
+        '<button type="button" class="btn-gold" onclick="bkGame.togglePause()">' + (window.DRIcons ? window.DRIcons.html("play", t("resumeBtn")) : t("resumeBtn")) + "</button>";
     } else if (kind === "level_clear") {
       overlayEl.innerHTML =
         '<div class="bk-ov-title font-cinzel">' + t("lvlTitle", { n: level }) + "</div>" +
         '<div class="bk-ov-score">' + score + "</div>" +
         '<p class="bk-ov-sub">' + t("lvlSub") + "</p>" +
-        '<button type="button" class="btn-gold" onclick="bkGame.nextLevel()">▶ ' + t("nextBtn") + "</button>";
+        '<button type="button" class="btn-gold" onclick="bkGame.nextLevel()">' + (window.DRIcons ? window.DRIcons.html("play", t("nextBtn")) : t("nextBtn")) + "</button>";
       if (window.DRChallenge) {
         window.DRChallenge.mount(overlayEl, {
           gameId: "brick-breaker",
@@ -968,7 +973,7 @@
         '<div class="bk-ov-score">' + score + "</div>" +
         badge +
         '<p class="bk-ov-sub">' + t("overSub", { s: score, l: level }) + "</p>" +
-        '<button type="button" class="btn-gold" onclick="bkGame.start()">🔄 ' + t("againBtn") + "</button>";
+        '<button type="button" class="btn-gold" onclick="bkGame.start()">' + (window.DRIcons ? window.DRIcons.html("restart", t("againBtn")) : t("againBtn")) + "</button>";
       if (window.DRChallenge) {
         window.DRChallenge.mount(overlayEl, {
           gameId: "brick-breaker",
@@ -1481,10 +1486,16 @@
     }
   }
 
+  function syncSoundUi() {
+    if (!soundBtnEl) return;
+    if (window.DRIcons) window.DRIcons.setSound(soundBtnEl, soundOn);
+    else soundBtnEl.textContent = soundOn ? "ON" : "OFF";
+  }
+
   function toggleSound() {
     soundOn = !soundOn;
     try { localStorage.setItem("dr_bb_sound", soundOn ? "1" : "0"); } catch (_) {}
-    if (soundBtnEl) soundBtnEl.textContent = soundOn ? "🔊" : "🔇";
+    syncSoundUi();
     if (soundOn) sfxPaddle();
   }
 
@@ -1573,7 +1584,7 @@
     pauseBtnEl = document.getElementById("bkPauseBtn");
 
     try { soundOn = localStorage.getItem("dr_bb_sound") !== "0"; } catch (_) { soundOn = true; }
-    if (soundBtnEl) soundBtnEl.textContent = soundOn ? "🔊" : "🔇";
+    syncSoundUi();
 
     buildLevel(1);
     spawnDockedBall();

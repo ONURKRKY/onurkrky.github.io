@@ -709,7 +709,10 @@
       }
     }
     if (pauseBtnEl) {
-      pauseBtnEl.textContent = state === "paused" ? t("resumeShort") : t("pauseBtn");
+      const pLbl = state === "paused" ? t("resumeShort") : t("pauseBtn");
+      const pIco = state === "paused" ? "play" : "pause";
+      if (window.DRIcons) window.DRIcons.set(pauseBtnEl, pIco, pLbl);
+      else pauseBtnEl.textContent = pLbl;
     }
   }
 
@@ -735,7 +738,7 @@
           '<span class="sn-legend-pill">' + t("legCrown") + "</span>" +
           '<span class="sn-legend-pill">' + t("legChill") + "</span>" +
         "</div>" +
-        '<button type="button" class="btn-gold" onclick="snGame.start()">▶ ' + t("startBtn") + "</button>";
+        '<button type="button" class="btn-gold" onclick="snGame.start()">' + (window.DRIcons ? window.DRIcons.html("play", t("startBtn")) : t("startBtn")) + "</button>";
       return;
     }
 
@@ -743,7 +746,7 @@
       overlayEl.innerHTML =
         '<div class="sn-ov-title font-cinzel">' + t("pauseTitle") + "</div>" +
         '<p class="sn-ov-sub">' + t("pauseSub") + "</p>" +
-        '<button type="button" class="btn-gold" onclick="snGame.togglePause()">▶ ' + t("resumeBtn") + "</button>";
+        '<button type="button" class="btn-gold" onclick="snGame.togglePause()">' + (window.DRIcons ? window.DRIcons.html("play", t("resumeBtn")) : t("resumeBtn")) + "</button>";
       return;
     }
 
@@ -756,7 +759,7 @@
         '<div class="sn-ov-score">' + score + "</div>" +
         rankHtml +
         '<p class="sn-ov-sub">' + t("overSub", { s: score, l: segments.length, c: maxCombo }) + "</p>" +
-        '<button type="button" class="btn-gold" onclick="snGame.start()">🔄 ' + t("againBtn") + "</button>";
+        '<button type="button" class="btn-gold" onclick="snGame.start()">' + (window.DRIcons ? window.DRIcons.html("restart", t("againBtn")) : t("againBtn")) + "</button>";
       if (window.DRChallenge) {
         window.DRChallenge.mount(overlayEl, {
           gameId: "snake",
@@ -1496,10 +1499,16 @@
     render(Date.now(), 1);
   }
 
+  function syncSoundUi() {
+    if (!soundBtnEl) return;
+    if (window.DRIcons) window.DRIcons.setSound(soundBtnEl, soundOn);
+    else soundBtnEl.textContent = soundOn ? "ON" : "OFF";
+  }
+
   function toggleSound() {
     soundOn = !soundOn;
     try { localStorage.setItem("dr_snake_sound", soundOn ? "1" : "0"); } catch (_) {}
-    if (soundBtnEl) soundBtnEl.textContent = soundOn ? "🔊" : "🔇";
+    syncSoundUi();
     if (soundOn) sfxTurn();
   }
 
@@ -1612,7 +1621,7 @@
     } catch (_) {
       soundOn = true;
     }
-    if (soundBtnEl) soundBtnEl.textContent = soundOn ? "🔊" : "🔇";
+    syncSoundUi();
 
     resetBoard();
     resizeCanvas();

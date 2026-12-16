@@ -206,11 +206,13 @@
     btn.id = 'drMsSoundBtn';
     btn.className = 'pill-btn';
     btn.setAttribute('aria-label', 'Sound');
-    btn.textContent = soundEnabled ? '🔊' : '🔇';
+    if (window.DRIcons) window.DRIcons.setSound(btn, soundEnabled);
+    else btn.textContent = soundEnabled ? 'ON' : 'OFF';
     btn.addEventListener('click', function () {
       soundEnabled = !soundEnabled;
       try { localStorage.setItem(SOUND_KEY, soundEnabled ? '1' : '0'); } catch (_) {}
-      btn.textContent = soundEnabled ? '🔊' : '🔇';
+      if (window.DRIcons) window.DRIcons.setSound(btn, soundEnabled);
+      else btn.textContent = soundEnabled ? 'ON' : 'OFF';
       if (soundEnabled) playFlagSound(true);
     });
     bar.appendChild(btn);
@@ -380,7 +382,9 @@
       b.classList.toggle('active', b.getAttribute('data-diff') === st.diff);
     });
     var fb = document.getElementById('msFlagBtn');
-    fb.textContent = st.flagMode ? TXT.flagOn : TXT.flagOff;
+    var flagLbl = st.flagMode ? TXT.flagOn : TXT.flagOff;
+    if (window.DRIcons) window.DRIcons.set(fb, 'flag', flagLbl);
+    else fb.textContent = flagLbl;
     fb.classList.toggle('active', st.flagMode);
 
     var boardEl = document.getElementById('msBoard');
@@ -423,7 +427,8 @@
           closeBtn.type = 'button';
           closeBtn.className = 'dr-modal-close';
           closeBtn.setAttribute('aria-label', 'Close');
-          closeBtn.textContent = '✕';
+          if (window.DRIcons) window.DRIcons.set(closeBtn, 'close', '');
+          else closeBtn.textContent = '✕';
           closeBtn.addEventListener('click', function (e) {
             e.stopPropagation();
             bannerDismissed = true;

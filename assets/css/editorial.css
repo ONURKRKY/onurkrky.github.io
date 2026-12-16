@@ -796,6 +796,10 @@ main {
 }
 
 .pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   padding: 8px 16px;
   border-radius: 999px;
   border: 1px solid rgba(212, 175, 55, 0.35);
@@ -806,6 +810,44 @@ main {
   font-weight: 600;
   cursor: pointer;
   transition: var(--transition);
+}
+
+.dr-ico {
+  width: 1.08em;
+  height: 1.08em;
+  min-width: 15px;
+  min-height: 15px;
+  display: inline-block;
+  vertical-align: -0.17em;
+  flex-shrink: 0;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.15s ease;
+}
+
+button:has(> .dr-ico),
+a:has(> .dr-ico) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+button:hover > .dr-ico-restart {
+  transform: rotate(-42deg);
+}
+
+button.dr-sound-icon-only {
+  min-width: 40px;
+  padding-left: 11px;
+  padding-right: 11px;
+}
+
+button.dr-sound-icon-only > .dr-ico {
+  width: 18px;
+  height: 18px;
+}
+
+button.dr-sound-muted {
+  opacity: 0.74;
 }
 
 .pill-btn:hover {

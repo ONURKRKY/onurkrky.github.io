@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/editorial.css?v=5">
+  <link rel="stylesheet" href="/assets/css/editorial.css?v=6">
   <link rel="stylesheet" href="/assets/css/sudoku.css?v=5">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-LPSH1RSVVZ"></script>
   <script>
@@ -122,15 +122,15 @@
           <div class="sudoku-board" id="sdBoard" dir="ltr" role="grid" aria-label="Sudoku 9x9"></div>
           <div class="sudoku-controls">
             <div class="sudoku-action-row">
-              <button type="button" class="sd-action-btn" onclick="sudokuActions.undo()">↩ Deshacer</button>
-              <button type="button" class="sd-action-btn" onclick="sudokuActions.erase()">⌫ Borrar</button>
-              <button type="button" class="sd-action-btn" id="sdNotesBtn" onclick="sudokuActions.toggleNotes()">✏️ Notas</button>
-              <button type="button" class="sd-action-btn" onclick="sudokuActions.hint()">💡 Pista</button>
+              <button type="button" class="sd-action-btn" onclick="sudokuActions.undo()"><svg class="dr-ico dr-ico-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"/></svg><span>Deshacer</span></button>
+              <button type="button" class="sd-action-btn" onclick="sudokuActions.erase()"><svg class="dr-ico dr-ico-eraser" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg><span>Borrar</span></button>
+              <button type="button" class="sd-action-btn" id="sdNotesBtn" onclick="sudokuActions.toggleNotes()"><svg class="dr-ico dr-ico-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg><span>Notas</span></button>
+              <button type="button" class="sd-action-btn" onclick="sudokuActions.hint()"><svg class="dr-ico dr-ico-hint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>Pista</span></button>
             </div>
             <div class="sudoku-numpad" id="sdNumpad" dir="ltr"></div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="btn-outline" style="flex:1; min-width:140px;" onclick="sudokuActions.backDaily()">📅 Reto de hoy</button>
-              <button type="button" class="btn-outline" style="flex:1; min-width:140px;" onclick="sudokuActions.newPractice()">🎯 Nuevo tablero</button>
+              <button type="button" class="btn-outline" style="flex:1; min-width:140px;" onclick="sudokuActions.backDaily()"><svg class="dr-ico dr-ico-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg><span>Reto de hoy</span></button>
+              <button type="button" class="btn-outline" style="flex:1; min-width:140px;" onclick="sudokuActions.newPractice()"><svg class="dr-ico dr-ico-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>Nuevo tablero</span></button>
             </div>
             <div class="sd-victory-box" id="sdVictory" style="display:none;">
               <h3 id="sdVicTitle"></h3>
@@ -223,8 +223,8 @@
     </div>
   </footer>
   <script src="/assets/js/portal-ui.js?v=2" defer></script>
-  <script src="/assets/js/challenge-share.js?v=5" defer></script>
-  <script src="/assets/js/sudoku.js?v=8" defer></script>
+  <script src="/assets/js/challenge-share.js?v=6" defer></script>
+  <script src="/assets/js/sudoku.js?v=9" defer></script>
 </body>
 
 </html>

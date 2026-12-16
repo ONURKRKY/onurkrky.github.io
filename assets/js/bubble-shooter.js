@@ -541,7 +541,10 @@
       b.classList.toggle('active', b.getAttribute('data-mode') === mode);
     });
     var sb = document.getElementById('bsSoundBtn');
-    if (sb) sb.textContent = soundEnabled ? T.soundOn : T.soundOff;
+    if (sb) {
+      if (window.DRIcons) window.DRIcons.setSound(sb, soundEnabled, soundEnabled ? T.soundOn : T.soundOff);
+      else sb.textContent = soundEnabled ? T.soundOn : T.soundOff;
+    }
   }
 
   function countOrbs() {

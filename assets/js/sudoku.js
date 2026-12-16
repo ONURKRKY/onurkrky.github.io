@@ -389,11 +389,13 @@
     btn.id = 'drSdSoundBtn';
     btn.className = 'pill-btn';
     btn.setAttribute('aria-label', 'Sound');
-    btn.textContent = soundEnabled ? '🔊' : '🔇';
+    if (window.DRIcons) window.DRIcons.setSound(btn, soundEnabled);
+    else btn.textContent = soundEnabled ? 'ON' : 'OFF';
     btn.addEventListener('click', function () {
       soundEnabled = !soundEnabled;
       try { localStorage.setItem(SOUND_KEY, soundEnabled ? '1' : '0'); } catch (_) {}
-      btn.textContent = soundEnabled ? '🔊' : '🔇';
+      if (window.DRIcons) window.DRIcons.setSound(btn, soundEnabled);
+      else btn.textContent = soundEnabled ? 'ON' : 'OFF';
       if (soundEnabled) playPlaceTick();
     });
     bar.appendChild(btn);
@@ -684,7 +686,8 @@
           closeBtn.type = 'button';
           closeBtn.className = 'dr-modal-close';
           closeBtn.setAttribute('aria-label', 'Close');
-          closeBtn.textContent = '✕';
+          if (window.DRIcons) window.DRIcons.set(closeBtn, 'close', '');
+          else closeBtn.textContent = '✕';
           closeBtn.addEventListener('click', function (e) {
             e.stopPropagation();
             vicDismissed = true;
@@ -699,7 +702,8 @@
             var newBtn = document.createElement('button');
             newBtn.type = 'button';
             newBtn.className = 'btn-gold dr-sd-new-btn';
-            newBtn.textContent = '🎯 ' + TXT.newPractice;
+            if (window.DRIcons) window.DRIcons.set(newBtn, 'target', TXT.newPractice);
+            else newBtn.textContent = TXT.newPractice;
             newBtn.addEventListener('click', function (e) {
               e.stopPropagation();
               if (window.sudokuActions) window.sudokuActions.newPractice();

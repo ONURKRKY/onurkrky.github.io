@@ -645,7 +645,12 @@
     if (streakEl) streakEl.textContent = "×" + perfectStreak;
     if (areaEl) areaEl.textContent = areaPct + "%";
     if (bestEl) bestEl.textContent = String(Math.max(getBest(), floors));
-    if (pauseBtnEl) pauseBtnEl.textContent = state === "paused" ? t("resumeShort") : t("pauseBtn");
+    if (pauseBtnEl) {
+      const pLbl = state === "paused" ? t("resumeShort") : t("pauseBtn");
+      const pIco = state === "paused" ? "play" : "pause";
+      if (window.DRIcons) window.DRIcons.set(pauseBtnEl, pIco, pLbl);
+      else pauseBtnEl.textContent = pLbl;
+    }
   }
 
   function showOverlay(kind, isBest) {
@@ -670,12 +675,12 @@
           '<span class="sk-legend-pill">' + t("legExpand") + "</span>" +
           '<span class="sk-legend-pill">' + t("legSlice") + "</span>" +
         "</div>" +
-        '<button type="button" class="btn-gold" onclick="skGame.start()">▶ ' + t("startBtn") + "</button>";
+        '<button type="button" class="btn-gold" onclick="skGame.start()">' + (window.DRIcons ? window.DRIcons.html("play", t("startBtn")) : t("startBtn")) + "</button>";
     } else if (kind === "paused") {
       overlayEl.innerHTML =
         '<div class="sk-ov-title font-cinzel">' + t("pauseTitle") + "</div>" +
         '<p class="sk-ov-sub">' + t("pauseSub") + "</p>" +
-        '<button type="button" class="btn-gold" onclick="skGame.togglePause()">▶ ' + t("resumeBtn") + "</button>";
+        '<button type="button" class="btn-gold" onclick="skGame.togglePause()">' + (window.DRIcons ? window.DRIcons.html("play", t("resumeBtn")) : t("resumeBtn")) + "</button>";
     } else if (kind === "over") {
       const badge = isBest ? '<div class="sk-rank-pill dr-fx-stamp">' + t("newBest") + "</div>" : "";
       overlayEl.innerHTML =
@@ -683,7 +688,7 @@
         '<div class="sk-ov-score">' + floors + "</div>" +
         badge +
         '<p class="sk-ov-sub">' + t("overSub", { f: floors, s: score, c: maxStreak }) + "</p>" +
-        '<button type="button" class="btn-gold" onclick="skGame.start()">🔄 ' + t("againBtn") + "</button>";
+        '<button type="button" class="btn-gold" onclick="skGame.start()">' + (window.DRIcons ? window.DRIcons.html("restart", t("againBtn")) : t("againBtn")) + "</button>";
       if (window.DRChallenge) {
         window.DRChallenge.mount(overlayEl, {
           gameId: "stack-tower",
@@ -1050,10 +1055,16 @@
     }
   }
 
+  function syncSoundUi() {
+    if (!soundBtnEl) return;
+    if (window.DRIcons) window.DRIcons.setSound(soundBtnEl, soundOn);
+    else soundBtnEl.textContent = soundOn ? "ON" : "OFF";
+  }
+
   function toggleSound() {
     soundOn = !soundOn;
     try { localStorage.setItem("dr_stack_sound", soundOn ? "1" : "0"); } catch (_) {}
-    if (soundBtnEl) soundBtnEl.textContent = soundOn ? "🔊" : "🔇";
+    syncSoundUi();
     if (soundOn) sfxPerfect(1);
   }
 
@@ -1105,7 +1116,7 @@
     pauseBtnEl = document.getElementById("skPauseBtn");
 
     try { soundOn = localStorage.getItem("dr_stack_sound") !== "0"; } catch (_) { soundOn = true; }
-    if (soundBtnEl) soundBtnEl.textContent = soundOn ? "🔊" : "🔇";
+    syncSoundUi();
 
     initMotes();
     resetTower();

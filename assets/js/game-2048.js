@@ -164,11 +164,13 @@
     btn.id = 'drG2SoundBtn';
     btn.className = 'pill-btn';
     btn.setAttribute('aria-label', 'Sound');
-    btn.textContent = soundEnabled ? '🔊' : '🔇';
+    if (window.DRIcons) window.DRIcons.setSound(btn, soundEnabled);
+    else btn.textContent = soundEnabled ? 'ON' : 'OFF';
     btn.addEventListener('click', function () {
       soundEnabled = !soundEnabled;
       try { localStorage.setItem(SOUND_KEY, soundEnabled ? '1' : '0'); } catch (_) {}
-      btn.textContent = soundEnabled ? '🔊' : '🔇';
+      if (window.DRIcons) window.DRIcons.setSound(btn, soundEnabled);
+      else btn.textContent = soundEnabled ? 'ON' : 'OFF';
       if (soundEnabled) playSlideTick();
     });
     top.appendChild(btn);

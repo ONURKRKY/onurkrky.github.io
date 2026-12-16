@@ -38,7 +38,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/editorial.css?v=5">
+  <link rel="stylesheet" href="/assets/css/editorial.css?v=6">
   <link rel="stylesheet" href="/assets/css/bubble-shooter.css?v=2">
 
   <script type="application/ld+json">
@@ -144,7 +144,7 @@
       <section class="tool-panel" aria-label="Bubble Shooter Board">
         <div class="bs-top">
           <div class="pill-toggle">
-            <button type="button" class="pill-btn bs-mode-btn active" data-mode="level" onclick="bsGame.setMode('level')">🏆 Stage Mode</button>
+            <button type="button" class="pill-btn bs-mode-btn active" data-mode="level" onclick="bsGame.setMode('level')"><svg class="dr-ico dr-ico-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg><span>Stage Mode</span></button>
             <button type="button" class="pill-btn bs-mode-btn" data-mode="endless" onclick="bsGame.setMode('endless')">∞ Endless</button>
           </div>
           <div class="bs-stats">
@@ -170,9 +170,9 @@
 
           <div class="bs-side">
             <div class="bs-actions-grid">
-              <button type="button" class="bs-act-btn" onclick="bsGame.swap()">🔁 Swap Orb</button>
-              <button type="button" class="bs-act-btn" id="bsSoundBtn" onclick="bsGame.toggleSound()">🔊 Sound: ON</button>
-              <button type="button" class="bs-act-btn" onclick="bsGame.restart()">🔄 Restart</button>
+              <button type="button" class="bs-act-btn" onclick="bsGame.swap()"><svg class="dr-ico dr-ico-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10h14l-4-4"/><path d="M17 14H3l4 4"/></svg><span>Swap Orb</span></button>
+              <button type="button" class="bs-act-btn" id="bsSoundBtn" onclick="bsGame.toggleSound()"><svg class="dr-ico dr-ico-soundOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span>Sound: ON</span></button>
+              <button type="button" class="bs-act-btn" onclick="bsGame.restart()"><svg class="dr-ico dr-ico-restart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Restart</span></button>
             </div>
 
             <div class="bs-legend">
@@ -305,8 +305,8 @@
     </div>
   </footer>
   <script src="/assets/js/portal-ui.js?v=2" defer></script>
-  <script src="/assets/js/challenge-share.js?v=5" defer></script>
-  <script src="/assets/js/bubble-shooter.js?v=7" defer></script>
+  <script src="/assets/js/challenge-share.js?v=6" defer></script>
+  <script src="/assets/js/bubble-shooter.js?v=8" defer></script>
 </body>
 
 </html>

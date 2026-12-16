@@ -662,9 +662,14 @@
     if (elScore) elScore.textContent = String(score);
     if (elBest) elBest.textContent = String(bestScore);
     if (elTime) elTime.textContent = formatTime(elapsedSec);
-    if (elSoundBtn) elSoundBtn.textContent = soundEnabled ? T.soundOn : T.soundOff;
+    if (elSoundBtn) {
+      if (window.DRIcons) window.DRIcons.setSound(elSoundBtn, soundEnabled, soundEnabled ? T.soundOn : T.soundOff);
+      else elSoundBtn.textContent = soundEnabled ? T.soundOn : T.soundOff;
+    }
     if (elFreeBtn) {
-      elFreeBtn.textContent = highlightFree ? T.freeOn : T.freeOff;
+      var freeTxt = highlightFree ? T.freeOn : T.freeOff;
+      if (window.DRIcons) window.DRIcons.set(elFreeBtn, 'sparkles', freeTxt);
+      else elFreeBtn.textContent = freeTxt;
       if (highlightFree) elFreeBtn.classList.add('active');
       else elFreeBtn.classList.remove('active');
     }

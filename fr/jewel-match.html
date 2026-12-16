@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/editorial.css?v=5">
+  <link rel="stylesheet" href="/assets/css/editorial.css?v=6">
   <link rel="stylesheet" href="/assets/css/jewel-match.css?v=2">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-LPSH1RSVVZ"></script>
   <script>
@@ -129,7 +129,7 @@
       <section class="tool-panel" aria-label="Joyaux Match-3">
         <div class="jm-top">
           <div class="pill-toggle">
-            <button type="button" class="pill-btn jm-mode-btn active" data-mode="level" onclick="jmGame.setMode('level')">🏆 Niveaux</button>
+            <button type="button" class="pill-btn jm-mode-btn active" data-mode="level" onclick="jmGame.setMode('level')"><svg class="dr-ico dr-ico-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg><span>Niveaux</span></button>
             <button type="button" class="pill-btn jm-mode-btn" data-mode="endless" onclick="jmGame.setMode('endless')">∞ Infini</button>
           </div>
           <div class="jm-stats" dir="ltr">
@@ -161,10 +161,10 @@
 
           <div class="jm-side">
             <div class="jm-actions-grid">
-              <button type="button" class="jm-act-btn" onclick="jmGame.hint()">💡 Indice</button>
-              <button type="button" class="jm-act-btn" onclick="jmGame.shuffle()">🔀 Mélanger</button>
-              <button type="button" class="jm-act-btn" id="jmSoundBtn" onclick="jmGame.toggleSound()">🔊 Son : OUI</button>
-              <button type="button" class="jm-act-btn" onclick="jmGame.restart()">🔄 Recommencer</button>
+              <button type="button" class="jm-act-btn" onclick="jmGame.hint()"><svg class="dr-ico dr-ico-hint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>Indice</span></button>
+              <button type="button" class="jm-act-btn" onclick="jmGame.shuffle()"><svg class="dr-ico dr-ico-shuffle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg><span>Mélanger</span></button>
+              <button type="button" class="jm-act-btn" id="jmSoundBtn" onclick="jmGame.toggleSound()"><svg class="dr-ico dr-ico-soundOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span>Son : OUI</span></button>
+              <button type="button" class="jm-act-btn" onclick="jmGame.restart()"><svg class="dr-ico dr-ico-restart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Recommencer</span></button>
             </div>
 
             <div class="jm-legend">
@@ -264,8 +264,8 @@
     </div>
   </footer>
   <script src="/assets/js/portal-ui.js?v=2" defer></script>
-  <script src="/assets/js/challenge-share.js?v=5" defer></script>
-  <script src="/assets/js/jewel-match.js?v=6" defer></script>
+  <script src="/assets/js/challenge-share.js?v=6" defer></script>
+  <script src="/assets/js/jewel-match.js?v=7" defer></script>
 </body>
 
 </html>

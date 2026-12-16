@@ -35,7 +35,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/editorial.css?v=5">
+  <link rel="stylesheet" href="/assets/css/editorial.css?v=6">
   <link rel="stylesheet" href="/assets/css/light-theme.css?v=20">
   <link rel="stylesheet" href="/assets/css/stack-tower.css?v=1">
 
@@ -189,9 +189,9 @@
         </div>
 
         <div class="sk-toolbar">
-          <button type="button" class="btn-outline" id="skSoundBtn" onclick="skGame.toggleSound()">🔊</button>
-          <button type="button" class="btn-outline" id="skPauseBtn" onclick="skGame.togglePause()">⏸ Pause</button>
-          <button type="button" class="btn-gold" onclick="skGame.start()">🔄 Recommencer</button>
+          <button type="button" class="btn-outline dr-sound-icon-only" id="skSoundBtn" onclick="skGame.toggleSound()" aria-label="Sound"><svg class="dr-ico dr-ico-soundOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
+          <button type="button" class="btn-outline" id="skPauseBtn" onclick="skGame.togglePause()"><svg class="dr-ico dr-ico-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg><span>Pause</span></button>
+          <button type="button" class="btn-gold" onclick="skGame.start()"><svg class="dr-ico dr-ico-restart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Recommencer</span></button>
         </div>
       </section>
 
@@ -289,8 +289,8 @@
   </footer>
   <script src="/assets/js/portal-ui.js?v=2" defer></script>
   <script src="/assets/js/reflex-fx.js?v=9" defer></script>
-  <script src="/assets/js/challenge-share.js?v=5" defer></script>
-  <script src="/assets/js/stack-tower.js?v=7" defer></script>
+  <script src="/assets/js/challenge-share.js?v=6" defer></script>
+  <script src="/assets/js/stack-tower.js?v=8" defer></script>
 </body>
 
 </html>

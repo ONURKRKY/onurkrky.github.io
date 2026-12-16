@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/editorial.css?v=5">
+  <link rel="stylesheet" href="/assets/css/editorial.css?v=6">
   <link rel="stylesheet" href="/assets/css/game-2048.css?v=4">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-LPSH1RSVVZ"></script>
   <script>
@@ -136,8 +136,8 @@
         </div>
 
         <div class="g2048-actions" style="margin-bottom:14px;">
-          <button type="button" class="btn-outline" onclick="g2048.undo()">↩ Annuler</button>
-          <button type="button" class="btn-gold" onclick="g2048.newGame()">🔄 Nouvelle partie</button>
+          <button type="button" class="btn-outline" onclick="g2048.undo()"><svg class="dr-ico dr-ico-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"/></svg><span>Annuler</span></button>
+          <button type="button" class="btn-gold" onclick="g2048.newGame()"><svg class="dr-ico dr-ico-restart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Nouvelle partie</span></button>
         </div>
 
         <div class="g2048-stage-wrap">
@@ -148,7 +148,7 @@
               <p id="g2OvDesc" style="margin:0; color:#FFF5D6;"></p>
               <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
                 <button type="button" class="btn-gold" id="g2ContBtn" onclick="g2048.keepPlaying()">Continuer vers 4096</button>
-                <button type="button" class="btn-outline" onclick="g2048.newGame()">🔄 Nouvelle partie</button>
+                <button type="button" class="btn-outline" onclick="g2048.newGame()"><svg class="dr-ico dr-ico-restart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Nouvelle partie</span></button>
                 <a href="/fr/minesweeper.html" class="btn-outline">Suivant : Démineur →</a>
               </div>
             </div>
@@ -242,8 +242,8 @@
     </div>
   </footer>
   <script src="/assets/js/portal-ui.js?v=2" defer></script>
-  <script src="/assets/js/challenge-share.js?v=5" defer></script>
-  <script src="/assets/js/game-2048.js?v=6" defer></script>
+  <script src="/assets/js/challenge-share.js?v=6" defer></script>
+  <script src="/assets/js/game-2048.js?v=7" defer></script>
 </body>
 
 </html>

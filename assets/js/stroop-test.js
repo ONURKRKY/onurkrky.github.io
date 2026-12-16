@@ -325,7 +325,7 @@
       '<div style="font-size:2.6rem;margin-bottom:8px;">🧠</div>' +
       '<h2 class="st-ov-title font-cinzel">' + t.startTitle + "</h2>" +
       '<p class="st-ov-sub">' + t.startSub + "</p>" +
-      '<button type="button" class="btn-gold" onclick="stGame.start()">' + t.startBtn + "</button>";
+      '<button type="button" class="btn-gold" onclick="stGame.start()">' + (window.DRIcons ? window.DRIcons.html("play", t.startBtn) : t.startBtn) + "</button>";
   }
 
   function finishGame() {
@@ -345,7 +345,7 @@
       '<div class="st-ov-score" id="stFinalScore">0</div>' +
       '<div class="st-rank-pill dr-fx-stamp">' + rank[1] + " • " + rank[2] + "</div>" +
       '<p class="st-ov-sub">' + acc + "% • " + t.avgWord + ": " + (avgMs ? avgMs + " ms" : "—") + "</p>" +
-      '<button type="button" class="btn-gold" onclick="stGame.start()">' + t.doneBtn + "</button>";
+      '<button type="button" class="btn-gold" onclick="stGame.start()">' + (window.DRIcons ? window.DRIcons.html("restart", t.doneBtn) : t.doneBtn) + "</button>";
     if (window.DRReflexFX) {
       window.DRReflexFX.countUp(document.getElementById("stFinalScore"), score, "", 560);
       (window.DRReflexFX.bloom || window.DRReflexFX.confetti)(elOverlay, 34);
@@ -400,7 +400,14 @@
     },
     toggleSound: function () {
       soundOn = !soundOn;
-      if (elSoundBtn) elSoundBtn.textContent = soundOn ? t.soundOn : t.soundOff;
+      if (elSoundBtn) {
+        if (window.DRIcons) {
+          window.DRIcons.setSound(elSoundBtn, soundOn);
+          elSoundBtn.setAttribute("aria-label", window.DRIcons.strip(soundOn ? t.soundOn : t.soundOff));
+        } else {
+          elSoundBtn.textContent = soundOn ? t.soundOn : t.soundOff;
+        }
+      }
     }
   };
 
@@ -425,7 +432,14 @@
 
     loadBest();
     if (elRule) elRule.textContent = t.rule;
-    if (elSoundBtn) elSoundBtn.textContent = t.soundOn;
+    if (elSoundBtn) {
+      if (window.DRIcons) {
+        window.DRIcons.setSound(elSoundBtn, soundOn);
+        elSoundBtn.setAttribute("aria-label", window.DRIcons.strip(t.soundOn));
+      } else {
+        elSoundBtn.textContent = t.soundOn;
+      }
+    }
     buildChoices();
     updateStats();
     nextPrompt();

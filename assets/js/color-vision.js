@@ -303,7 +303,7 @@
       '<div class="cv-ov-icon">👁️</div>' +
       '<h2 class="cv-ov-title font-cinzel">' + t.startTitle + "</h2>" +
       '<p class="cv-ov-sub">' + t.startSub + "</p>" +
-      '<button type="button" class="btn-gold" onclick="cvGame.start()">' + t.startBtn + "</button>";
+      '<button type="button" class="btn-gold" onclick="cvGame.start()">' + (window.DRIcons ? window.DRIcons.html("play", t.startBtn) : t.startBtn) + "</button>";
   }
 
   function finishGame() {
@@ -328,7 +328,7 @@
         '<div class="cv-ov-score" id="cvFinalScore">0</div>' +
         '<div class="cv-rank-pill dr-fx-stamp">' + rank[1] + " • " + rank[2] + "</div>" +
         '<p class="cv-ov-sub">' + t.levelWord + ": " + score + " • " + acc + "%</p>" +
-        '<button type="button" class="btn-gold" onclick="cvGame.start()">' + t.doneBtn + "</button>";
+        '<button type="button" class="btn-gold" onclick="cvGame.start()">' + (window.DRIcons ? window.DRIcons.html("restart", t.doneBtn) : t.doneBtn) + "</button>";
       if (window.DRReflexFX) {
         window.DRReflexFX.countUp(document.getElementById("cvFinalScore"), score, "", 560);
         (window.DRReflexFX.bloom || window.DRReflexFX.confetti)(elOverlay, 32);
@@ -383,7 +383,14 @@
     },
     toggleSound: function () {
       soundOn = !soundOn;
-      if (elSoundBtn) elSoundBtn.textContent = soundOn ? t.soundOn : t.soundOff;
+      if (elSoundBtn) {
+        if (window.DRIcons) {
+          window.DRIcons.setSound(elSoundBtn, soundOn);
+          elSoundBtn.setAttribute("aria-label", window.DRIcons.strip(soundOn ? t.soundOn : t.soundOff));
+        } else {
+          elSoundBtn.textContent = soundOn ? t.soundOn : t.soundOff;
+        }
+      }
     }
   };
 
@@ -403,7 +410,14 @@
     elSoundBtn = document.getElementById("cvSoundBtn");
 
     loadBest();
-    if (elSoundBtn) elSoundBtn.textContent = t.soundOn;
+    if (elSoundBtn) {
+      if (window.DRIcons) {
+        window.DRIcons.setSound(elSoundBtn, soundOn);
+        elSoundBtn.setAttribute("aria-label", window.DRIcons.strip(t.soundOn));
+      } else {
+        elSoundBtn.textContent = t.soundOn;
+      }
+    }
     updateStats();
     renderLevel();
     showStartOverlay();

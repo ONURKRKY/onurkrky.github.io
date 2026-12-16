@@ -869,6 +869,16 @@
         '<div class="bk-ov-score">' + score + "</div>" +
         '<p class="bk-ov-sub">' + t("lvlSub") + "</p>" +
         '<button type="button" class="btn-gold" onclick="bkGame.nextLevel()">▶ ' + t("nextBtn") + "</button>";
+      if (window.DRChallenge) {
+        window.DRChallenge.mount(overlayEl, {
+          gameId: "brick-breaker",
+          rawScore: score,
+          displayScore: String(score),
+          unit: "pts",
+          direction: "higher",
+          stats: [{ label: "Level", value: String(level) }]
+        });
+      }
     } else if (kind === "over") {
       const badge = isBest ? '<div class="bk-rank-pill dr-fx-stamp">' + t("newBest") + "</div>" : "";
       overlayEl.innerHTML =
@@ -877,6 +887,17 @@
         badge +
         '<p class="bk-ov-sub">' + t("overSub", { s: score, l: level }) + "</p>" +
         '<button type="button" class="btn-gold" onclick="bkGame.start()">🔄 ' + t("againBtn") + "</button>";
+      if (window.DRChallenge) {
+        window.DRChallenge.mount(overlayEl, {
+          gameId: "brick-breaker",
+          rawScore: score,
+          displayScore: String(score),
+          unit: "pts",
+          direction: "higher",
+          rank: isBest ? t("newBest") : "",
+          stats: [{ label: "Level", value: String(level) }]
+        });
+      }
     }
   }
 

@@ -1081,6 +1081,16 @@
     if (elOvScore) elOvScore.textContent = String(score);
     if (elOvTime) elOvTime.textContent = formatTime(elapsedSec);
     elOverlay.hidden = false;
+    if (window.DRChallenge) {
+      window.DRChallenge.mount(elOverlay, {
+        gameId: 'mahjong',
+        rawScore: score,
+        displayScore: String(score),
+        unit: 'pts',
+        direction: 'higher',
+        stats: [{ label: 'Time', value: formatTime(elapsedSec) }]
+      });
+    }
   }
 
   function onTilePicked(tile) {

@@ -690,6 +690,20 @@
         rankHtml +
         '<p class="sn-ov-sub">' + t("overSub", { s: score, l: segments.length, c: maxCombo }) + "</p>" +
         '<button type="button" class="btn-gold" onclick="snGame.start()">🔄 ' + t("againBtn") + "</button>";
+      if (window.DRChallenge) {
+        window.DRChallenge.mount(overlayEl, {
+          gameId: "snake",
+          rawScore: score,
+          displayScore: String(score),
+          unit: "pts",
+          direction: "higher",
+          rank: isBest ? t("newBest") : "",
+          stats: [
+            { label: "Length", value: String(segments.length) },
+            { label: "Max Combo", value: "×" + maxCombo }
+          ]
+        });
+      }
     }
   }
 

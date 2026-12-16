@@ -297,6 +297,20 @@
       const fs = document.getElementById("stFinalScore");
       if (fs) fs.textContent = String(score);
     }
+    if (window.DRChallenge) {
+      window.DRChallenge.mount(elOverlay, {
+        gameId: "stroop",
+        rawScore: score,
+        displayScore: String(score),
+        unit: "pts",
+        direction: "higher",
+        rank: rank[1] + " • " + rank[2],
+        stats: [
+          { label: "Acc", value: acc + "%" },
+          { label: t.avgWord || "Avg", value: avgMs ? avgMs + " ms" : "—" }
+        ]
+      });
+    }
   }
 
   window.stGame = {

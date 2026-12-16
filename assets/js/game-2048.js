@@ -367,8 +367,22 @@
       document.getElementById('g2OvTitle').textContent = state.over ? TXT.overTitle : TXT.wonTitle;
       document.getElementById('g2OvDesc').textContent = state.over ? TXT.overDesc.replace('{score}', state.score) : TXT.wonDesc;
       document.getElementById('g2ContBtn').style.display = reached2048 ? 'inline-block' : 'none';
+      if (window.DRChallenge) {
+        window.DRChallenge.mount(ov, {
+          gameId: '2048',
+          rawScore: state.score,
+          displayScore: String(state.score),
+          unit: 'pts',
+          direction: 'higher',
+          stats: [
+            { label: 'Max Tile', value: String(maxTile()) },
+            { label: 'Moves', value: String(state.moves) }
+          ]
+        });
+      }
     } else {
       ov.classList.remove('show');
+      if (window.DRChallenge) window.DRChallenge.clear(ov);
     }
   }
 

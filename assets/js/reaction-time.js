@@ -284,6 +284,21 @@
         const fm = document.getElementById("rtFinalMs");
         if (fm) fm.textContent = avg + " ms";
       }
+      if (window.DRChallenge) {
+        const minMs = Math.min.apply(null, results);
+        window.DRChallenge.mount(elPad, {
+          gameId: "reaction",
+          rawScore: avg,
+          displayScore: avg + " ms",
+          unit: "ms",
+          direction: "lower",
+          rank: rank[1] + " • " + rank[2],
+          stats: [
+            { label: "Best", value: minMs + " ms" },
+            { label: "Rounds", value: results.length + "/" + TOTAL_ROUNDS }
+          ]
+        });
+      }
     }
     updateStats();
   }

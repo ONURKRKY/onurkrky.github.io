@@ -321,6 +321,20 @@
       const fs = document.getElementById("atFinalScore");
       if (fs) fs.textContent = finalAvg + " ms";
     }
+    if (window.DRChallenge) {
+      window.DRChallenge.mount(elOverlay, {
+        gameId: "aim-trainer",
+        rawScore: finalAvg,
+        displayScore: finalAvg + " ms",
+        unit: "ms",
+        direction: "lower",
+        rank: rank[1] + " • " + rank[2],
+        stats: [
+          { label: t.accWord || "Acc", value: acc + "%" },
+          { label: "Hits", value: hits + "/" + shots }
+        ]
+      });
+    }
   }
 
   window.atGame = {

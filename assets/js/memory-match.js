@@ -330,8 +330,22 @@
       ban.classList.add('show');
       document.getElementById('mmBanTitle').textContent = TXT.winTitle;
       document.getElementById('mmBanSub').textContent = TXT.winSub.replace('{m}', st.moves).replace('{t}', st.seconds);
+      if (window.DRChallenge) {
+        window.DRChallenge.mount(ban, {
+          gameId: 'memory',
+          rawScore: st.moves,
+          displayScore: st.moves + ' ' + TXT.moves,
+          unit: 'moves',
+          direction: 'lower',
+          stats: [
+            { label: 'Time', value: st.seconds + 's' },
+            { label: 'Grid', value: TXT[st.diff] || st.diff }
+          ]
+        });
+      }
     } else {
       ban.classList.remove('show');
+      if (window.DRChallenge) window.DRChallenge.clear(ban);
     }
   }
 

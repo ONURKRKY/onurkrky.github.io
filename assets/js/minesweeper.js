@@ -412,8 +412,26 @@
       ban.classList.add('show');
       document.getElementById('msBanTitle').textContent = st.won ? TXT.winTitle : TXT.loseTitle;
       document.getElementById('msBanSub').textContent = st.won ? TXT.winSub.replace('{t}', st.seconds) : TXT.loseSub;
+      if (window.DRChallenge) {
+        if (st.won) {
+          window.DRChallenge.mount(ban, {
+            gameId: 'minesweeper',
+            rawScore: st.seconds,
+            displayScore: st.seconds + 's',
+            unit: 's',
+            direction: 'lower',
+            stats: [
+              { label: 'Mode', value: TXT[st.diff] || st.diff },
+              { label: TXT.mines, value: String(st.mines) }
+            ]
+          });
+        } else {
+          window.DRChallenge.clear(ban);
+        }
+      }
     } else {
       ban.classList.remove('show');
+      if (window.DRChallenge) window.DRChallenge.clear(ban);
     }
   }
 

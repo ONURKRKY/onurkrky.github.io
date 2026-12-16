@@ -637,8 +637,23 @@
       vic.style.display = 'block';
       document.getElementById('sdVicTitle').textContent = TXT.wonTitle;
       document.getElementById('sdVicDesc').textContent = TXT.wonBody.replace('{time}', fmtTime(state.seconds)).replace('{mistakes}', state.mistakes);
+      if (window.DRChallenge) {
+        window.DRChallenge.mount(vic, {
+          gameId: 'sudoku',
+          rawScore: state.seconds,
+          displayScore: fmtTime(state.seconds),
+          unit: 's',
+          direction: 'lower',
+          rank: state.mode === 'daily' ? (TXT.daily + ' ' + state.date) : TXT.practice,
+          stats: [
+            { label: TXT.mistakes, value: String(state.mistakes) },
+            { label: 'Level', value: TXT[state.diff] || state.diff }
+          ]
+        });
+      }
     } else {
       vic.style.display = 'none';
+      if (window.DRChallenge) window.DRChallenge.clear(vic);
     }
   }
 

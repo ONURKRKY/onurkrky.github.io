@@ -620,6 +620,20 @@
         badge +
         '<p class="sk-ov-sub">' + t("overSub", { f: floors, s: score, c: maxStreak }) + "</p>" +
         '<button type="button" class="btn-gold" onclick="skGame.start()">🔄 ' + t("againBtn") + "</button>";
+      if (window.DRChallenge) {
+        window.DRChallenge.mount(overlayEl, {
+          gameId: "stack-tower",
+          rawScore: floors,
+          displayScore: String(floors),
+          unit: "fl",
+          direction: "higher",
+          rank: isBest ? t("newBest") : "",
+          stats: [
+            { label: "Score", value: String(score) },
+            { label: "Perfect", value: "×" + maxStreak }
+          ]
+        });
+      }
     }
   }
 

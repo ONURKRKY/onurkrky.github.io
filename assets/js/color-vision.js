@@ -289,6 +289,20 @@
         const fs = document.getElementById("cvFinalScore");
         if (fs) fs.textContent = String(score);
       }
+      if (window.DRChallenge) {
+        window.DRChallenge.mount(elOverlay, {
+          gameId: "color-vision",
+          rawScore: score,
+          displayScore: t.levelWord + " " + score,
+          unit: "lvl",
+          direction: "higher",
+          rank: rank[1] + " • " + rank[2],
+          stats: [
+            { label: "Acc", value: acc + "%" },
+            { label: "Best", value: String(bestScore) }
+          ]
+        });
+      }
     }, 650);
   }
 

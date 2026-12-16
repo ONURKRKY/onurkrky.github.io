@@ -529,6 +529,16 @@
       if (nb) nb.style.display = 'none';
     }
     ov.classList.add('show');
+    if (window.DRChallenge) {
+      window.DRChallenge.mount(ov, {
+        gameId: 'jewel-match',
+        rawScore: score,
+        displayScore: String(score),
+        unit: 'pts',
+        direction: 'higher',
+        stats: [{ label: 'Level', value: String(level) }]
+      });
+    }
   }
 
   function buildInitialGrid() {

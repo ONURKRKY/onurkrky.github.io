@@ -539,6 +539,16 @@
       if (nb) nb.style.display = 'none';
     }
     ov.classList.add('show');
+    if (window.DRChallenge) {
+      window.DRChallenge.mount(ov, {
+        gameId: 'bubble-shooter',
+        rawScore: score,
+        displayScore: String(score),
+        unit: 'pts',
+        direction: 'higher',
+        stats: [{ label: 'Stage', value: String(stage) }]
+      });
+    }
   }
 
   function hideOverlay() {

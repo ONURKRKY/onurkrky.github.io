@@ -930,7 +930,20 @@
       if (elOvDesc) elOvDesc.textContent = isRec ? T.newRecord : T.gameOverDesc;
       if (elOvScore) elOvScore.textContent = String(score);
       if (elOvBest) elOvBest.textContent = String(bestScore);
-      if (elOverlay) elOverlay.hidden = false;
+      if (elOverlay) {
+        elOverlay.hidden = false;
+        if (window.DRChallenge) {
+          window.DRChallenge.mount(elOverlay, {
+            gameId: 'block-blast',
+            rawScore: score,
+            displayScore: String(score),
+            unit: 'pts',
+            direction: 'higher',
+            rank: isRec ? T.newRecord : '',
+            stats: [{ label: 'Best', value: String(bestScore) }]
+          });
+        }
+      }
     }, 1200);
   }
 

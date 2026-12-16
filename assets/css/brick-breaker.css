@@ -208,12 +208,136 @@
   font-size: 0.88rem;
 }
 
+/* Mobile Thumb Trackpad (Hidden on Desktop, Active on Touch / Mobile) */
+.bk-touch-track {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  max-width: 560px;
+  width: 100%;
+  height: 54px;
+  margin: 10px auto 0;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #2A1509 0%, #160A04 100%);
+  border: 1.8px solid rgba(212, 175, 55, 0.58);
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.38),
+    inset 0 2px 5px rgba(0, 0, 0, 0.72),
+    inset 0 -1px 0 rgba(255, 224, 130, 0.2);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  box-sizing: border-box;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.bk-touch-track.is-active {
+  border-color: #FFE082;
+  cursor: grabbing;
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.45),
+    0 0 14px rgba(246, 196, 69, 0.24),
+    inset 0 2px 6px rgba(0, 0, 0, 0.78);
+}
+
+.bk-track-arrow {
+  width: 18px;
+  height: 18px;
+  color: rgba(255, 224, 130, 0.65);
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.bk-track-rail {
+  position: relative;
+  flex: 1;
+  height: 36px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(8, 28, 17, 0.92) 0%, rgba(14, 7, 3, 0.95) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.75);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bk-track-hint {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: rgba(255, 248, 231, 0.62);
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 1;
+  transition: opacity 0.18s ease;
+}
+
+.bk-touch-track.is-active .bk-track-hint {
+  opacity: 0.18;
+}
+
+.bk-track-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18%;
+  min-width: 52px;
+  height: 26px;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #FFF3B0 0%, #EAB308 52%, #A16207 100%);
+  border: 1.4px solid #FFF8DC;
+  box-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.65),
+    inset 0 1px 1px rgba(255, 255, 255, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.bk-touch-track.is-docked .bk-track-knob {
+  box-shadow:
+    0 0 12px rgba(52, 211, 153, 0.65),
+    0 3px 8px rgba(0, 0, 0, 0.65),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+.bk-track-grip {
+  width: 16px;
+  height: 10px;
+  border-left: 2px solid rgba(42, 21, 9, 0.55);
+  border-right: 2px solid rgba(42, 21, 9, 0.55);
+  position: relative;
+}
+
+.bk-track-grip::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: rgba(42, 21, 9, 0.55);
+}
+
+@media (hover: none) and (pointer: coarse), (max-width: 820px) {
+  .bk-touch-track {
+    display: flex;
+  }
+}
+
 .bk-toolbar {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
-  margin-top: 14px;
+  margin-top: 12px;
 }
 
 .bk-toolbar .btn-outline {
@@ -284,7 +408,9 @@ body.dr-focus-mode .bk-arena-frame {
     padding: 4px 8px;
   }
 
-  body.dr-focus-mode .bk-arena-frame {
-    max-width: min(460px, 64dvh);
+  body.dr-focus-mode .bk-arena-frame,
+  body.dr-fs-active .bk-arena-frame,
+  .dr-fs-shell:fullscreen .bk-arena-frame {
+    max-width: min(450px, 55dvh) !important;
   }
 }

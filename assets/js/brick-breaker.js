@@ -9,7 +9,7 @@
   const BRICK_GAP = 5;
   const GRID_LEFT = Math.round((LW - (COLS * BRICK_W + (COLS - 1) * BRICK_GAP)) / 2);
   const GRID_TOP = 64;
-  const PADDLE_Y = LH - 46;
+  const PADDLE_Y = LH - 60;
   const PADDLE_H = 16;
   const BASE_PADDLE_W = 108;
   const BALL_R = 9;
@@ -94,6 +94,7 @@
       pwrMagnet: "🧲 Mıknatıs",
       pauseBtn: "⏸ Duraklat",
       resumeShort: "▶ Devam",
+      trackHint: "Kaydır & Fırlat",
       boom: "💥 PATLAMA!"
     },
     en: {
@@ -120,6 +121,7 @@
       pwrMagnet: "🧲 Magnet",
       pauseBtn: "⏸ Pause",
       resumeShort: "▶ Resume",
+      trackHint: "Slide to Steer • Tap to Launch",
       boom: "💥 BOOM!"
     },
     es: {
@@ -146,6 +148,7 @@
       pwrMagnet: "🧲 Imán",
       pauseBtn: "⏸ Pausa",
       resumeShort: "▶ Seguir",
+      trackHint: "Desliza para Mover • Toca para Lanzar",
       boom: "💥 ¡BUM!"
     },
     de: {
@@ -172,6 +175,7 @@
       pwrMagnet: "🧲 Magnet",
       pauseBtn: "⏸ Pause",
       resumeShort: "▶ Weiter",
+      trackHint: "Ziehen zum Steuern • Tippen zum Start",
       boom: "💥 WUMM!"
     },
     pt: {
@@ -198,6 +202,7 @@
       pwrMagnet: "🧲 Ímã",
       pauseBtn: "⏸ Pausar",
       resumeShort: "▶ Retomar",
+      trackHint: "Deslize para Mover • Toque para Lançar",
       boom: "💥 BUM!"
     },
     ar: {
@@ -224,6 +229,7 @@
       pwrMagnet: "🧲 مغناطيس",
       pauseBtn: "⏸ إيقاف",
       resumeShort: "▶ استئناف",
+      trackHint: "اسحب للتحريك • المس للإطلاق",
       boom: "💥 انفجار!"
     },
     fr: {
@@ -250,6 +256,7 @@
       pwrMagnet: "🧲 Aimant",
       pauseBtn: "⏸ Pause",
       resumeShort: "▶ Reprendre",
+      trackHint: "Glissez pour Diriger • Touchez pour Lancer",
       boom: "💥 BOUM !"
     },
     ja: {
@@ -276,6 +283,7 @@
       pwrMagnet: "🧲 磁石",
       pauseBtn: "⏸ 一時停止",
       resumeShort: "▶ 再開",
+      trackHint: "スライドで移動 • タップで発射",
       boom: "💥 ドカン！"
     },
     ru: {
@@ -302,6 +310,7 @@
       pwrMagnet: "🧲 Магнит",
       pauseBtn: "⏸ Пауза",
       resumeShort: "▶ Далее",
+      trackHint: "Проведите для движения • Нажмите для пуска",
       boom: "💥 БУМ!"
     }
   };
@@ -317,6 +326,9 @@
   let powerBarEl = null;
   let soundBtnEl = null;
   let pauseBtnEl = null;
+  let trackEl = null;
+  let trackRailEl = null;
+  let trackKnobEl = null;
   let lang = "en";
 
   let state = "idle"; // idle | running | paused | level_clear | over
@@ -350,6 +362,10 @@
   let dragActive = false;
   let dragLastX = 0;
   let dragMovedDist = 0;
+  let trackDragActive = false;
+  let trackPointerId = null;
+  let trackLastX = 0;
+  let trackMovedDist = 0;
   let lastFrameAt = 0;
   let rafId = null;
 
@@ -1309,7 +1325,7 @@
       ctx.fillStyle = "rgba(255, 248, 231, 0.86)";
       ctx.font = "700 15px Outfit, sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText(t("tapLaunch"), LW / 2, LH - 82);
+      ctx.fillText(t("tapLaunch"), LW / 2, PADDLE_Y - 36);
       ctx.restore();
     }
   }
@@ -1361,7 +1377,23 @@
     }
   }
 
+  function syncTrackUi() {
+    if (!trackKnobEl) return;
+    const pct = Math.max(8, Math.min(92, (paddle.x / LW) * 100));
+    const wPct = Math.max(15, Math.min(34, (paddle.w / LW) * 100));
+    trackKnobEl.style.left = pct.toFixed(2) + "%";
+    trackKnobEl.style.width = wPct.toFixed(2) + "%";
+    if (trackEl && trackEl.classList) {
+      let hasStuck = false;
+      for (let i = 0; i < balls.length; i++) {
+        if (balls[i].stuck) { hasStuck = true; break; }
+      }
+      trackEl.classList.toggle("is-docked", state === "running" && hasStuck);
+    }
+  }
+
   function render(now, dt) {
+    syncTrackUi();
     if (!ctx) return;
     const stepDt = dt || 0.016;
     if (screenFlash > 0) screenFlash = Math.max(0, screenFlash - stepDt * 2.2);
@@ -1499,6 +1531,117 @@
     if (soundOn) sfxPaddle();
   }
 
+  function mountTouchTrack() {
+    if (!shell || typeof document === "undefined" || !document.createElement) return;
+    trackEl = document.getElementById("bkTouchTrack");
+    if (!trackEl) {
+      trackEl = document.createElement("div");
+      trackEl.id = "bkTouchTrack";
+      trackEl.className = "bk-touch-track";
+      trackEl.setAttribute("dir", "ltr");
+      trackEl.setAttribute("role", "slider");
+      trackEl.setAttribute("aria-label", t("trackHint"));
+      trackEl.innerHTML =
+        '<svg class="bk-track-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>' +
+        '<div class="bk-track-rail" id="bkTrackRail">' +
+          '<span class="bk-track-hint">' + t("trackHint") + "</span>" +
+          '<div class="bk-track-knob" id="bkTrackKnob"><span class="bk-track-grip"></span></div>' +
+        "</div>" +
+        '<svg class="bk-track-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>';
+      const toolbar = shell.querySelector ? shell.querySelector(".bk-toolbar") : null;
+      if (toolbar && shell.insertBefore) {
+        shell.insertBefore(trackEl, toolbar);
+      } else if (shell.appendChild) {
+        shell.appendChild(trackEl);
+      }
+    }
+    trackRailEl = document.getElementById("bkTrackRail") || (trackEl.querySelector && trackEl.querySelector(".bk-track-rail"));
+    trackKnobEl = document.getElementById("bkTrackKnob") || (trackEl.querySelector && trackEl.querySelector(".bk-track-knob"));
+    syncTrackUi();
+  }
+
+  function bindTrackEvents() {
+    if (!trackEl || !trackEl.addEventListener) return;
+
+    function getTrackScaleX() {
+      const ref = trackRailEl || trackEl;
+      const rect = ref && ref.getBoundingClientRect ? ref.getBoundingClientRect() : { width: 0 };
+      return rect.width > 20 ? (LW / rect.width) : 1.5;
+    }
+
+    function onStart(clientX) {
+      if (state === "idle") {
+        start();
+      }
+      trackDragActive = true;
+      trackLastX = clientX;
+      trackMovedDist = 0;
+      if (trackEl.classList) trackEl.classList.add("is-active");
+    }
+
+    function onMove(clientX) {
+      if (!trackDragActive || state !== "running") return;
+      const dx = (clientX - trackLastX) * getTrackScaleX() * 1.2;
+      trackLastX = clientX;
+      trackMovedDist += Math.abs(dx);
+      paddle.x = Math.max(paddle.w / 2 + 6, Math.min(LW - paddle.w / 2 - 6, paddle.x + dx));
+      syncTrackUi();
+    }
+
+    function onEnd() {
+      if (!trackDragActive) return;
+      if (state === "running" && trackMovedDist < 14) {
+        launch();
+      }
+      trackDragActive = false;
+      trackPointerId = null;
+      if (trackEl.classList) trackEl.classList.remove("is-active");
+    }
+
+    trackEl.addEventListener("touchstart", function (e) {
+      if (e.touches && e.touches.length === 1) {
+        onStart(e.touches[0].clientX);
+      }
+    }, { passive: true });
+
+    trackEl.addEventListener("touchmove", function (e) {
+      if (e.cancelable) e.preventDefault();
+      if (!e.touches || !e.touches.length) return;
+      onMove(e.touches[0].clientX);
+    }, { passive: false });
+
+    trackEl.addEventListener("touchend", function () {
+      onEnd();
+    }, { passive: true });
+
+    trackEl.addEventListener("touchcancel", function () {
+      trackDragActive = false;
+      if (trackEl.classList) trackEl.classList.remove("is-active");
+    }, { passive: true });
+
+    // Mouse / stylus fallback for touch laptops & mobile DevTools testing
+    trackEl.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "touch") return;
+      trackPointerId = e.pointerId;
+      if (trackEl.setPointerCapture) {
+        try { trackEl.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+      onStart(e.clientX);
+    });
+
+    trackEl.addEventListener("pointermove", function (e) {
+      if (e.pointerType === "touch" || !trackDragActive || (trackPointerId !== null && e.pointerId !== trackPointerId)) return;
+      onMove(e.clientX);
+    });
+
+    ["pointerup", "pointercancel"].forEach(function (evName) {
+      trackEl.addEventListener(evName, function (e) {
+        if (e.pointerType === "touch") return;
+        onEnd();
+      });
+    });
+  }
+
   function bindEvents() {
     window.addEventListener("resize", resizeCanvas);
     window.addEventListener("keydown", function (e) {
@@ -1586,12 +1729,14 @@
     try { soundOn = localStorage.getItem("dr_bb_sound") !== "0"; } catch (_) { soundOn = true; }
     syncSoundUi();
 
+    mountTouchTrack();
     buildLevel(1);
     spawnDockedBall();
     resizeCanvas();
     showOverlay("idle");
     syncStats(Date.now());
     bindEvents();
+    bindTrackEvents();
     if (window.requestAnimationFrame) rafId = window.requestAnimationFrame(loop);
   }
 

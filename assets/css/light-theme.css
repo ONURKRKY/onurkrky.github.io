@@ -1048,22 +1048,59 @@ summary.lang-dropdown-btn svg {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 8px 10px;
-  border-radius: 9px;
-  background: linear-gradient(135deg, #F8CD56 0%, #EAB322 100%);
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #FCE078 0%, #F4C438 54%, #E5AA14 100%);
   color: #141821;
-  font-size: 0.84rem;
+  font-size: 0.92rem;
   font-weight: 800;
+  letter-spacing: 0.015em;
+  line-height: 1.15;
   text-decoration: none;
-  border: 1px solid #D69B0E;
-  box-shadow: 0 3px 10px rgba(234, 179, 34, 0.26);
-  transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+  border: 1px solid #C99108;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 3px 0 #B57E09,
+    0 6px 14px rgba(181, 126, 9, 0.24);
+  transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+}
+
+.portal-play-btn::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background-color: #17191F;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3.4 2.1L10 6L3.4 9.9Z' fill='%23F6C445'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 11px 11px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 2px rgba(0, 0, 0, 0.22);
+  transition: transform 0.16s ease;
 }
 
 .portal-play-btn:hover {
-  background: linear-gradient(135deg, #FBD66B 0%, #F0BD2E 100%);
+  background: linear-gradient(180deg, #FDE68A 0%, #F7CB46 54%, #EAB31D 100%);
   color: #141821;
-  box-shadow: 0 6px 14px rgba(234, 179, 34, 0.36);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    0 4px 0 #B57E09,
+    0 9px 18px rgba(181, 126, 9, 0.32);
+}
+
+.portal-play-btn:hover::before {
+  transform: scale(1.08);
+}
+
+.portal-play-btn:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 1px 0 #B57E09,
+    0 2px 6px rgba(181, 126, 9, 0.2);
 }
 
 .portal-info-btn {
@@ -1090,7 +1127,7 @@ summary.lang-dropdown-btn svg {
   flex-wrap: wrap;
   gap: 6px;
   padding-top: 8px;
-  margin-top: 4px;
+  margin-top: 7px;
   border-top: 1px dashed rgba(15, 23, 42, 0.14);
 }
 
@@ -1173,9 +1210,16 @@ summary.lang-dropdown-btn svg {
 
   .portal-play-btn {
     min-width: 0;
-    padding: 7px 6px;
-    font-size: 0.78rem;
+    gap: 6px;
+    padding: 8px 8px;
+    font-size: 0.82rem;
     white-space: nowrap;
+  }
+
+  .portal-play-btn::before {
+    width: 18px;
+    height: 18px;
+    background-size: 9px 9px;
   }
 
   .portal-info-btn {

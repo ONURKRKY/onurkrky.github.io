@@ -174,7 +174,7 @@
   width: 104px;
   height: 104px;
   border-radius: 50%;
-  padding: 9px;
+  padding: 10px;
   background: conic-gradient(from 40deg, #F6DC8C, #A6751B, #FFE8A3, #7D5310, #E5BC57, #926314, #F6DC8C);
   box-shadow:
     0 12px 26px rgba(0, 0, 0, 0.55),
@@ -183,6 +183,30 @@
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+/* Sculpted Brass Chronometer Crown Lug at 12 o'clock */
+.rt-brass-ring::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 9px;
+  border-radius: 4px 4px 1px 1px;
+  background: linear-gradient(90deg, #8E6120 0%, #FFE8A3 50%, #7D5310 100%);
+  border: 1px solid rgba(255, 240, 170, 0.65);
+  box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.rt-dial-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
 }
 
 .rt-crystal {

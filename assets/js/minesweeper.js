@@ -18,6 +18,35 @@
   };
   var TXT = TXT_MAP[LANG] || TXT_MAP.tr;
 
+  var SVG_MINE =
+    '<svg class="ms-ico-svg" viewBox="0 0 32 32" aria-hidden="true">' +
+      '<defs>' +
+        '<radialGradient id="msMineG" cx="38%" cy="34%" r="68%">' +
+          '<stop offset="0%" stop-color="#6B7280"/><stop offset="45%" stop-color="#1F2937"/><stop offset="100%" stop-color="#090D16"/>' +
+        '</radialGradient>' +
+      '</defs>' +
+      '<g stroke="#1F2937" stroke-width="2.4" stroke-linecap="round">' +
+        '<line x1="16" y1="2.5" x2="16" y2="29.5"/><line x1="2.5" y1="16" x2="29.5" y2="16"/>' +
+        '<line x1="6.4" y1="6.4" x2="25.6" y2="25.6"/><line x1="25.6" y1="6.4" x2="6.4" y2="25.6"/>' +
+      '</g>' +
+      '<g fill="#D4AF37">' +
+        '<circle cx="16" cy="2.6" r="1.4"/><circle cx="16" cy="29.4" r="1.4"/>' +
+        '<circle cx="2.6" cy="16" r="1.4"/><circle cx="29.4" cy="16" r="1.4"/>' +
+      '</g>' +
+      '<circle cx="16" cy="16" r="8.6" fill="url(#msMineG)" stroke="#F6C445" stroke-width="1.2"/>' +
+      '<circle cx="16" cy="16" r="2.7" fill="#EF4444" stroke="#FCA5A5" stroke-width="0.7"/>' +
+      '<ellipse cx="13" cy="12.5" rx="2.6" ry="1.3" transform="rotate(-30 13 12.5)" fill="#FFFFFF" fill-opacity="0.65"/>' +
+    '</svg>';
+
+  var SVG_FLAG =
+    '<svg class="ms-ico-svg" viewBox="0 0 32 32" aria-hidden="true">' +
+      '<path d="M9 5.5 L25.5 10.5 Q21.5 13 24.5 16.5 L9 18.5 Z" fill="#DC2626" stroke="#FFE082" stroke-width="1.1" stroke-linejoin="round"/>' +
+      '<path d="M9 5.5 L22 9.4 L9 11.2 Z" fill="#F87171" fill-opacity="0.55"/>' +
+      '<rect x="7.4" y="5" width="2.4" height="21" rx="1.2" fill="#FDE047" stroke="#78350F" stroke-width="0.8"/>' +
+      '<circle cx="8.6" cy="4.2" r="2" fill="#FFF8E7" stroke="#B45309" stroke-width="0.9"/>' +
+      '<path d="M5 27.5 Q16 24.5 24 27.5 Z" fill="#5A2E14" stroke="#F6C445" stroke-width="0.9"/>' +
+    '</svg>';
+
   var st = {
     diff: 'easy',
     size: 9,
@@ -365,14 +394,14 @@
         if (st.board[i] === -1) {
           cls.push('mine');
           if (i === st.boomIdx) cls.push('ms-boom');
-          label = '💣';
+          label = SVG_MINE;
         } else if (st.board[i] > 0) {
           cls.push('ms-n' + st.board[i]);
           label = String(st.board[i]);
         }
       } else if (st.flagged[i]) {
         cls.push('flagged');
-        label = '🚩';
+        label = SVG_FLAG;
       }
       html += '<button type="button" class="' + cls.join(' ') + '" data-idx="' + i + '">' + label + '</button>';
     }

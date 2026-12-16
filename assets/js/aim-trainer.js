@@ -208,6 +208,42 @@
     btn.style.left = x.toFixed(1) + "%";
     btn.style.top = y.toFixed(1) + "%";
     btn.setAttribute("aria-label", "Target");
+    btn.innerHTML =
+      '<svg class="at-target-svg" viewBox="0 0 80 80" aria-hidden="true">' +
+        '<defs>' +
+          '<linearGradient id="atBrass" x1="0%" y1="0%" x2="100%" y2="100%">' +
+            '<stop offset="0%" stop-color="#FFF0A8"/>' +
+            '<stop offset="35%" stop-color="#D49B2A"/>' +
+            '<stop offset="70%" stop-color="#F6D57A"/>' +
+            '<stop offset="100%" stop-color="#7A4F0B"/>' +
+          '</linearGradient>' +
+          '<radialGradient id="atRuby" cx="38%" cy="34%" r="68%">' +
+            '<stop offset="0%" stop-color="#FDA4AF"/>' +
+            '<stop offset="40%" stop-color="#EF4444"/>' +
+            '<stop offset="100%" stop-color="#7F1D1D"/>' +
+          '</radialGradient>' +
+          '<radialGradient id="atIvory" cx="40%" cy="35%" r="70%">' +
+            '<stop offset="0%" stop-color="#FFFDF7"/>' +
+            '<stop offset="100%" stop-color="#DDD0B4"/>' +
+          '</radialGradient>' +
+        '</defs>' +
+        '<circle cx="40" cy="40" r="37" fill="url(#atBrass)" stroke="#5A3706" stroke-width="1.5"/>' +
+        '<circle cx="40" cy="40" r="32.5" fill="#2A1508" stroke="#FFE8A3" stroke-width="0.9" stroke-opacity="0.55"/>' +
+        '<circle cx="40" cy="40" r="30" fill="#991B1B" stroke="#E5BA54" stroke-width="1.1"/>' +
+        '<circle cx="40" cy="40" r="22.5" fill="url(#atIvory)" stroke="#B58122" stroke-width="1.1"/>' +
+        '<circle cx="40" cy="40" r="15" fill="#B91C1C" stroke="#E5BA54" stroke-width="1"/>' +
+        '<circle cx="40" cy="40" r="8.2" fill="url(#atRuby)" stroke="#FFE082" stroke-width="1.2"/>' +
+        '<polygon points="40,34.5 44.5,40 40,45.5 35.5,40" fill="#FECDD3" fill-opacity="0.45"/>' +
+        '<ellipse cx="37.8" cy="36.8" rx="3" ry="1.6" transform="rotate(-28 37.8 36.8)" fill="#FFFFFF" fill-opacity="0.78"/>' +
+        '<g stroke="#FFE082" stroke-width="1.6" stroke-linecap="round">' +
+          '<line x1="40" y1="6" x2="40" y2="14"/><line x1="40" y1="66" x2="40" y2="74"/>' +
+          '<line x1="6" y1="40" x2="14" y2="40"/><line x1="66" y1="40" x2="74" y2="40"/>' +
+        '</g>' +
+        '<g fill="#452804" stroke="#FFF0A8" stroke-width="0.7">' +
+          '<circle cx="40" cy="5.5" r="1.7"/><circle cx="40" cy="74.5" r="1.7"/>' +
+          '<circle cx="5.5" cy="40" r="1.7"/><circle cx="74.5" cy="40" r="1.7"/>' +
+        '</g>' +
+      '</svg>';
     btn.addEventListener("pointerdown", function (e) {
       e.preventDefault();
       e.stopPropagation();

@@ -752,51 +752,111 @@
 
   function drawRubyApple(item, cell, now) {
     if (!item) return;
-    const bob = Math.sin(now * 0.0055) * (cell * 0.07);
+    const bob = Math.sin(now * 0.0055) * (cell * 0.065);
     const cx = (item.x + 0.5) * cell;
-    const cy = (item.y + 0.53) * cell + bob;
-    const r = cell * 0.37;
+    const cy = (item.y + 0.54) * cell + bob;
+    const r = cell * 0.39;
 
     ctx.save();
     // Soft ruby aura
-    const aura = ctx.createRadialGradient(cx, cy, r * 0.2, cx, cy, r * 1.9);
-    aura.addColorStop(0, "rgba(244, 63, 94, 0.42)");
+    const aura = ctx.createRadialGradient(cx, cy, r * 0.2, cx, cy, r * 1.95);
+    aura.addColorStop(0, "rgba(244, 63, 94, 0.44)");
     aura.addColorStop(1, "rgba(244, 63, 94, 0)");
     ctx.fillStyle = aura;
     ctx.beginPath();
-    ctx.arc(cx, cy, r * 1.9, 0, Math.PI * 2);
+    ctx.arc(cx, cy, r * 1.95, 0, Math.PI * 2);
     ctx.fill();
 
-    // Drop shadow
-    ctx.fillStyle = "rgba(0, 0, 0, 0.38)";
+    // Grounded drop shadow
+    ctx.fillStyle = "rgba(0, 0, 0, 0.4)";
     ctx.beginPath();
-    ctx.ellipse(cx, cy + r * 0.85, r * 0.72, r * 0.28, 0, 0, Math.PI * 2);
+    ctx.ellipse(cx, cy + r * 0.88, r * 0.72, r * 0.25, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // 3D Ruby body
-    const body = ctx.createRadialGradient(cx - r * 0.3, cy - r * 0.32, r * 0.1, cx, cy, r);
-    body.addColorStop(0, "#FDA4AF");
-    body.addColorStop(0.35, "#E11D48");
-    body.addColorStop(1, "#881337");
+    // Organic sculpted two-lobed apple silhouette
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - r * 0.62);
+    ctx.bezierCurveTo(cx + r * 0.42, cy - r * 1.05, cx + r * 1.08, cy - r * 0.52, cx + r * 0.92, cy + r * 0.22);
+    ctx.bezierCurveTo(cx + r * 0.78, cy + r * 0.88, cx + r * 0.26, cy + r * 0.96, cx, cy + r * 0.82);
+    ctx.bezierCurveTo(cx - r * 0.26, cy + r * 0.96, cx - r * 0.78, cy + r * 0.88, cx - r * 0.92, cy + r * 0.22);
+    ctx.bezierCurveTo(cx - r * 1.08, cy - r * 0.52, cx - r * 0.42, cy - r * 1.05, cx, cy - r * 0.62);
+    ctx.closePath();
+
+    const body = ctx.createRadialGradient(cx - r * 0.3, cy - r * 0.32, r * 0.08, cx, cy + r * 0.05, r * 1.08);
+    body.addColorStop(0, "#FF99AC");
+    body.addColorStop(0.28, "#E11D48");
+    body.addColorStop(0.75, "#9F1239");
+    body.addColorStop(1, "#5E0A22");
     ctx.fillStyle = body;
-    ctx.beginPath();
-    ctx.arc(cx, cy, r, 0, Math.PI * 2);
     ctx.fill();
 
-    // Golden rim & leaf
-    ctx.strokeStyle = "#FBBF24";
-    ctx.lineWidth = 1.4;
+    // Subtle warm golden bounce-light rim
+    ctx.strokeStyle = "rgba(251, 191, 36, 0.78)";
+    ctx.lineWidth = 1.25;
     ctx.stroke();
 
-    ctx.fillStyle = "#4ADE80";
+    // Recessed stem cleft shadow
+    ctx.fillStyle = "rgba(69, 5, 22, 0.55)";
     ctx.beginPath();
-    ctx.ellipse(cx + r * 0.34, cy - r * 0.92, r * 0.36, r * 0.18, -0.5, 0, Math.PI * 2);
+    ctx.ellipse(cx, cy - r * 0.58, r * 0.24, r * 0.11, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // Specular gleam
-    ctx.fillStyle = "rgba(255, 255, 255, 0.65)";
+    // Curved carved walnut stem
+    ctx.strokeStyle = "#92400E";
+    ctx.lineWidth = Math.max(1.8, r * 0.19);
+    ctx.lineCap = "round";
     ctx.beginPath();
-    ctx.ellipse(cx - r * 0.32, cy - r * 0.36, r * 0.26, r * 0.15, -0.6, 0, Math.PI * 2);
+    ctx.moveTo(cx, cy - r * 0.58);
+    ctx.quadraticCurveTo(cx + r * 0.08, cy - r * 0.98, cx + r * 0.22, cy - r * 1.08);
+    ctx.stroke();
+    ctx.strokeStyle = "#F59E0B";
+    ctx.lineWidth = Math.max(0.8, r * 0.06);
+    ctx.stroke();
+
+    // Layered veined emerald leaves
+    ctx.save();
+    ctx.translate(cx + r * 0.14, cy - r * 0.88);
+    ctx.rotate(-0.42);
+    const leafG = ctx.createLinearGradient(0, -r * 0.2, r * 0.65, r * 0.2);
+    leafG.addColorStop(0, "#86EFAC");
+    leafG.addColorStop(0.55, "#16A34A");
+    leafG.addColorStop(1, "#14532D");
+    ctx.fillStyle = leafG;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.quadraticCurveTo(r * 0.34, -r * 0.28, r * 0.66, -r * 0.02);
+    ctx.quadraticCurveTo(r * 0.34, r * 0.24, 0, 0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = "rgba(254, 240, 138, 0.65)";
+    ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    ctx.moveTo(r * 0.06, 0);
+    ctx.lineTo(r * 0.52, -r * 0.01);
+    ctx.stroke();
+    ctx.restore();
+
+    // Small accent bud leaf
+    ctx.save();
+    ctx.translate(cx - r * 0.06, cy - r * 0.82);
+    ctx.rotate(2.45);
+    ctx.fillStyle = "#22C55E";
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.quadraticCurveTo(r * 0.2, -r * 0.15, r * 0.38, 0);
+    ctx.quadraticCurveTo(r * 0.2, r * 0.15, 0, 0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    // Glossy lacquer specular crescent + sparkle dot
+    ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
+    ctx.beginPath();
+    ctx.ellipse(cx - r * 0.36, cy - r * 0.24, r * 0.22, r * 0.12, -0.75, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+    ctx.beginPath();
+    ctx.arc(cx - r * 0.2, cy - r * 0.45, r * 0.075, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
   }
@@ -804,46 +864,105 @@
   function drawCrownApple(item, cell, now) {
     if (!item) return;
     const frac = Math.max(0, (item.expiresAt - now) / CROWN_LIFE_MS);
-    const pulse = 1 + Math.sin(now * 0.01) * 0.08;
+    const pulse = 1 + Math.sin(now * 0.01) * 0.065;
     const cx = (item.x + 0.5) * cell;
-    const cy = (item.y + 0.5) * cell;
-    const r = cell * 0.36 * pulse;
+    const cy = (item.y + 0.54) * cell;
+    const r = cell * 0.4 * pulse;
 
     ctx.save();
+    // Golden aura
+    const aura = ctx.createRadialGradient(cx, cy, r * 0.2, cx, cy, r * 1.9);
+    aura.addColorStop(0, "rgba(250, 204, 21, 0.38)");
+    aura.addColorStop(1, "rgba(250, 204, 21, 0)");
+    ctx.fillStyle = aura;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r * 1.9, 0, Math.PI * 2);
+    ctx.fill();
+
     // Depleting circular countdown ring
-    ctx.strokeStyle = "rgba(255, 224, 130, 0.25)";
-    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = "rgba(255, 224, 130, 0.22)";
+    ctx.lineWidth = 2.4;
     ctx.beginPath();
     ctx.arc(cx, cy, cell * 0.47, 0, Math.PI * 2);
     ctx.stroke();
 
     ctx.strokeStyle = "#FDE047";
-    ctx.lineWidth = 2.5;
+    ctx.lineWidth = 2.4;
     ctx.beginPath();
     ctx.arc(cx, cy, cell * 0.47, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * frac);
     ctx.stroke();
 
-    const grad = ctx.createRadialGradient(cx - r * 0.3, cy - r * 0.3, r * 0.1, cx, cy, r);
-    grad.addColorStop(0, "#FEF9C3");
-    grad.addColorStop(0.45, "#FACC15");
-    grad.addColorStop(1, "#B45309");
-    ctx.fillStyle = grad;
+    // Royal crimson velvet cap peeking inside the crown
+    const capGrad = ctx.createRadialGradient(cx, cy - r * 0.18, r * 0.08, cx, cy + r * 0.1, r * 0.72);
+    capGrad.addColorStop(0, "#F43F5E");
+    capGrad.addColorStop(0.6, "#9F1239");
+    capGrad.addColorStop(1, "#4C0519");
+    ctx.fillStyle = capGrad;
     ctx.beginPath();
-    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.arc(cx, cy + r * 0.04, r * 0.58, Math.PI, 0);
     ctx.fill();
 
-    // Tiny crown points on top
-    ctx.fillStyle = "#FEF08A";
+    // Sculpted 3-point Royal Gold Crown body
+    const cw = r * 0.92;
+    const baseBot = cy + r * 0.54;
+    const baseTop = cy + r * 0.18;
+    const crGrad = ctx.createLinearGradient(cx - cw, cy, cx + cw, cy);
+    crGrad.addColorStop(0, "#92400E");
+    crGrad.addColorStop(0.28, "#FDE047");
+    crGrad.addColorStop(0.52, "#FEF9C3");
+    crGrad.addColorStop(0.76, "#D97706");
+    crGrad.addColorStop(1, "#78350F");
+
+    ctx.fillStyle = crGrad;
+    ctx.strokeStyle = "#FEF08A";
+    ctx.lineWidth = 1.1;
     ctx.beginPath();
-    ctx.moveTo(cx - r * 0.45, cy - r * 0.2);
-    ctx.lineTo(cx - r * 0.35, cy - r * 0.68);
-    ctx.lineTo(cx - r * 0.08, cy - r * 0.36);
+    ctx.moveTo(cx - cw * 0.78, baseBot);
+    ctx.lineTo(cx - cw * 0.98, cy - r * 0.46);
+    ctx.lineTo(cx - cw * 0.42, cy - r * 0.04);
     ctx.lineTo(cx, cy - r * 0.78);
-    ctx.lineTo(cx + r * 0.08, cy - r * 0.36);
-    ctx.lineTo(cx + r * 0.35, cy - r * 0.68);
-    ctx.lineTo(cx + r * 0.45, cy - r * 0.2);
+    ctx.lineTo(cx + cw * 0.42, cy - r * 0.04);
+    ctx.lineTo(cx + cw * 0.98, cy - r * 0.46);
+    ctx.lineTo(cx + cw * 0.78, baseBot);
+    ctx.quadraticCurveTo(cx, baseBot + r * 0.14, cx - cw * 0.78, baseBot);
     ctx.closePath();
     ctx.fill();
+    ctx.stroke();
+
+    // Embossed lower gold band
+    ctx.strokeStyle = "#78350F";
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.moveTo(cx - cw * 0.76, baseTop + r * 0.1);
+    ctx.quadraticCurveTo(cx, baseTop + r * 0.22, cx + cw * 0.76, baseTop + r * 0.1);
+    ctx.stroke();
+
+    // Golden pearl finials on crown peaks
+    [[cx - cw * 0.98, cy - r * 0.48], [cx, cy - r * 0.8], [cx + cw * 0.98, cy - r * 0.48]].forEach(function (pt) {
+      ctx.fillStyle = "#FEF9C3";
+      ctx.beginPath();
+      ctx.arc(pt[0], pt[1], r * 0.13, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#B45309";
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+    });
+
+    // Embedded Ruby & Emerald jewels along the band
+    const jewels = [
+      { x: cx - cw * 0.44, c: "#34D399" },
+      { x: cx, c: "#FB7185" },
+      { x: cx + cw * 0.44, c: "#34D399" }
+    ];
+    jewels.forEach(function (j) {
+      ctx.fillStyle = j.c;
+      ctx.beginPath();
+      ctx.arc(j.x, baseBot - r * 0.12, r * 0.12, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#FEF9C3";
+      ctx.lineWidth = 0.7;
+      ctx.stroke();
+    });
     ctx.restore();
   }
 
@@ -852,7 +971,7 @@
     const frac = Math.max(0, (item.expiresAt - now) / CHILL_LIFE_MS);
     const cx = (item.x + 0.5) * cell;
     const cy = (item.y + 0.5) * cell + Math.sin(now * 0.007) * (cell * 0.05);
-    const r = cell * 0.34;
+    const r = cell * 0.37;
 
     ctx.save();
     ctx.strokeStyle = "#38BDF8";
@@ -861,20 +980,56 @@
     ctx.arc(cx, cy, cell * 0.46, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * frac);
     ctx.stroke();
 
+    // Luminous 6-pointed frost star rays
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(now * 0.0008);
+    ctx.strokeStyle = "rgba(186, 230, 253, 0.8)";
+    ctx.lineWidth = 1.6;
+    ctx.lineCap = "round";
+    for (let s = 0; s < 3; s++) {
+      const a = (s * Math.PI) / 3;
+      const dx = Math.cos(a) * r * 1.05;
+      const dy = Math.sin(a) * r * 1.05;
+      ctx.beginPath();
+      ctx.moveTo(-dx, -dy);
+      ctx.lineTo(dx, dy);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Faceted 6-point sapphire crystal core
     const grad = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
-    grad.addColorStop(0, "#E0F2FE");
-    grad.addColorStop(0.5, "#38BDF8");
+    grad.addColorStop(0, "#F0F9FF");
+    grad.addColorStop(0.45, "#38BDF8");
     grad.addColorStop(1, "#0369A1");
     ctx.fillStyle = grad;
     ctx.beginPath();
-    ctx.moveTo(cx, cy - r);
-    ctx.lineTo(cx + r * 0.85, cy);
-    ctx.lineTo(cx, cy + r);
-    ctx.lineTo(cx - r * 0.85, cy);
+    for (let i = 0; i < 6; i++) {
+      const a = -Math.PI / 2 + (i * Math.PI) / 3;
+      const px = cx + Math.cos(a) * r * 0.78;
+      const py = cy + Math.sin(a) * r * 0.78;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
     ctx.closePath();
     ctx.fill();
-    ctx.strokeStyle = "#BAE6FD";
-    ctx.lineWidth = 1.4;
+    ctx.strokeStyle = "#E0F2FE";
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    // Inner crown table facet
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.58)";
+    ctx.lineWidth = 0.9;
+    ctx.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const a = -Math.PI / 2 + (i * Math.PI) / 3;
+      const px = cx + Math.cos(a) * r * 0.4;
+      const py = cy + Math.sin(a) * r * 0.4;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
     ctx.stroke();
     ctx.restore();
   }
@@ -960,12 +1115,40 @@
         ctx.stroke();
       }
 
-      // Golden dorsal scale diamond
-      if (i % 2 === 1 && i < pts.length - 1) {
-        ctx.fillStyle = "rgba(246, 196, 69, 0.72)";
+      // Tapered pointed tail tip on final segment
+      if (i === pts.length - 1 && dist < cell * 2.1) {
+        const tailAng = Math.atan2(p0.y - p1.y, p0.x - p1.x);
+        ctx.save();
+        ctx.translate(p0.x, p0.y);
+        ctx.rotate(tailAng);
+        ctx.fillStyle = isGoldFade ? "#D97706" : (chilled ? "#0284C7" : "#064E3B");
         ctx.beginPath();
-        ctx.arc(p0.x, p0.y, radius * 0.3, 0, Math.PI * 2);
+        ctx.moveTo(0, -radius * 0.82);
+        ctx.quadraticCurveTo(radius * 1.4, 0, radius * 1.65, 0);
+        ctx.quadraticCurveTo(radius * 1.4, 0, 0, radius * 0.82);
+        ctx.closePath();
         ctx.fill();
+        ctx.restore();
+      }
+
+      // Rotated golden-rimmed dorsal diamond scale aligned to segment direction
+      if (i % 2 === 1 && i < pts.length - 1 && dist < cell * 2.1) {
+        const sAng = Math.atan2(p1.y - p0.y, p1.x - p0.x);
+        ctx.save();
+        ctx.translate(p0.x, p0.y);
+        ctx.rotate(sAng);
+        ctx.fillStyle = "rgba(254, 240, 138, 0.85)";
+        ctx.strokeStyle = "rgba(180, 83, 9, 0.72)";
+        ctx.lineWidth = 0.9;
+        ctx.beginPath();
+        ctx.moveTo(radius * 0.55, 0);
+        ctx.lineTo(0, radius * 0.34);
+        ctx.lineTo(-radius * 0.45, 0);
+        ctx.lineTo(0, -radius * 0.34);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
       }
       ctx.restore();
     }
@@ -1017,6 +1200,22 @@
     ctx.strokeStyle = "#F6C445";
     ctx.lineWidth = 1.8;
     ctx.stroke();
+
+    // Royal golden brow chevron crest + twin nostril accents
+    ctx.strokeStyle = "rgba(254, 240, 138, 0.85)";
+    ctx.lineWidth = 1.6;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(-hr * 0.32, -hr * 0.28);
+    ctx.lineTo(hr * 0.08, 0);
+    ctx.lineTo(-hr * 0.32, hr * 0.28);
+    ctx.stroke();
+
+    ctx.fillStyle = "rgba(20, 24, 33, 0.55)";
+    ctx.beginPath();
+    ctx.arc(hr * 0.82, -hr * 0.16, 1.3, 0, Math.PI * 2);
+    ctx.arc(hr * 0.82, hr * 0.16, 1.3, 0, Math.PI * 2);
+    ctx.fill();
 
     // Eyes
     const ex = hr * 0.32;

@@ -914,32 +914,52 @@
       ctx.stroke();
     });
 
-    // Bricks
+    // Sculpted Faceted Gemstone Bricks, Riveted Armor & Cast-Iron Bombs
     bricks.forEach(function (br) {
       if (br.hp <= 0) return;
       if (br.flash > 0) br.flash = Math.max(0, br.flash - 0.14);
 
       ctx.save();
-      roundRectPath(ctx, br.x + 1, br.y + 2, br.w, br.h, 5);
-      ctx.fillStyle = "rgba(0, 0, 0, 0.38)";
+      roundRectPath(ctx, br.x + 1, br.y + 2.5, br.w, br.h, 5);
+      ctx.fillStyle = "rgba(0, 0, 0, 0.42)";
       ctx.fill();
 
       const grad = ctx.createLinearGradient(br.x, br.y, br.x, br.y + br.h);
       grad.addColorStop(0, br.spec.c0);
-      grad.addColorStop(0.42, br.spec.c1);
+      grad.addColorStop(0.45, br.spec.c1);
       grad.addColorStop(1, br.spec.c2);
       roundRectPath(ctx, br.x, br.y, br.w, br.h, 5);
       ctx.fillStyle = grad;
       ctx.fill();
 
-      ctx.strokeStyle = br.spec.rim;
+      ctx.strokeStyle = br.maxHp >= 2 ? "#E5BA54" : br.spec.rim;
       ctx.lineWidth = br.hp > 1 ? 1.8 : 1.1;
       ctx.stroke();
 
-      // Top crystal gleam
-      ctx.fillStyle = "rgba(255, 255, 255, 0.34)";
-      roundRectPath(ctx, br.x + 3, br.y + 2.5, br.w - 6, br.h * 0.32, 3);
+      // Inner faceted jewel table
+      if (br.w > 14 && br.h > 10) {
+        roundRectPath(ctx, br.x + 4.5, br.y + 3.8, br.w - 9, br.h - 7.6, 2.8);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.09)";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255, 248, 231, 0.25)";
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
+      }
+
+      // Top crystal chamfer gleam
+      ctx.fillStyle = "rgba(255, 255, 255, 0.36)";
+      roundRectPath(ctx, br.x + 3, br.y + 2, br.w - 6, br.h * 0.26, 2.5);
       ctx.fill();
+
+      // 4 tiny brass corner rivets on armored bricks
+      if (br.maxHp >= 2) {
+        ctx.fillStyle = "#FDE68A";
+        [[br.x + 3.5, br.y + 3.5], [br.x + br.w - 3.5, br.y + 3.5], [br.x + 3.5, br.y + br.h - 3.5], [br.x + br.w - 3.5, br.y + br.h - 3.5]].forEach(function (rv) {
+          ctx.beginPath();
+          ctx.arc(rv[0], rv[1], 1.25, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
 
       if (br.flash > 0) {
         ctx.fillStyle = "rgba(255, 250, 232, " + (br.flash * 0.72).toFixed(3) + ")";
@@ -947,55 +967,135 @@
         ctx.fill();
       }
 
-      // Cracks on damaged armored bricks
+      // Jagged cracks on damaged armored bricks
       if (br.hp < br.maxHp) {
-        ctx.strokeStyle = "rgba(20, 24, 33, 0.72)";
+        ctx.strokeStyle = "rgba(20, 24, 33, 0.78)";
         ctx.lineWidth = 1.6;
         ctx.beginPath();
-        ctx.moveTo(br.x + br.w * 0.32, br.y + 2);
-        ctx.lineTo(br.x + br.w * 0.45, br.y + br.h * 0.55);
-        ctx.lineTo(br.x + br.w * 0.36, br.y + br.h - 2);
+        ctx.moveTo(br.x + br.w * 0.3, br.y + 2);
+        ctx.lineTo(br.x + br.w * 0.44, br.y + br.h * 0.46);
+        ctx.lineTo(br.x + br.w * 0.34, br.y + br.h * 0.68);
+        ctx.lineTo(br.x + br.w * 0.42, br.y + br.h - 2);
         ctx.stroke();
       }
 
+      // Sculpted Cast-Iron Mini Bomb with lit brass fuse spark
       if (br.spec.bomb) {
-        ctx.fillStyle = "#FEF08A";
+        const bx = br.x + br.w / 2;
+        const by = br.y + br.h / 2 + 1.2;
+        const brRad = Math.min(br.h * 0.34, 6.8);
+        ctx.fillStyle = "#18181B";
         ctx.beginPath();
-        ctx.arc(br.x + br.w / 2, br.y + br.h / 2, 5.5 + Math.sin(now * 0.012) * 1.2, 0, Math.PI * 2);
+        ctx.arc(bx, by, brRad, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#F6C445";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.fillStyle = "rgba(255,255,255,0.65)";
+        ctx.beginPath();
+        ctx.arc(bx - brRad * 0.32, by - brRad * 0.32, brRad * 0.25, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#FDE68A";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(bx + brRad * 0.35, by - brRad * 0.75);
+        ctx.quadraticCurveTo(bx + brRad * 0.85, by - brRad * 1.25, bx + brRad * 1.15, by - brRad * 0.95);
+        ctx.stroke();
+        const spR = 2.6 + Math.sin(now * 0.02) * 0.9;
+        ctx.fillStyle = "#FDE047";
+        ctx.beginPath();
+        ctx.arc(bx + brRad * 1.18, by - brRad * 0.95, spR, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.restore();
     });
 
-    // Capsules
+    // Sculpted 3D Brass-Capped Power-Up Capsules with Canvas Vector Icons
     capsules.forEach(function (cap) {
       const colors = {
-        multi: ["#FDE047", "#CA8A04", "×3"],
-        wide: ["#6EE7B7", "#059669", "↔"],
-        fire: ["#FDBA74", "#EA580C", "🔥"],
-        magnet: ["#93C5FD", "#2563EB", "🧲"],
-        life: ["#FDA4AF", "#E11D48", "♥"]
+        multi: ["#FDE047", "#CA8A04"],
+        wide: ["#6EE7B7", "#059669"],
+        fire: ["#FDBA74", "#DC2626"],
+        magnet: ["#93C5FD", "#1D4ED8"],
+        life: ["#FDA4AF", "#BE123C"]
       };
       const cfg = colors[cap.kind] || colors.multi;
+      const cx = cap.x, cy = cap.y, cw = cap.w, ch = cap.h;
+      const x0 = cx - cw / 2, y0 = cy - ch / 2;
       ctx.save();
-      const g = ctx.createLinearGradient(cap.x, cap.y - cap.h / 2, cap.x, cap.y + cap.h / 2);
+      roundRectPath(ctx, x0 + 1, y0 + 2, cw, ch, 9);
+      ctx.fillStyle = "rgba(0,0,0,0.38)";
+      ctx.fill();
+
+      const g = ctx.createLinearGradient(cx, y0, cx, y0 + ch);
       g.addColorStop(0, cfg[0]);
       g.addColorStop(1, cfg[1]);
-      roundRectPath(ctx, cap.x - cap.w / 2, cap.y - cap.h / 2, cap.w, cap.h, 9);
+      roundRectPath(ctx, x0, y0, cw, ch, 9);
       ctx.fillStyle = g;
       ctx.fill();
-      ctx.strokeStyle = "#FFFFFF";
-      ctx.lineWidth = 1.3;
+
+      // Brushed brass end-caps
+      ctx.fillStyle = "#F6C445";
+      roundRectPath(ctx, x0, y0, 7, ch, 5);
+      ctx.fill();
+      roundRectPath(ctx, x0 + cw - 7, y0, 7, ch, 5);
+      ctx.fill();
+
+      // Top glass gleam
+      ctx.fillStyle = "rgba(255,255,255,0.42)";
+      roundRectPath(ctx, x0 + 6, y0 + 2, cw - 12, ch * 0.28, 3);
+      ctx.fill();
+
+      roundRectPath(ctx, x0, y0, cw, ch, 9);
+      ctx.strokeStyle = "#FFF8E7";
+      ctx.lineWidth = 1.2;
       ctx.stroke();
+
+      // Crisp vector power-up icon
       ctx.fillStyle = "#141821";
-      ctx.font = "800 12px Outfit, sans-serif";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText(cfg[2], cap.x, cap.y + 0.5);
+      ctx.strokeStyle = "#141821";
+      ctx.lineWidth = 1.6;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      if (cap.kind === "multi") {
+        [[cx, cy - 3.2], [cx - 3.8, cy + 2.6], [cx + 3.8, cy + 2.6]].forEach(function (pt) {
+          ctx.beginPath(); ctx.arc(pt[0], pt[1], 2.3, 0, Math.PI * 2); ctx.fill();
+        });
+      } else if (cap.kind === "wide") {
+        ctx.beginPath();
+        ctx.moveTo(cx - 2, cy); ctx.lineTo(cx - 7, cy);
+        ctx.moveTo(cx - 4.5, cy - 3); ctx.lineTo(cx - 7.5, cy); ctx.lineTo(cx - 4.5, cy + 3);
+        ctx.moveTo(cx + 2, cy); ctx.lineTo(cx + 7, cy);
+        ctx.moveTo(cx + 4.5, cy - 3); ctx.lineTo(cx + 7.5, cy); ctx.lineTo(cx + 4.5, cy + 3);
+        ctx.stroke();
+      } else if (cap.kind === "fire") {
+        ctx.fillStyle = "#FFFBEB";
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - 5.8);
+        ctx.quadraticCurveTo(cx + 5.2, cy - 1, cx + 3.4, cy + 4);
+        ctx.quadraticCurveTo(cx, cy + 6.4, cx - 3.4, cy + 4);
+        ctx.quadraticCurveTo(cx - 5.2, cy - 1, cx, cy - 5.8);
+        ctx.fill();
+      } else if (cap.kind === "magnet") {
+        ctx.strokeStyle = "#FFFBEB";
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.arc(cx, cy - 0.5, 4.2, 0, Math.PI, false);
+        ctx.moveTo(cx - 4.2, cy - 0.5); ctx.lineTo(cx - 4.2, cy - 4.5);
+        ctx.moveTo(cx + 4.2, cy - 0.5); ctx.lineTo(cx + 4.2, cy - 4.5);
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = "#FFFBEB";
+        ctx.beginPath();
+        ctx.moveTo(cx, cy + 4.6);
+        ctx.bezierCurveTo(cx - 6.5, cy + 0.5, cx - 5.5, cy - 5.2, cx, cy - 1.8);
+        ctx.bezierCurveTo(cx + 5.5, cy - 5.2, cx + 6.5, cy + 0.5, cx, cy + 4.6);
+        ctx.fill();
+      }
       ctx.restore();
     });
 
-    // Sculpted Walnut & Brass Paddle with elastic squash & rebound
+    // Sculpted Walnut & Brass Paddle with end-cap bumpers & elastic squash
     const sq = paddle.recoil || 0;
     const pw = paddle.w * (1 + sq * 0.06);
     const ph = PADDLE_H * (1 - sq * 0.22);
@@ -1006,22 +1106,52 @@
     ctx.fillStyle = "rgba(0, 0, 0, 0.48)";
     ctx.fill();
 
+    // Soft glowing thruster light underneath
+    const thrGrad = ctx.createRadialGradient(paddle.x, py + ph + 3, 2, paddle.x, py + ph + 3, pw * 0.38);
+    thrGrad.addColorStop(0, now < fireUntil ? "rgba(251, 146, 60, 0.48)" : "rgba(246, 196, 69, 0.38)");
+    thrGrad.addColorStop(1, "rgba(246, 196, 69, 0)");
+    ctx.fillStyle = thrGrad;
+    ctx.fillRect(px, py + ph - 2, pw, 12);
+
     const pGrad = ctx.createLinearGradient(px, py, px, py + ph);
-    pGrad.addColorStop(0, "#FDE68A");
-    pGrad.addColorStop(0.28, "#D49A2A");
-    pGrad.addColorStop(0.55, "#5A3016");
-    pGrad.addColorStop(1, "#2B1407");
+    pGrad.addColorStop(0, "#7C4520");
+    pGrad.addColorStop(0.45, "#4E2911");
+    pGrad.addColorStop(1, "#261105");
     roundRectPath(ctx, px, py, pw, ph, 8);
     ctx.fillStyle = pGrad;
     ctx.fill();
+
+    // Brushed brass end-cap bumpers with rivets
+    const capW = Math.min(16, pw * 0.16);
+    const capG = ctx.createLinearGradient(px, py, px, py + ph);
+    capG.addColorStop(0, "#FEF08A");
+    capG.addColorStop(0.5, "#D49A2A");
+    capG.addColorStop(1, "#784C0C");
+    ctx.fillStyle = capG;
+    roundRectPath(ctx, px, py, capW, ph, 7);
+    ctx.fill();
+    roundRectPath(ctx, px + pw - capW, py, capW, ph, 7);
+    ctx.fill();
+
+    roundRectPath(ctx, px, py, pw, ph, 8);
     ctx.strokeStyle = now < magnetUntil ? "#60A5FA" : "#F6C445";
     ctx.lineWidth = 1.8;
     ctx.stroke();
 
-    // Glowing jewel center bar on paddle
-    ctx.fillStyle = now < fireUntil ? "#FB923C" : "#FFE082";
-    roundRectPath(ctx, paddle.x - pw * 0.18, py + ph * 0.32, pw * 0.36, Math.max(3, ph * 0.32), 2.5);
+    // Rivets on brass end-caps
+    ctx.fillStyle = "#3B1E08";
+    ctx.beginPath();
+    ctx.arc(px + capW * 0.48, py + ph * 0.5, 1.5, 0, Math.PI * 2);
+    ctx.arc(px + pw - capW * 0.48, py + ph * 0.5, 1.5, 0, Math.PI * 2);
     ctx.fill();
+
+    // Faceted jewel center core on paddle
+    ctx.fillStyle = now < fireUntil ? "#FB923C" : (now < magnetUntil ? "#60A5FA" : "#FFE082");
+    roundRectPath(ctx, paddle.x - pw * 0.18, py + ph * 0.28, pw * 0.36, Math.max(4, ph * 0.42), 3);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.55)";
+    ctx.lineWidth = 0.8;
+    ctx.stroke();
     ctx.restore();
 
     // Balls + comet trails
@@ -1055,6 +1185,13 @@
       ctx.fillStyle = bGrad;
       ctx.beginPath();
       ctx.arc(b.x, b.y, BALL_R, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = fireActive ? "#FEF08A" : "rgba(255, 255, 255, 0.65)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.fillStyle = "rgba(255, 255, 255, 0.78)";
+      ctx.beginPath();
+      ctx.arc(b.x - BALL_R * 0.32, b.y - BALL_R * 0.34, BALL_R * 0.25, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
     });

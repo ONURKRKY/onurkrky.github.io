@@ -127,7 +127,7 @@
   outline: none;
 }
 
-/* Subtle Top Glass Sheen (uniform across all tiles so hue test stays 100% fair!) */
+/* Subtle Top Glass Sheen & Uniform Cut-Enamel Inner Bevel (100% fair across all tiles!) */
 .cv-tile::before {
   content: "";
   position: absolute;
@@ -137,6 +137,15 @@
   height: 36%;
   border-radius: 6px;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.02) 100%);
+  pointer-events: none;
+}
+
+.cv-tile::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
   pointer-events: none;
 }
 

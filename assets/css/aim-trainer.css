@@ -108,43 +108,48 @@
   box-shadow: inset 0 0 46px rgba(239, 68, 68, 0.65);
 }
 
-/* Sculpted 3D Brushed Brass & Ruby Crystal Bullseye */
+/* Sculpted 3D Brushed Brass & Faceted Ruby Archery Target */
 .at-target {
   position: absolute;
-  width: 64px;
-  height: 64px;
+  width: 68px;
+  height: 68px;
   border-radius: 50%;
-  border: 3.5px solid #F2CB6B;
-  background: radial-gradient(circle at 42% 38%,
-    #FF8A8A 0%, #EF4444 16%, #991B1B 25%,
-    #FFF8E7 26%, #E8DFD1 44%,
-    #B91C1C 45%, #7F1D1D 66%,
-    #E5BA54 67%, #9A6B12 100%);
-  box-shadow:
-    0 10px 22px rgba(0, 0, 0, 0.55),
-    0 0 18px rgba(255, 224, 130, 0.5),
-    inset 0 3px 5px rgba(255, 255, 255, 0.45),
-    inset 0 -4px 6px rgba(0, 0, 0, 0.45);
+  border: none;
+  background: transparent;
+  filter:
+    drop-shadow(0 8px 14px rgba(0, 0, 0, 0.58))
+    drop-shadow(0 0 12px rgba(246, 196, 69, 0.35));
   transform: translate(-50%, -50%) scale(1);
   cursor: crosshair;
   padding: 0;
   outline: none;
-  animation: atPop 0.12s cubic-bezier(0.2, 1.3, 0.4, 1);
+  animation: atPop 0.14s cubic-bezier(0.2, 1.35, 0.4, 1);
   touch-action: manipulation;
   z-index: 3;
 }
 
-/* Specular crystal gleam on bullseye */
-.at-target::after {
+.at-target::before {
   content: "";
   position: absolute;
-  top: 12%;
-  left: 18%;
-  width: 44%;
-  height: 22%;
+  inset: -6px;
   border-radius: 50%;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0) 100%);
+  border: 1.5px solid rgba(255, 224, 130, 0.72);
+  box-shadow: 0 0 10px rgba(246, 196, 69, 0.35);
   pointer-events: none;
+  animation: atLockOn 0.24s cubic-bezier(0.18, 0.85, 0.32, 1) forwards;
+}
+
+.at-target-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+@keyframes atLockOn {
+  0% { transform: scale(1.42); opacity: 0; }
+  65% { opacity: 0.95; }
+  100% { transform: scale(1); opacity: 0.45; }
 }
 
 @keyframes atPop {

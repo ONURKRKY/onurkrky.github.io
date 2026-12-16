@@ -642,8 +642,18 @@
     ctx.save();
     if (alpha !== undefined && alpha < 1) ctx.globalAlpha = Math.max(0, alpha);
 
-    // Top face (brightest jewel)
-    ctx.fillStyle = "hsl(" + b.hue + ", 72%, 58%)";
+    // Top face directional gradient (jeweled marble or carved walnut pedestal)
+    const topGrad = ctx.createLinearGradient(pTopN.sx, pTopN.sy, pTopS.sx, pTopS.sy);
+    if (b.isPedestal) {
+      topGrad.addColorStop(0, "#6E3F20");
+      topGrad.addColorStop(0.55, "#4E2A14");
+      topGrad.addColorStop(1, "#351A0A");
+    } else {
+      topGrad.addColorStop(0, "hsl(" + b.hue + ", 78%, 67%)");
+      topGrad.addColorStop(0.55, "hsl(" + b.hue + ", 72%, 57%)");
+      topGrad.addColorStop(1, "hsl(" + b.hue + ", 70%, 49%)");
+    }
+    ctx.fillStyle = topGrad;
     ctx.beginPath();
     ctx.moveTo(pTopN.sx, pTopN.sy);
     ctx.lineTo(pTopE.sx, pTopE.sy);
@@ -657,13 +667,41 @@
       ctx.fill();
     }
 
-    // Subtle specular gleam along top edge
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.36)";
-    ctx.lineWidth = 1.2;
+    // Outer specular / gold trim along top diamond edge
+    ctx.strokeStyle = b.isPedestal ? "#F6C445" : "rgba(255, 255, 255, 0.42)";
+    ctx.lineWidth = b.isPedestal ? 1.8 : 1.25;
     ctx.stroke();
 
-    // Left front face (medium jewel shade)
-    ctx.fillStyle = "hsl(" + b.hue + ", 68%, 42%)";
+    // Chamfered inner inset diamond facet
+    if (b.w > 18 && b.d > 18) {
+      const iScale = b.isPedestal ? 0.88 : 0.82;
+      const ihw = hw * iScale;
+      const ihd = hd * iScale;
+      const iN = iso(b.x - ihw, b.y - ihd, zTop);
+      const iE = iso(b.x + ihw, b.y - ihd, zTop);
+      const iS = iso(b.x + ihw, b.y + ihd, zTop);
+      const iW = iso(b.x - ihw, b.y + ihd, zTop);
+      ctx.strokeStyle = b.isPedestal ? "rgba(255, 224, 130, 0.55)" : "rgba(255, 244, 214, 0.34)";
+      ctx.lineWidth = b.isPedestal ? 1.15 : 0.9;
+      ctx.beginPath();
+      ctx.moveTo(iN.sx, iN.sy);
+      ctx.lineTo(iE.sx, iE.sy);
+      ctx.lineTo(iS.sx, iS.sy);
+      ctx.lineTo(iW.sx, iW.sy);
+      ctx.closePath();
+      ctx.stroke();
+    }
+
+    // Left front face (medium beveled shade gradient)
+    const leftGrad = ctx.createLinearGradient(0, pTopW.sy, 0, pBotS.sy);
+    if (b.isPedestal) {
+      leftGrad.addColorStop(0, "#4B2813");
+      leftGrad.addColorStop(1, "#2A1408");
+    } else {
+      leftGrad.addColorStop(0, "hsl(" + b.hue + ", 70%, 46%)");
+      leftGrad.addColorStop(1, "hsl(" + b.hue + ", 68%, 35%)");
+    }
+    ctx.fillStyle = leftGrad;
     ctx.beginPath();
     ctx.moveTo(pTopW.sx, pTopW.sy);
     ctx.lineTo(pTopS.sx, pTopS.sy);
@@ -672,8 +710,16 @@
     ctx.closePath();
     ctx.fill();
 
-    // Right front face (deep jewel shadow)
-    ctx.fillStyle = "hsl(" + b.hue + ", 70%, 28%)";
+    // Right front face (deep beveled shadow gradient)
+    const rightGrad = ctx.createLinearGradient(0, pTopE.sy, 0, pBotS.sy);
+    if (b.isPedestal) {
+      rightGrad.addColorStop(0, "#33190B");
+      rightGrad.addColorStop(1, "#1B0C04");
+    } else {
+      rightGrad.addColorStop(0, "hsl(" + b.hue + ", 72%, 33%)");
+      rightGrad.addColorStop(1, "hsl(" + b.hue + ", 72%, 22%)");
+    }
+    ctx.fillStyle = rightGrad;
     ctx.beginPath();
     ctx.moveTo(pTopE.sx, pTopE.sy);
     ctx.lineTo(pTopS.sx, pTopS.sy);
@@ -681,6 +727,22 @@
     ctx.lineTo(pBotE.sx, pBotE.sy);
     ctx.closePath();
     ctx.fill();
+
+    // Subtle bottom seam + front vertical ridge highlight
+    ctx.strokeStyle = "rgba(0, 0, 0, 0.28)";
+    ctx.lineWidth = 0.9;
+    ctx.beginPath();
+    ctx.moveTo(pBotW.sx, pBotW.sy);
+    ctx.lineTo(pBotS.sx, pBotS.sy);
+    ctx.lineTo(pBotE.sx, pBotE.sy);
+    ctx.stroke();
+
+    ctx.strokeStyle = b.isPedestal ? "rgba(246, 196, 69, 0.52)" : "rgba(255, 255, 255, 0.28)";
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.moveTo(pTopS.sx, pTopS.sy);
+    ctx.lineTo(pBotS.sx, pBotS.sy);
+    ctx.stroke();
 
     ctx.restore();
   }
@@ -801,7 +863,7 @@
       ctx.scale(cameraZoom, cameraZoom);
       ctx.translate(-LW * 0.5, -LH * 0.58);
     }
-    drawIsoBlock({ x: 0, y: 0, w: BASE_SIZE + 26, d: BASE_SIZE + 26, z: -1, hue: 30 }, 0.85);
+    drawIsoBlock({ x: 0, y: 0, w: BASE_SIZE + 26, d: BASE_SIZE + 26, z: -1, hue: 30, isPedestal: true }, 0.92);
 
     // Render visible tower layers bottom to top
     const minVisZ = Math.max(0, Math.floor((cameraY - 260) / LAYER_H));

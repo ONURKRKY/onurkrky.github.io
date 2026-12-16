@@ -209,28 +209,49 @@
     }
   }
 
+  function lensMarkup(cls, innerHtml) {
+    const dialSvg =
+      '<svg class="rt-dial-svg" viewBox="0 0 104 104" aria-hidden="true">' +
+        '<g stroke="rgba(255,232,163,0.75)" stroke-linecap="round">' +
+          '<line x1="52" y1="5" x2="52" y2="11" stroke-width="2.2"/>' +
+          '<line x1="52" y1="93" x2="52" y2="99" stroke-width="2.2"/>' +
+          '<line x1="5" y1="52" x2="11" y2="52" stroke-width="2.2"/>' +
+          '<line x1="93" y1="52" x2="99" y2="52" stroke-width="2.2"/>' +
+          '<line x1="75" y1="12" x2="72.5" y2="16.2" stroke-width="1.3"/>' +
+          '<line x1="92" y1="29" x2="87.8" y2="31.5" stroke-width="1.3"/>' +
+          '<line x1="92" y1="75" x2="87.8" y2="72.5" stroke-width="1.3"/>' +
+          '<line x1="75" y1="92" x2="72.5" y2="87.8" stroke-width="1.3"/>' +
+          '<line x1="29" y1="92" x2="31.5" y2="87.8" stroke-width="1.3"/>' +
+          '<line x1="12" y1="75" x2="16.2" y2="72.5" stroke-width="1.3"/>' +
+          '<line x1="12" y1="29" x2="16.2" y2="31.5" stroke-width="1.3"/>' +
+          '<line x1="29" y1="12" x2="31.5" y2="16.2" stroke-width="1.3"/>' +
+        '</g>' +
+      '</svg>';
+    return '<div class="rt-lens-wrap"><div class="rt-brass-ring">' + dialSvg + '<div class="rt-crystal ' + cls + '">' + (innerHtml || "") + "</div></div></div>";
+  }
+
   function renderPad(lastMs) {
     if (!elPad) return;
     elPad.className = "rt-pad state-" + state;
 
     if (state === "idle") {
       elPad.innerHTML =
-        '<div class="rt-lens-wrap"><div class="rt-brass-ring"><div class="rt-crystal lens-idle"></div></div></div>' +
+        lensMarkup("lens-idle") +
         '<div class="rt-title font-cinzel">' + t.idleTitle + "</div>" +
         '<p class="rt-sub">' + t.idleSub + "</p>";
     } else if (state === "wait") {
       elPad.innerHTML =
-        '<div class="rt-lens-wrap"><div class="rt-brass-ring"><div class="rt-crystal lens-wait"><div class="rt-sweep"></div></div></div></div>' +
+        lensMarkup("lens-wait", '<div class="rt-sweep"></div>') +
         '<div class="rt-title font-cinzel">' + t.waitTitle + "</div>" +
         '<p class="rt-sub">' + t.waitSub + "</p>";
     } else if (state === "go") {
       elPad.innerHTML =
-        '<div class="rt-lens-wrap"><div class="rt-brass-ring"><div class="rt-crystal lens-go"></div></div></div>' +
+        lensMarkup("lens-go") +
         '<div class="rt-title font-cinzel">' + t.goTitle + "</div>" +
         '<p class="rt-sub">' + t.goSub + "</p>";
     } else if (state === "early") {
       elPad.innerHTML =
-        '<div class="rt-lens-wrap"><div class="rt-brass-ring"><div class="rt-crystal lens-early"></div></div></div>' +
+        lensMarkup("lens-early") +
         '<div class="rt-title font-cinzel">' + t.earlyTitle + "</div>" +
         '<p class="rt-sub">' + t.earlySub + "</p>";
     } else if (state === "round") {

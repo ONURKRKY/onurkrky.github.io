@@ -215,6 +215,168 @@
   var streak = { count: 0, lastDate: '', solvedDates: {} };
   var timerId = null;
 
+  // Warm acoustic foley + Golden Bloom FX (zero BGM)
+  var SOUND_KEY = 'dr_puzzle_sound';
+  var soundEnabled = true;
+  try { soundEnabled = localStorage.getItem(SOUND_KEY) !== '0'; } catch (_) {}
+  var audioCtx = null;
+  var audioDest = null;
+  var echoDest = null;
+  var flashCells = {};
+
+  function ensureAudio() {
+    if (!soundEnabled) return null;
+    try {
+      if (!audioCtx) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) {
+          audioCtx = new AC();
+          if (audioCtx.createBiquadFilter) {
+            var lp = audioCtx.createBiquadFilter();
+            lp.type = 'lowpass';
+            lp.frequency.setValueAtTime(1750, audioCtx.currentTime);
+            lp.Q.setValueAtTime(0.7, audioCtx.currentTime);
+            lp.connect(audioCtx.destination);
+            audioDest = lp;
+          } else {
+            audioDest = audioCtx.destination;
+          }
+          if (audioCtx.createDelay && audioCtx.createBiquadFilter) {
+            var d = audioCtx.createDelay(0.5);
+            d.delayTime.setValueAtTime(0.065, audioCtx.currentTime);
+            var elp = audioCtx.createBiquadFilter();
+            elp.type = 'lowpass';
+            elp.frequency.setValueAtTime(1100, audioCtx.currentTime);
+            var fb = audioCtx.createGain();
+            fb.gain.setValueAtTime(0.15, audioCtx.currentTime);
+            var wet = audioCtx.createGain();
+            wet.gain.setValueAtTime(0.16, audioCtx.currentTime);
+            d.connect(elp); elp.connect(fb); fb.connect(d); elp.connect(wet);
+            wet.connect(audioCtx.destination);
+            echoDest = d;
+          }
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    } catch (_) { audioCtx = null; }
+    return audioCtx;
+  }
+
+  function warmTone(f0, f1, dur, type, vol, delay) {
+    var ac = ensureAudio();
+    if (!ac) return;
+    try {
+      var t0 = ac.currentTime + (delay || 0);
+      var osc = ac.createOscillator();
+      var gain = ac.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(f0, t0);
+      if (f1 && f1 !== f0) osc.frequency.exponentialRampToValueAtTime(Math.max(40, f1), t0 + dur);
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.linearRampToValueAtTime(vol || 0.1, t0 + 0.011);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(gain);
+      gain.connect(audioDest || ac.destination);
+      if (echoDest) { try { gain.connect(echoDest); } catch (_) {} }
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.025);
+    } catch (_) {}
+  }
+
+  function playPlaceTick() { warmTone(580, 520, 0.055, 'sine', 0.08, 0); }
+  function playNoteTick() { warmTone(740, 780, 0.045, 'triangle', 0.05, 0); }
+  function playConflictTap() {
+    warmTone(220, 185, 0.11, 'sine', 0.085, 0);
+    warmTone(165, 145, 0.14, 'triangle', 0.055, 0.04);
+  }
+  function playGroupChime() {
+    [523.25, 659.25, 783.99].forEach(function (f, i) {
+      warmTone(f, f, 0.18, 'sine', 0.09, i * 0.045);
+    });
+  }
+  function playWinFanfare() {
+    [523.25, 659.25, 783.99, 987.77, 1174.66].forEach(function (f, i) {
+      warmTone(f, f, i === 4 ? 0.36 : 0.25, i >= 3 ? 'sine' : 'triangle', 0.12, i * 0.085);
+    });
+  }
+
+  function injectFx() {
+    if (typeof document === 'undefined' || !document.head || document.getElementById('drSdFxStyle')) return;
+    var st = document.createElement('style');
+    st.id = 'drSdFxStyle';
+    st.textContent =
+      '.sd-cell.sd-flash{background:rgba(246,196,69,.32)!important;box-shadow:inset 0 0 10px rgba(246,196,69,.55);transition:background .35s ease;}' +
+      '.dr-pz-bloom{position:absolute;left:50%;top:50%;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(255,224,130,.52) 0%,rgba(246,196,69,.2) 48%,rgba(246,196,69,0) 75%);transform:translate(-50%,-50%) scale(.4);pointer-events:none;z-index:25;animation:drPzBloom .92s cubic-bezier(.16,.84,.3,1) forwards;}' +
+      '@keyframes drPzBloom{0%{opacity:0;transform:translate(-50%,-50%) scale(.35);}25%{opacity:1;}100%{opacity:0;transform:translate(-50%,-50%) scale(3.2);}}' +
+      '.dr-pz-star{position:absolute;width:6px;height:6px;border-radius:50%;pointer-events:none;z-index:26;box-shadow:0 0 9px currentColor;animation:drPzRise 1.35s cubic-bezier(.16,.72,.3,1) forwards;}' +
+      '@keyframes drPzRise{0%{opacity:0;transform:translate(0,0) scale(.4);}22%{opacity:.95;}100%{opacity:0;transform:translate(var(--tx,0px),var(--ty,-130px)) scale(.2);}}';
+    document.head.appendChild(st);
+  }
+
+  function triggerBloom(container) {
+    if (!container || typeof document === 'undefined' || !document.createElement) return;
+    injectFx();
+    if (container.style && (!container.style.position || container.style.position === 'static')) container.style.position = 'relative';
+    var b = document.createElement('div');
+    b.className = 'dr-pz-bloom';
+    container.appendChild(b);
+    if (typeof setTimeout === 'function') setTimeout(function () { if (b.remove) b.remove(); }, 950);
+    var cols = ['#FFE082', '#FFF8E7', '#F6C445', '#6EE7B7'];
+    for (var i = 0; i < 22; i++) {
+      var s = document.createElement('div');
+      s.className = 'dr-pz-star';
+      s.style.left = (15 + Math.random() * 70).toFixed(1) + '%';
+      s.style.top = (35 + Math.random() * 45).toFixed(1) + '%';
+      s.style.background = cols[i % cols.length];
+      s.style.color = cols[i % cols.length];
+      if (s.style.setProperty) {
+        s.style.setProperty('--tx', Math.round((Math.random() - 0.5) * 80) + 'px');
+        s.style.setProperty('--ty', (-Math.round(70 + Math.random() * 80)) + 'px');
+      }
+      container.appendChild(s);
+      if (typeof setTimeout === 'function') {
+        (function (el) { setTimeout(function () { if (el.remove) el.remove(); }, 1400); })(s);
+      }
+    }
+  }
+
+  function mountSoundBtn() {
+    if (typeof document === 'undefined' || !document.querySelector) return;
+    injectFx();
+    var bar = document.querySelector('.sudoku-top-bar, .sudoku-topbar');
+    if (!bar || document.getElementById('drSdSoundBtn')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'drSdSoundBtn';
+    btn.className = 'pill-btn';
+    btn.setAttribute('aria-label', 'Sound');
+    btn.textContent = soundEnabled ? '🔊' : '🔇';
+    btn.addEventListener('click', function () {
+      soundEnabled = !soundEnabled;
+      try { localStorage.setItem(SOUND_KEY, soundEnabled ? '1' : '0'); } catch (_) {}
+      btn.textContent = soundEnabled ? '🔊' : '🔇';
+      if (soundEnabled) playPlaceTick();
+    });
+    bar.appendChild(btn);
+  }
+
+  function checkCompletedUnit(idx) {
+    var r = Math.floor(idx / 9), c = idx % 9;
+    var br = Math.floor(r / 3) * 3, bc = Math.floor(c / 3) * 3;
+    var rowOk = true, colOk = true, boxOk = true;
+    for (var i = 0; i < 9; i++) {
+      if (state.board[r * 9 + i] !== state.solution[r * 9 + i]) rowOk = false;
+      if (state.board[i * 9 + c] !== state.solution[i * 9 + c]) colOk = false;
+      var bi = (br + Math.floor(i / 3)) * 9 + (bc + (i % 3));
+      if (state.board[bi] !== state.solution[bi]) boxOk = false;
+    }
+    var hits = {};
+    if (rowOk) for (var a = 0; a < 9; a++) hits[r * 9 + a] = true;
+    if (colOk) for (var b = 0; b < 9; b++) hits[b * 9 + c] = true;
+    if (boxOk) for (var k = 0; k < 9; k++) hits[(br + Math.floor(k / 3)) * 9 + (bc + (k % 3))] = true;
+    return Object.keys(hits).length > 0 ? hits : null;
+  }
+
   function loadStreak() {
     try {
       var raw = localStorage.getItem(STREAK_KEY);
@@ -330,15 +492,31 @@
       if (pos === -1) state.notes[idx].push(num);
       else state.notes[idx].splice(pos, 1);
       state.notes[idx].sort();
+      playNoteTick();
     } else {
       state.board[idx] = num;
       state.notes[idx] = [];
       if (num !== 0 && hasConflict(idx, num)) {
         state.mistakes += 1;
-      }
-      if (num !== 0 && checkVictory()) {
+        playConflictTap();
+      } else if (num !== 0 && checkVictory()) {
         state.won = true;
         if (state.mode === 'daily') recordDailyWin();
+        playWinFanfare();
+        triggerBloom(document.getElementById('sdBoard'));
+      } else if (num !== 0) {
+        var unitHits = checkCompletedUnit(idx);
+        if (unitHits) {
+          flashCells = unitHits;
+          playGroupChime();
+          if (typeof setTimeout === 'function') {
+            setTimeout(function () { flashCells = {}; renderAll(); }, 380);
+          }
+        } else {
+          playPlaceTick();
+        }
+      } else {
+        playNoteTick();
       }
     }
     saveState();
@@ -369,6 +547,19 @@
     if (checkVictory()) {
       state.won = true;
       if (state.mode === 'daily') recordDailyWin();
+      playWinFanfare();
+      triggerBloom(document.getElementById('sdBoard'));
+    } else {
+      var unitHits = checkCompletedUnit(idx);
+      if (unitHits) {
+        flashCells = unitHits;
+        playGroupChime();
+        if (typeof setTimeout === 'function') {
+          setTimeout(function () { flashCells = {}; renderAll(); }, 380);
+        }
+      } else {
+        playPlaceTick();
+      }
     }
     saveState();
     renderAll();
@@ -416,6 +607,7 @@
       else if (r === sr || c === sc || sameBox) cls.push('peer');
 
       if (state.board[i] !== 0 && hasConflict(i, state.board[i])) cls.push('conflict');
+      if (flashCells[i]) cls.push('sd-flash');
 
       var inner = '';
       if (state.board[i] !== 0) {
@@ -476,6 +668,7 @@
       placeNumber(0);
     } else if (e.key === 'n' || e.key === 'N') {
       state.notesMode = !state.notesMode;
+      playNoteTick();
       renderAll();
     } else if (e.key === 'ArrowRight') {
       e.preventDefault(); state.selected = (state.selected + 1) % 81; renderAll();
@@ -497,5 +690,6 @@
     backDaily: function () { startPuzzle('daily', state.diff); }
   };
 
+  mountSoundBtn();
   init();
 })();

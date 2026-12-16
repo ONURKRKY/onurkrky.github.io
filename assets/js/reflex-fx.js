@@ -1,7 +1,9 @@
-/* Darkrock Studio — Shared Reflex & Skill Audio Foley + Celebration FX Engine */
+/* Darkrock Studio — Shared Reflex & Skill Warm Acoustic Audio + Luxury Visual FX Engine */
 (function () {
   let ctx = null;
   let comp = null;
+  let masterFilter = null;
+  let echoInput = null;
 
   function ensureAudio() {
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -10,11 +12,45 @@
       ctx = new AC();
       try {
         comp = ctx.createDynamicsCompressor();
-        comp.threshold.setValueAtTime(-10, ctx.currentTime);
+        comp.threshold.setValueAtTime(-12, ctx.currentTime);
         comp.ratio.setValueAtTime(4, ctx.currentTime);
         comp.connect(ctx.destination);
       } catch (_) {
         comp = ctx.destination;
+      }
+      try {
+        if (ctx.createBiquadFilter) {
+          masterFilter = ctx.createBiquadFilter();
+          masterFilter.type = "lowpass";
+          masterFilter.frequency.setValueAtTime(1750, ctx.currentTime);
+          masterFilter.Q.setValueAtTime(0.7, ctx.currentTime);
+          masterFilter.connect(comp || ctx.destination);
+        } else {
+          masterFilter = comp || ctx.destination;
+        }
+      } catch (_) {
+        masterFilter = comp || ctx.destination;
+      }
+      try {
+        if (ctx.createDelay && ctx.createBiquadFilter) {
+          const delay = ctx.createDelay(0.5);
+          delay.delayTime.setValueAtTime(0.068, ctx.currentTime);
+          const echoLp = ctx.createBiquadFilter();
+          echoLp.type = "lowpass";
+          echoLp.frequency.setValueAtTime(1100, ctx.currentTime);
+          const fb = ctx.createGain();
+          fb.gain.setValueAtTime(0.16, ctx.currentTime);
+          const wet = ctx.createGain();
+          wet.gain.setValueAtTime(0.18, ctx.currentTime);
+          delay.connect(echoLp);
+          echoLp.connect(fb);
+          fb.connect(delay);
+          echoLp.connect(wet);
+          wet.connect(comp || ctx.destination);
+          echoInput = delay;
+        }
+      } catch (_) {
+        echoInput = null;
       }
     }
     if (ctx.state === "suspended") {
@@ -23,30 +59,59 @@
     return ctx;
   }
 
-  function tone(freq, dur, type, vol, delaySec) {
+  function warmNote(freq0, freq1, dur, type, vol, delaySec, cutoffHz) {
     const c = ensureAudio();
     if (!c) return;
     const t0 = c.currentTime + (delaySec || 0);
+    const safeType = (type === "sine" || type === "triangle") ? type : "sine";
     const osc = c.createOscillator();
     const g = c.createGain();
-    osc.type = type || "triangle";
-    osc.frequency.setValueAtTime(freq, t0);
+    osc.type = safeType;
+    osc.frequency.setValueAtTime(freq0, t0);
+    if (freq1 && freq1 !== freq0) {
+      osc.frequency.exponentialRampToValueAtTime(Math.max(40, freq1), t0 + dur);
+    }
     g.gain.setValueAtTime(0.0001, t0);
-    g.gain.linearRampToValueAtTime(vol || 0.24, t0 + 0.008);
+    g.gain.linearRampToValueAtTime(vol || 0.22, t0 + 0.012);
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-    osc.connect(g);
-    g.connect(comp || c.destination);
+
+    let dest = masterFilter || comp || c.destination;
+    if (cutoffHz && c.createBiquadFilter) {
+      try {
+        const lp = c.createBiquadFilter();
+        lp.type = "lowpass";
+        lp.frequency.setValueAtTime(cutoffHz, t0);
+        osc.connect(g);
+        g.connect(lp);
+        lp.connect(dest);
+        if (echoInput) lp.connect(echoInput);
+      } catch (_) {
+        osc.connect(g);
+        g.connect(dest);
+        if (echoInput) { try { g.connect(echoInput); } catch (__) {} }
+      }
+    } else {
+      osc.connect(g);
+      g.connect(dest);
+      if (echoInput) { try { g.connect(echoInput); } catch (_) {} }
+    }
     osc.start(t0);
-    osc.stop(t0 + dur + 0.02);
+    osc.stop(t0 + dur + 0.025);
   }
 
   function injectStyles() {
-    if (document.getElementById("drReflexFxStyle")) return;
+    if (typeof document === "undefined" || !document.head || document.getElementById("drReflexFxStyle")) return;
     const st = document.createElement("style");
     st.id = "drReflexFxStyle";
     st.textContent =
-      ".dr-fx-confetti{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;pointer-events:none;z-index:20;animation:drConfettiFall var(--dur,1.4s) cubic-bezier(.15,.7,.35,1) forwards;}" +
-      "@keyframes drConfettiFall{0%{opacity:1;transform:translate(0,0) rotate(0deg) scale(1);}80%{opacity:1;}100%{opacity:0;transform:translate(var(--tx,0px),var(--ty,340px)) rotate(var(--rot,540deg)) scale(.75);}}" +
+      ".dr-fx-bloom{position:absolute;left:50%;top:50%;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(255,224,130,.52) 0%,rgba(246,196,69,.22) 45%,rgba(246,196,69,0) 75%);transform:translate(-50%,-50%) scale(.4);pointer-events:none;z-index:19;animation:drBloomOut .95s cubic-bezier(.16,.84,.3,1) forwards;}" +
+      "@keyframes drBloomOut{0%{opacity:0;transform:translate(-50%,-50%) scale(.35);}25%{opacity:1;}100%{opacity:0;transform:translate(-50%,-50%) scale(3.4);}}" +
+      ".dr-fx-sunring{position:absolute;left:50%;top:50%;width:92px;height:92px;border-radius:50%;border:2px solid rgba(255,224,130,.85);box-shadow:0 0 22px rgba(246,196,69,.55);transform:translate(-50%,-50%) scale(.5);pointer-events:none;z-index:19;animation:drSunRing .76s cubic-bezier(.14,.82,.28,1) forwards;}" +
+      "@keyframes drSunRing{0%{opacity:.95;transform:translate(-50%,-50%) scale(.5);}100%{opacity:0;transform:translate(-50%,-50%) scale(3.8);}}" +
+      ".dr-fx-stardust{position:absolute;width:var(--sz,7px);height:var(--sz,7px);border-radius:50%;pointer-events:none;z-index:20;box-shadow:0 0 10px currentColor,0 0 20px rgba(255,224,130,.45);animation:drStarRise var(--dur,1.45s) cubic-bezier(.16,.72,.3,1) forwards;}" +
+      "@keyframes drStarRise{0%{opacity:0;transform:translate(0,0) scale(.35);}22%{opacity:.95;transform:translate(calc(var(--tx,0px) * .25),calc(var(--ty,-120px) * .22)) scale(1.15);}100%{opacity:0;transform:translate(var(--tx,0px),var(--ty,-160px)) scale(.2);}}" +
+      ".dr-fx-shimmer-bar{position:absolute;top:-20%;left:-55%;width:45%;height:140%;background:linear-gradient(115deg,rgba(255,255,255,0) 0%,rgba(255,236,179,.46) 50%,rgba(255,255,255,0) 100%);pointer-events:none;z-index:22;transform:skewX(-18deg);animation:drShimmerSweep .78s cubic-bezier(.2,.75,.35,1) forwards;}" +
+      "@keyframes drShimmerSweep{0%{left:-60%;opacity:.9;}100%{left:135%;opacity:0;}}" +
       ".dr-fx-spark{position:absolute;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:18;box-shadow:0 0 8px currentColor;animation:drSparkPop .44s cubic-bezier(.15,.85,.3,1) forwards;}" +
       "@keyframes drSparkPop{0%{opacity:1;transform:translate(-50%,-50%) scale(1.1);}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.15);}}" +
       ".dr-fx-shock{position:absolute;left:50%;top:50%;width:90px;height:90px;border-radius:50%;border:3px solid rgba(167,243,208,.95);box-shadow:0 0 24px rgba(16,185,129,.8);transform:translate(-50%,-50%) scale(.7);pointer-events:none;z-index:3;animation:drShockOut .55s cubic-bezier(.1,.8,.25,1) forwards;}" +
@@ -94,42 +159,95 @@
     toolbar.appendChild(btn);
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", attachFocusButton);
-  } else {
-    attachFocusButton();
+  if (typeof document !== "undefined") {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", attachFocusButton);
+    } else {
+      attachFocusButton();
+    }
+  }
+
+  function runBloom(container, count) {
+    if (!container || typeof document === "undefined" || !document.createElement) return;
+    injectStyles();
+    const bloomEl = document.createElement("div");
+    bloomEl.className = "dr-fx-bloom";
+    const ringEl = document.createElement("div");
+    ringEl.className = "dr-fx-sunring";
+    container.appendChild(bloomEl);
+    container.appendChild(ringEl);
+    if (typeof setTimeout === "function") {
+      setTimeout(function () { if (bloomEl.remove) bloomEl.remove(); }, 980);
+      setTimeout(function () { if (ringEl.remove) ringEl.remove(); }, 800);
+    }
+
+    const palette = ["#FFE082", "#FFF8E7", "#F6C445", "#6EE7B7"];
+    const n = Math.min(count || 26, 36);
+    const h = Math.max(container.clientHeight || 280, 220);
+    for (let i = 0; i < n; i++) {
+      const p = document.createElement("div");
+      p.className = "dr-fx-stardust";
+      const col = palette[i % palette.length];
+      const sz = (4 + (i % 4) * 1.4).toFixed(1) + "px";
+      p.style.left = (12 + Math.random() * 76).toFixed(1) + "%";
+      p.style.top = (36 + Math.random() * 48).toFixed(1) + "%";
+      p.style.background = col;
+      p.style.color = col;
+      if (p.style.setProperty) {
+        p.style.setProperty("--sz", sz);
+        p.style.setProperty("--tx", Math.round((Math.random() - 0.5) * 90) + "px");
+        p.style.setProperty("--ty", (-Math.round(h * (0.28 + Math.random() * 0.34))) + "px");
+        p.style.setProperty("--dur", (1.15 + Math.random() * 0.6).toFixed(2) + "s");
+      }
+      p.style.animationDelay = (Math.random() * 0.24).toFixed(2) + "s";
+      container.appendChild(p);
+      if (typeof setTimeout === "function") {
+        setTimeout(function () { if (p.remove) p.remove(); }, 1950);
+      }
+    }
   }
 
   window.DRReflexFX = {
+    ensureAudio: ensureAudio,
+    warmNote: warmNote,
     playClick: function (enabled, pitchOffset) {
       if (!enabled) return;
-      const base = 540 + (pitchOffset || 0);
-      tone(base, 0.085, "triangle", 0.28, 0);
-      tone(base * 1.5, 0.065, "sine", 0.16, 0.012);
+      const base = 520 + (pitchOffset || 0);
+      warmNote(base, base * 1.02, 0.095, "sine", 0.22, 0, 1500);
+      warmNote(base * 1.5, base * 1.5, 0.075, "triangle", 0.11, 0.012, 1400);
     },
     playReady: function (enabled) {
       if (!enabled) return;
-      tone(330, 0.09, "triangle", 0.22, 0);
+      warmNote(392.0, 440.0, 0.11, "sine", 0.18, 0, 1300);
     },
     playGo: function (enabled) {
       if (!enabled) return;
-      tone(784, 0.14, "sine", 0.30, 0);
-      tone(1175, 0.16, "triangle", 0.22, 0.02);
+      warmNote(783.99, 783.99, 0.16, "sine", 0.24, 0, 1750);
+      warmNote(1174.66, 1174.66, 0.19, "triangle", 0.14, 0.018, 1650);
     },
     playMiss: function (enabled) {
       if (!enabled) return;
-      tone(165, 0.16, "sawtooth", 0.24, 0);
-      tone(118, 0.18, "triangle", 0.26, 0.03);
+      warmNote(329.63, 311.13, 0.13, "sine", 0.18, 0, 1050);
+      warmNote(246.94, 233.08, 0.21, "triangle", 0.16, 0.055, 950);
+    },
+    playSoftLoss: function (enabled) {
+      if (!enabled) return;
+      const notes = [329.63, 293.66, 261.63, 220.0];
+      const durs = [0.24, 0.24, 0.28, 0.42];
+      notes.forEach(function (f, i) {
+        warmNote(f, f * 0.992, durs[i], "sine", 0.17, i * 0.095, 1150);
+        warmNote(f * 2, f * 2, durs[i] * 0.72, "triangle", 0.045, i * 0.095 + 0.008, 1100);
+      });
     },
     playVictory: function (enabled) {
       if (!enabled) return;
-      const notes = [523.25, 659.25, 783.99, 1046.5];
+      const notes = [523.25, 659.25, 783.99, 987.77, 1174.66];
       notes.forEach(function (n, i) {
-        tone(n, 0.24, i === 3 ? "sine" : "triangle", 0.26, i * 0.085);
+        warmNote(n, n, i === 4 ? 0.36 : 0.24, i >= 3 ? "sine" : "triangle", 0.19, i * 0.075, 1750);
       });
     },
     burst: function (container, xPx, yPx, count, color) {
-      if (!container) return;
+      if (!container || typeof document === "undefined" || !document.createElement) return;
       injectStyles();
       const n = count || 10;
       const col = color || "#FFE082";
@@ -142,52 +260,55 @@
         el.style.top = yPx + "px";
         el.style.background = i % 2 === 0 ? col : "#34D399";
         el.style.color = i % 2 === 0 ? col : "#34D399";
-        el.style.setProperty("--dx", Math.round(Math.cos(ang) * dist) + "px");
-        el.style.setProperty("--dy", Math.round(Math.sin(ang) * dist) + "px");
+        if (el.style.setProperty) {
+          el.style.setProperty("--dx", Math.round(Math.cos(ang) * dist) + "px");
+          el.style.setProperty("--dy", Math.round(Math.sin(ang) * dist) + "px");
+        }
         container.appendChild(el);
-        setTimeout(function () { el.remove(); }, 460);
+        if (typeof setTimeout === "function") {
+          setTimeout(function () { if (el.remove) el.remove(); }, 460);
+        }
       }
     },
     shockwave: function (container) {
-      if (!container) return;
+      if (!container || typeof document === "undefined" || !document.createElement) return;
       injectStyles();
       const el = document.createElement("div");
       el.className = "dr-fx-shock";
       container.appendChild(el);
-      setTimeout(function () { el.remove(); }, 580);
+      if (typeof setTimeout === "function") {
+        setTimeout(function () { if (el.remove) el.remove(); }, 580);
+      }
     },
-    confetti: function (container, count) {
-      if (!container) return;
+    bloom: runBloom,
+    confetti: runBloom,
+    shimmer: function (el) {
+      if (!el || typeof document === "undefined" || !document.createElement) return;
       injectStyles();
-      const palette = ["#FFE082", "#D4AF37", "#10B981", "#34D399", "#FFF8E7", "#F59E0B"];
-      const n = count || 34;
-      const h = Math.max(container.clientHeight || 300, 260);
-      for (let i = 0; i < n; i++) {
-        const p = document.createElement("div");
-        p.className = "dr-fx-confetti";
-        p.style.left = (8 + Math.random() * 84).toFixed(1) + "%";
-        p.style.background = palette[i % palette.length];
-        p.style.setProperty("--tx", Math.round((Math.random() - 0.5) * 140) + "px");
-        p.style.setProperty("--ty", Math.round(h * (0.78 + Math.random() * 0.35)) + "px");
-        p.style.setProperty("--rot", Math.round((Math.random() > 0.5 ? 1 : -1) * (360 + Math.random() * 420)) + "deg");
-        p.style.setProperty("--dur", (1.05 + Math.random() * 0.65).toFixed(2) + "s");
-        p.style.animationDelay = (Math.random() * 0.28).toFixed(2) + "s";
-        container.appendChild(p);
-        setTimeout(function () { p.remove(); }, 2050);
+      if (el.style && (!el.style.position || el.style.position === "static")) {
+        el.style.position = "relative";
+      }
+      if (el.style && !el.style.overflow) el.style.overflow = "hidden";
+      const bar = document.createElement("span");
+      bar.className = "dr-fx-shimmer-bar";
+      el.appendChild(bar);
+      if (typeof setTimeout === "function") {
+        setTimeout(function () { if (bar.remove) bar.remove(); }, 850);
       }
     },
     countUp: function (el, target, suffix, durationMs) {
       if (!el) return;
       const dur = durationMs || 600;
-      const t0 = performance.now();
+      const t0 = typeof performance !== "undefined" ? performance.now() : Date.now();
       const sfx = suffix || "";
       function step(now) {
         const p = Math.min(1, (now - t0) / dur);
         const eased = 1 - Math.pow(1 - p, 3);
         el.textContent = Math.round(target * eased) + sfx;
-        if (p < 1) requestAnimationFrame(step);
+        if (p < 1 && typeof requestAnimationFrame === "function") requestAnimationFrame(step);
       }
-      requestAnimationFrame(step);
+      if (typeof requestAnimationFrame === "function") requestAnimationFrame(step);
+      else el.textContent = Math.round(target) + sfx;
     }
   };
 })();

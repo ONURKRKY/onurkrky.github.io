@@ -233,15 +233,46 @@
   // Toast timer
   var toastTimer = null;
 
-  // AudioContext (lazily initialized on first gesture)
+  // AudioContext (lazily initialized on first gesture) with warm acoustic bus
   var audioCtx = null;
+  var audioDest = null;
+  var echoDest = null;
 
   function ensureAudio() {
     if (!soundEnabled) return null;
     try {
       if (!audioCtx) {
         var AC = window.AudioContext || window.webkitAudioContext;
-        if (AC) audioCtx = new AC();
+        if (AC) {
+          audioCtx = new AC();
+          if (audioCtx.createBiquadFilter) {
+            var lp = audioCtx.createBiquadFilter();
+            lp.type = 'lowpass';
+            lp.frequency.setValueAtTime(1800, audioCtx.currentTime);
+            lp.Q.setValueAtTime(0.7, audioCtx.currentTime);
+            lp.connect(audioCtx.destination);
+            audioDest = lp;
+          } else {
+            audioDest = audioCtx.destination;
+          }
+          if (audioCtx.createDelay && audioCtx.createBiquadFilter) {
+            var d = audioCtx.createDelay(0.5);
+            d.delayTime.setValueAtTime(0.065, audioCtx.currentTime);
+            var elp = audioCtx.createBiquadFilter();
+            elp.type = 'lowpass';
+            elp.frequency.setValueAtTime(1100, audioCtx.currentTime);
+            var fb = audioCtx.createGain();
+            fb.gain.setValueAtTime(0.15, audioCtx.currentTime);
+            var wet = audioCtx.createGain();
+            wet.gain.setValueAtTime(0.16, audioCtx.currentTime);
+            d.connect(elp);
+            elp.connect(fb);
+            fb.connect(d);
+            elp.connect(wet);
+            wet.connect(audioCtx.destination);
+            echoDest = d;
+          }
+        }
       }
       if (audioCtx && audioCtx.state === 'suspended') {
         audioCtx.resume();
@@ -263,12 +294,14 @@
       var baseFreq = 165 + Math.min(cellCount, 9) * 14;
       osc.frequency.setValueAtTime(baseFreq, now);
       osc.frequency.exponentialRampToValueAtTime(72, now + 0.085);
-      gain.gain.setValueAtTime(0.18, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.16, now + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.095);
       osc.connect(gain);
-      gain.connect(ac.destination);
+      gain.connect(audioDest || ac.destination);
+      if (echoDest) { try { gain.connect(echoDest); } catch (e) {} }
       osc.start(now);
-      osc.stop(now + 0.095);
+      osc.stop(now + 0.1);
     } catch (e) {}
   }
 
@@ -280,14 +313,15 @@
       var osc = ac.createOscillator();
       var gain = ac.createGain();
       osc.type = 'sine';
-      osc.frequency.setValueAtTime(135, now);
-      osc.frequency.linearRampToValueAtTime(95, now + 0.1);
-      gain.gain.setValueAtTime(0.09, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+      osc.frequency.setValueAtTime(155, now);
+      osc.frequency.linearRampToValueAtTime(110, now + 0.1);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.085, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
       osc.connect(gain);
-      gain.connect(ac.destination);
+      gain.connect(audioDest || ac.destination);
       osc.start(now);
-      osc.stop(now + 0.12);
+      osc.stop(now + 0.13);
     } catch (e) {}
   }
 
@@ -297,7 +331,7 @@
     try {
       var penta = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51];
       var baseStep = Math.min(penta.length - 3, Math.max(0, currentStreak - 1));
-      var notesCount = Math.min(4, linesCount + (allClear ? 2 : 1));
+      var notesCount = Math.min(5, linesCount + (allClear ? 2 : 1));
       var now = ac.currentTime;
       for (var i = 0; i < notesCount; i++) {
         var freq = penta[Math.min(penta.length - 1, baseStep + i)];
@@ -307,12 +341,28 @@
         osc.type = 'sine';
         osc.frequency.setValueAtTime(freq, start);
         gain.gain.setValueAtTime(0.001, start);
-        gain.gain.linearRampToValueAtTime(0.16, start + 0.014);
-        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.28);
+        gain.gain.linearRampToValueAtTime(0.15, start + 0.014);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.3);
         osc.connect(gain);
-        gain.connect(ac.destination);
+        gain.connect(audioDest || ac.destination);
+        if (echoDest) { try { gain.connect(echoDest); } catch (e) {} }
         osc.start(start);
-        osc.stop(start + 0.3);
+        osc.stop(start + 0.32);
+      }
+      if (linesCount >= 2 || allClear) {
+        var shimOsc = ac.createOscillator();
+        var shimGain = ac.createGain();
+        var sStart = now + notesCount * 0.05;
+        shimOsc.type = 'triangle';
+        shimOsc.frequency.setValueAtTime(1567.98, sStart);
+        shimGain.gain.setValueAtTime(0.001, sStart);
+        shimGain.gain.linearRampToValueAtTime(0.06, sStart + 0.018);
+        shimGain.gain.exponentialRampToValueAtTime(0.001, sStart + 0.34);
+        shimOsc.connect(shimGain);
+        shimGain.connect(audioDest || ac.destination);
+        if (echoDest) { try { shimGain.connect(echoDest); } catch (e) {} }
+        shimOsc.start(sStart);
+        shimOsc.stop(sStart + 0.36);
       }
     } catch (e) {}
   }
@@ -321,20 +371,36 @@
     var ac = ensureAudio();
     if (!ac) return;
     try {
-      var freqs = [392.0, 349.23, 311.13, 261.63];
+      var freqs = [329.63, 293.66, 261.63, 220.0];
+      var durs = [0.24, 0.24, 0.28, 0.4];
       var now = ac.currentTime;
       for (var i = 0; i < freqs.length; i++) {
-        var start = now + i * 0.12;
+        var start = now + i * 0.095;
         var osc = ac.createOscillator();
         var gain = ac.createGain();
-        osc.type = 'triangle';
+        osc.type = 'sine';
         osc.frequency.setValueAtTime(freqs[i], start);
-        gain.gain.setValueAtTime(0.11, start);
-        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.24);
+        osc.frequency.exponentialRampToValueAtTime(freqs[i] * 0.992, start + durs[i]);
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.linearRampToValueAtTime(0.12, start + 0.014);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + durs[i]);
         osc.connect(gain);
-        gain.connect(ac.destination);
+        gain.connect(audioDest || ac.destination);
+        if (echoDest) { try { gain.connect(echoDest); } catch (e) {} }
         osc.start(start);
-        osc.stop(start + 0.25);
+        osc.stop(start + durs[i] + 0.02);
+
+        var osc2 = ac.createOscillator();
+        var g2 = ac.createGain();
+        osc2.type = 'triangle';
+        osc2.frequency.setValueAtTime(freqs[i] * 2, start + 0.008);
+        g2.gain.setValueAtTime(0.001, start + 0.008);
+        g2.gain.linearRampToValueAtTime(0.032, start + 0.02);
+        g2.gain.exponentialRampToValueAtTime(0.001, start + durs[i] * 0.72);
+        osc2.connect(g2);
+        g2.connect(audioDest || ac.destination);
+        osc2.start(start + 0.008);
+        osc2.stop(start + durs[i] + 0.02);
       }
     } catch (e) {}
   }

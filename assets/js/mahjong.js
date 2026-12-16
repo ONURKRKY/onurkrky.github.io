@@ -348,9 +348,11 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 4. Audio Engine (Crisp Ivory Clack + Pentatonic Match Chime)
+  // 4. Audio Engine (Warm Ivory Clack + Pentatonic Match Chime + Soft Loss)
   // ---------------------------------------------------------------------------
   var audioCtx = null;
+  var audioDest = null;
+  var echoDest = null;
   var soundEnabled = localStorage.getItem(STORAGE_SOUND) !== '0';
 
   function ensureAudio() {
@@ -358,7 +360,36 @@
     try {
       if (!audioCtx) {
         var AC = window.AudioContext || window.webkitAudioContext;
-        if (AC) audioCtx = new AC();
+        if (AC) {
+          audioCtx = new AC();
+          if (audioCtx.createBiquadFilter) {
+            var lp = audioCtx.createBiquadFilter();
+            lp.type = 'lowpass';
+            lp.frequency.setValueAtTime(1850, audioCtx.currentTime);
+            lp.Q.setValueAtTime(0.7, audioCtx.currentTime);
+            lp.connect(audioCtx.destination);
+            audioDest = lp;
+          } else {
+            audioDest = audioCtx.destination;
+          }
+          if (audioCtx.createDelay && audioCtx.createBiquadFilter) {
+            var d = audioCtx.createDelay(0.5);
+            d.delayTime.setValueAtTime(0.065, audioCtx.currentTime);
+            var elp = audioCtx.createBiquadFilter();
+            elp.type = 'lowpass';
+            elp.frequency.setValueAtTime(1150, audioCtx.currentTime);
+            var fb = audioCtx.createGain();
+            fb.gain.setValueAtTime(0.15, audioCtx.currentTime);
+            var wet = audioCtx.createGain();
+            wet.gain.setValueAtTime(0.16, audioCtx.currentTime);
+            d.connect(elp);
+            elp.connect(fb);
+            fb.connect(d);
+            elp.connect(wet);
+            wet.connect(audioCtx.destination);
+            echoDest = d;
+          }
+        }
       }
       if (audioCtx && audioCtx.state === 'suspended') {
         audioCtx.resume();
@@ -377,14 +408,16 @@
       var osc = ac.createOscillator();
       var gain = ac.createGain();
       osc.type = 'triangle';
-      osc.frequency.setValueAtTime(920, now);
-      osc.frequency.exponentialRampToValueAtTime(340, now + 0.045);
-      gain.gain.setValueAtTime(0.14, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+      osc.frequency.setValueAtTime(860, now);
+      osc.frequency.exponentialRampToValueAtTime(340, now + 0.048);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.12, now + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
       osc.connect(gain);
-      gain.connect(ac.destination);
+      gain.connect(audioDest || ac.destination);
+      if (echoDest) { try { gain.connect(echoDest); } catch (e) {} }
       osc.start(now);
-      osc.stop(now + 0.055);
+      osc.stop(now + 0.06);
     } catch (e) {}
   }
 
@@ -396,14 +429,15 @@
       var osc = ac.createOscillator();
       var gain = ac.createGain();
       osc.type = 'sine';
-      osc.frequency.setValueAtTime(160, now);
-      osc.frequency.linearRampToValueAtTime(105, now + 0.08);
-      gain.gain.setValueAtTime(0.09, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+      osc.frequency.setValueAtTime(165, now);
+      osc.frequency.linearRampToValueAtTime(112, now + 0.085);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.09, now + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.095);
       osc.connect(gain);
-      gain.connect(ac.destination);
+      gain.connect(audioDest || ac.destination);
       osc.start(now);
-      osc.stop(now + 0.1);
+      osc.stop(now + 0.11);
     } catch (e) {}
   }
 
@@ -421,12 +455,37 @@
         osc.type = 'sine';
         osc.frequency.setValueAtTime(scale[idx + i], t);
         gain.gain.setValueAtTime(0.001, t);
-        gain.gain.linearRampToValueAtTime(0.15, t + 0.015);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+        gain.gain.linearRampToValueAtTime(0.14, t + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
         osc.connect(gain);
-        gain.connect(ac.destination);
+        gain.connect(audioDest || ac.destination);
+        if (echoDest) { try { gain.connect(echoDest); } catch (e) {} }
         osc.start(t);
-        osc.stop(t + 0.25);
+        osc.stop(t + 0.26);
+      }
+    } catch (e) {}
+  }
+
+  function playNoMovesSound() {
+    var ac = ensureAudio();
+    if (!ac) return;
+    try {
+      var notes = [329.63, 293.66, 261.63, 220.0];
+      var now = ac.currentTime;
+      for (var i = 0; i < notes.length; i++) {
+        var t = now + i * 0.095;
+        var osc = ac.createOscillator();
+        var gain = ac.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(notes[i], t);
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(0.11, t + 0.014);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+        osc.connect(gain);
+        gain.connect(audioDest || ac.destination);
+        if (echoDest) { try { gain.connect(echoDest); } catch (e) {} }
+        osc.start(t);
+        osc.stop(t + 0.32);
       }
     } catch (e) {}
   }
@@ -435,20 +494,22 @@
     var ac = ensureAudio();
     if (!ac) return;
     try {
-      var notes = [523.25, 659.25, 783.99, 1046.5];
+      var notes = [523.25, 659.25, 783.99, 987.77, 1174.66];
       var now = ac.currentTime;
       for (var i = 0; i < notes.length; i++) {
-        var t = now + i * 0.09;
+        var t = now + i * 0.085;
         var osc = ac.createOscillator();
         var gain = ac.createGain();
-        osc.type = 'triangle';
+        osc.type = i >= 3 ? 'sine' : 'triangle';
         osc.frequency.setValueAtTime(notes[i], t);
-        gain.gain.setValueAtTime(0.14, t);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(0.13, t + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + (i === 4 ? 0.38 : 0.28));
         osc.connect(gain);
-        gain.connect(ac.destination);
+        gain.connect(audioDest || ac.destination);
+        if (echoDest) { try { gain.connect(echoDest); } catch (e) {} }
         osc.start(t);
-        osc.stop(t + 0.36);
+        osc.stop(t + 0.4);
       }
     } catch (e) {}
   }
@@ -1085,6 +1146,7 @@
       } else {
         var avail = findAvailablePairs();
         if (avail.pairs.length === 0) {
+          playNoMovesSound();
           setTimeout(function () { showModal(false); }, 450);
         }
       }

@@ -245,6 +245,8 @@
   let soundOn = true;
   let audioCtx = null;
   let masterComp = null;
+  let masterFilter = null;
+  let echoInput = null;
 
   let score = 0;
   let level = 1;
@@ -262,6 +264,9 @@
   let fireUntil = 0;
   let magnetUntil = 0;
   let shakeFrames = 0;
+  let hitstopLeft = 0;
+  let screenFlash = 0;
+  let pendingOverlay = null;
 
   let keysHeld = { left: false, right: false };
   let dragActive = false;
@@ -307,6 +312,40 @@
       } catch (_) {
         masterComp = audioCtx.destination;
       }
+      try {
+        if (audioCtx.createBiquadFilter) {
+          masterFilter = audioCtx.createBiquadFilter();
+          masterFilter.type = "lowpass";
+          masterFilter.frequency.setValueAtTime(1750, audioCtx.currentTime);
+          masterFilter.Q.setValueAtTime(0.7, audioCtx.currentTime);
+          masterFilter.connect(masterComp || audioCtx.destination);
+        } else {
+          masterFilter = masterComp || audioCtx.destination;
+        }
+      } catch (_) {
+        masterFilter = masterComp || audioCtx.destination;
+      }
+      try {
+        if (audioCtx.createDelay && audioCtx.createBiquadFilter) {
+          const delay = audioCtx.createDelay(0.5);
+          delay.delayTime.setValueAtTime(0.068, audioCtx.currentTime);
+          const lp = audioCtx.createBiquadFilter();
+          lp.type = "lowpass";
+          lp.frequency.setValueAtTime(1100, audioCtx.currentTime);
+          const fb = audioCtx.createGain();
+          fb.gain.setValueAtTime(0.15, audioCtx.currentTime);
+          const wet = audioCtx.createGain();
+          wet.gain.setValueAtTime(0.16, audioCtx.currentTime);
+          delay.connect(lp);
+          lp.connect(fb);
+          fb.connect(delay);
+          lp.connect(wet);
+          wet.connect(masterComp || audioCtx.destination);
+          echoInput = delay;
+        }
+      } catch (_) {
+        echoInput = null;
+      }
     }
     if (audioCtx.state === "suspended") {
       try { audioCtx.resume(); } catch (_) {}
@@ -319,18 +358,20 @@
     const c = ensureAudio();
     if (!c) return;
     const t0 = c.currentTime + (delay || 0);
+    const safeType = (type === "sine" || type === "triangle") ? type : "sine";
     const osc = c.createOscillator();
     const g = c.createGain();
-    osc.type = type || "triangle";
+    osc.type = safeType;
     osc.frequency.setValueAtTime(f0, t0);
-    if (f1 && f1 !== f0) osc.frequency.exponentialRampToValueAtTime(Math.max(30, f1), t0 + dur);
+    if (f1 && f1 !== f0) osc.frequency.exponentialRampToValueAtTime(Math.max(40, f1), t0 + dur);
     g.gain.setValueAtTime(0.0001, t0);
-    g.gain.linearRampToValueAtTime(vol || 0.22, t0 + 0.006);
+    g.gain.linearRampToValueAtTime(vol || 0.19, t0 + 0.011);
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
     osc.connect(g);
-    g.connect(masterComp || c.destination);
+    g.connect(masterFilter || masterComp || c.destination);
+    if (echoInput) { try { g.connect(echoInput); } catch (_) {} }
     osc.start(t0);
-    osc.stop(t0 + dur + 0.02);
+    osc.stop(t0 + dur + 0.025);
   }
 
   function playNoiseBurst(dur, freq, vol) {
@@ -349,46 +390,59 @@
     filt.type = "lowpass";
     filt.frequency.value = freq;
     const g = c.createGain();
-    g.gain.value = vol || 0.25;
+    g.gain.value = vol || 0.2;
     src.connect(filt);
     filt.connect(g);
-    g.connect(masterComp || c.destination);
+    g.connect(masterFilter || masterComp || c.destination);
     src.start(c.currentTime);
   }
 
   function sfxPaddle() {
-    playTone(230, 310, 0.075, "triangle", 0.22, 0);
+    playTone(240, 320, 0.08, "sine", 0.19, 0);
+    playTone(480, 480, 0.05, "triangle", 0.07, 0.008);
   }
 
   function sfxWall() {
-    playTone(170, 150, 0.045, "sine", 0.1, 0);
+    playTone(175, 152, 0.048, "sine", 0.09, 0);
   }
 
   function sfxBrickHit(armorLeft, comboN) {
     if (armorLeft > 0) {
-      playTone(340, 260, 0.09, "square", 0.12, 0);
+      playTone(440, 370, 0.095, "triangle", 0.14, 0);
+      playTone(880, 880, 0.075, "sine", 0.08, 0.006);
       return;
     }
     const notes = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66];
     const f = notes[Math.min(comboN, notes.length - 1)];
-    playTone(f, f * 1.03, 0.12, "triangle", 0.2, 0);
-    playTone(f * 2, f * 2, 0.07, "sine", 0.08, 0.01);
+    playTone(f, f * 1.02, 0.14, "sine", 0.19, 0);
+    playTone(f * 1.5, f * 1.5, 0.08, "triangle", 0.08, 0.012);
   }
 
   function sfxBomb() {
-    playNoiseBurst(0.28, 650, 0.35);
-    playTone(135, 38, 0.3, "sawtooth", 0.3, 0);
+    playNoiseBurst(0.26, 460, 0.26);
+    playTone(125, 44, 0.32, "sine", 0.26, 0);
+    playTone(190, 68, 0.24, "triangle", 0.12, 0.015);
   }
 
   function sfxPowerUp() {
     [587.33, 783.99, 1046.5].forEach(function (f, i) {
-      playTone(f, f, 0.14, "sine", 0.18, i * 0.045);
+      playTone(f, f, 0.15, "sine", 0.17, i * 0.045);
     });
   }
 
   function sfxLifeLost() {
-    playTone(280, 110, 0.28, "sawtooth", 0.24, 0);
-    playTone(180, 75, 0.32, "triangle", 0.2, 0.06);
+    playTone(329.63, 293.66, 0.15, "sine", 0.18, 0);
+    playTone(246.94, 220.0, 0.22, "triangle", 0.15, 0.07);
+  }
+
+  function sfxGameOver() {
+    if (window.DRReflexFX && window.DRReflexFX.playSoftLoss) {
+      window.DRReflexFX.playSoftLoss(soundOn);
+    } else {
+      [329.63, 293.66, 261.63, 220.0].forEach(function (f, i) {
+        playTone(f, f * 0.99, 0.28, "sine", 0.16, i * 0.095);
+      });
+    }
   }
 
   function sfxLevelClear() {
@@ -499,9 +553,16 @@
     );
     if (!fromBomb) maybeDropCapsule(b);
 
+    if (b.maxHp >= 2) {
+      hitstopLeft = Math.max(hitstopLeft, 0.032);
+      screenFlash = Math.max(screenFlash, 0.16);
+    }
+
     if (b.spec.bomb) {
       sfxBomb();
       shakeFrames = 8;
+      hitstopLeft = Math.max(hitstopLeft, 0.055);
+      screenFlash = Math.max(screenFlash, 0.34);
       bricks.forEach(function (other) {
         if (other !== b && other.hp > 0 && Math.abs(other.row - b.row) <= 1 && Math.abs(other.col - b.col) <= 1) {
           destroyBrick(other, now, true);
@@ -569,7 +630,7 @@
 
     const targetW = now < wideUntil ? BASE_PADDLE_W * 1.48 : BASE_PADDLE_W;
     paddle.w += (targetW - paddle.w) * 0.22;
-    if (paddle.recoil > 0) paddle.recoil = Math.max(0, paddle.recoil - dt * 28);
+    if (paddle.recoil > 0) paddle.recoil = Math.max(0, paddle.recoil - dt * 6.5);
 
     const prevPadX = paddle.x;
     const keySpd = 540;
@@ -625,7 +686,7 @@
           clampAntiLock(b);
           b.y = PADDLE_Y - BALL_R - 1;
           combo = 0;
-          paddle.recoil = 3.5;
+          paddle.recoil = 1.0;
           sfxPaddle();
 
           if (magnetActive) {
@@ -722,9 +783,13 @@
       sfxLevelClear();
       if (score > getBest()) saveBest(score);
       if (window.DRReflexFX && canvas && canvas.parentElement) {
-        window.DRReflexFX.confetti(canvas.parentElement, 34);
+        (window.DRReflexFX.bloom || window.DRReflexFX.confetti)(canvas.parentElement, 32);
       }
-      showOverlay("level_clear");
+      if (window.requestAnimationFrame) {
+        pendingOverlay = { kind: "level_clear", isBest: false, left: 0.55 };
+      } else {
+        showOverlay("level_clear");
+      }
     }
 
     syncStats(now);
@@ -735,12 +800,20 @@
     const prev = getBest();
     const isBest = score > prev && score > 0;
     if (isBest) saveBest(score);
-    sfxLifeLost();
-    if (isBest && window.DRReflexFX && canvas && canvas.parentElement) {
-      window.DRReflexFX.confetti(canvas.parentElement, 38);
+    if (isBest) {
+      sfxLevelClear();
+      if (window.DRReflexFX && canvas && canvas.parentElement) {
+        (window.DRReflexFX.bloom || window.DRReflexFX.confetti)(canvas.parentElement, 32);
+      }
+    } else {
+      sfxGameOver();
     }
     syncStats(Date.now());
-    showOverlay("over", isBest);
+    if (window.requestAnimationFrame) {
+      pendingOverlay = { kind: "over", isBest: isBest, left: 0.55 };
+    } else {
+      showOverlay("over", isBest);
+    }
   }
 
   function syncStats(now) {
@@ -868,6 +941,12 @@
       roundRectPath(ctx, br.x + 3, br.y + 2.5, br.w - 6, br.h * 0.32, 3);
       ctx.fill();
 
+      if (br.flash > 0) {
+        ctx.fillStyle = "rgba(255, 250, 232, " + (br.flash * 0.72).toFixed(3) + ")";
+        roundRectPath(ctx, br.x, br.y, br.w, br.h, 5);
+        ctx.fill();
+      }
+
       // Cracks on damaged armored bricks
       if (br.hp < br.maxHp) {
         ctx.strokeStyle = "rgba(20, 24, 33, 0.72)";
@@ -916,20 +995,23 @@
       ctx.restore();
     });
 
-    // Sculpted Walnut & Brass Paddle
-    const py = PADDLE_Y + paddle.recoil;
-    const px = paddle.x - paddle.w / 2;
+    // Sculpted Walnut & Brass Paddle with elastic squash & rebound
+    const sq = paddle.recoil || 0;
+    const pw = paddle.w * (1 + sq * 0.06);
+    const ph = PADDLE_H * (1 - sq * 0.22);
+    const py = PADDLE_Y + sq * 3.5;
+    const px = paddle.x - pw / 2;
     ctx.save();
-    roundRectPath(ctx, px + 2, py + 4, paddle.w, PADDLE_H, 8);
+    roundRectPath(ctx, px + 2, py + 4, pw, ph, 8);
     ctx.fillStyle = "rgba(0, 0, 0, 0.48)";
     ctx.fill();
 
-    const pGrad = ctx.createLinearGradient(px, py, px, py + PADDLE_H);
+    const pGrad = ctx.createLinearGradient(px, py, px, py + ph);
     pGrad.addColorStop(0, "#FDE68A");
     pGrad.addColorStop(0.28, "#D49A2A");
     pGrad.addColorStop(0.55, "#5A3016");
     pGrad.addColorStop(1, "#2B1407");
-    roundRectPath(ctx, px, py, paddle.w, PADDLE_H, 8);
+    roundRectPath(ctx, px, py, pw, ph, 8);
     ctx.fillStyle = pGrad;
     ctx.fill();
     ctx.strokeStyle = now < magnetUntil ? "#60A5FA" : "#F6C445";
@@ -938,7 +1020,7 @@
 
     // Glowing jewel center bar on paddle
     ctx.fillStyle = now < fireUntil ? "#FB923C" : "#FFE082";
-    roundRectPath(ctx, paddle.x - paddle.w * 0.18, py + 5, paddle.w * 0.36, 5, 2.5);
+    roundRectPath(ctx, paddle.x - pw * 0.18, py + ph * 0.32, pw * 0.36, Math.max(3, ph * 0.32), 2.5);
     ctx.fill();
     ctx.restore();
 
@@ -1036,6 +1118,8 @@
 
   function render(now, dt) {
     if (!ctx) return;
+    const stepDt = dt || 0.016;
+    if (screenFlash > 0) screenFlash = Math.max(0, screenFlash - stepDt * 2.2);
     ctx.save();
     if (shakeFrames > 0) {
       const mag = shakeFrames * 0.85;
@@ -1043,7 +1127,11 @@
       shakeFrames -= 1;
     }
     drawArena(now);
-    drawFX(dt || 0.016);
+    drawFX(pendingOverlay ? stepDt * 0.38 : stepDt);
+    if (screenFlash > 0.01) {
+      ctx.fillStyle = "rgba(255, 245, 210, " + (screenFlash * 0.55).toFixed(3) + ")";
+      ctx.fillRect(0, 0, LW, LH);
+    }
     ctx.restore();
   }
 
@@ -1051,7 +1139,22 @@
     const now = Date.now();
     const dt = lastFrameAt ? Math.min(0.032, Math.max(0.001, (ts - lastFrameAt) / 1000)) : 0.016;
     lastFrameAt = ts;
-    stepPhysics(dt, now);
+    if (hitstopLeft > 0) {
+      hitstopLeft = Math.max(0, hitstopLeft - dt);
+    } else {
+      stepPhysics(dt, now);
+    }
+    if (pendingOverlay) {
+      pendingOverlay.left -= dt;
+      if (pendingOverlay.left <= 0) {
+        const info = pendingOverlay;
+        pendingOverlay = null;
+        showOverlay(info.kind, info.isBest);
+        if (window.DRReflexFX && window.DRReflexFX.shimmer && overlayEl) {
+          window.DRReflexFX.shimmer(overlayEl);
+        }
+      }
+    }
     render(now, dt);
     rafId = window.requestAnimationFrame(loop);
   }
@@ -1091,6 +1194,9 @@
     wideUntil = 0;
     fireUntil = 0;
     magnetUntil = 0;
+    hitstopLeft = 0;
+    screenFlash = 0;
+    pendingOverlay = null;
     particles = [];
     rings = [];
     floaters = [];
@@ -1100,7 +1206,7 @@
     state = "running";
     showOverlay("none");
     syncStats(Date.now());
-    playTone(440, 660, 0.12, "triangle", 0.16, 0);
+    playTone(440, 620, 0.12, "sine", 0.14, 0);
   }
 
   function nextLevel() {
@@ -1108,6 +1214,9 @@
     wideUntil = 0;
     fireUntil = 0;
     magnetUntil = 0;
+    hitstopLeft = 0;
+    screenFlash = 0;
+    pendingOverlay = null;
     particles = [];
     rings = [];
     floaters = [];

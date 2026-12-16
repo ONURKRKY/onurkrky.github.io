@@ -163,6 +163,8 @@
   let soundOn = true;
   let audioCtx = null;
   let masterComp = null;
+  let masterFilter = null;
+  let echoInput = null;
 
   let segments = [];
   let dir = { x: 1, y: 0 };
@@ -178,11 +180,17 @@
   let lastEatAt = 0;
   let chillUntil = 0;
   let chompUntil = 0;
+  let hitstopUntil = 0;
+  let screenFlash = 0;
+  let overAnimStart = 0;
+  let overOverlayPending = false;
+  let overIsBest = false;
   let shakeFrames = 0;
 
   let particles = [];
   let rings = [];
   let floaters = [];
+  let gulpWaves = [];
 
   let lastTickAt = 0;
   let lastFrameAt = 0;
@@ -237,6 +245,40 @@
       } catch (_) {
         masterComp = audioCtx.destination;
       }
+      try {
+        if (audioCtx.createBiquadFilter) {
+          masterFilter = audioCtx.createBiquadFilter();
+          masterFilter.type = "lowpass";
+          masterFilter.frequency.setValueAtTime(1750, audioCtx.currentTime);
+          masterFilter.Q.setValueAtTime(0.7, audioCtx.currentTime);
+          masterFilter.connect(masterComp || audioCtx.destination);
+        } else {
+          masterFilter = masterComp || audioCtx.destination;
+        }
+      } catch (_) {
+        masterFilter = masterComp || audioCtx.destination;
+      }
+      try {
+        if (audioCtx.createDelay && audioCtx.createBiquadFilter) {
+          const delay = audioCtx.createDelay(0.5);
+          delay.delayTime.setValueAtTime(0.068, audioCtx.currentTime);
+          const lp = audioCtx.createBiquadFilter();
+          lp.type = "lowpass";
+          lp.frequency.setValueAtTime(1100, audioCtx.currentTime);
+          const fb = audioCtx.createGain();
+          fb.gain.setValueAtTime(0.15, audioCtx.currentTime);
+          const wet = audioCtx.createGain();
+          wet.gain.setValueAtTime(0.16, audioCtx.currentTime);
+          delay.connect(lp);
+          lp.connect(fb);
+          fb.connect(delay);
+          lp.connect(wet);
+          wet.connect(masterComp || audioCtx.destination);
+          echoInput = delay;
+        }
+      } catch (_) {
+        echoInput = null;
+      }
     }
     if (audioCtx.state === "suspended") {
       try { audioCtx.resume(); } catch (_) {}
@@ -249,20 +291,22 @@
     const c = ensureAudio();
     if (!c) return;
     const t0 = c.currentTime + (delay || 0);
+    const safeType = (type === "sine" || type === "triangle") ? type : "sine";
     const osc = c.createOscillator();
     const g = c.createGain();
-    osc.type = type || "triangle";
+    osc.type = safeType;
     osc.frequency.setValueAtTime(freq0, t0);
     if (freq1 && freq1 !== freq0) {
-      osc.frequency.exponentialRampToValueAtTime(Math.max(30, freq1), t0 + dur);
+      osc.frequency.exponentialRampToValueAtTime(Math.max(40, freq1), t0 + dur);
     }
     g.gain.setValueAtTime(0.0001, t0);
-    g.gain.linearRampToValueAtTime(vol || 0.2, t0 + 0.008);
+    g.gain.linearRampToValueAtTime(vol || 0.18, t0 + 0.012);
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
     osc.connect(g);
-    g.connect(masterComp || c.destination);
+    g.connect(masterFilter || masterComp || c.destination);
+    if (echoInput) { try { g.connect(echoInput); } catch (_) {} }
     osc.start(t0);
-    osc.stop(t0 + dur + 0.02);
+    osc.stop(t0 + dur + 0.025);
   }
 
   function playCrunchNoise(vol) {
@@ -279,44 +323,49 @@
     src.buffer = buf;
     const filt = c.createBiquadFilter();
     filt.type = "bandpass";
-    filt.frequency.value = 1850;
-    filt.Q.value = 1.6;
+    filt.frequency.value = 1350;
+    filt.Q.value = 1.2;
     const g = c.createGain();
-    g.gain.value = vol || 0.24;
+    g.gain.value = vol || 0.16;
     src.connect(filt);
     filt.connect(g);
-    g.connect(masterComp || c.destination);
+    g.connect(masterFilter || masterComp || c.destination);
     src.start(c.currentTime);
   }
 
   function sfxTurn() {
-    playTone(215, 290, 0.045, "triangle", 0.055, 0);
+    playTone(230, 295, 0.048, "sine", 0.055, 0);
   }
 
   function sfxEatRuby(cMult) {
     const scale = [523.25, 587.33, 659.25, 783.99, 880.0];
     const root = scale[Math.min(cMult - 1, scale.length - 1)];
-    playCrunchNoise(0.22);
-    playTone(root, root * 1.03, 0.13, "triangle", 0.22, 0);
-    playTone(root * 1.5, root * 1.5, 0.11, "sine", 0.14, 0.025);
+    playCrunchNoise(0.14);
+    playTone(root, root * 1.02, 0.15, "sine", 0.2, 0);
+    playTone(root * 1.5, root * 1.5, 0.12, "triangle", 0.11, 0.022);
   }
 
   function sfxEatCrown() {
-    playCrunchNoise(0.24);
+    playCrunchNoise(0.16);
     [783.99, 987.77, 1174.66, 1567.98].forEach(function (f, i) {
-      playTone(f, f, 0.18, i === 3 ? "sine" : "triangle", 0.22, i * 0.055);
+      playTone(f, f, 0.2, i === 3 ? "sine" : "triangle", 0.19, i * 0.055);
     });
   }
 
   function sfxEatChill() {
-    playTone(880, 1318.5, 0.18, "sine", 0.2, 0);
-    playTone(1318.5, 1760, 0.22, "triangle", 0.14, 0.05);
+    playTone(880, 1174.66, 0.18, "sine", 0.17, 0);
+    playTone(1318.51, 1567.98, 0.22, "triangle", 0.12, 0.05);
   }
 
   function sfxCrash() {
-    playCrunchNoise(0.32);
-    playTone(150, 42, 0.28, "sawtooth", 0.28, 0);
-    playTone(95, 36, 0.32, "triangle", 0.24, 0.04);
+    playTone(135, 68, 0.18, "sine", 0.18, 0);
+    if (window.DRReflexFX && window.DRReflexFX.playSoftLoss) {
+      window.DRReflexFX.playSoftLoss(soundOn);
+    } else {
+      [329.63, 293.66, 261.63, 220.0].forEach(function (f, i) {
+        playTone(f, f * 0.99, 0.26, "sine", 0.16, 0.04 + i * 0.095);
+      });
+    }
   }
 
   function sfxNewBest() {
@@ -363,10 +412,16 @@
     lastEatAt = 0;
     chillUntil = 0;
     chompUntil = 0;
+    hitstopUntil = 0;
+    screenFlash = 0;
+    overAnimStart = 0;
+    overOverlayPending = false;
+    overIsBest = false;
     shakeFrames = 0;
     particles = [];
     rings = [];
     floaters = [];
+    gulpWaves = [];
     crown = null;
     chill = null;
     ruby = randomEmptyCell() || { x: 14, y: cy };
@@ -479,6 +534,11 @@
     if (growing) {
       segments.push({ x: oldTail.x, y: oldTail.y, prevX: oldTail.x, prevY: oldTail.y });
       chompUntil = now + 220;
+      gulpWaves.push({
+        pos: 0.2,
+        color: eatCrown ? "#FDE047" : (eatChill ? "#7DD3FC" : "#FFE082"),
+        amp: eatCrown ? 0.34 : 0.24
+      });
 
       if (lastEatAt > 0 && now - lastEatAt <= COMBO_WINDOW_MS) {
         combo = Math.min(5, combo + 1);
@@ -509,13 +569,15 @@
           if (sPos) chill = { x: sPos.x, y: sPos.y, bornAt: now, expiresAt: now + CHILL_LIFE_MS };
         }
         if (applesEaten % 10 === 0 && window.DRReflexFX && canvas && canvas.parentElement) {
-          window.DRReflexFX.confetti(canvas.parentElement, 22);
+          (window.DRReflexFX.bloom || window.DRReflexFX.confetti)(canvas.parentElement, 22);
         }
       }
 
       if (eatCrown) {
         const ptsC = 50 * combo;
         score += ptsC;
+        hitstopUntil = now + 52;
+        screenFlash = 0.36;
         sfxEatCrown();
         spawnBurst(nx, ny, "#FFE082", "#F59E0B", 24);
         addFloater(nx, ny, "+" + ptsC + " 👑", "#FDE047");
@@ -538,25 +600,32 @@
 
   function triggerGameOver(now, victory) {
     state = "over";
-    shakeFrames = victory ? 0 : 9;
+    shakeFrames = victory ? 0 : 7;
     const prevBest = getBest();
     const isBest = score > prevBest && score > 0;
     if (isBest) saveBest(score);
 
+    overAnimStart = now;
+    overOverlayPending = true;
+    overIsBest = isBest;
+
     if (victory || isBest) {
       sfxNewBest();
       if (window.DRReflexFX && canvas && canvas.parentElement) {
-        window.DRReflexFX.confetti(canvas.parentElement, 38);
+        (window.DRReflexFX.bloom || window.DRReflexFX.confetti)(canvas.parentElement, 32);
       }
     } else {
       sfxCrash();
     }
 
     if (!victory) {
-      spawnBurst(segments[0].x, segments[0].y, "#EF4444", "#FFE082", 22);
+      spawnBurst(segments[0].x, segments[0].y, "#F59E0B", "#FFE082", 22);
     }
     syncStats(now);
-    showOverlay("over", isBest);
+    if (!window.requestAnimationFrame) {
+      overOverlayPending = false;
+      showOverlay("over", isBest);
+    }
   }
 
   function syncStats(now) {
@@ -818,18 +887,38 @@
     });
 
     const chilled = now < chillUntil && state === "running";
+    const overWaveProgress = state === "over" && overAnimStart > 0
+      ? Math.min(1.25, (now - overAnimStart) / 550)
+      : 0;
 
     // Body segments from tail to neck
     for (let i = pts.length - 1; i >= 1; i--) {
       const ratio = 1 - i / Math.max(pts.length, 4);
-      const radius = cell * (0.24 + 0.2 * ratio);
+      let gulpBoost = 0;
+      let gulpColor = null;
+      for (let w = 0; w < gulpWaves.length; w++) {
+        const gw = gulpWaves[w];
+        const b = Math.exp(-Math.pow(i - gw.pos, 2) * 0.55) * gw.amp;
+        if (b > gulpBoost) {
+          gulpBoost = b;
+          gulpColor = gw.color;
+        }
+      }
+      const radius = cell * (0.24 + 0.2 * ratio) * (1 + gulpBoost);
+      const segFade = overWaveProgress > 0
+        ? Math.max(0.28, 1 - Math.max(0, overWaveProgress * pts.length - i) * 0.14)
+        : 1;
+      const isGoldFade = overWaveProgress > 0 && i <= overWaveProgress * pts.length;
       const p0 = pts[i];
       const p1 = pts[i - 1];
       const dist = Math.hypot(p1.x - p0.x, p1.y - p0.y);
 
+      ctx.save();
+      ctx.globalAlpha = segFade;
+
       // Draw smooth rounded bridge only if adjacent (skip across portal wraps)
       if (dist < cell * 2.1) {
-        ctx.strokeStyle = chilled ? "#0284C7" : "#065F46";
+        ctx.strokeStyle = isGoldFade ? "#92400E" : (chilled ? "#0284C7" : "#065F46");
         ctx.lineWidth = radius * 2;
         ctx.lineCap = "round";
         ctx.beginPath();
@@ -842,7 +931,11 @@
         p0.x - radius * 0.28, p0.y - radius * 0.3, radius * 0.1,
         p0.x, p0.y, radius
       );
-      if (chilled) {
+      if (isGoldFade) {
+        grad.addColorStop(0, "#FEF3C7");
+        grad.addColorStop(0.55, "#F59E0B");
+        grad.addColorStop(1, "#78350F");
+      } else if (chilled) {
         grad.addColorStop(0, "#BAE6FD");
         grad.addColorStop(0.55, "#0EA5E9");
         grad.addColorStop(1, "#075985");
@@ -861,6 +954,12 @@
       ctx.arc(p0.x, p0.y, radius, 0, Math.PI * 2);
       ctx.fill();
 
+      if (gulpBoost > 0.08 && gulpColor) {
+        ctx.strokeStyle = gulpColor;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+      }
+
       // Golden dorsal scale diamond
       if (i % 2 === 1 && i < pts.length - 1) {
         ctx.fillStyle = "rgba(246, 196, 69, 0.72)";
@@ -868,6 +967,7 @@
         ctx.arc(p0.x, p0.y, radius * 0.3, 0, Math.PI * 2);
         ctx.fill();
       }
+      ctx.restore();
     }
 
     // Sculpted Serpent Head
@@ -1008,8 +1108,15 @@
     }
   }
 
-  function render(now, alpha) {
+  function render(now, alpha, dtSec) {
     if (!ctx) return;
+    const dt = dtSec || 0.016;
+    for (let i = gulpWaves.length - 1; i >= 0; i--) {
+      gulpWaves[i].pos += dt * 13.5;
+      if (gulpWaves[i].pos > segments.length + 1.5) gulpWaves.splice(i, 1);
+    }
+    if (screenFlash > 0) screenFlash = Math.max(0, screenFlash - dt * 1.8);
+
     const cell = boardPx / GRID;
     ctx.save();
     if (shakeFrames > 0) {
@@ -1023,22 +1130,35 @@
     drawChillGem(chill, cell, now);
     drawSnake(cell, alpha, now);
     drawFX();
+    if (screenFlash > 0.01) {
+      ctx.fillStyle = "rgba(255, 224, 130, " + (screenFlash * 0.45).toFixed(3) + ")";
+      ctx.fillRect(0, 0, boardPx, boardPx);
+    }
     ctx.restore();
   }
 
   function loop(ts) {
     const now = Date.now();
+    const dt = lastFrameAt ? Math.min(0.032, Math.max(0.001, (ts - lastFrameAt) / 1000)) : 0.016;
     let alpha = 1;
     if (state === "running") {
-      const tickMs = getTickMs(now);
-      if (now - lastTickAt >= tickMs) {
-        lastTickAt = now;
-        tickLogic(now);
+      if (now >= hitstopUntil) {
+        const tickMs = getTickMs(now);
+        if (now - lastTickAt >= tickMs) {
+          lastTickAt = now;
+          tickLogic(now);
+        }
+        alpha = state === "running" ? Math.min(1, (now - lastTickAt) / getTickMs(now)) : 1;
       }
-      alpha = state === "running" ? Math.min(1, (now - lastTickAt) / getTickMs(now)) : 1;
       syncStats(now);
+    } else if (state === "over" && overOverlayPending && now - overAnimStart >= 550) {
+      overOverlayPending = false;
+      showOverlay("over", overIsBest);
+      if (window.DRReflexFX && window.DRReflexFX.shimmer && overlayEl) {
+        window.DRReflexFX.shimmer(overlayEl);
+      }
     }
-    render(now, alpha);
+    render(now, alpha, dt);
     lastFrameAt = ts;
     rafId = window.requestAnimationFrame(loop);
   }
@@ -1062,7 +1182,7 @@
     lastTickAt = Date.now();
     showOverlay("none");
     syncStats(lastTickAt);
-    playTone(440, 660, 0.12, "triangle", 0.16, 0);
+    playTone(440, 620, 0.12, "sine", 0.14, 0);
   }
 
   function togglePause() {

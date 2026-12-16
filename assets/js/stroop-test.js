@@ -147,30 +147,9 @@
   let currentInk = "red";
   let bestScore = 0;
   let soundOn = true;
-  let audioCtx = null;
   let penaltyTimer = null;
 
   let elScore, elTime, elAcc, elBest, elRule, elWordCard, elWord, elStreak, elChoices, elOverlay, elPenalty, elSoundBtn;
-
-  function playTone(freq, dur, type, vol) {
-    if (!soundOn) return;
-    try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      if (!audioCtx) audioCtx = new AC();
-      if (audioCtx.state === "suspended") audioCtx.resume();
-      const osc = audioCtx.createOscillator();
-      const g = audioCtx.createGain();
-      osc.type = type || "sine";
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      g.gain.setValueAtTime(vol || 0.07, audioCtx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
-      osc.connect(g);
-      g.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + dur);
-    } catch (_) {}
-  }
 
   function loadBest() {
     try {
@@ -309,7 +288,11 @@
       '<button type="button" class="btn-gold" onclick="stGame.start()">' + t.doneBtn + "</button>";
     if (window.DRReflexFX) {
       window.DRReflexFX.countUp(document.getElementById("stFinalScore"), score, "", 560);
-      window.DRReflexFX.confetti(elOverlay, 36);
+      (window.DRReflexFX.bloom || window.DRReflexFX.confetti)(elOverlay, 34);
+      if (window.DRReflexFX.shimmer) {
+        const pill = elOverlay.querySelector(".st-rank-pill");
+        if (pill) window.DRReflexFX.shimmer(pill);
+      }
     } else {
       const fs = document.getElementById("stFinalScore");
       if (fs) fs.textContent = String(score);

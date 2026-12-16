@@ -150,6 +150,8 @@
   let soundOn = true;
   let audioCtx = null;
   let masterComp = null;
+  let masterFilter = null;
+  let echoInput = null;
 
   let stack = [];
   let moving = null;
@@ -165,6 +167,11 @@
   let maxStreak = 0;
   let cameraY = 0;
   let targetCameraY = 0;
+  let cameraZoom = 1;
+  let targetZoom = 1;
+  let pendingOver = false;
+  let overTimer = 0;
+  let overIsBest = false;
   let baseHue = 152;
   let lastFrameAt = 0;
   let rafId = null;
@@ -206,6 +213,40 @@
       } catch (_) {
         masterComp = audioCtx.destination;
       }
+      try {
+        if (audioCtx.createBiquadFilter) {
+          masterFilter = audioCtx.createBiquadFilter();
+          masterFilter.type = "lowpass";
+          masterFilter.frequency.setValueAtTime(1750, audioCtx.currentTime);
+          masterFilter.Q.setValueAtTime(0.7, audioCtx.currentTime);
+          masterFilter.connect(masterComp || audioCtx.destination);
+        } else {
+          masterFilter = masterComp || audioCtx.destination;
+        }
+      } catch (_) {
+        masterFilter = masterComp || audioCtx.destination;
+      }
+      try {
+        if (audioCtx.createDelay && audioCtx.createBiquadFilter) {
+          const delay = audioCtx.createDelay(0.5);
+          delay.delayTime.setValueAtTime(0.068, audioCtx.currentTime);
+          const lp = audioCtx.createBiquadFilter();
+          lp.type = "lowpass";
+          lp.frequency.setValueAtTime(1100, audioCtx.currentTime);
+          const fb = audioCtx.createGain();
+          fb.gain.setValueAtTime(0.16, audioCtx.currentTime);
+          const wet = audioCtx.createGain();
+          wet.gain.setValueAtTime(0.18, audioCtx.currentTime);
+          delay.connect(lp);
+          lp.connect(fb);
+          fb.connect(delay);
+          lp.connect(wet);
+          wet.connect(masterComp || audioCtx.destination);
+          echoInput = delay;
+        }
+      } catch (_) {
+        echoInput = null;
+      }
     }
     if (audioCtx.state === "suspended") {
       try { audioCtx.resume(); } catch (_) {}
@@ -218,39 +259,48 @@
     const c = ensureAudio();
     if (!c) return;
     const t0 = c.currentTime + (delay || 0);
+    const safeType = (type === "sine" || type === "triangle") ? type : "sine";
     const osc = c.createOscillator();
     const g = c.createGain();
-    osc.type = type || "triangle";
+    osc.type = safeType;
     osc.frequency.setValueAtTime(f0, t0);
-    if (f1 && f1 !== f0) osc.frequency.exponentialRampToValueAtTime(Math.max(30, f1), t0 + dur);
+    if (f1 && f1 !== f0) osc.frequency.exponentialRampToValueAtTime(Math.max(40, f1), t0 + dur);
     g.gain.setValueAtTime(0.0001, t0);
-    g.gain.linearRampToValueAtTime(vol || 0.22, t0 + 0.008);
+    g.gain.linearRampToValueAtTime(vol || 0.19, t0 + 0.012);
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
     osc.connect(g);
-    g.connect(masterComp || c.destination);
+    g.connect(masterFilter || masterComp || c.destination);
+    if (echoInput) { try { g.connect(echoInput); } catch (_) {} }
     osc.start(t0);
-    osc.stop(t0 + dur + 0.02);
+    osc.stop(t0 + dur + 0.025);
   }
 
   function sfxSlice() {
-    playTone(235, 140, 0.095, "triangle", 0.22, 0);
+    playTone(220, 132, 0.11, "sine", 0.2, 0);
+    playTone(330, 198, 0.075, "triangle", 0.08, 0.008);
   }
 
   function sfxPerfect(streak) {
     const f = PERFECT_SCALE[Math.min(streak - 1, PERFECT_SCALE.length - 1)];
-    playTone(f, f * 1.01, 0.24, "sine", 0.26, 0);
-    playTone(f * 1.5, f * 1.5, 0.16, "triangle", 0.14, 0.02);
+    playTone(f, f * 1.005, 0.26, "sine", 0.22, 0);
+    playTone(f * 1.5, f * 1.5, 0.18, "triangle", 0.11, 0.018);
+    playTone(f * 2, f * 2, 0.14, "sine", 0.06, 0.032);
   }
 
   function sfxExpand() {
-    [659.25, 880, 1174.66, 1567.98].forEach(function (f, i) {
-      playTone(f, f, 0.18, "sine", 0.18, i * 0.04);
+    [523.25, 659.25, 783.99, 987.77, 1174.66].forEach(function (f, i) {
+      playTone(f, f, 0.22, i >= 3 ? "sine" : "triangle", 0.17, i * 0.045);
     });
   }
 
   function sfxMiss() {
-    playTone(210, 72, 0.34, "sawtooth", 0.24, 0);
-    playTone(135, 55, 0.36, "triangle", 0.22, 0.05);
+    if (window.DRReflexFX && window.DRReflexFX.playSoftLoss) {
+      window.DRReflexFX.playSoftLoss(soundOn);
+    } else {
+      [329.63, 293.66, 261.63, 220.0].forEach(function (f, i) {
+        playTone(f, f * 0.992, 0.28, "sine", 0.16, i * 0.095);
+      });
+    }
   }
 
   function sfxNewBest() {
@@ -318,6 +368,11 @@
     maxStreak = 0;
     cameraY = 0;
     targetCameraY = 0;
+    cameraZoom = 1;
+    targetZoom = 1;
+    pendingOver = false;
+    overTimer = 0;
+    overIsBest = false;
     spawnMovingLayer();
     syncStats();
   }
@@ -382,7 +437,9 @@
         w: newW,
         d: newD,
         z: moving.z,
-        hue: moving.hue
+        hue: moving.hue,
+        bounce: 1.0,
+        perfectGlow: 1.0
       };
       stack.push(placed);
       floors += 1;
@@ -409,7 +466,7 @@
       }
 
       if (floors % 10 === 0 && window.DRReflexFX && canvas && canvas.parentElement) {
-        window.DRReflexFX.confetti(canvas.parentElement, 24);
+        (window.DRReflexFX.bloom || window.DRReflexFX.confetti)(canvas.parentElement, 24);
       }
 
       spawnMovingLayer();
@@ -457,7 +514,9 @@
       w: axis === "x" ? overlapSize : prev.w,
       d: axis === "y" ? overlapSize : prev.d,
       z: moving.z,
-      hue: moving.hue
+      hue: moving.hue,
+      bounce: 1.0,
+      perfectGlow: 0
     };
     stack.push(placed);
     floors += 1;
@@ -497,16 +556,26 @@
     const isBest = floors > prevBest && floors > 0;
     if (isBest) saveBest(floors);
 
+    overIsBest = isBest;
+    targetZoom = Math.max(0.66, 1 - Math.min(floors, 26) * 0.011);
+    targetCameraY = Math.max(0, (floors - 5) * LAYER_H * 0.62);
+
     if (isBest) {
       sfxNewBest();
       if (window.DRReflexFX && canvas && canvas.parentElement) {
-        window.DRReflexFX.confetti(canvas.parentElement, 38);
+        (window.DRReflexFX.bloom || window.DRReflexFX.confetti)(canvas.parentElement, 32);
       }
     } else {
       sfxMiss();
     }
     syncStats();
-    showOverlay("over", isBest);
+    if (window.requestAnimationFrame) {
+      pendingOver = true;
+      overTimer = 0.65;
+    } else {
+      pendingOver = false;
+      showOverlay("over", isBest);
+    }
   }
 
   function syncStats() {
@@ -557,7 +626,8 @@
   function drawIsoBlock(b, alpha) {
     const hw = b.w / 2;
     const hd = b.d / 2;
-    const zTop = b.z + 1;
+    const sq = b.bounce ? Math.sin(b.bounce * Math.PI) * 0.22 * b.bounce : 0;
+    const zTop = b.z + 1 - sq;
     const zBot = b.z;
 
     const pTopN = iso(b.x - hw, b.y - hd, zTop);
@@ -581,6 +651,11 @@
     ctx.lineTo(pTopW.sx, pTopW.sy);
     ctx.closePath();
     ctx.fill();
+
+    if (b.perfectGlow > 0.01) {
+      ctx.fillStyle = "rgba(255, 244, 196, " + (b.perfectGlow * 0.62).toFixed(3) + ")";
+      ctx.fill();
+    }
 
     // Subtle specular gleam along top edge
     ctx.strokeStyle = "rgba(255, 255, 255, 0.36)";
@@ -611,7 +686,14 @@
   }
 
   function update(dt) {
-    cameraY += (targetCameraY - cameraY) * Math.min(1, dt * 7.5);
+    cameraY += (targetCameraY - cameraY) * Math.min(1, dt * 6.5);
+    cameraZoom += (targetZoom - cameraZoom) * Math.min(1, dt * 4.2);
+
+    const startIdx = Math.max(0, stack.length - 6);
+    for (let i = startIdx; i < stack.length; i++) {
+      if (stack[i].bounce > 0) stack[i].bounce = Math.max(0, stack[i].bounce - dt * 4.8);
+      if (stack[i].perfectGlow > 0) stack[i].perfectGlow = Math.max(0, stack[i].perfectGlow - dt * 2.8);
+    }
 
     motes.forEach(function (m) {
       m.y += m.vy * dt;
@@ -633,13 +715,25 @@
       }
     }
 
+    if (state === "over" && pendingOver) {
+      overTimer -= dt;
+      if (overTimer <= 0) {
+        pendingOver = false;
+        showOverlay("over", overIsBest);
+        if (window.DRReflexFX && window.DRReflexFX.shimmer && overlayEl) {
+          window.DRReflexFX.shimmer(overlayEl);
+        }
+      }
+    }
+
+    const debDt = state === "over" ? dt * 0.42 : dt;
     for (let i = debris.length - 1; i >= 0; i--) {
       const d = debris[i];
-      d.x += d.vx * dt;
-      d.y += d.vy * dt;
-      d.vz -= 16 * dt;
-      d.z += d.vz * dt;
-      d.alpha -= 1.05 * dt;
+      d.x += d.vx * debDt;
+      d.y += d.vy * debDt;
+      d.vz -= 16 * debDt;
+      d.z += d.vz * debDt;
+      d.alpha -= 1.05 * debDt;
       if (d.alpha <= 0) debris.splice(i, 1);
     }
 
@@ -700,7 +794,13 @@
       ctx.stroke();
     });
 
-    // Dark walnut & brass pedestal beneath floor 0
+    // Dark walnut & brass pedestal beneath floor 0 + world zoom
+    ctx.save();
+    if (Math.abs(cameraZoom - 1) > 0.002) {
+      ctx.translate(LW * 0.5, LH * 0.58);
+      ctx.scale(cameraZoom, cameraZoom);
+      ctx.translate(-LW * 0.5, -LH * 0.58);
+    }
     drawIsoBlock({ x: 0, y: 0, w: BASE_SIZE + 26, d: BASE_SIZE + 26, z: -1, hue: 30 }, 0.85);
 
     // Render visible tower layers bottom to top
@@ -736,6 +836,7 @@
     debris.forEach(function (d) {
       drawIsoBlock(d, d.alpha);
     });
+    ctx.restore();
 
     sparks.forEach(function (s) {
       ctx.save();
@@ -793,7 +894,7 @@
     state = "running";
     showOverlay("none");
     syncStats();
-    playTone(440, 660, 0.12, "triangle", 0.16, 0);
+    playTone(440, 620, 0.12, "sine", 0.14, 0);
   }
 
   function togglePause() {

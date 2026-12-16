@@ -1,19 +1,19 @@
-/* Darkrock Games Studio — Modern Classic Club Light Theme */
+/* Darkrock Games Studio — DR Emblem Studio Light Theme */
 :root {
   --bg-dark: #EFF1F5;
   --bg-surface: #F7F8FA;
   --bg-card: #FFFFFF;
   --bg-elevated: #E6E9EF;
-  --gold-primary: #059669;
-  --gold-light: #047857;
-  --gold-bright: #10B981;
-  --accent-gold: #059669;
-  --gold-glow: rgba(5, 150, 105, 0.14);
+  --gold-primary: #C48B08;
+  --gold-light: #9A6700;
+  --gold-bright: #F6C445;
+  --accent-gold: #C48B08;
+  --gold-glow: rgba(234, 179, 34, 0.22);
   --text-main: #141821;
   --text-muted: #475569;
   --text-subtle: #64748B;
   --border-gold: rgba(15, 23, 42, 0.12);
-  --border-gold-hover: rgba(5, 150, 105, 0.5);
+  --border-gold-hover: rgba(214, 155, 14, 0.6);
 }
 
 body {
@@ -41,8 +41,8 @@ body {
 }
 
 .brand-emblem {
-  border-color: rgba(15, 23, 42, 0.16);
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
+  border-color: rgba(234, 179, 34, 0.55);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.15);
 }
 
 .nav-link,
@@ -53,8 +53,8 @@ body {
 .nav-link:hover,
 .site-nav a:hover,
 .site-nav a.active {
-  color: #047857;
-  border-bottom-color: #059669;
+  color: #141821;
+  border-bottom-color: #EAB322;
 }
 
 .mobile-menu-btn,
@@ -69,7 +69,7 @@ summary.lang-dropdown-btn {
 .lang-dropdown-btn:hover,
 summary.lang-dropdown-btn:hover {
   background: #EEF1F6;
-  border-color: #059669;
+  border-color: #D69B0E;
 }
 
 .mobile-menu-btn svg {
@@ -95,13 +95,13 @@ summary.lang-dropdown-btn svg {
 .lang-option:hover,
 .lang-dropdown-menu a.lang-option:hover {
   background: #F1F5F9;
-  color: #047857;
+  color: #141821;
 }
 
 .lang-option.selected,
 .lang-dropdown-menu a.lang-option.selected {
-  background: #E6F5EF;
-  color: #065F46;
+  background: #17191F;
+  color: #F6C445;
   font-weight: 700;
 }
 
@@ -122,7 +122,7 @@ summary.lang-dropdown-btn svg {
   .navbar.menu-open .nav-link:hover,
   .site-header.menu-open .site-nav a:hover,
   .site-header.menu-open .site-nav a.active {
-    color: #047857;
+    color: #9A6700;
   }
 }
 
@@ -158,21 +158,26 @@ summary.lang-dropdown-btn svg {
   color: #475569;
 }
 
-.hero-badge {
+.hero-badge,
+.section-tag {
   background: #FFFFFF;
-  color: #1E293B;
+  color: #141821;
   border: 1px solid rgba(15, 23, 42, 0.12);
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
 }
 
-.section-tag,
 .article-tag,
-.step-number,
 .feature-pill,
 .quiz-game-tag {
-  background: #E6F5EF;
-  color: #065F46;
-  border: 1px solid rgba(5, 150, 105, 0.22);
+  background: #F1F5F9;
+  color: #1E293B;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+}
+
+.step-number {
+  background: #17191F;
+  color: #F6C445;
+  border: 1px solid rgba(246, 196, 69, 0.4);
 }
 
 .breadcrumb {
@@ -180,11 +185,11 @@ summary.lang-dropdown-btn svg {
 }
 
 .breadcrumb a {
-  color: #047857;
+  color: #9A6700;
 }
 
 .breadcrumb a:hover {
-  color: #065F46;
+  color: #734D00;
 }
 
 /* CARDS & CONTAINERS */
@@ -222,7 +227,7 @@ summary.lang-dropdown-btn svg {
 .strategy-card:hover,
 .guide-link-card:hover,
 .shot-card:hover {
-  border-color: rgba(5, 150, 105, 0.45);
+  border-color: rgba(214, 155, 14, 0.55);
   box-shadow: 0 12px 28px rgba(15, 23, 42, 0.11);
 }
 
@@ -275,11 +280,11 @@ summary.lang-dropdown-btn svg {
 }
 
 .article-card a.inline-link {
-  color: #047857;
+  color: #9A6700;
 }
 
 .article-card a.inline-link:hover {
-  color: #065F46;
+  color: #734D00;
 }
 
 .article-meta-bar,
@@ -299,7 +304,7 @@ summary.lang-dropdown-btn svg {
 .guide-read-more,
 .guide-card-badge,
 .strategy-tag {
-  color: #047857;
+  color: #9A6700;
 }
 
 .status-live {
@@ -319,7 +324,7 @@ summary.lang-dropdown-btn svg {
 }
 
 .feature-bullet {
-  color: #059669;
+  color: #C48B08;
 }
 
 .trust-item {
@@ -336,15 +341,16 @@ summary.lang-dropdown-btn svg {
 
 .feature-icon-box,
 .guide-topic-badge {
-  background: #E6F5EF;
-  border: 1px solid rgba(5, 150, 105, 0.22);
-  color: #047857;
+  background: #17191F;
+  border: 1px solid rgba(246, 196, 69, 0.42);
+  color: #F6C445 !important;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.14);
 }
 
 .guide-topic-badge svg path,
 .guide-topic-badge svg rect,
 .guide-topic-badge svg circle {
-  stroke: #047857;
+  stroke: #F6C445;
 }
 
 .article-game-pill {
@@ -357,18 +363,18 @@ summary.lang-dropdown-btn svg {
 .primary-play-cta,
 .btn-gold,
 .nav-btn {
-  background: linear-gradient(135deg, #0D9468, #047857);
-  color: #FFFFFF;
-  border: 1px solid #047857;
-  box-shadow: 0 5px 14px rgba(5, 150, 105, 0.24);
+  background: linear-gradient(135deg, #F8CD56 0%, #EAB322 100%);
+  color: #141821;
+  border: 1px solid #D69B0E;
+  box-shadow: 0 5px 14px rgba(234, 179, 34, 0.28);
 }
 
 .primary-play-cta:hover,
 .btn-gold:hover,
 .nav-btn:hover {
-  background: linear-gradient(135deg, #10A876, #05855F);
-  color: #FFFFFF;
-  box-shadow: 0 9px 20px rgba(5, 150, 105, 0.34);
+  background: linear-gradient(135deg, #FBD66B 0%, #F0BD2E 100%);
+  color: #141821;
+  box-shadow: 0 8px 20px rgba(234, 179, 34, 0.38);
 }
 
 .btn-outline,
@@ -383,7 +389,7 @@ summary.lang-dropdown-btn svg {
 .web-play-btn:hover,
 .hero-game-btn:hover {
   background: #EEF1F6;
-  border-color: #059669;
+  border-color: #D69B0E;
   color: #141821;
 }
 
@@ -396,7 +402,7 @@ summary.lang-dropdown-btn svg {
 
 .store-badge-btn:hover {
   background: #252932;
-  border-color: #10B981;
+  border-color: #F6C445;
 }
 
 .store-badge-btn svg {
@@ -434,19 +440,19 @@ summary.lang-dropdown-btn svg {
 
 .tip-box,
 .article-tip-box {
-  background: #F4F9F7;
-  border-left: 4px solid #059669;
+  background: #F7F8FA;
+  border-left: 4px solid #EAB322;
   color: #1E293B;
 }
 
 .tip-box strong,
 .article-tip-box strong {
-  color: #065F46;
+  color: #141821;
 }
 
 .cta-game-box {
-  background: linear-gradient(135deg, #F8FAFC, #EAF4F0);
-  border: 1.5px solid rgba(5, 150, 105, 0.28);
+  background: linear-gradient(135deg, #FFFFFF, #F1F5F9);
+  border: 1.5px solid rgba(214, 155, 14, 0.4);
 }
 
 .cta-game-text h3 {
@@ -482,7 +488,7 @@ summary.lang-dropdown-btn svg {
 }
 
 .contact-email-link {
-  color: #047857;
+  color: #9A6700;
 }
 
 .contact-modal-close {
@@ -492,9 +498,9 @@ summary.lang-dropdown-btn svg {
 }
 
 .contact-copy-btn {
-  background: #E6F5EF;
-  color: #065F46;
-  border-color: rgba(5, 150, 105, 0.28);
+  background: #F1F5F9;
+  color: #141821;
+  border: 1px solid rgba(15, 23, 42, 0.14);
 }
 
 .contact-store-tag {
@@ -522,14 +528,14 @@ summary.lang-dropdown-btn svg {
 }
 
 .ge-tab:hover {
-  border-color: #059669;
+  border-color: #D69B0E;
   color: #141821;
 }
 
 .ge-tab.active {
-  background: linear-gradient(135deg, #0D9468, #047857);
-  color: #FFFFFF;
-  border-color: #047857;
+  background: linear-gradient(135deg, #F8CD56 0%, #EAB322 100%);
+  color: #141821;
+  border-color: #D69B0E;
 }
 
 /* JS BRAIN GAMES & TOOLS LIGHT CONTROLS */
@@ -595,14 +601,14 @@ summary.lang-dropdown-btn svg {
 }
 
 .pill-btn:hover {
-  border-color: #059669;
+  border-color: #D69B0E;
   background: #EEF1F6;
 }
 
 .pill-btn.active {
-  background: linear-gradient(135deg, #0D9468, #047857);
-  color: #FFFFFF;
-  border-color: #047857;
+  background: linear-gradient(135deg, #F8CD56 0%, #EAB322 100%);
+  color: #141821;
+  border-color: #D69B0E;
 }
 
 .sudoku-stat-pill,
@@ -641,7 +647,7 @@ summary.lang-dropdown-btn svg {
 .quick-chip:hover,
 .quiz-opt-btn:hover:not(:disabled) {
   background: #EEF1F6;
-  border-color: #059669;
+  border-color: #D69B0E;
   color: #141821;
 }
 
@@ -745,13 +751,13 @@ summary.lang-dropdown-btn svg {
 }
 
 .dm-head {
-  color: #047857;
+  color: #9A6700;
 }
 
 .dice-chip {
-  background: #E6F5EF;
-  color: #065F46;
-  border: 1px solid rgba(5, 150, 105, 0.25);
+  background: #F1F5F9;
+  color: #141821;
+  border: 1px solid rgba(15, 23, 42, 0.14);
 }
 
 .dm-miss {
@@ -789,7 +795,7 @@ summary.lang-dropdown-btn svg {
 }
 
 .explorer-pill strong {
-  color: #047857;
+  color: #9A6700;
 }
 
 .explorer-pill span {
@@ -798,8 +804,8 @@ summary.lang-dropdown-btn svg {
 
 .explorer-pill:hover,
 .explorer-pill.active {
-  background: #E6F5EF;
-  border-color: #059669;
+  background: #F1F5F9;
+  border-color: #D69B0E;
 }
 
 .explorer-detail-box {
@@ -809,7 +815,7 @@ summary.lang-dropdown-btn svg {
 }
 
 #expTitle {
-  color: #047857 !important;
+  color: #9A6700 !important;
 }
 
 #expMeta {
@@ -836,19 +842,20 @@ summary.lang-dropdown-btn svg {
 }
 
 .trust-icon {
-  background: #E6F5EF;
-  border: 1px solid rgba(5, 150, 105, 0.22);
-  color: #047857;
+  background: #17191F;
+  border: 1px solid rgba(246, 196, 69, 0.42);
+  color: #F6C445 !important;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.14);
 }
 
 .info-panel a[href^="mailto:"] {
-  color: #047857 !important;
+  color: #9A6700 !important;
 }
 
 .article-card code,
 .tip-box code {
   background: #EEF1F6;
-  color: #065F46;
+  color: #141821;
   padding: 1px 6px;
   border-radius: 5px;
 }
@@ -858,7 +865,7 @@ summary.lang-dropdown-btn svg {
 }
 
 .video-yt-link {
-  color: #047857;
+  color: #9A6700;
 }
 
 /* SCALABLE PORTAL GAME LOBBY */
@@ -927,7 +934,7 @@ summary.lang-dropdown-btn svg {
 
 .portal-filter-btn:hover {
   background: #F7F8FA;
-  border-color: #059669;
+  border-color: #D69B0E;
   color: #141821;
 }
 
@@ -947,8 +954,8 @@ summary.lang-dropdown-btn svg {
 }
 
 .portal-filter-btn.active .portal-count {
-  background: rgba(255, 255, 255, 0.18);
-  color: #FFFFFF;
+  background: rgba(246, 196, 69, 0.2);
+  color: #F6C445;
 }
 
 .hero.hero-portal .container {
@@ -979,7 +986,7 @@ summary.lang-dropdown-btn svg {
 
 .portal-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(5, 150, 105, 0.55);
+  border-color: rgba(214, 155, 14, 0.65);
   box-shadow: 0 14px 28px rgba(15, 23, 42, 0.13);
 }
 
@@ -1043,19 +1050,20 @@ summary.lang-dropdown-btn svg {
   justify-content: center;
   padding: 8px 10px;
   border-radius: 9px;
-  background: linear-gradient(135deg, #0D9468, #047857);
-  color: #FFFFFF;
+  background: linear-gradient(135deg, #F8CD56 0%, #EAB322 100%);
+  color: #141821;
   font-size: 0.84rem;
-  font-weight: 700;
+  font-weight: 800;
   text-decoration: none;
-  border: 1px solid #047857;
-  box-shadow: 0 3px 10px rgba(5, 150, 105, 0.22);
+  border: 1px solid #D69B0E;
+  box-shadow: 0 3px 10px rgba(234, 179, 34, 0.26);
   transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
 
 .portal-play-btn:hover {
-  background: linear-gradient(135deg, #10A876, #05855F);
-  box-shadow: 0 6px 14px rgba(5, 150, 105, 0.32);
+  background: linear-gradient(135deg, #FBD66B 0%, #F0BD2E 100%);
+  color: #141821;
+  box-shadow: 0 6px 14px rgba(234, 179, 34, 0.36);
 }
 
 .portal-info-btn {
@@ -1073,7 +1081,7 @@ summary.lang-dropdown-btn svg {
 
 .portal-info-btn:hover {
   background: #EEF1F6;
-  border-color: #059669;
+  border-color: #D69B0E;
   color: #141821;
 }
 
@@ -1109,8 +1117,8 @@ summary.lang-dropdown-btn svg {
 
 .portal-store-link:hover {
   background: #252932;
-  border-color: #10B981;
-  color: #FFFFFF;
+  border-color: #F6C445;
+  color: #F6C445;
 }
 
 .portal-store-link svg {
@@ -1196,7 +1204,7 @@ summary.lang-dropdown-btn svg {
 .footer,
 .site-footer {
   background: #17191F;
-  border-top: 2px solid #059669;
+  border-top: 2px solid #F0B929;
   color: #E2E8F0;
 }
 
@@ -1206,7 +1214,7 @@ summary.lang-dropdown-btn svg {
 }
 
 .footer-col-title {
-  color: #34D399;
+  color: #F6C445;
 }
 
 .footer .brand-subtitle,
@@ -1221,11 +1229,11 @@ summary.lang-dropdown-btn svg {
 }
 
 .footer-links a:hover {
-  color: #34D399;
+  color: #F6C445;
 }
 
 .footer-bottom {
-  border-top-color: rgba(255, 255, 255, 0.1);
+  border-top-color: rgba(246, 196, 69, 0.18);
 }
 
 /* 3-Step Visual "How to Play" Strip inside Game Articles */
@@ -1261,9 +1269,9 @@ summary.lang-dropdown-btn svg {
 .howto-meta {
   font-size: 0.78rem;
   font-weight: 700;
-  color: #065F46;
-  background: #E6F5EF;
-  border: 1px solid rgba(5, 150, 105, 0.22);
+  color: #1E293B;
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.12);
   padding: 4px 10px;
   border-radius: 999px;
 }
@@ -1296,8 +1304,8 @@ summary.lang-dropdown-btn svg {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #0D9468, #047857);
-  color: #FFFFFF;
+  background: #17191F;
+  color: #F6C445;
   font-size: 0.78rem;
   font-weight: 900;
   display: inline-flex;

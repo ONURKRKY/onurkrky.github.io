@@ -697,34 +697,40 @@
     }
 
     var coords = buildLayoutCoords(layoutName);
-    var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, maxZ = 0;
     for (var i = 0; i < coords.length; i++) {
       if (coords[i].x < minX) minX = coords[i].x;
       if (coords[i].x + 2 > maxX) maxX = coords[i].x + 2;
       if (coords[i].y < minY) minY = coords[i].y;
       if (coords[i].y + 2 > maxY) maxY = coords[i].y + 2;
+      if (coords[i].z > maxZ) maxZ = coords[i].z;
     }
     var spanUnitsX = (maxX - minX) / 2;
     var spanUnitsY = (maxY - minY) / 2;
 
-    var padX = Math.max(18, W * 0.045);
-    var padY = Math.max(18, H * 0.06);
+    var isCompact = W <= 680;
+    var padX = isCompact ? Math.max(4, Math.round(W * 0.012)) : Math.max(18, W * 0.045);
+    var padY = isCompact ? Math.max(8, Math.round(H * 0.02)) : Math.max(18, H * 0.06);
     var availW = W - padX * 2;
     var availH = H - padY * 2;
 
     // Classic Mahjong tile aspect ratio ~ 3 : 4 (0.74)
     var tileAspect = 0.74;
-    var maxTWFromW = (availW * 0.92) / spanUnitsX;
-    var maxTWFromH = ((availH * 0.92) / spanUnitsY) * tileAspect;
-    tileW = Math.floor(Math.min(maxTWFromW, maxTWFromH));
+    var fillW = isCompact ? 0.985 : 0.92;
+    var fillH = isCompact ? 0.96 : 0.92;
+    var maxTWFromW = (availW * fillW) / spanUnitsX;
+    var maxTWFromH = ((availH * fillH) / spanUnitsY) * tileAspect;
+    tileW = Math.max(16, Math.floor(Math.min(maxTWFromW, maxTWFromH)));
     tileH = Math.floor(tileW / tileAspect);
-    depthX = Math.max(3, Math.round(tileW * 0.11));
-    depthY = Math.max(4, Math.round(tileH * 0.105));
+    depthX = Math.max(3, Math.round(tileW * (isCompact ? 0.095 : 0.11)));
+    depthY = Math.max(4, Math.round(tileH * (isCompact ? 0.09 : 0.105)));
 
     var boardPixelW = spanUnitsX * tileW;
     var boardPixelH = spanUnitsY * tileH;
-    originX = Math.round((W - boardPixelW) * 0.5 - (minX * 0.5) * tileW + depthX * 0.8);
-    originY = Math.round((H - boardPixelH) * 0.5 - (minY * 0.5) * tileH + depthY * 1.1);
+    var zShiftX = maxZ * (depthX * 0.78) * 0.5;
+    var zShiftY = maxZ * (depthY * 0.85) * 0.5;
+    originX = Math.round((W - boardPixelW) * 0.5 - (minX * 0.5) * tileW + zShiftX);
+    originY = Math.round((H - boardPixelH) * 0.5 - (minY * 0.5) * tileH + zShiftY);
 
     var nextKey = tileW + 'x' + tileH + '@' + dpr;
     if (nextKey !== cacheKey) {
@@ -1228,22 +1234,58 @@
     }
   }
 
-  // Reverse Z-Order Hit Testing (top-most, front-most tile wins!)
+  // Reverse Z-Order Hit Testing + Invisible Smart-Tap Forgiveness for Open Tiles
   canvas.addEventListener('pointerdown', function (e) {
     if (e.button !== undefined && e.button !== 0) return;
     ensureAudio();
     var rect = canvas.getBoundingClientRect();
     var lx = e.clientX - rect.left;
     var ly = e.clientY - rect.top;
+    var act = activeTiles();
 
+    var exactHit = null;
     for (var i = tiles.length - 1; i >= 0; i--) {
       var t = tiles[i];
       if (t.removed) continue;
       var tr = tileScreenRect(t);
       if (lx >= tr.x && lx <= tr.x + tr.w && ly >= tr.y && ly <= tr.y + tr.h) {
-        onTilePicked(t);
-        return;
+        exactHit = t;
+        break;
       }
+    }
+
+    if (exactHit && isSlotFree(exactHit, act)) {
+      onTilePicked(exactHit);
+      return;
+    }
+
+    // Smart-Tap Forgiveness: if finger grazed a locked neighbor or felt edge, pick closest open tile within tolerance
+    var tol = (W <= 680 || e.pointerType === 'touch') ? 11 : 5;
+    var bestFree = null;
+    var bestDist = Infinity;
+    for (var j = act.length - 1; j >= 0; j--) {
+      var cand = act[j];
+      if (!isSlotFree(cand, act)) continue;
+      var cr = tileScreenRect(cand);
+      if (lx >= cr.x - tol && lx <= cr.x + cr.w + tol && ly >= cr.y - tol && ly <= cr.y + cr.h + tol) {
+        var cx = cr.x + cr.w * 0.5;
+        var cy = cr.y + cr.h * 0.5;
+        var dist = Math.hypot(lx - cx, ly - cy) - cand.z * 2;
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestFree = cand;
+        }
+      }
+    }
+
+    if (bestFree) {
+      onTilePicked(bestFree);
+      return;
+    }
+
+    if (exactHit) {
+      onTilePicked(exactHit);
+      return;
     }
     selectedTile = null;
   });
@@ -1397,7 +1439,7 @@
     }
   };
 
-  var initialLayout = (window.innerWidth && window.innerWidth <= 620) ? 'pyramid' : 'turtle';
+  var initialLayout = (window.innerWidth && window.innerWidth <= 768) ? 'pyramid' : 'turtle';
   if (initialLayout !== 'turtle') {
     var initBtns = document.querySelectorAll('.mj-layout-btn');
     for (var ib = 0; ib < initBtns.length; ib++) {

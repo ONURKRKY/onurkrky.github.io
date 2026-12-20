@@ -78,20 +78,6 @@
   padding: 5px;
 }
 
-@media (max-width: 480px) {
-  .mj-board-wrap {
-    padding: 4px;
-    border-width: 7px;
-    border-radius: 14px;
-  }
-
-  .mj-board-wrap::before {
-    inset: -7px;
-    padding: 4px;
-    border-radius: 14px;
-  }
-}
-
 #mjCanvas {
   display: block;
   width: 100%;
@@ -103,7 +89,17 @@
   cursor: pointer;
 }
 
-@media (max-width: 620px) {
+@media (max-width: 680px) {
+  .container:has(.mj-board-wrap) {
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+
+  .tool-panel:has(.mj-board-wrap) {
+    padding: 12px 4px 14px !important;
+    border-radius: 14px;
+  }
+
   .mj-top {
     gap: 8px;
     margin-bottom: 10px;
@@ -132,19 +128,29 @@
   }
 
   .mj-board-wrap {
-    padding: 4px;
-    border-width: 6px;
-    border-radius: 14px;
+    padding: 2px;
+    border-width: 4px;
+    border-radius: 12px;
+    margin-bottom: 10px;
   }
 
   .mj-board-wrap::before {
-    inset: -6px;
-    padding: 4px;
-    border-radius: 14px;
+    inset: -4px;
+    padding: 3px;
+    border-radius: 12px;
   }
 
   #mjCanvas {
-    aspect-ratio: 10 / 9;
+    aspect-ratio: 4 / 5;
+  }
+
+  body.dr-fs-active #mjCanvas,
+  .dr-fs-shell:fullscreen #mjCanvas {
+    max-height: 68dvh;
+  }
+
+  .mj-overlay {
+    inset: 2px;
   }
 
   .mj-toolbar {

@@ -1094,59 +1094,46 @@ summary.lang-dropdown-btn svg {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  padding: 7px 12px;
-  border-radius: 9px;
-  background: linear-gradient(180deg, #FCE078 0%, #F4C438 54%, #E5AA14 100%);
-  color: #141821;
-  font-size: 0.85rem;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(180deg, #2D2F36 0%, #17191F 50%, #0C0D11 100%) padding-box,
+    linear-gradient(135deg, #FFF5C0 0%, #E7BB4E 26%, #9A6B16 52%, #FDE68A 78%, #B47F1B 100%) border-box;
+  color: #F8D568;
+  font-size: 0.84rem;
   font-weight: 800;
-  letter-spacing: 0.015em;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
   line-height: 1.15;
   text-decoration: none;
-  border: 1px solid #C99108;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.65),
-    0 2px 0 #B57E09,
-    0 4px 10px rgba(181, 126, 9, 0.2);
-  transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
-}
-
-.portal-play-btn::before {
-  content: "";
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  flex-shrink: 0;
-  background-color: #17191F;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3.4 2.1L10 6L3.4 9.9Z' fill='%23F6C445'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 9px 9px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 2px rgba(0, 0, 0, 0.22);
-  transition: transform 0.16s ease;
+    inset 0 1px 0 rgba(255, 245, 192, 0.22),
+    0 2px 0 #7C540F,
+    0 5px 12px rgba(15, 18, 26, 0.28);
+  transition: background 0.18s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
 }
 
 .portal-play-btn:hover {
-  background: linear-gradient(180deg, #FDE68A 0%, #F7CB46 54%, #EAB31D 100%);
-  color: #141821;
+  background:
+    linear-gradient(180deg, #FFF3B0 0%, #F2C94C 48%, #D49B27 88%, #F7DA73 100%) padding-box,
+    linear-gradient(135deg, #FFFBEB 0%, #F5C84B 30%, #A97214 60%, #FEF08A 85%, #B8801A 100%) border-box;
+  color: #14161B;
+  text-shadow: 0 1px 0 rgba(255, 248, 210, 0.6);
   transform: translateY(-1px);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.75),
-    0 3px 0 #B57E09,
-    0 7px 14px rgba(181, 126, 9, 0.28);
-}
-
-.portal-play-btn:hover::before {
-  transform: scale(1.08);
+    inset 0 1px 1px rgba(255, 255, 255, 0.78),
+    0 3px 0 #8E5F0E,
+    0 8px 18px rgba(181, 126, 9, 0.34);
 }
 
 .portal-play-btn:active {
   transform: translateY(1px);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 1px 0 #B57E09,
-    0 2px 5px rgba(181, 126, 9, 0.18);
+    inset 0 1px 0 rgba(255, 245, 192, 0.35),
+    0 1px 0 #7C540F,
+    0 2px 5px rgba(15, 18, 26, 0.24);
 }
 
 .qp-grid-2 .step-card .portal-play-btn,
@@ -1263,16 +1250,10 @@ summary.lang-dropdown-btn svg {
 
   .portal-play-btn {
     min-width: 0;
-    gap: 5px;
-    padding: 6px 8px;
+    padding: 7px 10px;
     font-size: 0.78rem;
+    letter-spacing: 0.05em;
     white-space: nowrap;
-  }
-
-  .portal-play-btn::before {
-    width: 16px;
-    height: 16px;
-    background-size: 8px 8px;
   }
 
   .portal-info-btn {

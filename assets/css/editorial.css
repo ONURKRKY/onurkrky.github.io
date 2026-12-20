@@ -25,6 +25,18 @@
   padding: 0;
 }
 
+canvas,
+button,
+a,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+canvas {
+  -webkit-touch-callout: none;
+  outline: none;
+}
+
 html {
   scroll-behavior: smooth;
 }

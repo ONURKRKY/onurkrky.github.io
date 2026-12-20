@@ -56,6 +56,7 @@
     0 18px 38px rgba(42, 22, 9, 0.38);
   user-select: none;
   -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .mj-board-wrap::before {
@@ -86,6 +87,9 @@
   touch-action: manipulation;
   user-select: none;
   -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  outline: none;
   cursor: pointer;
 }
 

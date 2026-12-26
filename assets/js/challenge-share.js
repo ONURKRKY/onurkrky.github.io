@@ -276,9 +276,7 @@
     length:    { tr: "Uzunluk", en: "Length", es: "Largo", de: "Länge", pt: "Tamanho", ar: "الطول", fr: "Longueur", ja: "長さ", ru: "Длина" },
     "max combo":{ tr: "Maks Seri", en: "Max Combo", es: "Combo Máx", de: "Max Kombo", pt: "Combo Máx", ar: "أقصى تتابع", fr: "Combo Max", ja: "最大コンボ", ru: "Макс. серия" },
     avg:       { tr: "Ortalama", en: "Avg", es: "Media", de: "Schnitt", pt: "Média", ar: "المتوسط", fr: "Moyenne", ja: "平均", ru: "Среднее" },
-    lines:     { tr: "Satır", en: "Lines", es: "Líneas", de: "Reihen", pt: "Linhas", ar: "الصفوف", fr: "Lignes", ja: "ライン", ru: "Линии" },
-    distance:  { tr: "Mesafe", en: "Distance", es: "Distancia", de: "Distanz", pt: "Distância", ar: "المسافة", fr: "Distance", ja: "距離", ru: "Дистанция" },
-    coins:     { tr: "Altın", en: "Coins", es: "Monedas", de: "Münzen", pt: "Moedas", ar: "العملات", fr: "Pièces", ja: "コイン", ru: "Монеты" }
+    lines:     { tr: "Satır", en: "Lines", es: "Líneas", de: "Reihen", pt: "Linhas", ar: "الصفوف", fr: "Lignes", ja: "ライン", ru: "Линии" }
   };
 
   function translateStatLabel(label) {
@@ -380,7 +378,6 @@
       "body.dr-fs-active .cv-board-frame,.dr-fs-shell:fullscreen .cv-board-frame{max-width:min(520px,68dvh)!important;width:100%!important;}" +
       "body.dr-fs-active .sn-arena-frame,.dr-fs-shell:fullscreen .sn-arena-frame{max-width:min(560px,64dvh)!important;}" +
       "body.dr-fs-active .bk-arena-frame,.dr-fs-shell:fullscreen .bk-arena-frame{max-width:min(540px,66dvh)!important;}" +
-      "body.dr-fs-active .rn-arena-frame,.dr-fs-shell:fullscreen .rn-arena-frame{max-width:min(960px,94vw)!important;}" +
       "body.dr-fs-active .sk-arena-frame,.dr-fs-shell:fullscreen .sk-arena-frame{max-width:min(500px,68dvh)!important;}" +
       ".dr-fs-bar{display:flex;justify-content:flex-end;margin-bottom:8px;width:100%;}" +
       ".dr-fs-exit-fab{display:none;}" +
@@ -827,7 +824,7 @@
     if (document.getElementById("drChBanner")) return;
     injectStyles();
     var target = document.querySelector(
-      ".rt-shell, .cv-shell, .st-shell, .at-shell, .sn-shell, .bk-shell, .sk-shell, .tb-shell, .rn-shell, " +
+      ".rt-shell, .cv-shell, .st-shell, .at-shell, .sn-shell, .bk-shell, .sk-shell, .tb-shell, " +
       ".bb-shell, .bb-wrap, .bs-shell, .bs-wrap, .jm-shell, .jm-wrap, .mj-shell, .mj-wrap, " +
       ".g2048-top, .mm-top, .ms-top, .sudoku-top-bar, .sudoku-topbar, main .article-card"
     );
@@ -897,7 +894,7 @@
   function enterFs() {
     if (typeof document === "undefined" || !document.querySelector) return;
     injectStyles();
-    var shell = fsShellEl || document.querySelector(".rt-shell, .cv-shell, .st-shell, .at-shell, .sn-shell, .bk-shell, .sk-shell, .tb-shell, .rn-shell, section.tool-panel");
+    var shell = fsShellEl || document.querySelector(".rt-shell, .cv-shell, .st-shell, .at-shell, .sn-shell, .bk-shell, .sk-shell, .tb-shell, section.tool-panel");
     if (!shell) return;
     fsShellEl = shell;
     fsActive = true;
@@ -926,14 +923,14 @@
 
   function attachFullscreen() {
     if (typeof document === "undefined" || !document.querySelector || !document.createElement) return;
-    var shell = document.querySelector(".rt-shell, .cv-shell, .st-shell, .at-shell, .sn-shell, .bk-shell, .sk-shell, .tb-shell, .rn-shell, section.tool-panel");
+    var shell = document.querySelector(".rt-shell, .cv-shell, .st-shell, .at-shell, .sn-shell, .bk-shell, .sk-shell, .tb-shell, section.tool-panel");
     if (!shell) return;
     fsShellEl = shell;
     injectStyles();
 
     if (!fsBtnEl && !document.getElementById("drFocusBtn")) {
       var tb = shell.querySelector(
-        ".rt-toolbar, .cv-toolbar, .st-toolbar, .at-toolbar, .sn-toolbar, .bk-toolbar, .sk-toolbar, .tb-toolbar, .rn-toolbar, " +
+        ".rt-toolbar, .cv-toolbar, .st-toolbar, .at-toolbar, .sn-toolbar, .bk-toolbar, .sk-toolbar, .tb-toolbar, " +
         ".ms-toolbar, .mj-toolbar, .bb-controls, .bs-actions-grid, .jm-actions-grid, .g2048-controls, .sudoku-top-bar, .mm-top"
       );
       var btn = document.createElement("button");

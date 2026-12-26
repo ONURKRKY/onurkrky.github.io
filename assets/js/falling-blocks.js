@@ -1370,8 +1370,10 @@
     if (!overlayEl) return;
     if (kind === "none") { overlayEl.hidden = true; overlayEl.innerHTML = ""; return; }
     overlayEl.hidden = false;
+    overlayEl.scrollTop = 0;
     if (kind === "idle") {
       overlayEl.innerHTML =
+        '<div class="tb-ov-inner">' +
         '<div class="tb-ov-title font-cinzel">' + t("startTitle") + "</div>" +
         '<p class="tb-ov-sub">' + t("startSub") + "</p>" +
         '<div class="tb-ov-legend">' +
@@ -1381,24 +1383,30 @@
           '<span class="tb-legend-pill">' + t("legHold") + "</span>" +
         "</div>" +
         '<p class="tb-ov-hint">' + t("legTouch") + "</p>" +
-        btn("play", t("startBtn"), "start");
+        btn("play", t("startBtn"), "start") +
+        "</div>";
       return;
     }
     if (kind === "paused") {
       overlayEl.innerHTML =
+        '<div class="tb-ov-inner">' +
         '<div class="tb-ov-title font-cinzel">' + t("pauseTitle") + "</div>" +
-        '<p class="tb-ov-sub">' + t("pauseSub") + "</p>" + btn("play", t("resumeBtn"), "togglePause");
+        '<p class="tb-ov-sub">' + t("pauseSub") + "</p>" + btn("play", t("resumeBtn"), "togglePause") +
+        "</div>";
       return;
     }
     if (kind === "over") {
       overlayEl.innerHTML =
+        '<div class="tb-ov-inner">' +
         '<div class="tb-ov-title font-cinzel">' + t("overTitle") + "</div>" +
         '<div class="tb-ov-score">' + score + "</div>" +
         (isBest ? '<div class="tb-rank-pill dr-fx-stamp">' + t("newBest") + "</div>" : "") +
         '<p class="tb-ov-sub">' + t("overSub", { s: score, l: lines, v: level }) + "</p>" +
-        btn("restart", t("againBtn"), "start");
+        btn("restart", t("againBtn"), "start") +
+        "</div>";
       if (window.DRChallenge) {
-        window.DRChallenge.mount(overlayEl, {
+        var host = overlayEl.querySelector(".tb-ov-inner") || overlayEl;
+        window.DRChallenge.mount(host, {
           gameId: "falling-blocks", rawScore: score, displayScore: String(score), unit: "pts", direction: "higher",
           rank: isBest ? t("newBest") : "",
           stats: [{ label: "Lines", value: String(lines) }, { label: "Level", value: String(level) }]
@@ -1567,8 +1575,17 @@
     grid = emptyGrid(); queue = []; bag = [];
 
     resize();
-    if (window.ResizeObserver) new ResizeObserver(function () { resize(); }).observe(canvas.parentElement);
-    window.addEventListener("resize", resize);
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(function () { resize(); });
+      ro.observe(canvas.parentElement);
+      if (holdCanvas) ro.observe(holdCanvas);
+      if (nextCanvas) ro.observe(nextCanvas);
+    }
+    function delayedResize() { resize(); setTimeout(resize, 80); setTimeout(resize, 220); }
+    window.addEventListener("resize", delayedResize);
+    window.addEventListener("orientationchange", delayedResize);
+    document.addEventListener("fullscreenchange", delayedResize);
+    document.addEventListener("webkitfullscreenchange", delayedResize);
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("keyup", onKeyUp);
     document.addEventListener("visibilitychange", function () { if (document.hidden && state === "running") togglePause(); });

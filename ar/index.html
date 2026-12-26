@@ -104,16 +104,19 @@
       <div class="portal-lobby" style="margin-bottom: 36px;" aria-label="دليل الألعاب">
         <div class="portal-filter-bar" role="group" aria-label="تصفية الفئات">
           <button type="button" class="portal-filter-btn active" data-filter="all" aria-pressed="true">
-            <span>الكل</span> <span class="portal-count" data-count-for="all">19</span>
+            <span>الكل</span> <span class="portal-count" data-count-for="all">21</span>
           </button>
           <button type="button" class="portal-filter-btn" data-filter="table" aria-pressed="false">
             <span>الطاولة والورق</span> <span class="portal-count" data-count-for="table">4</span>
           </button>
           <button type="button" class="portal-filter-btn" data-filter="puzzle" aria-pressed="false">
-            <span>الذكاء والألغاز</span> <span class="portal-count" data-count-for="puzzle">8</span>
+            <span>الذكاء والألغاز</span> <span class="portal-count" data-count-for="puzzle">9</span>
           </button>
           <button type="button" class="portal-filter-btn" data-filter="reflex" aria-pressed="false">
-            <span>رد الفعل والمهارة</span> <span class="portal-count" data-count-for="reflex">7</span>
+            <span>رد الفعل والمهارة</span> <span class="portal-count" data-count-for="reflex">8</span>
+          </button>
+          <button type="button" class="portal-filter-btn" data-filter="arcade" aria-pressed="false">
+            <span>ريترو وأركيد</span> <span class="portal-count" data-count-for="arcade">6</span>
           </button>
         </div>
 
@@ -178,7 +181,7 @@
             </div>
           </article>
 
-          <article class="portal-card" data-cat="puzzle">
+          <article class="portal-card" data-cat="puzzle,arcade">
             <a href="/ar/bubble-shooter.html" class="portal-thumb">
               <img src="/assets/images/tools/balon_patlatma.webp" alt="تفجير الفقاعات" width="640" height="360" fetchpriority="high" decoding="async">
             </a>
@@ -200,6 +203,32 @@
               <p class="portal-card-desc">ضع القطع الخشبية على لوحة الجوز 8×8 وامسح الصفوف والأعمدة لتحقق سلاسل الكومبو.</p>
               <div class="portal-card-actions">
                 <a href="/ar/block-blast.html" class="portal-play-btn">العب</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="puzzle,arcade">
+            <a href="/ar/falling-blocks.html" class="portal-thumb">
+              <img src="/assets/images/tools/blok_dusurme.webp" alt="الكتل الملكية" width="640" height="360" fetchpriority="high" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">الكتل الملكية</h2>
+              <p class="portal-card-desc">دوّر الكتل الجوهرية وامسح 4 صفوف دفعة واحدة مع خانة الاحتفاظ والظل الإرشادي ودوران T.</p>
+              <div class="portal-card-actions">
+                <a href="/ar/falling-blocks.html" class="portal-play-btn">العب</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="reflex,arcade">
+            <a href="/ar/endless-runner.html" class="portal-thumb">
+              <img src="/assets/images/tools/sonsuz_kosu.webp" alt="الركض الملكي" width="640" height="360" fetchpriority="high" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">الركض الملكي</h2>
+              <p class="portal-card-desc">اقفز فوق العوائق وانزلق تحت المناشير واجمع العملات مع قفزة مزدوجة ودرع ومغناطيس.</p>
+              <div class="portal-card-actions">
+                <a href="/ar/endless-runner.html" class="portal-play-btn">العب</a>
               </div>
             </div>
           </article>
@@ -285,7 +314,7 @@
             </div>
           </article>
 
-          <article class="portal-card" data-cat="reflex">
+          <article class="portal-card" data-cat="reflex,arcade">
             <a href="/ar/stack-tower.html" class="portal-thumb">
               <img src="/assets/images/tools/kule_dizme.webp" alt="لعبة برج التكديس الملكي 3D" width="640" height="360" loading="lazy" decoding="async">
             </a>
@@ -298,7 +327,7 @@
             </div>
           </article>
 
-          <article class="portal-card" data-cat="reflex">
+          <article class="portal-card" data-cat="reflex,arcade">
             <a href="/ar/brick-breaker.html" class="portal-thumb">
               <img src="/assets/images/tools/tugla_kirma.webp" alt="لعبة محطم الطوب الملكي" width="640" height="360" loading="lazy" decoding="async">
             </a>
@@ -311,7 +340,7 @@
             </div>
           </article>
 
-          <article class="portal-card" data-cat="reflex">
+          <article class="portal-card" data-cat="reflex,arcade">
             <a href="/ar/snake-game.html" class="portal-thumb">
               <img src="/assets/images/tools/yilan_oyunu.webp" alt="لعبة الأفعى الملكية" width="640" height="360" loading="lazy" decoding="async">
             </a>
@@ -417,15 +446,17 @@
         <div>
           <h4 class="footer-col-title">الألعاب &amp; الألغاز</h4>
           <ul class="footer-links">
-            <li><a href="/ar/backgammon.html">Backgammon</a></li>
-            <li><a href="/ar/sudoku.html">Sudoku</a></li>
+            <li><a href="/ar/backgammon.html">الطاولة الكلاسيكية</a></li>
+            <li><a href="/ar/sudoku.html">سودوكو</a></li>
             <li><a href="/ar/2048.html">2048</a></li>
             <li><a href="/ar/jewel-match.html">مطابقة المجوهرات</a></li>
             <li><a href="/ar/bubble-shooter.html">تفجير الفقاعات</a></li>
             <li><a href="/ar/block-blast.html">المكعبات الخشبية 8×8</a></li>
+            <li><a href="/ar/falling-blocks.html">الكتل الملكية</a></li>
+            <li><a href="/ar/endless-runner.html">الركض الملكي</a></li>
             <li><a href="/ar/mahjong.html">ماهجونغ سوليتير</a></li>
-            <li><a href="/ar/minesweeper.html">Minesweeper</a></li>
-            <li><a href="/ar/memory.html">Memory</a></li>
+            <li><a href="/ar/minesweeper.html">كاسحة الألغام</a></li>
+            <li><a href="/ar/memory.html">لعبة الذاكرة 3D</a></li>
             <li><a href="/ar/stack-tower.html">برج التكديس 3D</a></li>
             <li><a href="/ar/brick-breaker.html">محطم الطوب الملكي</a></li>
             <li><a href="/ar/snake-game.html">الأفعى الملكية</a></li>
@@ -441,7 +472,7 @@
             <li><a href="/en/guides/">الأدلة</a></li>
             <li><a href="/en/about.html">من نحن</a></li>
             <li><a href="/en/contact.html">التواصل</a></li>
-            <li><a href="/en/privacy.html">Privacy Policy</a></li>
+            <li><a href="/en/privacy.html">سياسة الخصوصية</a></li>
             <li><a href="/">Türkçe (TR)</a></li>
             <li><a href="/en/">English (EN)</a></li>
           </ul>

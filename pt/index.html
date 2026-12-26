@@ -104,16 +104,19 @@
       <div class="portal-lobby" style="margin-bottom: 36px;" aria-label="Catálogo de Jogos">
         <div class="portal-filter-bar" role="group" aria-label="Filtro de categoria">
           <button type="button" class="portal-filter-btn active" data-filter="all" aria-pressed="true">
-            <span>Todos</span> <span class="portal-count" data-count-for="all">19</span>
+            <span>Todos</span> <span class="portal-count" data-count-for="all">21</span>
           </button>
           <button type="button" class="portal-filter-btn" data-filter="table" aria-pressed="false">
             <span>Mesa e Cartas</span> <span class="portal-count" data-count-for="table">4</span>
           </button>
           <button type="button" class="portal-filter-btn" data-filter="puzzle" aria-pressed="false">
-            <span>Lógica e Desafios</span> <span class="portal-count" data-count-for="puzzle">8</span>
+            <span>Lógica e Desafios</span> <span class="portal-count" data-count-for="puzzle">9</span>
           </button>
           <button type="button" class="portal-filter-btn" data-filter="reflex" aria-pressed="false">
-            <span>Reflexo e Habilidade</span> <span class="portal-count" data-count-for="reflex">7</span>
+            <span>Reflexo e Habilidade</span> <span class="portal-count" data-count-for="reflex">8</span>
+          </button>
+          <button type="button" class="portal-filter-btn" data-filter="arcade" aria-pressed="false">
+            <span>Retro e Arcade</span> <span class="portal-count" data-count-for="arcade">6</span>
           </button>
         </div>
 
@@ -178,7 +181,7 @@
             </div>
           </article>
 
-          <article class="portal-card" data-cat="puzzle">
+          <article class="portal-card" data-cat="puzzle,arcade">
             <a href="/pt/bubble-shooter.html" class="portal-thumb">
               <img src="/assets/images/tools/balon_patlatma.webp" alt="Bubble Shooter" width="640" height="360" fetchpriority="high" decoding="async">
             </a>
@@ -200,6 +203,32 @@
               <p class="portal-card-desc">Encaixe blocos de madeira no tabuleiro 8×8 de nogueira, limpe linhas e faça combos.</p>
               <div class="portal-card-actions">
                 <a href="/pt/block-blast.html" class="portal-play-btn">Jogar</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="puzzle,arcade">
+            <a href="/pt/falling-blocks.html" class="portal-thumb">
+              <img src="/assets/images/tools/blok_dusurme.webp" alt="Blocos Reais" width="640" height="360" fetchpriority="high" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">Blocos Reais</h2>
+              <p class="portal-card-desc">Gire blocos de joias, limpe 4 linhas de uma vez e domine reserva, prévia fantasma e giros T.</p>
+              <div class="portal-card-actions">
+                <a href="/pt/falling-blocks.html" class="portal-play-btn">Jogar</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="reflex,arcade">
+            <a href="/pt/endless-runner.html" class="portal-thumb">
+              <img src="/assets/images/tools/sonsuz_kosu.webp" alt="Corrida Real" width="640" height="360" fetchpriority="high" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">Corrida Real</h2>
+              <p class="portal-card-desc">Pule obstáculos, deslize sob serras e colete moedas com pulo duplo, escudo e ímã.</p>
+              <div class="portal-card-actions">
+                <a href="/pt/endless-runner.html" class="portal-play-btn">Jogar</a>
               </div>
             </div>
           </article>
@@ -285,7 +314,7 @@
             </div>
           </article>
 
-          <article class="portal-card" data-cat="reflex">
+          <article class="portal-card" data-cat="reflex,arcade">
             <a href="/pt/stack-tower.html" class="portal-thumb">
               <img src="/assets/images/tools/kule_dizme.webp" alt="Jogo Torre Real 3D Stack" width="640" height="360" loading="lazy" decoding="async">
             </a>
@@ -298,7 +327,7 @@
             </div>
           </article>
 
-          <article class="portal-card" data-cat="reflex">
+          <article class="portal-card" data-cat="reflex,arcade">
             <a href="/pt/brick-breaker.html" class="portal-thumb">
               <img src="/assets/images/tools/tugla_kirma.webp" alt="Quebra-Tijolos Real Arcade" width="640" height="360" loading="lazy" decoding="async">
             </a>
@@ -311,7 +340,7 @@
             </div>
           </article>
 
-          <article class="portal-card" data-cat="reflex">
+          <article class="portal-card" data-cat="reflex,arcade">
             <a href="/pt/snake-game.html" class="portal-thumb">
               <img src="/assets/images/tools/yilan_oyunu.webp" alt="Jogo da Cobrinha Serpente Real" width="640" height="360" loading="lazy" decoding="async">
             </a>
@@ -423,6 +452,8 @@
             <li><a href="/pt/jewel-match.html">Joias Match-3</a></li>
             <li><a href="/pt/bubble-shooter.html">Bubble Shooter</a></li>
             <li><a href="/pt/block-blast.html">Block Blast 8×8</a></li>
+            <li><a href="/pt/falling-blocks.html">Blocos Reais</a></li>
+            <li><a href="/pt/endless-runner.html">Corrida Real</a></li>
             <li><a href="/pt/mahjong.html">Mahjong Solitaire</a></li>
             <li><a href="/pt/minesweeper.html">Minesweeper</a></li>
             <li><a href="/pt/memory.html">Memory</a></li>
@@ -441,7 +472,7 @@
             <li><a href="/en/guides/">Guias</a></li>
             <li><a href="/en/about.html">Sobre</a></li>
             <li><a href="/en/contact.html">Contato</a></li>
-            <li><a href="/en/privacy.html">Privacy Policy</a></li>
+            <li><a href="/en/privacy.html">Privacidade</a></li>
             <li><a href="/">Türkçe (TR)</a></li>
             <li><a href="/en/">English (EN)</a></li>
           </ul>

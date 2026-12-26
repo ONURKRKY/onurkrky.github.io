@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" dir="ltr">
+<html lang="ja" dir="ltr">
 
 <head>
   <meta charset="UTF-8">
@@ -103,16 +103,19 @@
       <div class="portal-lobby" style="margin-bottom: 36px;" aria-label="ゲームカタログ">
         <div class="portal-filter-bar" role="group" aria-label="カテゴリーフィルター">
           <button type="button" class="portal-filter-btn active" data-filter="all" aria-pressed="true">
-            <span>すべて</span> <span class="portal-count" data-count-for="all">19</span>
+            <span>すべて</span> <span class="portal-count" data-count-for="all">21</span>
           </button>
           <button type="button" class="portal-filter-btn" data-filter="table" aria-pressed="false">
             <span>ボード・カード</span> <span class="portal-count" data-count-for="table">4</span>
           </button>
           <button type="button" class="portal-filter-btn" data-filter="puzzle" aria-pressed="false">
-            <span>ロジック・パズル</span> <span class="portal-count" data-count-for="puzzle">8</span>
+            <span>ロジック・パズル</span> <span class="portal-count" data-count-for="puzzle">9</span>
           </button>
           <button type="button" class="portal-filter-btn" data-filter="reflex" aria-pressed="false">
-            <span>反射神経・スキル</div> <span class="portal-count" data-count-for="reflex">7</span>
+            <span>反射神経・スキル</span> <span class="portal-count" data-count-for="reflex">8</span>
+          </button>
+          <button type="button" class="portal-filter-btn" data-filter="arcade" aria-pressed="false">
+            <span>レトロ＆アーケード</span> <span class="portal-count" data-count-for="arcade">6</span>
           </button>
         </div>
 
@@ -165,7 +168,7 @@
               <img src="/assets/images/pisti_banner.webp" alt="Pishti Online" width="960" height="536" fetchpriority="high" decoding="async">
             </a>
             <div class="portal-card-body">
-              <h2 class="portal-card-title">Pishti Online</h2>
+              <h2 class="portal-card-title">ピシュティ・オンライン</h2>
               <p class="portal-card-desc">エメラルドフェルトの卓と2.5D物理演出で楽しむトルコの定番カードゲーム。</p>
               <div class="portal-card-actions">
                 <a href="/pisti/?lang=en" class="portal-play-btn">プレイ</a>
@@ -177,12 +180,12 @@
             </div>
           </article>
 
-          <article class="portal-card" data-cat="puzzle">
+          <article class="portal-card" data-cat="puzzle,arcade">
             <a href="/ja/bubble-shooter.html" class="portal-thumb">
               <img src="/assets/images/tools/balon_patlatma.webp" alt="Bubble Shooter" width="640" height="360" fetchpriority="high" decoding="async">
             </a>
             <div class="portal-card-body">
-              <h2 class="portal-card-title">Bubble Shooter</h2>
+              <h2 class="portal-card-title">バブルシューター</h2>
               <p class="portal-card-desc">壁反射を活かしてクリスタルバブルを3つ以上揃え、上部の塊ごと一気に落とそう。</p>
               <div class="portal-card-actions">
                 <a href="/ja/bubble-shooter.html" class="portal-play-btn">プレイ</a>
@@ -195,10 +198,36 @@
               <img src="/assets/images/tools/blok_bulmaca.webp" alt="Block Blast 8×8" width="640" height="360" fetchpriority="high" decoding="async">
             </a>
             <div class="portal-card-body">
-              <h2 class="portal-card-title">Block Blast 8×8</h2>
+              <h2 class="portal-card-title">ブロックブラスト 8×8</h2>
               <p class="portal-card-desc">8×8のクルミ材ボードに木製ブロックを配置して縦横のラインを消し、連鎖コンボを狙おう。</p>
               <div class="portal-card-actions">
                 <a href="/ja/block-blast.html" class="portal-play-btn">プレイ</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="puzzle,arcade">
+            <a href="/ja/falling-blocks.html" class="portal-thumb">
+              <img src="/assets/images/tools/blok_dusurme.webp" alt="ロイヤル落ち物ブロック" width="640" height="360" fetchpriority="high" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">ロイヤル落ち物ブロック</h2>
+              <p class="portal-card-desc">宝石ブロックを回転・配置して4ライン同時消し！ホールド、ゴースト表示、Tスピン対応。</p>
+              <div class="portal-card-actions">
+                <a href="/ja/falling-blocks.html" class="portal-play-btn">プレイ</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="reflex,arcade">
+            <a href="/ja/endless-runner.html" class="portal-thumb">
+              <img src="/assets/images/tools/sonsuz_kosu.webp" alt="ロイヤルランナー" width="640" height="360" fetchpriority="high" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">ロイヤルランナー</h2>
+              <p class="portal-card-desc">障害物を飛び越え回転ノコギリの下をスライディング！二段ジャンプ・シールド・マグネット搭載。</p>
+              <div class="portal-card-actions">
+                <a href="/ja/endless-runner.html" class="portal-play-btn">プレイ</a>
               </div>
             </div>
           </article>
@@ -208,7 +237,7 @@
               <img src="/assets/images/tools/mahjong.webp" alt="Mahjong Solitaire" width="640" height="360" fetchpriority="high" decoding="async">
             </a>
             <div class="portal-card-body">
-              <h2 class="portal-card-title">Mahjong Solitaire</h2>
+              <h2 class="portal-card-title">麻雀ソリティア</h2>
               <p class="portal-card-desc">エメラルド卓上で144枚の象牙＆翡翠3D牌をペア消去。全盤面100%クリア保証。</p>
               <div class="portal-card-actions">
                 <a href="/ja/mahjong.html" class="portal-play-btn">プレイ</a>
@@ -218,10 +247,10 @@
 
           <article class="portal-card" data-cat="puzzle">
             <a href="/ja/2048.html" class="portal-thumb">
-              <img src="/assets/images/tools/2048.webp" alt="2048 (4×4 y 5×5)" width="640" height="360" fetchpriority="high" decoding="async">
+              <img src="/assets/images/tools/2048.webp" alt="2048 (4×4・5×5)" width="640" height="360" fetchpriority="high" decoding="async">
             </a>
             <div class="portal-card-body">
-              <h2 class="portal-card-title">2048 (4×4 y 5×5)</h2>
+              <h2 class="portal-card-title">2048 (4×4・5×5)</h2>
               <p class="portal-card-desc">滑らかなスライド操作、15回まで戻る機能、4096エンドレスモード、ベストスコア保存。</p>
               <div class="portal-card-actions">
                 <a href="/ja/2048.html" class="portal-play-btn">プレイ</a>
@@ -234,7 +263,7 @@
               <img src="/assets/images/konken_banner.webp" alt="Konken Rummy" width="960" height="536" loading="lazy" decoding="async">
             </a>
             <div class="portal-card-body">
-              <h2 class="portal-card-title">Konken Rummy</h2>
+              <h2 class="portal-card-title">コンケン・ラミー</h2>
               <p class="portal-card-desc">順子や組を作って競う1対1のターン制ラミー。相互一時停止機能付き。</p>
               <div class="portal-card-actions">
                 <a href="/konken/?lang=en" class="portal-play-btn">プレイ</a>
@@ -284,7 +313,7 @@
             </div>
           </article>
 
-          <article class="portal-card" data-cat="reflex">
+          <article class="portal-card" data-cat="reflex,arcade">
             <a href="/ja/stack-tower.html" class="portal-thumb">
               <img src="/assets/images/tools/kule_dizme.webp" alt="スタックタワー 3D" width="640" height="360" loading="lazy" decoding="async">
             </a>
@@ -297,7 +326,7 @@
             </div>
           </article>
 
-          <article class="portal-card" data-cat="reflex">
+          <article class="portal-card" data-cat="reflex,arcade">
             <a href="/ja/brick-breaker.html" class="portal-thumb">
               <img src="/assets/images/tools/tugla_kirma.webp" alt="ロイヤル・ブロック崩し" width="640" height="360" loading="lazy" decoding="async">
             </a>
@@ -310,7 +339,7 @@
             </div>
           </article>
 
-          <article class="portal-card" data-cat="reflex">
+          <article class="portal-card" data-cat="reflex,arcade">
             <a href="/ja/snake-game.html" class="portal-thumb">
               <img src="/assets/images/tools/yilan_oyunu.webp" alt="ロイヤル・スネーク" width="640" height="360" loading="lazy" decoding="async">
             </a>
@@ -414,15 +443,17 @@
           <p class="footer-brand-desc">バックギャモン、ピシュティ、ソリティアからデイリー数独、2048、マインスイーパーまで：ブラウザ・iOS・Androidで登録不要ですぐに遊べます。</p>
         </div>
         <div>
-          <h4 class="footer-col-title">ゲーム＆パズル</a>
+          <h4 class="footer-col-title">ゲーム＆パズル</h4>
           <ul class="footer-links">
-            <li><a href="/ja/backgammon.html">Backgammon</a></li>
-            <li><a href="/ja/sudoku.html">Sudoku</a></li>
+            <li><a href="/ja/backgammon.html">バックギャモン</a></li>
+            <li><a href="/ja/sudoku.html">数独</a></li>
             <li><a href="/ja/2048.html">2048</a></li>
             <li><a href="/ja/jewel-match.html">ジュエル・マッチ3</a></li>
-            <li><a href="/ja/bubble-shooter.html">Bubble Shooter</a></li>
-            <li><a href="/ja/block-blast.html">Block Blast 8×8</a></li>
-            <li><a href="/ja/mahjong.html">Mahjong Solitaire</a></li>
+            <li><a href="/ja/bubble-shooter.html">バブルシューター</a></li>
+            <li><a href="/ja/block-blast.html">ブロックブラスト 8×8</a></li>
+            <li><a href="/ja/falling-blocks.html">ロイヤル落ち物ブロック</a></li>
+            <li><a href="/ja/endless-runner.html">ロイヤルランナー</a></li>
+            <li><a href="/ja/mahjong.html">麻雀ソリティア</a></li>
             <li><a href="/ja/minesweeper.html">マインスイーパー</a></li>
             <li><a href="/ja/memory.html">神経衰弱 3D</a></li>
             <li><a href="/ja/stack-tower.html">スタックタワー 3D</a></li>
@@ -435,7 +466,7 @@
           </ul>
         </div>
         <div>
-          <h4 class="footer-col-title">ガイド＆お問い合わせ</a>
+          <h4 class="footer-col-title">ガイド＆お問い合わせ</h4>
           <ul class="footer-links">
             <li><a href="/en/guides/">ガイド</a></li>
             <li><a href="/en/about.html">スタジオ</a></li>

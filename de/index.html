@@ -104,16 +104,19 @@
       <div class="portal-lobby" style="margin-bottom: 36px;" aria-label="Spiele-Katalog">
         <div class="portal-filter-bar" role="group" aria-label="Kategoriefilter">
           <button type="button" class="portal-filter-btn active" data-filter="all" aria-pressed="true">
-            <span>Alle</span> <span class="portal-count" data-count-for="all">19</span>
+            <span>Alle</span> <span class="portal-count" data-count-for="all">21</span>
           </button>
           <button type="button" class="portal-filter-btn" data-filter="table" aria-pressed="false">
             <span>Brett &amp; Karten</span> <span class="portal-count" data-count-for="table">4</span>
           </button>
           <button type="button" class="portal-filter-btn" data-filter="puzzle" aria-pressed="false">
-            <span>Logik &amp; Rätsel</span> <span class="portal-count" data-count-for="puzzle">8</span>
+            <span>Logik &amp; Rätsel</span> <span class="portal-count" data-count-for="puzzle">9</span>
           </button>
           <button type="button" class="portal-filter-btn" data-filter="reflex" aria-pressed="false">
-            <span>Reflex &amp; Geschick</span> <span class="portal-count" data-count-for="reflex">7</span>
+            <span>Reflex &amp; Geschick</span> <span class="portal-count" data-count-for="reflex">8</span>
+          </button>
+          <button type="button" class="portal-filter-btn" data-filter="arcade" aria-pressed="false">
+            <span>Retro &amp; Arcade</span> <span class="portal-count" data-count-for="arcade">6</span>
           </button>
         </div>
 
@@ -178,7 +181,7 @@
             </div>
           </article>
 
-          <article class="portal-card" data-cat="puzzle">
+          <article class="portal-card" data-cat="puzzle,arcade">
             <a href="/de/bubble-shooter.html" class="portal-thumb">
               <img src="/assets/images/tools/balon_patlatma.webp" alt="Bubble Shooter" width="640" height="360" fetchpriority="high" decoding="async">
             </a>
@@ -200,6 +203,32 @@
               <p class="portal-card-desc">Lege Holz- und Edelsteinblöcke aufs 8×8-Brett, räume Linien ab und stapel Kombos.</p>
               <div class="portal-card-actions">
                 <a href="/de/block-blast.html" class="portal-play-btn">Spielen</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="puzzle,arcade">
+            <a href="/de/falling-blocks.html" class="portal-thumb">
+              <img src="/assets/images/tools/blok_dusurme.webp" alt="Königliche Blöcke" width="640" height="360" fetchpriority="high" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">Königliche Blöcke</h2>
+              <p class="portal-card-desc">Drehe Edelstein-Blöcke, räume 4 Reihen auf einmal mit Halten-Feld, Vorschau und T-Drehungen.</p>
+              <div class="portal-card-actions">
+                <a href="/de/falling-blocks.html" class="portal-play-btn">Spielen</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portal-card" data-cat="reflex,arcade">
+            <a href="/de/endless-runner.html" class="portal-thumb">
+              <img src="/assets/images/tools/sonsuz_kosu.webp" alt="Königlicher Lauf" width="640" height="360" fetchpriority="high" decoding="async">
+            </a>
+            <div class="portal-card-body">
+              <h2 class="portal-card-title">Königlicher Lauf</h2>
+              <p class="portal-card-desc">Springe über Hindernisse, rutsche unter Sägen durch und sammle Münzen mit Doppelsprung, Schild und Magnet.</p>
+              <div class="portal-card-actions">
+                <a href="/de/endless-runner.html" class="portal-play-btn">Spielen</a>
               </div>
             </div>
           </article>
@@ -285,7 +314,7 @@
             </div>
           </article>
 
-          <article class="portal-card" data-cat="reflex">
+          <article class="portal-card" data-cat="reflex,arcade">
             <a href="/de/stack-tower.html" class="portal-thumb">
               <img src="/assets/images/tools/kule_dizme.webp" alt="Königlicher Stapelturm 3D" width="640" height="360" loading="lazy" decoding="async">
             </a>
@@ -298,7 +327,7 @@
             </div>
           </article>
 
-          <article class="portal-card" data-cat="reflex">
+          <article class="portal-card" data-cat="reflex,arcade">
             <a href="/de/brick-breaker.html" class="portal-thumb">
               <img src="/assets/images/tools/tugla_kirma.webp" alt="Königlicher Brick Breaker" width="640" height="360" loading="lazy" decoding="async">
             </a>
@@ -311,7 +340,7 @@
             </div>
           </article>
 
-          <article class="portal-card" data-cat="reflex">
+          <article class="portal-card" data-cat="reflex,arcade">
             <a href="/de/snake-game.html" class="portal-thumb">
               <img src="/assets/images/tools/yilan_oyunu.webp" alt="Königliche Schlange (Snake Spiel)" width="640" height="360" loading="lazy" decoding="async">
             </a>
@@ -423,6 +452,8 @@
             <li><a href="/de/jewel-match.html">Juwelen Match-3</a></li>
             <li><a href="/de/bubble-shooter.html">Bubble Shooter</a></li>
             <li><a href="/de/block-blast.html">Block Blast 8×8</a></li>
+            <li><a href="/de/falling-blocks.html">Königliche Blöcke</a></li>
+            <li><a href="/de/endless-runner.html">Königlicher Lauf</a></li>
             <li><a href="/de/mahjong.html">Mahjong Solitaire</a></li>
             <li><a href="/de/minesweeper.html">Minesweeper</a></li>
             <li><a href="/de/memory.html">Memory</a></li>
@@ -441,7 +472,7 @@
             <li><a href="/en/guides/">Ratgeber</a></li>
             <li><a href="/en/about.html">Über uns</a></li>
             <li><a href="/en/contact.html">Kontakt</a></li>
-            <li><a href="/en/privacy.html">Privacy Policy</a></li>
+            <li><a href="/en/privacy.html">Datenschutz</a></li>
             <li><a href="/">Türkçe (TR)</a></li>
             <li><a href="/en/">English (EN)</a></li>
           </ul>

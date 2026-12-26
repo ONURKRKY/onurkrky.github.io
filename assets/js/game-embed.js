@@ -3,7 +3,7 @@
 
   function pageLang() {
     var l = (document.documentElement.lang || 'tr').slice(0, 2).toLowerCase();
-    return LANGS[l] ? l : 'tr';
+    return LANGS[l] ? l : 'en';
   }
 
   function withLang(src) {

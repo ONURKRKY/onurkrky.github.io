@@ -319,14 +319,25 @@
   function traceGemShape(c, type, cx, cy, r) {
     c.beginPath();
     if (type === 0) {
-      // 0: Ruby — Plump Curved Cushion Heart
-      var topY = cy - r * 0.42;
-      var botY = cy + r * 0.96;
-      c.moveTo(cx, botY);
-      c.bezierCurveTo(cx - r * 0.92, cy + r * 0.42, cx - r * 1.18, cy - r * 0.42, cx - r * 0.56, cy - r * 0.84);
-      c.bezierCurveTo(cx - r * 0.22, cy - r * 1.04, cx - r * 0.04, cy - r * 0.72, cx, topY);
-      c.bezierCurveTo(cx + r * 0.04, cy - r * 0.72, cx + r * 0.22, cy - r * 1.04, cx + r * 0.56, cy - r * 0.84);
-      c.bezierCurveTo(cx + r * 1.18, cy - r * 0.42, cx + r * 0.92, cy + r * 0.42, cx, botY);
+      // 0: Ruby — Royal Cushion Rhombus / Marquise-Diamond Cut
+      var v0 = [
+        [cx, cy - r * 1.04],
+        [cx + r * 0.86, cy],
+        [cx, cy + r * 1.04],
+        [cx - r * 0.86, cy]
+      ];
+      var st0 = [v0[0][0] * 0.84 + v0[3][0] * 0.16, v0[0][1] * 0.84 + v0[3][1] * 0.16];
+      c.moveTo(st0[0], st0[1]);
+      for (var q = 0; q < 4; q++) {
+        var curQ = v0[q];
+        var nxtQ = v0[(q + 1) % 4];
+        var qA = [curQ[0] * 0.84 + nxtQ[0] * 0.16, curQ[1] * 0.84 + nxtQ[1] * 0.16];
+        var qB = [curQ[0] * 0.16 + nxtQ[0] * 0.84, curQ[1] * 0.16 + nxtQ[1] * 0.84];
+        c.quadraticCurveTo(curQ[0], curQ[1], qA[0], qA[1]);
+        var qMidX = (qA[0] + qB[0]) * 0.5, qMidY = (qA[1] + qB[1]) * 0.5;
+        var qOutX = qMidX + (qMidX - cx) * 0.16, qOutY = qMidY + (qMidY - cy) * 0.16;
+        c.quadraticCurveTo(qOutX, qOutY, qB[0], qB[1]);
+      }
     } else if (type === 1) {
       // 1: Sapphire — Smooth Plump Teardrop / Pear Cut
       var tipY = cy - r * 1.04;
@@ -470,7 +481,7 @@
           g.fill();
         }
       } else if (t === 5) {
-        // Brilliant Round Diamond: 8-point Hearts & Arrows star facet web + prismatic fire
+        // Brilliant Round Diamond: 8-point crown star facet web + prismatic fire
         for (var di = 0; di < 8; di++) {
           var da1 = (di * Math.PI) / 4;
           var da2 = da1 + Math.PI / 4;
@@ -501,7 +512,26 @@
         g.lineWidth = Math.max(1, px * 0.018);
         g.stroke();
       } else {
-        // Scaled inner crown table facet + step-cut depth for Heart, Teardrop, Emerald, Amethyst
+        // Scaled inner crown table facet + step-cut depth for Rhombus Ruby, Teardrop, Emerald, Amethyst
+        if (t === 0) {
+          var rv = [
+            [cx, cy - r * 1.04],
+            [cx + r * 0.86, cy],
+            [cx, cy + r * 1.04],
+            [cx - r * 0.86, cy]
+          ];
+          var rfCols = ['rgba(255,255,255,0.22)', 'rgba(0,0,0,0.16)', 'rgba(0,0,0,0.22)', 'rgba(255,255,255,0.16)'];
+          for (var qi = 0; qi < 4; qi++) {
+            var qNext = (qi + 1) % 4;
+            g.beginPath();
+            g.moveTo(cx, cy);
+            g.lineTo(rv[qi][0], rv[qi][1]);
+            g.lineTo(rv[qNext][0], rv[qNext][1]);
+            g.closePath();
+            g.fillStyle = rfCols[qi];
+            g.fill();
+          }
+        }
         if (t === 2) {
           traceGemShape(g, t, cx, cy, r * 0.77);
           g.strokeStyle = 'rgba(255,255,255,0.34)';

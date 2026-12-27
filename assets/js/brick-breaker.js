@@ -699,7 +699,7 @@
       addFloater(paddle.x, PADDLE_Y - 18, t("pwrMagnet"), "#93C5FD");
     } else if (kind === "life") {
       lives = Math.min(5, lives + 1);
-      addFloater(paddle.x, PADDLE_Y - 18, "+1 ♥", "#FDA4AF");
+      addFloater(paddle.x, PADDLE_Y - 18, "+1 ★", "#FDE68A");
     }
   }
 
@@ -913,7 +913,7 @@
   function syncStats(now) {
     if (scoreEl) scoreEl.textContent = String(score);
     if (levelEl) levelEl.textContent = String(level);
-    if (livesEl) livesEl.textContent = "♥".repeat(Math.max(0, lives)) || "0";
+    if (livesEl) livesEl.textContent = "★".repeat(Math.max(0, lives)) || "0";
     if (bestEl) bestEl.textContent = String(Math.max(getBest(), score));
     if (pauseBtnEl) {
       const pLbl = state === "paused" ? t("resumeShort") : t("pauseBtn");
@@ -1211,9 +1211,15 @@
       } else {
         ctx.fillStyle = "#FFFBEB";
         ctx.beginPath();
-        ctx.moveTo(cx, cy + 4.6);
-        ctx.bezierCurveTo(cx - 6.5, cy + 0.5, cx - 5.5, cy - 5.2, cx, cy - 1.8);
-        ctx.bezierCurveTo(cx + 5.5, cy - 5.2, cx + 6.5, cy + 0.5, cx, cy + 4.6);
+        for (let si = 0; si < 10; si++) {
+          const sr = si % 2 === 0 ? 5.4 : 2.3;
+          const sa = -Math.PI / 2 + (si * Math.PI) / 5;
+          const sx = cx + Math.cos(sa) * sr;
+          const sy = cy + Math.sin(sa) * sr;
+          if (si === 0) ctx.moveTo(sx, sy);
+          else ctx.lineTo(sx, sy);
+        }
+        ctx.closePath();
         ctx.fill();
       }
       ctx.restore();

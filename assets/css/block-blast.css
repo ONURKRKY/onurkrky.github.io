@@ -14,32 +14,6 @@
   flex-wrap: wrap;
 }
 
-.bb-skin-toggle {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  align-items: center;
-}
-
-.bb-skin-toggle .pill-btn {
-  padding: 6px 11px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-@media (max-width: 560px) {
-  .bb-skin-toggle {
-    width: 100%;
-    justify-content: flex-start;
-  }
-
-  .bb-skin-toggle .pill-btn {
-    padding: 5px 9px;
-    font-size: 0.74rem;
-  }
-}
-
 .bb-stat-card {
   min-width: 82px;
   padding: 7px 14px;

@@ -3,7 +3,7 @@
   var BEST_KEY = 'darkrock_memory_best_v1';
 
   var CARDS_POOL = [
-    { src: '/assets/images/memory/sym_01.webp', tr: 'Altın Taç', en: 'Royal Crown' },
+    { src: '/assets/images/memory/sym_01.webp', tr: 'Altın Taç', en: 'Golden Crown' },
     { src: '/assets/images/memory/sym_02.webp', tr: 'Fildişi Zarlar', en: 'Ivory Dice' },
     { src: '/assets/images/memory/sym_03.webp', tr: 'Pirinç Pusula', en: 'Brass Compass' },
     { src: '/assets/images/memory/sym_04.webp', tr: 'Zümrüt Mücevher', en: 'Emerald Gem' },
@@ -24,7 +24,7 @@
   };
 
   var TXT_MAP = {
-    en: { moves: 'Moves', combo: 'Combo', best: 'Best', winTitle: 'All Pairs Matched!', winSub: 'Finished in {m} moves ({t}s).', easy: '4×3', medium: '4×4', hard: '6×4', copied: 'Result copied!', shareHeader: 'Darkrock Royal Memory 3D' },
+    en: { moves: 'Moves', combo: 'Combo', best: 'Best', winTitle: 'All Pairs Matched!', winSub: 'Finished in {m} moves ({t}s).', easy: '4×3', medium: '4×4', hard: '6×4', copied: 'Result copied!', shareHeader: 'Darkrock Memory Match 3D' },
     es: { moves: 'Movimientos', combo: 'Racha', best: 'Récord', winTitle: '¡Todas las parejas!', winSub: 'Completado en {m} movimientos ({t}s).', easy: '4×3', medium: '4×4', hard: '6×4', copied: '¡Resultado copiado!', shareHeader: 'Darkrock Memoria' },
     de: { moves: 'Züge', combo: 'Serie', best: 'Rekord', winTitle: 'Alle Paare gefunden!', winSub: 'In {m} Zügen ({t}s) gelöst.', easy: '4×3', medium: '4×4', hard: '6×4', copied: 'Ergebnis kopiert!', shareHeader: 'Darkrock Memory' },
     pt: { moves: 'Jogadas', combo: 'Sequência', best: 'Recorde', winTitle: 'Todos os pares!', winSub: 'Concluído em {m} jogadas ({t}s).', easy: '4×3', medium: '4×4', hard: '6×4', copied: 'Resultado copiado!', shareHeader: 'Darkrock Memória' },

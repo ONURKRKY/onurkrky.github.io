@@ -13,7 +13,7 @@
 
   const I18N = {
     tr: {
-      startTitle: "Kraliyet Kule Dizme",
+      startTitle: "Kule Dizme 3D",
       startSub: "Kayan kristal katları tam hizada bırakarak gökyüzüne kule dik! Peş peşe 5 Mükemmel dokunuşta kat bloğu yeniden genişler.",
       startBtn: "Oyunu Başlat",
       pauseTitle: "Oyun Duraklatıldı",
@@ -33,7 +33,7 @@
       resumeShort: "▶ Devam"
     },
     en: {
-      startTitle: "Royal Stack Tower",
+      startTitle: "Stack Tower 3D",
       startSub: "Drop gliding jewel slabs flush on top of your tower! Land 5 Perfect drops in a row to expand your slab wider.",
       startBtn: "Start Game",
       pauseTitle: "Game Paused",
@@ -53,7 +53,7 @@
       resumeShort: "▶ Resume"
     },
     es: {
-      startTitle: "Torre Real (Stack)",
+      startTitle: "Torre 3D (Stack)",
       startSub: "Alinea los bloques de cristal con precisión milimétrica. ¡5 encajes perfectos seguidos ensanchan la base!",
       startBtn: "Iniciar Juego",
       pauseTitle: "Juego en Pausa",
@@ -73,7 +73,7 @@
       resumeShort: "▶ Seguir"
     },
     de: {
-      startTitle: "Königlicher Stapelturm",
+      startTitle: "Stapelturm 3D",
       startSub: "Lass gleitende Edelstein-Platten exakt einrasten! 5 Perfekt-Treffer in Folge verbreitern deine Fläche wieder.",
       startBtn: "Spiel starten",
       pauseTitle: "Spiel pausiert",
@@ -93,7 +93,7 @@
       resumeShort: "▶ Weiter"
     },
     pt: {
-      startTitle: "Torre Real (Stack)",
+      startTitle: "Torre 3D (Stack)",
       startSub: "Empilhe blocos de joias no alinhamento exato! 5 encaixes perfeitos seguidos expandem o tamanho do bloco.",
       startBtn: "Iniciar Jogo",
       pauseTitle: "Jogo Pausado",
@@ -113,7 +113,7 @@
       resumeShort: "▶ Retomar"
     },
     ar: {
-      startTitle: "برج التكديس الملكي",
+      startTitle: "برج التكديس 3D",
       startSub: "أسقط الألواح الكريستالية بتطابق تام! 5 ضربات متتالية مثالية توسّع مساحة اللوح مجدداً.",
       startBtn: "ابدأ اللعب",
       pauseTitle: "اللعبة متوقفة",
@@ -133,7 +133,7 @@
       resumeShort: "▶ استئناف"
     },
     fr: {
-      startTitle: "Tour Royale (Stack 3D)",
+      startTitle: "Tour 3D (Stack)",
       startSub: "Alignez les blocs de cristal avec précision ! 5 poses parfaites d'affilée agrandissent votre plateforme.",
       startBtn: "Jouer",
       pauseTitle: "Jeu en Pause",
@@ -153,7 +153,7 @@
       resumeShort: "▶ Reprendre"
     },
     ja: {
-      startTitle: "ロイヤル・スタックタワー",
+      startTitle: "スタックタワー 3D",
       startSub: "滑る宝石ブロックを正確に重ねよう！5回連続パーフェクトでブロック幅が復活します。",
       startBtn: "ゲーム開始",
       pauseTitle: "一時停止中",
@@ -173,7 +173,7 @@
       resumeShort: "▶ 再開"
     },
     ru: {
-      startTitle: "Королевская Башня (Stack)",
+      startTitle: "Башня 3D (Stack)",
       startSub: "Складывайте кристальные блоки точно по центру! 5 идеальных попаданий подряд расширяют платформу.",
       startBtn: "Начать игру",
       pauseTitle: "Пауза",

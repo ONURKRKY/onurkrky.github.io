@@ -18,7 +18,7 @@
 
   var I18N = {
     tr: {
-      startTitle: "Kraliyet Blokları",
+      startTitle: "Blok Düşürme",
       startSub: "Düşen değerli taş blokları döndür, yerleştir ve satırları tamamla. 4 satırı aynı anda silerek dev puan kazan!",
       startBtn: "Oyunu Başlat", pauseTitle: "Oyun Duraklatıldı", pauseSub: "Hazır olduğunda kaldığın yerden devam et.",
       resumeBtn: "Devam Et", overTitle: "Oyun Bitti!", newBest: "🏆 Yeni Rekor!",
@@ -28,7 +28,7 @@
       legTouch: "📱 Dokun: Döndür • Kaydır: Hareket • Aşağı fırlat: Bırak"
     },
     en: {
-      startTitle: "Royal Falling Blocks",
+      startTitle: "Falling Blocks",
       startSub: "Rotate and place falling gemstone blocks to complete lines. Clear 4 lines at once for a massive bonus!",
       startBtn: "Start Game", pauseTitle: "Game Paused", pauseSub: "Pick up right where you left off.",
       resumeBtn: "Resume", overTitle: "Game Over!", newBest: "🏆 New High Score!",
@@ -38,7 +38,7 @@
       legTouch: "📱 Tap: Rotate • Drag: Move • Flick down: Drop"
     },
     es: {
-      startTitle: "Bloques Reales",
+      startTitle: "Bloques Clásicos",
       startSub: "Gira y coloca los bloques de gemas que caen para completar líneas. ¡Borra 4 líneas a la vez para un bonus enorme!",
       startBtn: "Iniciar Juego", pauseTitle: "Juego en Pausa", pauseSub: "Continúa desde donde lo dejaste.",
       resumeBtn: "Continuar", overTitle: "¡Fin de la Partida!", newBest: "🏆 ¡Nuevo Récord!",
@@ -48,7 +48,7 @@
       legTouch: "📱 Toca: Girar • Arrastra: Mover • Desliza abajo: Soltar"
     },
     de: {
-      startTitle: "Königliche Blöcke",
+      startTitle: "Fallende Blöcke",
       startSub: "Drehe und platziere fallende Edelstein-Blöcke, um Reihen zu füllen. Räume 4 Reihen auf einmal für einen riesigen Bonus!",
       startBtn: "Spiel starten", pauseTitle: "Spiel pausiert", pauseSub: "Mach genau dort weiter, wo du aufgehört hast.",
       resumeBtn: "Fortsetzen", overTitle: "Spiel vorbei!", newBest: "🏆 Neuer Rekord!",
@@ -58,7 +58,7 @@
       legTouch: "📱 Tippen: Drehen • Ziehen: Bewegen • Nach unten wischen: Fallen"
     },
     pt: {
-      startTitle: "Blocos Reais",
+      startTitle: "Blocos Clássicos",
       startSub: "Gire e encaixe os blocos de joias que caem para completar linhas. Limpe 4 linhas de uma vez para um bônus enorme!",
       startBtn: "Iniciar Jogo", pauseTitle: "Jogo Pausado", pauseSub: "Continue exatamente de onde parou.",
       resumeBtn: "Continuar", overTitle: "Fim de Jogo!", newBest: "🏆 Novo Recorde!",
@@ -68,7 +68,7 @@
       legTouch: "📱 Toque: Girar • Arraste: Mover • Deslize para baixo: Soltar"
     },
     ar: {
-      startTitle: "الكتل الملكية",
+      startTitle: "الكتل المتساقطة",
       startSub: "دوّر الكتل الجوهرية المتساقطة ورتّبها لإكمال الصفوف. امسح 4 صفوف دفعة واحدة لمكافأة ضخمة!",
       startBtn: "ابدأ اللعب", pauseTitle: "اللعبة متوقفة", pauseSub: "تابع من نفس النقطة وقتما تكون مستعداً.",
       resumeBtn: "متابعة", overTitle: "انتهت اللعبة!", newBest: "🏆 رقم قياسي جديد!",
@@ -78,7 +78,7 @@
       legTouch: "📱 انقر: تدوير • اسحب: تحريك • اسحب لأسفل بسرعة: إسقاط"
     },
     fr: {
-      startTitle: "Blocs Royaux",
+      startTitle: "Blocs Classiques",
       startSub: "Faites pivoter et placez les blocs de gemmes qui tombent pour compléter des lignes. Effacez 4 lignes d'un coup pour un bonus énorme !",
       startBtn: "Jouer", pauseTitle: "Jeu en Pause", pauseSub: "Reprenez exactement où vous vous êtes arrêté.",
       resumeBtn: "Reprendre", overTitle: "Partie Terminée !", newBest: "🏆 Nouveau Record !",
@@ -88,7 +88,7 @@
       legTouch: "📱 Touchez : Pivoter • Glissez : Déplacer • Vers le bas : Lâcher"
     },
     ja: {
-      startTitle: "ロイヤル落ち物ブロック",
+      startTitle: "落ち物ブロック",
       startSub: "落ちてくる宝石ブロックを回転・配置してラインを揃えよう。4ライン同時消しで大量ボーナス！",
       startBtn: "ゲーム開始", pauseTitle: "一時停止中", pauseSub: "準備ができたら続きから再開できます。",
       resumeBtn: "再開", overTitle: "ゲームオーバー！", newBest: "🏆 新記録達成！",
@@ -98,7 +98,7 @@
       legTouch: "📱 タップ: 回転 • ドラッグ: 移動 • 下フリック: 落下"
     },
     ru: {
-      startTitle: "Королевские Блоки",
+      startTitle: "Падающие Блоки",
       startSub: "Вращайте и укладывайте падающие блоки-самоцветы, чтобы заполнять линии. Уберите 4 линии сразу ради огромного бонуса!",
       startBtn: "Начать игру", pauseTitle: "Пауза", pauseSub: "Продолжите с того же места, когда будете готовы.",
       resumeBtn: "Продолжить", overTitle: "Игра окончена!", newBest: "🏆 Новый рекорд!",

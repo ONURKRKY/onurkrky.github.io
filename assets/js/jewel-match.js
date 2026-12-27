@@ -30,7 +30,7 @@
       soundOn: '🔊 Ses: AÇIK',
       soundOff: '🔇 Ses: KAPALI',
       bonusFmt: '+{b} BONUS',
-      combos: ['GÜZEL!', 'HARİKA!', 'SÜPER!', 'EFSANE!', 'KRALİYET!']
+      combos: ['GÜZEL!', 'HARİKA!', 'SÜPER!', 'EFSANE!', 'MÜKEMMEL!']
     },
     en: {
       endless: 'Endless',
@@ -44,7 +44,7 @@
       soundOn: '🔊 Sound: ON',
       soundOff: '🔇 Sound: OFF',
       bonusFmt: '+{b} BONUS',
-      combos: ['NICE!', 'GREAT!', 'SUPER!', 'AMAZING!', 'ROYAL!']
+      combos: ['NICE!', 'GREAT!', 'SUPER!', 'AMAZING!', 'LEGENDARY!']
     },
     es: {
       endless: 'Infinito',
@@ -72,7 +72,7 @@
       soundOn: '🔊 Ton: EIN',
       soundOff: '🔇 Ton: AUS',
       bonusFmt: '+{b} BONUS',
-      combos: ['SCHÖN!', 'STARK!', 'SUPER!', 'GENIAL!', 'ROYAL!']
+      combos: ['SCHÖN!', 'STARK!', 'SUPER!', 'GENIAL!', 'LEGENDÄR!']
     },
     pt: {
       endless: 'Infinito',
@@ -114,7 +114,7 @@
       soundOn: '🔊 Son : OUI',
       soundOff: '🔇 Son : NON',
       bonusFmt: '+{b} BONUS',
-      combos: ['BIEN !', 'GÉNIAL !', 'SUPER !', 'ÉPIQUE !', 'ROYAL !']
+      combos: ['BIEN !', 'GÉNIAL !', 'SUPER !', 'ÉPIQUE !', 'LÉGENDAIRE !']
     },
     ja: {
       endless: 'エンドレス',
@@ -128,7 +128,7 @@
       soundOn: '🔊 音: ON',
       soundOff: '🔇 音: OFF',
       bonusFmt: '+{b} BONUS',
-      combos: ['NICE!', 'GREAT!', 'SUPER!', 'AMAZING!', 'ROYAL!']
+      combos: ['NICE!', 'GREAT!', 'SUPER!', 'AMAZING!', 'LEGENDARY!']
     },
     ru: {
       endless: 'Бесконечный',

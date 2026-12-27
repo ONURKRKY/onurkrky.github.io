@@ -71,7 +71,7 @@
 
   const I18N = {
     tr: {
-      startTitle: "Kraliyet Tuğla Kırma",
+      startTitle: "Tuğla Kırma",
       startSub: "Zümrüt masada mücevher tuğlaları kır, bomba zincirleri patlat ve ateş topu / çoklu top güçlerini yakala!",
       startBtn: "Oyunu Başlat",
       pauseTitle: "Oyun Duraklatıldı",
@@ -98,14 +98,14 @@
       boom: "💥 PATLAMA!"
     },
     en: {
-      startTitle: "Royal Brick Breaker",
+      startTitle: "Brick Breaker",
       startSub: "Shatter faceted gem bricks across emerald velvet, trigger bomb chains, and catch multi-ball & fireball capsules!",
       startBtn: "Start Game",
       pauseTitle: "Game Paused",
       pauseSub: "Paddle ready whenever you want to resume.",
       resumeBtn: "Resume",
       lvlTitle: "Level {n} Cleared!",
-      lvlSub: "Brilliant clears! Carry your streak into the next royal stage.",
+      lvlSub: "Brilliant clears! Carry your streak into the next stage.",
       nextBtn: "Next Level",
       overTitle: "Game Over!",
       newBest: "🏆 New High Score!",
@@ -125,7 +125,7 @@
       boom: "💥 BOOM!"
     },
     es: {
-      startTitle: "Rompe Ladrillos Real",
+      startTitle: "Rompe Ladrillos",
       startSub: "¡Destroza gemas, provoca explosiones en cadena y atrapa cápsulas de bola múltiple y bola de fuego!",
       startBtn: "Iniciar Juego",
       pauseTitle: "Juego en Pausa",
@@ -152,7 +152,7 @@
       boom: "💥 ¡BUM!"
     },
     de: {
-      startTitle: "Königlicher Brick Breaker",
+      startTitle: "Brick Breaker",
       startSub: "Zerschmettere Edelstein-Steine, zünde Bombenketten und fange Multiball- & Feuerball-Kapseln auf!",
       startBtn: "Spiel starten",
       pauseTitle: "Spiel pausiert",
@@ -179,7 +179,7 @@
       boom: "💥 WUMM!"
     },
     pt: {
-      startTitle: "Quebra-Tijolos Real",
+      startTitle: "Quebra-Tijolos",
       startSub: "Quebre blocos de joias, ative explosões em cadeia e pegue cápsulas de bola tripla e bola de fogo!",
       startBtn: "Iniciar Jogo",
       pauseTitle: "Jogo Pausado",
@@ -206,14 +206,14 @@
       boom: "💥 BUM!"
     },
     ar: {
-      startTitle: "محطم الطوب الملكي",
+      startTitle: "محطم الطوب",
       startSub: "حطّم أحجار الجواهر، وفجّر القنابل المتسلسلة، والتقط كبسولات الكرات المتعددة وكرة النار!",
       startBtn: "ابدأ اللعب",
       pauseTitle: "اللعبة متوقفة",
       pauseSub: "تابع من نفس المرحلة وقتما تكون مستعداً.",
       resumeBtn: "متابعة",
       lvlTitle: "تم اجتياز المرحلة {n}!",
-      lvlSub: "أداء رائع! استعد للمرحلة الملكية التالية.",
+      lvlSub: "أداء رائع! استعد للمرحلة التالية.",
       nextBtn: "المرحلة التالية",
       overTitle: "انتهت اللعبة!",
       newBest: "🏆 رقم قياسي جديد!",
@@ -233,7 +233,7 @@
       boom: "💥 انفجار!"
     },
     fr: {
-      startTitle: "Casse-Briques Royal",
+      startTitle: "Casse-Briques",
       startSub: "Brisez les briques de gemmes sur le velours émeraude, déclenchez des bombes et attrapez multiballes & boules de feu !",
       startBtn: "Jouer",
       pauseTitle: "Jeu en Pause",
@@ -260,14 +260,14 @@
       boom: "💥 BOUM !"
     },
     ja: {
-      startTitle: "ロイヤルブロック崩し",
+      startTitle: "ブロック崩し",
       startSub: "宝石ブロックを砕き、爆弾連鎖を起こしてマルチボールやファイアボールを獲得しよう！",
       startBtn: "ゲーム開始",
       pauseTitle: "一時停止中",
       pauseSub: "準備ができたら同じステージから再開できます。",
       resumeBtn: "再開",
       lvlTitle: "ステージ {n} クリア！",
-      lvlSub: "お見事！次のロイヤルステージへ進もう。",
+      lvlSub: "お見事！次のステージへ進もう。",
       nextBtn: "次のステージ",
       overTitle: "ゲームオーバー！",
       newBest: "🏆 新記録達成！",
@@ -287,7 +287,7 @@
       boom: "💥 ドカン！"
     },
     ru: {
-      startTitle: "Королевский Арканоид",
+      startTitle: "Классический Арканоид",
       startSub: "Разбивайте самоцветные блоки, взрывайте бомбы цепной реакцией и ловите усиления шара!",
       startBtn: "Начать игру",
       pauseTitle: "Пауза",

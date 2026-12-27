@@ -10,7 +10,7 @@
 
   const I18N = {
     tr: {
-      startTitle: "Kraliyet Yılanı",
+      startTitle: "Yılan Oyunu",
       startSub: "Yakut elmaları topla, kombo zincirini ×5'e çıkar ve altın taç elmaları yakala. Duvarlara ve kuyruğuna çarpma!",
       startBtn: "Oyunu Başlat",
       pauseTitle: "Oyun Duraklatıldı",
@@ -31,7 +31,7 @@
       resumeShort: "▶ Devam"
     },
     en: {
-      startTitle: "Royal Serpent Snake",
+      startTitle: "Classic Snake",
       startSub: "Collect ruby apples, build up to a ×5 streak, and catch golden crown apples before they vanish!",
       startBtn: "Start Game",
       pauseTitle: "Game Paused",
@@ -52,7 +52,7 @@
       resumeShort: "▶ Resume"
     },
     es: {
-      startTitle: "Serpiente Real",
+      startTitle: "Serpiente Clásica",
       startSub: "Recoge manzanas rubí, sube la racha hasta ×5 y atrapa la corona dorada antes de que desaparezca.",
       startBtn: "Iniciar Juego",
       pauseTitle: "Juego en Pausa",
@@ -73,7 +73,7 @@
       resumeShort: "▶ Seguir"
     },
     de: {
-      startTitle: "Königliche Schlange",
+      startTitle: "Klassische Schlange",
       startSub: "Sammle Rubin-Äpfel, baue eine ×5-Serie auf und schnapp dir goldene Kronenäpfel vor Ablauf der Zeit!",
       startBtn: "Spiel starten",
       pauseTitle: "Spiel pausiert",
@@ -94,7 +94,7 @@
       resumeShort: "▶ Weiter"
     },
     pt: {
-      startTitle: "Serpente Real",
+      startTitle: "Jogo da Cobrinha",
       startSub: "Colete maçãs rubi, suba o combo até ×5 e pegue a maçã coroa dourada antes que ela suma!",
       startBtn: "Iniciar Jogo",
       pauseTitle: "Jogo Pausado",
@@ -115,7 +115,7 @@
       resumeShort: "▶ Retomar"
     },
     ar: {
-      startTitle: "الأفعى الملكية",
+      startTitle: "لعبة الثعبان",
       startSub: "اجمع تفاح الياقوت، ارفع سلسلة التتابع إلى ×5، والتقط التفاحة الذهبية قبل اختفائها!",
       startBtn: "ابدأ اللعب",
       pauseTitle: "اللعبة متوقفة",
@@ -136,7 +136,7 @@
       resumeShort: "▶ استئناف"
     },
     fr: {
-      startTitle: "Serpent Royal",
+      startTitle: "Serpent Classique",
       startSub: "Collectez les pommes rubis, montez votre série jusqu'à ×5 et attrapez la couronne dorée avant qu'elle ne disparaisse !",
       startBtn: "Jouer",
       pauseTitle: "Jeu en Pause",
@@ -157,7 +157,7 @@
       resumeShort: "▶ Reprendre"
     },
     ja: {
-      startTitle: "ロイヤルスネーク",
+      startTitle: "スネークゲーム",
       startSub: "ルビーリンゴを集めて×5コンボを繋ぎ、消える前に黄金の王冠をキャッチしよう！",
       startBtn: "ゲーム開始",
       pauseTitle: "一時停止中",
@@ -178,7 +178,7 @@
       resumeShort: "▶ 再開"
     },
     ru: {
-      startTitle: "Королевская Змейка",
+      startTitle: "Классическая Змейка",
       startSub: "Собирайте рубиновые яблоки, разгоняйте комбо до ×5 и ловите золотую корону, пока она не исчезла!",
       startBtn: "Начать игру",
       pauseTitle: "Пауза",

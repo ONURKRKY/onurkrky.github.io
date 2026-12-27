@@ -24,7 +24,10 @@
       gameOverDesc: 'Masadaki kalan yuvalara sığacak parça kalmadı. Yeni bir parti başlatın!',
       streakTag: 'Seri',
       restarted: 'Yeni 8×8 ahşap masa hazırlandı.',
-      hintTap: 'Parçayı seçtin: yerleştirmek için tahtada bir kareye dokun.'
+      hintTap: 'Parçayı seçtin: yerleştirmek için tahtada bir kareye dokun.',
+      skin1: '1 · Motifli',
+      skin2: '2 · 3D Pahlı',
+      skin3: '3 · Tek Kalıp'
     },
     en: {
       soundOn: '🔊 Sound: ON',
@@ -41,7 +44,10 @@
       gameOverDesc: 'No remaining pieces can fit on the 8×8 board. Start a fresh run!',
       streakTag: 'Streak',
       restarted: 'Fresh 8×8 walnut board ready.',
-      hintTap: 'Piece selected: tap any valid square on the board to place it.'
+      hintTap: 'Piece selected: tap any valid square on the board to place it.',
+      skin1: '1 · Emblem',
+      skin2: '2 · 3D Bevel',
+      skin3: '3 · Moulded'
     },
     es: {
       soundOn: '🔊 Sonido: SÍ',
@@ -58,7 +64,10 @@
       gameOverDesc: 'No quedan espacios válidos para las piezas restantes. ¡Juega otra vez!',
       streakTag: 'Racha',
       restarted: 'Nuevo tablero de nogal 8×8 listo.',
-      hintTap: 'Pieza seleccionada: toca una casilla válida del tablero para colocarla.'
+      hintTap: 'Pieza seleccionada: toca una casilla válida del tablero para colocarla.',
+      skin1: '1 · Emblema',
+      skin2: '2 · Bisel 3D',
+      skin3: '3 · Bloques'
     },
     de: {
       soundOn: '🔊 Ton: AN',
@@ -75,7 +84,10 @@
       gameOverDesc: 'Keine der übrigen Figuren passt mehr aufs 8×8-Brett. Starte neu!',
       streakTag: 'Serie',
       restarted: 'Neues 8×8 Nussbaum-Brett bereit.',
-      hintTap: 'Teil gewählt: tippe auf ein freies Zielfeld auf dem Brett.'
+      hintTap: 'Teil gewählt: tippe auf ein freies Zielfeld auf dem Brett.',
+      skin1: '1 · Motiv',
+      skin2: '2 · 3D-Fase',
+      skin3: '3 · Noppen'
     },
     pt: {
       soundOn: '🔊 Som: LIG',
@@ -92,7 +104,10 @@
       gameOverDesc: 'Nenhuma peça restante cabe no tabuleiro 8×8. Comece uma nova partida!',
       streakTag: 'Sequência',
       restarted: 'Novo tabuleiro 8×8 de nogueira pronto.',
-      hintTap: 'Peça selecionada: toque em um quadrado válido no tabuleiro.'
+      hintTap: 'Peça selecionada: toque em um quadrado válido no tabuleiro.',
+      skin1: '1 · Emblema',
+      skin2: '2 · Bisel 3D',
+      skin3: '3 · Encaixe'
     },
     ar: {
       soundOn: '🔊 الصوت: مفعّل',
@@ -109,7 +124,10 @@
       gameOverDesc: 'لا توجد مساحة كافية للقطع المتبقية على لوحة 8×8. ابدأ جولة جديدة!',
       streakTag: 'سلسلة',
       restarted: 'لوحة الجوز 8×8 الجديدة جاهزة.',
-      hintTap: 'تم اختيار القطعة: المس أي خانة صالحة على اللوحة لوضعها.'
+      hintTap: 'تم اختيار القطعة: المس أي خانة صالحة على اللوحة لوضعها.',
+      skin1: '١ · نقش',
+      skin2: '٢ · مجسم',
+      skin3: '٣ · مترابط'
     },
     fr: {
       soundOn: '🔊 Son : OUI',
@@ -126,7 +144,10 @@
       gameOverDesc: 'Aucune pièce restante ne rentre sur la grille 8×8. Rejouez !',
       streakTag: 'Série',
       restarted: 'Nouveau plateau en noyer 8×8 prêt.',
-      hintTap: 'Pièce sélectionnée : touchez une case libre du plateau pour la poser.'
+      hintTap: 'Pièce sélectionnée : touchez une case libre du plateau pour la poser.',
+      skin1: '1 · Motif',
+      skin2: '2 · Biseau 3D',
+      skin3: '3 · Briques'
     },
     ja: {
       soundOn: '🔊 音: ON',
@@ -143,7 +164,10 @@
       gameOverDesc: '8×8ボードに置けるピースがなくなりました。もう一度挑戦！',
       streakTag: '連続',
       restarted: '新しい8×8ウォールナット盤面を用意しました。',
-      hintTap: 'ピース選択中：盤面の置きたいマスをタップしてください。'
+      hintTap: 'ピース選択中：盤面の置きたいマスをタップしてください。',
+      skin1: '1 · 模様',
+      skin2: '2 · 3D立体',
+      skin3: '3 · ブロック'
     },
     ru: {
       soundOn: '🔊 Звук: ВКЛ',
@@ -160,7 +184,10 @@
       gameOverDesc: 'Оставшиеся фигуры не помещаются на поле 8×8. Начните заново!',
       streakTag: 'Серия',
       restarted: 'Новое ореховое поле 8×8 готово.',
-      hintTap: 'Фигура выбрана: нажмите на свободную клетку поля, чтобы поставить её.'
+      hintTap: 'Фигура выбрана: нажмите на свободную клетку поля, чтобы поставить её.',
+      skin1: '1 · Узор',
+      skin2: '2 · 3D грань',
+      skin3: '3 · Детали'
     }
   };
   var T = I18N[LANG] || I18N.en;
@@ -182,6 +209,14 @@
   var STORAGE_STATE = 'darkrock_bb_state_v1';
   var STORAGE_BEST = 'darkrock_bb_best_v1';
   var STORAGE_SOUND = 'darkrock_bb_sound';
+  var STORAGE_SKIN = 'darkrock_bb_skin';
+  var blockSkin = 'emblem';
+  try {
+    var savedSkin = localStorage.getItem(STORAGE_SKIN);
+    if (savedSkin === 'emblem' || savedSkin === 'bevel' || savedSkin === 'lego') {
+      blockSkin = savedSkin;
+    }
+  } catch (e) {}
 
   // 6 Soft-Matte Pastel Clay Block Palettes (index 1..6; 0 = empty)
   var BLOCK_STYLES = [
@@ -274,7 +309,11 @@
 
   // Offscreen HiDPI Block Sprite Cache
   var spriteDpr = 0;
+  var spriteSkin = '';
   var sprites = [];
+  var studSprites = [];
+  var pieceGroup = createEmptyGrid();
+  var groupSeq = 1;
 
   // Toast timer
   var toastTimer = null;
@@ -644,6 +683,30 @@
       grid = newGrid;
       tray = newTray;
       placeAnims = {};
+      pieceGroup = createEmptyGrid();
+      groupSeq = 1;
+      for (var gr = 0; gr < GRID; gr++) {
+        for (var gc = 0; gc < GRID; gc++) {
+          if (grid[gr][gc] > 0 && pieceGroup[gr][gc] === 0) {
+            var gidFill = ++groupSeq;
+            var colVal = grid[gr][gc];
+            var stack = [[gr, gc]];
+            pieceGroup[gr][gc] = gidFill;
+            while (stack.length > 0) {
+              var cur = stack.pop();
+              var dirs = [[0, 1], [0, -1], [1, 0], [-1, 0]];
+              for (var di = 0; di < 4; di++) {
+                var nr = cur[0] + dirs[di][0];
+                var nc = cur[1] + dirs[di][1];
+                if (nr >= 0 && nr < GRID && nc >= 0 && nc < GRID && grid[nr][nc] === colVal && pieceGroup[nr][nc] === 0) {
+                  pieceGroup[nr][nc] = gidFill;
+                  stack.push([nr, nc]);
+                }
+              }
+            }
+          }
+        }
+      }
       if (!hasAnyPiece) generateBatch();
       score = typeof parsed.score === 'number' && !isNaN(parsed.score) ? Math.max(0, Math.floor(parsed.score)) : 0;
       streak = typeof parsed.streak === 'number' && !isNaN(parsed.streak) ? Math.max(0, Math.floor(parsed.streak)) : 0;
@@ -819,11 +882,13 @@
 
     var cells = SHAPES[piece.shapeId].cells;
     var placeNow = performance.now();
+    var gid = ++groupSeq;
     var i, r, c;
     for (i = 0; i < cells.length; i++) {
       r = anchorRow + cells[i][0];
       c = anchorCol + cells[i][1];
       grid[r][c] = piece.color;
+      pieceGroup[r][c] = gid;
       placeAnims[r + ',' + c] = placeNow;
     }
 
@@ -914,6 +979,7 @@
       for (i = 0; i < unionCells.length; i++) {
         var uc = unionCells[i];
         grid[uc[0]][uc[1]] = 0;
+        pieceGroup[uc[0]][uc[1]] = 0;
         spawnCellParticles(uc[0], uc[1], uc[2], 6);
       }
 
@@ -1020,6 +1086,8 @@
     }
     gameOverPending = false;
     grid = createEmptyGrid();
+    pieceGroup = createEmptyGrid();
+    groupSeq = 1;
     score = 0;
     streak = 0;
     selectedSlot = -1;
@@ -1212,7 +1280,70 @@
     c2d.closePath();
   }
 
-  function buildBlockSprite(style, dpr) {
+  function drawEmblemPath(g, colorId, cx, cy, r) {
+    g.beginPath();
+    if (colorId === 1) {
+      // Coral: plump rounded heart
+      g.moveTo(cx, cy + r * 0.88);
+      g.bezierCurveTo(cx - r * 1.18, cy + r * 0.22, cx - r * 1.05, cy - r * 0.88, cx, cy - r * 0.34);
+      g.bezierCurveTo(cx + r * 1.05, cy - r * 0.88, cx + r * 1.18, cy + r * 0.22, cx, cy + r * 0.88);
+      g.closePath();
+    } else if (colorId === 2) {
+      // Ocean: smooth water droplet
+      g.moveTo(cx, cy - r * 0.96);
+      g.bezierCurveTo(cx + r * 0.85, cy - r * 0.05, cx + r * 0.82, cy + r * 0.92, cx, cy + r * 0.92);
+      g.bezierCurveTo(cx - r * 0.82, cy + r * 0.92, cx - r * 0.85, cy - r * 0.05, cx, cy - r * 0.96);
+      g.closePath();
+    } else if (colorId === 3) {
+      // Sage: soft 4-leaf clover
+      var d = r * 0.44;
+      var pr = r * 0.44;
+      g.moveTo(cx + d + pr, cy);
+      g.arc(cx + d, cy, pr, 0, Math.PI * 2);
+      g.moveTo(cx - d + pr, cy);
+      g.arc(cx - d, cy, pr, 0, Math.PI * 2);
+      g.moveTo(cx + pr, cy - d);
+      g.arc(cx, cy - d, pr, 0, Math.PI * 2);
+      g.moveTo(cx + pr, cy + d);
+      g.arc(cx, cy + d, pr, 0, Math.PI * 2);
+    } else if (colorId === 4) {
+      // Mustard: soft 5-point star
+      for (var si = 0; si < 10; si++) {
+        var sr = (si % 2 === 0) ? r : r * 0.46;
+        var ang = -Math.PI * 0.5 + (si * Math.PI) / 5;
+        var sx = cx + Math.cos(ang) * sr;
+        var sy = cy + Math.sin(ang) * sr;
+        if (si === 0) g.moveTo(sx, sy);
+        else g.lineTo(sx, sy);
+      }
+      g.closePath();
+    } else if (colorId === 5) {
+      // Lavender: rounded hexagon gem
+      for (var hi = 0; hi < 6; hi++) {
+        var hang = -Math.PI * 0.5 + (hi * Math.PI) / 3;
+        var hx = cx + Math.cos(hang) * r * 0.94;
+        var hy = cy + Math.sin(hang) * r * 0.94;
+        if (hi === 0) g.moveTo(hx, hy);
+        else g.lineTo(hx, hy);
+      }
+      g.closePath();
+    } else {
+      // Peach: 6-petal blossom flower
+      var fp = r * 0.50;
+      var fr = r * 0.38;
+      for (var fi = 0; fi < 6; fi++) {
+        var fang = (fi * Math.PI) / 3;
+        var fx = cx + Math.cos(fang) * fp;
+        var fy = cy + Math.sin(fang) * fp;
+        g.moveTo(fx + fr, fy);
+        g.arc(fx, fy, fr, 0, Math.PI * 2);
+      }
+      g.moveTo(cx + fr * 0.9, cy);
+      g.arc(cx, cy, fr * 0.9, 0, Math.PI * 2);
+    }
+  }
+
+  function buildBlockSprite(style, colorId, dpr, skin) {
     var size = CELL;
     var off = document.createElement('canvas');
     off.width = Math.round(size * dpr);
@@ -1220,49 +1351,283 @@
     var g = off.getContext('2d');
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    var pad = 2.0;
+    if (skin === 'bevel') {
+      // Seçenek 2 — 4-sided 3D mitred bevel tile with raised matte plateau
+      var bPad = 1.9;
+      var bW = size - bPad * 2;
+      var bH = size - bPad * 2;
+      var bX = bPad;
+      var bY = bPad;
+      var bRad = 6.5;
+      var bLip = 2.6;
+      var bFH = bH - bLip;
+      var bev = 6.4;
+
+      g.fillStyle = 'rgba(15, 23, 42, 0.14)';
+      roundRectPath(g, bX, bY + 1.8, bW, bH, bRad);
+      g.fill();
+
+      g.fillStyle = style.dark;
+      roundRectPath(g, bX, bY, bW, bH, bRad);
+      g.fill();
+
+      g.save();
+      roundRectPath(g, bX, bY, bW, bFH, bRad);
+      g.clip();
+
+      // Top bevel facet
+      g.fillStyle = style.light;
+      g.beginPath();
+      g.moveTo(bX, bY);
+      g.lineTo(bX + bW, bY);
+      g.lineTo(bX + bW - bev, bY + bev);
+      g.lineTo(bX + bev, bY + bev);
+      g.closePath();
+      g.fill();
+      g.fillStyle = 'rgba(255, 255, 255, 0.16)';
+      g.fill();
+
+      // Left bevel facet
+      g.fillStyle = style.light;
+      g.beginPath();
+      g.moveTo(bX, bY);
+      g.lineTo(bX + bev, bY + bev);
+      g.lineTo(bX + bev, bY + bFH - bev);
+      g.lineTo(bX, bY + bFH);
+      g.closePath();
+      g.fill();
+      g.fillStyle = 'rgba(0, 0, 0, 0.03)';
+      g.fill();
+
+      // Right bevel facet
+      g.fillStyle = style.mid;
+      g.beginPath();
+      g.moveTo(bX + bW, bY);
+      g.lineTo(bX + bW, bY + bFH);
+      g.lineTo(bX + bW - bev, bY + bFH - bev);
+      g.lineTo(bX + bW - bev, bY + bev);
+      g.closePath();
+      g.fill();
+
+      // Bottom bevel facet
+      g.fillStyle = style.dark;
+      g.beginPath();
+      g.moveTo(bX, bY + bFH);
+      g.lineTo(bX + bev, bY + bFH - bev);
+      g.lineTo(bX + bW - bev, bY + bFH - bev);
+      g.lineTo(bX + bW, bY + bFH);
+      g.closePath();
+      g.fill();
+
+      // Diagonal mitre seams
+      g.lineWidth = 0.9;
+      g.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+      g.beginPath();
+      g.moveTo(bX, bY); g.lineTo(bX + bev, bY + bev);
+      g.moveTo(bX + bW, bY); g.lineTo(bX + bW - bev, bY + bev);
+      g.stroke();
+
+      g.strokeStyle = 'rgba(0, 0, 0, 0.11)';
+      g.beginPath();
+      g.moveTo(bX, bY + bFH); g.lineTo(bX + bev, bY + bFH - bev);
+      g.moveTo(bX + bW, bY + bFH); g.lineTo(bX + bW - bev, bY + bFH - bev);
+      g.stroke();
+
+      // Raised matte center plateau
+      var pGrad = g.createLinearGradient(0, bY + bev, 0, bY + bFH - bev);
+      pGrad.addColorStop(0, style.light);
+      pGrad.addColorStop(1, style.base);
+      g.fillStyle = pGrad;
+      roundRectPath(g, bX + bev, bY + bev, bW - bev * 2, bFH - bev * 2, 3.2);
+      g.fill();
+      g.strokeStyle = 'rgba(0, 0, 0, 0.10)';
+      g.lineWidth = 0.9;
+      g.stroke();
+      g.strokeStyle = 'rgba(255, 255, 255, 0.26)';
+      g.lineWidth = 1;
+      roundRectPath(g, bX + bev + 0.9, bY + bev + 0.9, bW - bev * 2 - 1.8, bFH - bev * 2 - 1.8, 2.5);
+      g.stroke();
+
+      g.restore();
+      return off;
+    }
+
+    if (skin === 'lego') {
+      // Seçenek 3 — Moulded matte brick cell (stud & seam bridges drawn on top)
+      var lPad = 1.3;
+      var lW = size - lPad * 2;
+      var lH = size - lPad * 2;
+      var lX = lPad;
+      var lY = lPad;
+      var lRad = 5.5;
+      var lLip = 2.8;
+      var lFH = lH - lLip;
+
+      g.fillStyle = 'rgba(15, 23, 42, 0.13)';
+      roundRectPath(g, lX, lY + 1.6, lW, lH, lRad);
+      g.fill();
+
+      g.fillStyle = style.dark;
+      roundRectPath(g, lX, lY, lW, lH, lRad);
+      g.fill();
+
+      var lGrad = g.createLinearGradient(0, lY, 0, lY + lFH);
+      lGrad.addColorStop(0, style.light);
+      lGrad.addColorStop(0.6, style.base);
+      lGrad.addColorStop(1, style.mid);
+      g.fillStyle = lGrad;
+      roundRectPath(g, lX, lY, lW, lFH, lRad * 0.92);
+      g.fill();
+
+      g.strokeStyle = style.rim;
+      g.lineWidth = 1;
+      roundRectPath(g, lX + 0.6, lY + 0.6, lW - 1.2, lFH - 1.2, lRad * 0.88);
+      g.stroke();
+
+      return off;
+    }
+
+    // Seçenek 1 (Default) — Toy Blast / Royal Match Embossed Emblem Matte Cushion Cube
+    var pad = 1.9;
     var bw = size - pad * 2;
     var bh = size - pad * 2;
     var rx = pad;
     var ry = pad;
-    var rad = 7.5;
+    var rad = 8.5;
     var lipH = 3.2;
+    var fh = bh - lipH;
 
     // 1. Soft cool contact shadow
-    g.fillStyle = 'rgba(15, 23, 42, 0.13)';
+    g.fillStyle = 'rgba(15, 23, 42, 0.14)';
     roundRectPath(g, rx, ry + 1.8, bw, bh, rad);
     g.fill();
 
-    // 2. Subtle 3D matte bottom lip
+    // 2. 3D matte bottom lip
     g.fillStyle = style.dark;
     roundRectPath(g, rx, ry, bw, bh, rad);
     g.fill();
 
-    // 3. Velvety soft-matte top face (gentle vertical gradient)
-    var fh = bh - lipH;
-    var faceGrad = g.createLinearGradient(0, ry, 0, ry + fh);
-    faceGrad.addColorStop(0, style.light);
-    faceGrad.addColorStop(0.55, style.base);
-    faceGrad.addColorStop(1, style.mid);
-    g.fillStyle = faceGrad;
+    // 3. Plump outer cushion rim
+    var outerGrad = g.createLinearGradient(0, ry, 0, ry + fh);
+    outerGrad.addColorStop(0, style.light);
+    outerGrad.addColorStop(0.55, style.base);
+    outerGrad.addColorStop(1, style.mid);
+    g.fillStyle = outerGrad;
     roundRectPath(g, rx, ry, bw, fh, rad * 0.95);
     g.fill();
 
-    // 4. Single delicate inner rim
+    // 4. Delicate outer cushion rim line
     g.strokeStyle = style.rim;
     g.lineWidth = 1;
     roundRectPath(g, rx + 0.6, ry + 0.6, bw - 1.2, fh - 1.2, rad * 0.9);
+    g.stroke();
+
+    // 5. Recessed inner cushion pocket
+    var inset = 5.4;
+    var ix = rx + inset;
+    var iy = ry + inset;
+    var iw = bw - inset * 2;
+    var ih = fh - inset * 2;
+    var irad = 5;
+
+    var pocketGrad = g.createLinearGradient(0, iy, 0, iy + ih);
+    pocketGrad.addColorStop(0, style.mid);
+    pocketGrad.addColorStop(1, style.base);
+    g.fillStyle = pocketGrad;
+    roundRectPath(g, ix, iy, iw, ih, irad);
+    g.fill();
+
+    // Carved inner groove shadow (top/left) & soft bottom catch-light
+    g.save();
+    roundRectPath(g, ix, iy, iw, ih, irad);
+    g.clip();
+    g.strokeStyle = 'rgba(0, 0, 0, 0.13)';
+    g.lineWidth = 1.6;
+    roundRectPath(g, ix + 0.5, iy + 0.8, iw, ih + 1, irad);
+    g.stroke();
+    g.restore();
+
+    g.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+    g.lineWidth = 0.9;
+    g.beginPath();
+    g.moveTo(ix + irad, iy + ih + 0.5);
+    g.lineTo(ix + iw - irad, iy + ih + 0.5);
+    g.stroke();
+
+    // 6. Tone-on-tone 3D embossed motif inside the pocket
+    var mcx = ix + iw * 0.5;
+    var mcy = iy + ih * 0.5;
+    var mr = Math.min(iw, ih) * 0.33;
+
+    g.save();
+    g.globalAlpha = 0.42;
+    g.fillStyle = style.dark;
+    drawEmblemPath(g, colorId, mcx, mcy + 1.1, mr);
+    g.fill();
+    g.restore();
+
+    g.fillStyle = 'rgba(255, 255, 255, 0.30)';
+    drawEmblemPath(g, colorId, mcx, mcy - 0.6, mr);
+    g.fill();
+
+    g.fillStyle = style.light;
+    drawEmblemPath(g, colorId, mcx, mcy, mr);
+    g.fill();
+
+    return off;
+  }
+
+  function buildStudSprite(style, dpr) {
+    var size = CELL;
+    var off = document.createElement('canvas');
+    off.width = Math.round(size * dpr);
+    off.height = Math.round(size * dpr);
+    var g = off.getContext('2d');
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    var cx = size * 0.5;
+    var cy = (size - 2.8) * 0.5;
+    var sr = size * 0.20;
+
+    // Soft cast shadow
+    g.fillStyle = 'rgba(15, 23, 42, 0.18)';
+    g.beginPath();
+    g.arc(cx, cy + 1.9, sr + 0.5, 0, Math.PI * 2);
+    g.fill();
+
+    // Cylinder side wall
+    g.fillStyle = style.dark;
+    g.beginPath();
+    g.arc(cx, cy + 1.1, sr, 0, Math.PI * 2);
+    g.fill();
+
+    // Flat matte stud top disc
+    var sg = g.createLinearGradient(0, cy - sr, 0, cy + sr);
+    sg.addColorStop(0, style.light);
+    sg.addColorStop(1, style.base);
+    g.fillStyle = sg;
+    g.beginPath();
+    g.arc(cx, cy - 0.5, sr, 0, Math.PI * 2);
+    g.fill();
+
+    g.strokeStyle = 'rgba(255, 255, 255, 0.30)';
+    g.lineWidth = 1;
+    g.beginPath();
+    g.arc(cx, cy - 0.5, sr - 0.5, 0, Math.PI * 2);
     g.stroke();
 
     return off;
   }
 
   function ensureSprites(dpr) {
-    if (spriteDpr === dpr && sprites.length === 7) return;
+    if (spriteDpr === dpr && spriteSkin === blockSkin && sprites.length === 7) return;
     spriteDpr = dpr;
+    spriteSkin = blockSkin;
     sprites = [null];
+    studSprites = [null];
     for (var i = 1; i <= 6; i++) {
-      sprites.push(buildBlockSprite(BLOCK_STYLES[i], dpr));
+      sprites.push(buildBlockSprite(BLOCK_STYLES[i], i, dpr, blockSkin));
+      studSprites.push(buildStudSprite(BLOCK_STYLES[i], dpr));
     }
   }
 
@@ -1291,6 +1656,65 @@
     }
   }
 
+  function drawLegoBridge(colorId, x, y, cellSize, dir, alpha) {
+    var st = BLOCK_STYLES[colorId];
+    if (!st) return;
+    var s = cellSize / CELL;
+    var lPad = 1.3 * s;
+    var lLip = 2.8 * s;
+    var lFH = cellSize - lPad * 2 - lLip;
+
+    ctx.save();
+    if (alpha !== undefined && alpha < 1) ctx.globalAlpha = alpha;
+    if (dir === 'h') {
+      var bx = x + cellSize - lPad - 2.2 * s;
+      var bw = lPad * 2 + 4.4 * s;
+      var by = y + lPad;
+      // Bottom lip bridge
+      ctx.fillStyle = st.dark;
+      ctx.fillRect(bx, by + lFH - 1 * s, bw, lLip + 1 * s);
+      // Top face bridge
+      var hg = ctx.createLinearGradient(0, by, 0, by + lFH);
+      hg.addColorStop(0, st.light);
+      hg.addColorStop(0.6, st.base);
+      hg.addColorStop(1, st.mid);
+      ctx.fillStyle = hg;
+      ctx.fillRect(bx, by, bw, lFH);
+      // Top rim highlight
+      ctx.strokeStyle = st.rim;
+      ctx.lineWidth = Math.max(0.7, s);
+      ctx.beginPath();
+      ctx.moveTo(bx, by + 0.6 * s);
+      ctx.lineTo(bx + bw, by + 0.6 * s);
+      ctx.stroke();
+    } else {
+      var vx = x + lPad;
+      var vw = cellSize - lPad * 2;
+      var vy = y + cellSize - lPad - lLip - 2.2 * s;
+      var vh = lPad * 2 + lLip + 4.4 * s;
+      var vg = ctx.createLinearGradient(0, vy, 0, vy + vh);
+      vg.addColorStop(0, st.mid);
+      vg.addColorStop(0.5, st.base);
+      vg.addColorStop(1, st.light);
+      ctx.fillStyle = vg;
+      ctx.fillRect(vx, vy, vw, vh);
+    }
+    ctx.restore();
+  }
+
+  function drawStudAt(colorId, x, y, cellSize, alpha) {
+    var stud = studSprites[colorId];
+    if (!stud) return;
+    if (alpha !== undefined && alpha < 1) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.drawImage(stud, x, y, cellSize, cellSize);
+      ctx.restore();
+    } else {
+      ctx.drawImage(stud, x, y, cellSize, cellSize);
+    }
+  }
+
   function drawPieceCentered(piece, centerX, centerY, cellSize, alpha) {
     var shape = SHAPES[piece.shapeId];
     var totalW = shape.cols * cellSize;
@@ -1298,7 +1722,29 @@
     var startX = centerX - totalW * 0.5;
     var startY = centerY - totalH * 0.5;
     var cells = shape.cells;
-    for (var i = 0; i < cells.length; i++) {
+    var i;
+    if (blockSkin === 'lego') {
+      var cellMap = {};
+      for (i = 0; i < cells.length; i++) {
+        cellMap[cells[i][0] + ',' + cells[i][1]] = true;
+      }
+      for (i = 0; i < cells.length; i++) {
+        drawBlockAt(piece.color, startX + cells[i][1] * cellSize, startY + cells[i][0] * cellSize, cellSize, alpha);
+      }
+      for (i = 0; i < cells.length; i++) {
+        var lr = cells[i][0];
+        var lc = cells[i][1];
+        var lx = startX + lc * cellSize;
+        var ly = startY + lr * cellSize;
+        if (cellMap[lr + ',' + (lc + 1)]) drawLegoBridge(piece.color, lx, ly, cellSize, 'h', alpha);
+        if (cellMap[(lr + 1) + ',' + lc]) drawLegoBridge(piece.color, lx, ly, cellSize, 'v', alpha);
+      }
+      for (i = 0; i < cells.length; i++) {
+        drawStudAt(piece.color, startX + cells[i][1] * cellSize, startY + cells[i][0] * cellSize, cellSize, alpha);
+      }
+      return;
+    }
+    for (i = 0; i < cells.length; i++) {
       drawBlockAt(piece.color, startX + cells[i][1] * cellSize, startY + cells[i][0] * cellSize, cellSize, alpha);
     }
   }
@@ -1381,8 +1827,9 @@
       for (var ci = 0; ci < previewClear.cols.length; ci++) clearColSet[previewClear.cols[ci]] = true;
     }
 
-    // 4. Placed Board Blocks (with placement pop & pre-clear shimmer)
+    // 4. Placed Board Blocks (with placement pop, connected lego bridges & pre-clear shimmer)
     var pulseGlobal = 0.5 + 0.5 * Math.sin(now * 0.012);
+    var poppingCells = {};
     for (r = 0; r < GRID; r++) {
       for (c = 0; c < GRID; c++) {
         var val = grid[r][c];
@@ -1397,6 +1844,7 @@
               delete placeAnims[paKey];
               drawBlockAt(val, bx, by, CELL, 1);
             } else {
+              poppingCells[paKey] = true;
               var pScale = 1 + 0.12 * Math.sin(paP * Math.PI);
               var pw = CELL * pScale;
               drawBlockAt(val, bx + (CELL - pw) * 0.5, by + (CELL - pw) * 0.5, pw, 1);
@@ -1404,14 +1852,57 @@
           } else {
             drawBlockAt(val, bx, by, CELL, 1);
           }
+        }
+      }
+    }
 
-          if (clearRowSet[r] || clearColSet[c]) {
-            ctx.save();
-            ctx.fillStyle = 'rgba(255, 255, 255, ' + (0.10 + pulseGlobal * 0.10) + ')';
-            roundRectPath(ctx, bx + 2, by + 2, CELL - 4, CELL - 4, 7.5);
-            ctx.fill();
-            ctx.restore();
+    if (blockSkin === 'lego') {
+      for (r = 0; r < GRID; r++) {
+        for (c = 0; c < GRID; c++) {
+          var lv = grid[r][c];
+          if (lv <= 0) continue;
+          var lKey = r + ',' + c;
+          if (poppingCells[lKey]) continue;
+          var lbx = BOARD_X + c * CELL;
+          var lby = BOARD_Y + r * CELL;
+          var lgrp = pieceGroup[r][c];
+          if (lgrp > 0) {
+            if (c + 1 < GRID && grid[r][c + 1] === lv && pieceGroup[r][c + 1] === lgrp && !poppingCells[r + ',' + (c + 1)]) {
+              drawLegoBridge(lv, lbx, lby, CELL, 'h', 1);
+            }
+            if (r + 1 < GRID && grid[r + 1][c] === lv && pieceGroup[r + 1][c] === lgrp && !poppingCells[(r + 1) + ',' + c]) {
+              drawLegoBridge(lv, lbx, lby, CELL, 'v', 1);
+            }
           }
+        }
+      }
+      for (r = 0; r < GRID; r++) {
+        for (c = 0; c < GRID; c++) {
+          var sv = grid[r][c];
+          if (sv <= 0) continue;
+          var sKey = r + ',' + c;
+          var sbx = BOARD_X + c * CELL;
+          var sby = BOARD_Y + r * CELL;
+          if (poppingCells[sKey] && placeAnims[sKey] !== undefined) {
+            var sp = (now - placeAnims[sKey]) / 160;
+            var ss = 1 + 0.12 * Math.sin(sp * Math.PI);
+            var sw2 = CELL * ss;
+            drawStudAt(sv, sbx + (CELL - sw2) * 0.5, sby + (CELL - sw2) * 0.5, sw2, 1);
+          } else {
+            drawStudAt(sv, sbx, sby, CELL, 1);
+          }
+        }
+      }
+    }
+
+    for (r = 0; r < GRID; r++) {
+      for (c = 0; c < GRID; c++) {
+        if (grid[r][c] > 0 && (clearRowSet[r] || clearColSet[c])) {
+          ctx.save();
+          ctx.fillStyle = 'rgba(255, 255, 255, ' + (0.10 + pulseGlobal * 0.10) + ')';
+          roundRectPath(ctx, BOARD_X + c * CELL + 2, BOARD_Y + r * CELL + 2, CELL - 4, CELL - 4, 7.5);
+          ctx.fill();
+          ctx.restore();
         }
       }
     }
@@ -1685,11 +2176,56 @@
     requestAnimationFrame(render);
   }
 
+  function setSkin(skin) {
+    if (skin !== 'emblem' && skin !== 'bevel' && skin !== 'lego') return;
+    if (blockSkin === skin) return;
+    blockSkin = skin;
+    spriteSkin = '';
+    try { localStorage.setItem(STORAGE_SKIN, skin); } catch (e) {}
+    var bar = document.getElementById('bbSkinBar');
+    if (bar) {
+      bar.querySelectorAll('.pill-btn').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-skin') === blockSkin);
+      });
+    }
+    if (soundEnabled) {
+      ensureAudio();
+      playPlaceSound(2);
+    }
+  }
+
+  function mountSkinSwitcher() {
+    var top = document.querySelector('.bb-top');
+    if (!top || document.getElementById('bbSkinBar')) return;
+    var bar = document.createElement('div');
+    bar.id = 'bbSkinBar';
+    bar.className = 'pill-toggle bb-skin-toggle';
+    bar.setAttribute('role', 'group');
+    var opts = [
+      { id: 'emblem', label: T.skin1 },
+      { id: 'bevel', label: T.skin2 },
+      { id: 'lego', label: T.skin3 }
+    ];
+    for (var i = 0; i < opts.length; i++) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pill-btn' + (blockSkin === opts[i].id ? ' active' : '');
+      btn.setAttribute('data-skin', opts[i].id);
+      btn.textContent = opts[i].label;
+      btn.addEventListener('click', (function (id) {
+        return function () { setSkin(id); };
+      })(opts[i].id));
+      bar.appendChild(btn);
+    }
+    top.appendChild(bar);
+  }
+
   // Public Controls API
   window.bbGame = {
     restart: function () {
       restartGame(false);
     },
+    setSkin: setSkin,
     toggleSound: function () {
       soundEnabled = !soundEnabled;
       try {
@@ -1701,6 +2237,7 @@
   };
 
   // Boot
+  mountSkinSwitcher();
   if (!loadState()) {
     restartGame(true);
   } else {

@@ -142,18 +142,18 @@
       soundOn: '🔊 Звук: ВКЛ',
       soundOff: '🔇 Звук: ВЫКЛ',
       bonusFmt: '+{b} БОНУС',
-      combos: ['ОТЛИЧНО!', 'СУПЕР!', 'БЛЕСК!', 'ЛЕГЕНДА!', 'КОРОЛЬ!']
+      combos: ['ОТЛИЧНО!', 'СУПЕР!', 'БЛЕСК!', 'ЛЕГЕНДА!', 'ШЕДЕВР!']
     }
   };
   var T = I18N[lang] || I18N.tr;
 
   var PALETTE = [
-    { name: 'Ruby', light: '#FF758F', mid: '#E11D48', dark: '#7A0621', rim: '#FECDD3', glow: 'rgba(244, 63, 94, 0.85)' },
-    { name: 'Sapphire', light: '#93C5FD', mid: '#2563EB', dark: '#172554', rim: '#DBEAFE', glow: 'rgba(59, 130, 246, 0.85)' },
-    { name: 'Emerald', light: '#6EE7B7', mid: '#059669', dark: '#064E3B', rim: '#D1FAE5', glow: 'rgba(16, 185, 129, 0.85)' },
-    { name: 'Topaz', light: '#FEF08A', mid: '#F59E0B', dark: '#92400E', rim: '#FEF9C3', glow: 'rgba(245, 158, 11, 0.85)' },
-    { name: 'Amethyst', light: '#F0ABFC', mid: '#9333EA', dark: '#4C1D95', rim: '#FAE8FF', glow: 'rgba(168, 85, 247, 0.85)' },
-    { name: 'Diamond', light: '#FFFFFF', mid: '#38BDF8', dark: '#0369A1', rim: '#E0F2FE', glow: 'rgba(56, 189, 248, 0.9)' }
+    { name: 'Ruby', core: '#FF9EBB', light: '#FF4D79', mid: '#E11D48', dark: '#68051D', rim: '#FFE4EC', bezel: '#F6C453', glow: 'rgba(244, 63, 94, 0.9)' },
+    { name: 'Sapphire', core: '#7CF7FF', light: '#60A5FA', mid: '#2563EB', dark: '#10205A', rim: '#DBEAFE', bezel: '#E2E8F0', glow: 'rgba(59, 130, 246, 0.9)' },
+    { name: 'Emerald', core: '#A7F3D0', light: '#34D399', mid: '#059669', dark: '#033A2A', rim: '#D1FAE5', bezel: '#F6C453', glow: 'rgba(16, 185, 129, 0.9)' },
+    { name: 'Topaz', core: '#FFFBEB', light: '#FDE047', mid: '#F59E0B', dark: '#853205', rim: '#FEF9C3', bezel: '#FDE68A', glow: 'rgba(245, 158, 11, 0.9)' },
+    { name: 'Amethyst', core: '#F9C6FF', light: '#D946EF', mid: '#8B2CF5', dark: '#3B0A70', rim: '#FAE8FF', bezel: '#E9D5FF', glow: 'rgba(168, 85, 247, 0.9)' },
+    { name: 'Diamond', core: '#FFFFFF', light: '#BAE6FD', mid: '#22D3EE', dark: '#035388', rim: '#F0F9FF', bezel: '#F8FAFC', glow: 'rgba(56, 189, 248, 0.95)' }
   ];
 
   // Synthesized crystalline warm acoustic audio (zero external assets)
@@ -288,6 +288,8 @@
   var waves = [];
   var arcs = [];
   var popups = [];
+  var glints = [];
+  var glintClock = 0.25;
 
   // Canvas & HiDPI sprite cache
   var cssSize = 480;
@@ -297,15 +299,101 @@
   var spriteSize = 0;
   var gemSprites = [];
 
-  function drawGemPolygon(c, pts) {
+  function draw4PtStar(c, x, y, rOuter, rInner, rot) {
+    c.save();
+    c.translate(x, y);
+    if (rot) c.rotate(rot);
     c.beginPath();
-    c.moveTo(pts[0][0], pts[0][1]);
-    for (var i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]);
+    for (var i = 0; i < 8; i++) {
+      var a = (i * Math.PI) / 4;
+      var rad = i % 2 === 0 ? rOuter : rInner;
+      if (i === 0) c.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+      else c.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+    }
+    c.closePath();
+    c.fill();
+    c.restore();
+  }
+
+  // Curved iconic silhouette paths for all 6 gemstone cuts
+  function traceGemShape(c, type, cx, cy, r) {
+    c.beginPath();
+    if (type === 0) {
+      // 0: Ruby — Plump Curved Cushion Heart
+      var topY = cy - r * 0.42;
+      var botY = cy + r * 0.96;
+      c.moveTo(cx, botY);
+      c.bezierCurveTo(cx - r * 0.92, cy + r * 0.42, cx - r * 1.18, cy - r * 0.42, cx - r * 0.56, cy - r * 0.84);
+      c.bezierCurveTo(cx - r * 0.22, cy - r * 1.04, cx - r * 0.04, cy - r * 0.72, cx, topY);
+      c.bezierCurveTo(cx + r * 0.04, cy - r * 0.72, cx + r * 0.22, cy - r * 1.04, cx + r * 0.56, cy - r * 0.84);
+      c.bezierCurveTo(cx + r * 1.18, cy - r * 0.42, cx + r * 0.92, cy + r * 0.42, cx, botY);
+    } else if (type === 1) {
+      // 1: Sapphire — Smooth Plump Teardrop / Pear Cut
+      var tipY = cy - r * 1.04;
+      c.moveTo(cx, tipY);
+      c.bezierCurveTo(cx + r * 0.42, cy - r * 0.52, cx + r * 0.94, cy - r * 0.02, cx + r * 0.86, cy + r * 0.44);
+      c.bezierCurveTo(cx + r * 0.78, cy + r * 0.88, cx + r * 0.38, cy + r * 1.04, cx, cy + r * 1.04);
+      c.bezierCurveTo(cx - r * 0.38, cy + r * 1.04, cx - r * 0.78, cy + r * 0.88, cx - r * 0.86, cy + r * 0.44);
+      c.bezierCurveTo(cx - r * 0.94, cy - r * 0.02, cx - r * 0.42, cy - r * 0.52, cx, tipY);
+    } else if (type === 2) {
+      // 2: Emerald — Cushioned Bevelled Emerald Cut
+      var w = r * 0.84, h = r * 0.96, ch = r * 0.32;
+      c.moveTo(cx - w + ch, cy - h);
+      c.lineTo(cx + w - ch, cy - h);
+      c.quadraticCurveTo(cx + w, cy - h, cx + w, cy - h + ch);
+      c.lineTo(cx + w, cy + h - ch);
+      c.quadraticCurveTo(cx + w, cy + h, cx + w - ch, cy + h);
+      c.lineTo(cx - w + ch, cy + h);
+      c.quadraticCurveTo(cx - w, cy + h, cx - w, cy + h - ch);
+      c.lineTo(cx - w, cy - h + ch);
+      c.quadraticCurveTo(cx - w, cy - h, cx - w + ch, cy - h);
+    } else if (type === 3) {
+      // 3: Topaz — Chubby Rounded 5-Point Star
+      var pts = [];
+      for (var i = 0; i < 10; i++) {
+        var ang = -Math.PI / 2 + (i * Math.PI) / 5;
+        var rad = i % 2 === 0 ? r * 1.05 : r * 0.54;
+        pts.push([cx + Math.cos(ang) * rad, cy + Math.sin(ang) * rad + r * 0.04]);
+      }
+      for (var j = 0; j < 10; j++) {
+        var pPrev = pts[(j + 9) % 10];
+        var pCur = pts[j];
+        var pNext = pts[(j + 1) % 10];
+        var m1x = (pPrev[0] + pCur[0]) * 0.5, m1y = (pPrev[1] + pCur[1]) * 0.5;
+        var m2x = (pCur[0] + pNext[0]) * 0.5, m2y = (pCur[1] + pNext[1]) * 0.5;
+        if (j === 0) c.moveTo(m1x, m1y);
+        else c.lineTo(m1x, m1y);
+        c.quadraticCurveTo(pCur[0], pCur[1], m2x, m2y);
+      }
+    } else if (type === 4) {
+      // 4: Amethyst — Plump Convex Trillion Cushion Triangle
+      var v = [];
+      for (var k = 0; k < 3; k++) {
+        var a3 = -Math.PI / 2 + (k * Math.PI * 2) / 3;
+        v.push([cx + Math.cos(a3) * r * 1.04, cy + Math.sin(a3) * r * 1.04 + r * 0.08]);
+      }
+      var s0 = [v[0][0] * 0.82 + v[2][0] * 0.18, v[0][1] * 0.82 + v[2][1] * 0.18];
+      c.moveTo(s0[0], s0[1]);
+      for (var k2 = 0; k2 < 3; k2++) {
+        var curV = v[k2];
+        var nxtV = v[(k2 + 1) % 3];
+        var pA = [curV[0] * 0.82 + nxtV[0] * 0.18, curV[1] * 0.82 + nxtV[1] * 0.18];
+        var pB = [curV[0] * 0.18 + nxtV[0] * 0.82, curV[1] * 0.18 + nxtV[1] * 0.82];
+        c.quadraticCurveTo(curV[0], curV[1], pA[0], pA[1]);
+        // Outward bowed convex cushion edge
+        var midX = (pA[0] + pB[0]) * 0.5, midY = (pA[1] + pB[1]) * 0.5;
+        var outX = midX + (midX - cx) * 0.24, outY = midY + (midY - (cy + r * 0.08)) * 0.24;
+        c.quadraticCurveTo(outX, outY, pB[0], pB[1]);
+      }
+    } else {
+      // 5: Diamond — Brilliant Round Cut Circle
+      c.arc(cx, cy, r * 0.94, 0, Math.PI * 2);
+    }
     c.closePath();
   }
 
   function buildGemSprites(sz, scaleDpr) {
-    var px = Math.max(32, Math.round(sz * scaleDpr));
+    var px = Math.max(40, Math.round(sz * scaleDpr));
     if (px === spriteSize && gemSprites.length === GEM_TYPES) return;
     spriteSize = px;
     gemSprites = [];
@@ -316,154 +404,173 @@
       off.height = px;
       var g = off.getContext('2d');
       var cx = px / 2;
-      var cy = px / 2;
-      var r = px * 0.4;
+      var cy = px * 0.485;
+      var r = px * 0.395;
       var pal = PALETTE[t];
+      var lip = px * 0.045; // 3D bottom cushion depth
 
       g.save();
-      g.shadowColor = 'rgba(0, 0, 0, 0.45)';
-      g.shadowBlur = px * 0.08;
-      g.shadowOffsetY = px * 0.05;
 
-      var outer, inner;
-      if (t === 0) {
-        // Ruby — Kite / Brilliant Diamond Cut
-        outer = [
-          [cx, cy - r * 1.02],
-          [cx + r * 0.94, cy - r * 0.16],
-          [cx + r * 0.56, cy + r * 0.94],
-          [cx - r * 0.56, cy + r * 0.94],
-          [cx - r * 0.94, cy - r * 0.16]
-        ];
-        inner = [
-          [cx, cy - r * 0.56],
-          [cx + r * 0.52, cy - r * 0.08],
-          [cx + r * 0.3, cy + r * 0.52],
-          [cx - r * 0.3, cy + r * 0.52],
-          [cx - r * 0.52, cy - r * 0.08]
-        ];
-      } else if (t === 1) {
-        // Sapphire — Octagonal Emerald Cut
-        var k = 0.88, s = 0.44;
-        outer = [
-          [cx - r * s, cy - r * k], [cx + r * s, cy - r * k],
-          [cx + r * k, cy - r * s], [cx + r * k, cy + r * s],
-          [cx + r * s, cy + r * k], [cx - r * s, cy + r * k],
-          [cx - r * k, cy + r * s], [cx - r * k, cy - r * s]
-        ];
-        inner = outer.map(function (p) { return [cx + (p[0] - cx) * 0.56, cy + (p[1] - cy) * 0.56]; });
-      } else if (t === 2) {
-        // Emerald — Crisp Hexagon Cut
-        outer = [];
-        for (var i2 = 0; i2 < 6; i2++) {
-          var a2 = -Math.PI / 2 + (i2 * Math.PI) / 3;
-          outer.push([cx + Math.cos(a2) * r * 0.98, cy + Math.sin(a2) * r * 0.98]);
-        }
-        inner = outer.map(function (p) { return [cx + (p[0] - cx) * 0.54, cy + (p[1] - cy) * 0.54]; });
-      } else if (t === 3) {
-        // Topaz — Cushioned Golden Square Cut
-        var q = r * 0.86;
-        outer = [
-          [cx - q * 0.72, cy - q], [cx + q * 0.72, cy - q],
-          [cx + q, cy - q * 0.72], [cx + q, cy + q * 0.72],
-          [cx + q * 0.72, cy + q], [cx - q * 0.72, cy + q],
-          [cx - q, cy + q * 0.72], [cx - q, cy - q * 0.72]
-        ];
-        inner = [
-          [cx, cy - r * 0.52],
-          [cx + r * 0.52, cy],
-          [cx, cy + r * 0.52],
-          [cx - r * 0.52, cy]
-        ];
-      } else if (t === 4) {
-        // Amethyst — Royal Pentagon Crystal
-        outer = [];
-        for (var i4 = 0; i4 < 5; i4++) {
-          var a4 = -Math.PI / 2 + (i4 * Math.PI * 2) / 5;
-          outer.push([cx + Math.cos(a4) * r * 1.0, cy + Math.sin(a4) * r * 1.0]);
-        }
-        inner = outer.map(function (p) { return [cx + (p[0] - cx) * 0.52, cy + (p[1] - cy) * 0.52]; });
-      } else {
-        // Diamond — Sharp Lozenge + Sparkle Cut
-        outer = [
-          [cx, cy - r * 1.04],
-          [cx + r * 0.96, cy],
-          [cx, cy + r * 1.04],
-          [cx - r * 0.96, cy]
-        ];
-        inner = [
-          [cx, cy - r * 0.54],
-          [cx + r * 0.5, cy],
-          [cx, cy + r * 0.54],
-          [cx - r * 0.5, cy]
-        ];
-      }
-
-      // Base body gradient fill
-      var grad = g.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
-      grad.addColorStop(0, pal.light);
-      grad.addColorStop(0.5, pal.mid);
-      grad.addColorStop(1, pal.dark);
-      drawGemPolygon(g, outer);
-      g.fillStyle = grad;
+      // 1. 3D Extruded Deep Jewel Base + Metallic Bezel Rim
+      traceGemShape(g, t, cx, cy + lip, r * 1.03);
+      var baseG = g.createLinearGradient(0, cy - r, 0, cy + r + lip);
+      baseG.addColorStop(0, pal.bezel);
+      baseG.addColorStop(0.45, pal.dark);
+      baseG.addColorStop(1, '#090402');
+      g.fillStyle = baseG;
       g.fill();
 
-      g.shadowColor = 'transparent';
-      g.shadowBlur = 0;
-      g.shadowOffsetY = 0;
-
-      // Side bevel facets (alternating light and shadow planes)
-      var n = outer.length;
-      if (inner.length === n) {
-        for (var j = 0; j < n; j++) {
-          var jNext = (j + 1) % n;
-          g.beginPath();
-          g.moveTo(outer[j][0], outer[j][1]);
-          g.lineTo(outer[jNext][0], outer[jNext][1]);
-          g.lineTo(inner[jNext][0], inner[jNext][1]);
-          g.lineTo(inner[j][0], inner[j][1]);
-          g.closePath();
-          var shade = (j < n / 2) ? 'rgba(255,255,255,0.22)' : 'rgba(0,0,0,0.24)';
-          if (j === 0) shade = 'rgba(255,255,255,0.38)';
-          g.fillStyle = shade;
-          g.fill();
-        }
-      } else {
-        // Topaz star facets from corners to inner diamond
-        for (var k2 = 0; k2 < 4; k2++) {
-          g.beginPath();
-          g.moveTo(outer[k2 * 2][0], outer[k2 * 2][1]);
-          g.lineTo(outer[(k2 * 2 + 1) % 8][0], outer[(k2 * 2 + 1) % 8][1]);
-          g.lineTo(inner[k2][0], inner[k2][1]);
-          g.closePath();
-          g.fillStyle = k2 < 2 ? 'rgba(255,255,255,0.28)' : 'rgba(0,0,0,0.22)';
-          g.fill();
-        }
-      }
-
-      // Center table facet
-      var tableGrad = g.createRadialGradient(cx - r * 0.14, cy - r * 0.18, r * 0.04, cx, cy, r * 0.56);
-      tableGrad.addColorStop(0, 'rgba(255,255,255,0.62)');
-      tableGrad.addColorStop(0.55, 'rgba(255,255,255,0.1)');
-      tableGrad.addColorStop(1, 'rgba(0,0,0,0.12)');
-      drawGemPolygon(g, inner);
-      g.fillStyle = tableGrad;
-      g.fill();
-      g.strokeStyle = 'rgba(255,255,255,0.45)';
-      g.lineWidth = Math.max(1, px * 0.018);
+      // Thin luxury metallic bezel outline
+      traceGemShape(g, t, cx, cy + lip * 0.45, r * 1.03);
+      var rimG = g.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+      rimG.addColorStop(0, '#FFF8DC');
+      rimG.addColorStop(0.5, pal.bezel);
+      rimG.addColorStop(1, 'rgba(30, 14, 4, 0.85)');
+      g.strokeStyle = rimG;
+      g.lineWidth = Math.max(1.4, px * 0.028);
       g.stroke();
 
-      // Specular highlight glint on top-left
+      // 2. Main Translucent Domed Gemstone Body
+      g.save();
+      traceGemShape(g, t, cx, cy, r);
+      g.clip();
+
+      var bodyG = g.createLinearGradient(cx - r * 0.8, cy - r, cx + r * 0.8, cy + r);
+      bodyG.addColorStop(0, pal.light);
+      bodyG.addColorStop(0.45, pal.mid);
+      bodyG.addColorStop(1, pal.dark);
+      g.fillStyle = bodyG;
+      g.fillRect(0, 0, px, px);
+
+      // 3. Subsurface Caustic Inner Glow (light refracting out of the lower belly!)
+      var causticY = (t === 1) ? cy + r * 0.42 : cy + r * 0.24;
+      var causG = g.createRadialGradient(cx, causticY, r * 0.04, cx, causticY, r * 0.78);
+      causG.addColorStop(0, pal.core);
+      causG.addColorStop(0.42, pal.light);
+      causG.addColorStop(1, 'rgba(0,0,0,0)');
+      g.globalAlpha = 0.72;
+      g.fillStyle = causG;
+      g.fillRect(0, 0, px, px);
+      g.globalAlpha = 1;
+
+      // 4. Shape-Specific Crystalline Master Facets
+      if (t === 3) {
+        // Topaz Star: 3D pyramid ridge lines from center to all 5 tips & valleys
+        for (var si = 0; si < 5; si++) {
+          var aTip = -Math.PI / 2 + (si * Math.PI * 2) / 5;
+          var aVal = aTip + Math.PI / 5;
+          var tx = cx + Math.cos(aTip) * r * 1.02, ty = cy + Math.sin(aTip) * r * 1.02 + r * 0.04;
+          var vx = cx + Math.cos(aVal) * r * 0.52, vy = cy + Math.sin(aVal) * r * 0.52 + r * 0.04;
+          g.beginPath();
+          g.moveTo(cx, cy + r * 0.04);
+          g.lineTo(tx, ty);
+          g.lineTo(vx, vy);
+          g.closePath();
+          g.fillStyle = si < 2 || si === 4 ? 'rgba(255,255,255,0.26)' : 'rgba(0,0,0,0.18)';
+          g.fill();
+        }
+      } else if (t === 5) {
+        // Brilliant Round Diamond: 8-point Hearts & Arrows star facet web + prismatic fire
+        for (var di = 0; di < 8; di++) {
+          var da1 = (di * Math.PI) / 4;
+          var da2 = da1 + Math.PI / 4;
+          g.beginPath();
+          g.moveTo(cx, cy);
+          g.lineTo(cx + Math.cos(da1) * r, cy + Math.sin(da1) * r);
+          g.lineTo(cx + Math.cos(da2) * r, cy + Math.sin(da2) * r);
+          g.closePath();
+          var prismColors = ['rgba(255,255,255,0.34)', 'rgba(56,189,248,0.22)', 'rgba(244,114,182,0.18)', 'rgba(253,224,71,0.18)'];
+          g.fillStyle = prismColors[di % 4];
+          g.fill();
+        }
+        // Octagonal crown table
+        g.beginPath();
+        for (var d2 = 0; d2 < 8; d2++) {
+          var da = (d2 * Math.PI) / 4 + Math.PI / 8;
+          var dx = cx + Math.cos(da) * r * 0.54, dy = cy + Math.sin(da) * r * 0.54;
+          if (d2 === 0) g.moveTo(dx, dy); else g.lineTo(dx, dy);
+        }
+        g.closePath();
+        var dtG = g.createLinearGradient(cx - r * 0.5, cy - r * 0.5, cx + r * 0.5, cy + r * 0.5);
+        dtG.addColorStop(0, 'rgba(255,255,255,0.82)');
+        dtG.addColorStop(0.5, 'rgba(224,242,254,0.35)');
+        dtG.addColorStop(1, 'rgba(2,132,199,0.25)');
+        g.fillStyle = dtG;
+        g.fill();
+        g.strokeStyle = 'rgba(255,255,255,0.75)';
+        g.lineWidth = Math.max(1, px * 0.018);
+        g.stroke();
+      } else {
+        // Scaled inner crown table facet + step-cut depth for Heart, Teardrop, Emerald, Amethyst
+        if (t === 2) {
+          traceGemShape(g, t, cx, cy, r * 0.77);
+          g.strokeStyle = 'rgba(255,255,255,0.34)';
+          g.lineWidth = Math.max(1, px * 0.016);
+          g.stroke();
+        }
+        traceGemShape(g, t, cx, cy - r * 0.02, r * 0.56);
+        var tblG = g.createLinearGradient(cx - r * 0.4, cy - r * 0.55, cx + r * 0.4, cy + r * 0.5);
+        tblG.addColorStop(0, 'rgba(255,255,255,0.56)');
+        tblG.addColorStop(0.48, 'rgba(255,255,255,0.12)');
+        tblG.addColorStop(1, 'rgba(0,0,0,0.15)');
+        g.fillStyle = tblG;
+        g.fill();
+        g.strokeStyle = 'rgba(255,255,255,0.48)';
+        g.lineWidth = Math.max(1, px * 0.017);
+        g.stroke();
+      }
+
+      // 5. Curved Glossy Candy/Crystal Top Highlight Arc
+      var glossG = g.createLinearGradient(0, cy - r, 0, cy + r * 0.05);
+      glossG.addColorStop(0, 'rgba(255,255,255,0.72)');
+      glossG.addColorStop(0.55, 'rgba(255,255,255,0.18)');
+      glossG.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = glossG;
       g.beginPath();
-      g.ellipse(cx - r * 0.24, cy - r * 0.3, r * 0.18, r * 0.09, -0.5, 0, Math.PI * 2);
-      g.fillStyle = 'rgba(255,255,255,0.75)';
+      g.ellipse(cx - r * 0.08, cy - r * 0.48, r * 0.72, r * 0.42, -0.18, 0, Math.PI * 2);
       g.fill();
 
-      // Crisp bright outer rim
-      drawGemPolygon(g, outer);
-      g.strokeStyle = pal.rim;
-      g.lineWidth = Math.max(1.2, px * 0.025);
+      // Inner Fresnel shadow ring for rounded 3D volume
+      traceGemShape(g, t, cx, cy, r);
+      g.strokeStyle = 'rgba(0, 0, 0, 0.28)';
+      g.lineWidth = px * 0.05;
       g.stroke();
+
+      g.restore(); // end body clip
+
+      // 6. Crisp Fresnel Highlight Rim
+      traceGemShape(g, t, cx, cy, r * 0.99);
+      var fresG = g.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+      fresG.addColorStop(0, '#FFFFFF');
+      fresG.addColorStop(0.45, pal.rim);
+      fresG.addColorStop(1, 'rgba(255,255,255,0.15)');
+      g.strokeStyle = fresG;
+      g.lineWidth = Math.max(1.2, px * 0.024);
+      g.stroke();
+
+      // Emerald corner gold prongs for extra jewelry craftsmanship
+      if (t === 2) {
+        var pw2 = r * 0.74, ph2 = r * 0.86;
+        g.fillStyle = '#FFE082';
+        g.strokeStyle = '#78350F';
+        g.lineWidth = Math.max(0.8, px * 0.012);
+        [[-pw2, -ph2], [pw2, -ph2], [pw2, ph2], [-pw2, ph2]].forEach(function (pt) {
+          g.beginPath();
+          g.arc(cx + pt[0], cy + pt[1], px * 0.036, 0, Math.PI * 2);
+          g.fill();
+          g.stroke();
+        });
+      }
+
+      // 7. Crisp Specular Pill & 4-Point Star Glint
+      g.fillStyle = 'rgba(255,255,255,0.92)';
+      var spX = t === 0 ? cx - r * 0.42 : (t === 1 ? cx - r * 0.22 : cx - r * 0.28);
+      var spY = t === 0 ? cy - r * 0.52 : (t === 1 ? cy - r * 0.26 : cy - r * 0.36);
+      g.beginPath();
+      g.ellipse(spX, spY, r * 0.16, r * 0.085, -0.55, 0, Math.PI * 2);
+      g.fill();
+      g.fillStyle = '#FFFFFF';
+      draw4PtStar(g, spX + r * 0.1, spY - r * 0.06, r * 0.18, r * 0.042, 0.2);
 
       g.restore();
       gemSprites.push(off);
@@ -489,6 +596,8 @@
       special: special || null,
       x: c,
       y: r,
+      vy: 0,
+      landT: 0,
       scale: 1,
       alpha: 1
     };
@@ -1146,18 +1255,25 @@
 
   function updateFallingAnimation(dt) {
     var settled = true;
-    var speed = 13.5 * dt;
     for (var r = 0; r < N; r++) {
       for (var c = 0; c < N; c++) {
         var g = board[r][c];
         if (!g) continue;
-        g.x += (c - g.x) * Math.min(1, dt * 16);
+        g.x += (c - g.x) * Math.min(1, dt * 18);
         if (Math.abs(c - g.x) < 0.01) g.x = c;
         if (g.y < r) {
-          g.y = Math.min(r, g.y + speed);
-          settled = false;
+          g.vy = Math.min(24, (g.vy || 7) + 42 * dt);
+          g.y = g.y + g.vy * dt;
+          if (g.y >= r) {
+            g.y = r;
+            g.vy = 0;
+            g.landT = 1; // trigger tactile squash & bounce
+          } else {
+            settled = false;
+          }
         } else {
           g.y = r;
+          g.vy = 0;
         }
       }
     }
@@ -1173,36 +1289,67 @@
       var isRow = gem.special === 'row';
       ctx.translate(cx, cy);
       if (!isRow) ctx.rotate(Math.PI / 2);
-      var grad = ctx.createLinearGradient(-sz * 0.36, 0, sz * 0.36, 0);
+      var p1 = 0.85 + 0.15 * Math.sin(now * 0.01);
+      var grad = ctx.createLinearGradient(-sz * 0.42, 0, sz * 0.42, 0);
       grad.addColorStop(0, 'rgba(255,255,255,0)');
-      grad.addColorStop(0.5, 'rgba(255,251,210,0.92)');
+      grad.addColorStop(0.5, 'rgba(255,253,220,0.96)');
       grad.addColorStop(1, 'rgba(255,255,255,0)');
       ctx.fillStyle = grad;
-      ctx.fillRect(-sz * 0.36, -sz * 0.08, sz * 0.72, sz * 0.16);
-      ctx.fillRect(-sz * 0.3, -sz * 0.19, sz * 0.6, sz * 0.05);
-      ctx.fillRect(-sz * 0.3, sz * 0.14, sz * 0.6, sz * 0.05);
+      ctx.fillRect(-sz * 0.42, -sz * 0.07 * p1, sz * 0.84, sz * 0.14 * p1);
+      // Glowing directional arrow tips
+      ctx.fillStyle = '#FFFFFF';
+      [-1, 1].forEach(function (dir) {
+        var tip = dir * sz * 0.42;
+        ctx.beginPath();
+        ctx.moveTo(tip, 0);
+        ctx.lineTo(tip - dir * sz * 0.13, -sz * 0.12);
+        ctx.lineTo(tip - dir * sz * 0.13, sz * 0.12);
+        ctx.closePath();
+        ctx.fill();
+      });
+      draw4PtStar(ctx, 0, 0, sz * 0.18 * p1, sz * 0.05, now * 0.003);
     } else if (gem.special === 'bomb') {
-      var pulse = 1 + Math.sin(now * 0.008) * 0.09;
+      var pulse = 1 + Math.sin(now * 0.009) * 0.08;
       ctx.translate(cx, cy);
       ctx.scale(pulse, pulse);
+      // Outer fiery golden corona ring
+      var aura = ctx.createRadialGradient(0, 0, sz * 0.14, 0, 0, sz * 0.48);
+      aura.addColorStop(0, 'rgba(255, 255, 255, 0.7)');
+      aura.addColorStop(0.55, 'rgba(253, 224, 71, 0.35)');
+      aura.addColorStop(1, 'rgba(245, 158, 11, 0)');
+      ctx.fillStyle = aura;
+      ctx.beginPath();
+      ctx.arc(0, 0, sz * 0.48, 0, Math.PI * 2);
+      ctx.fill();
       ctx.beginPath();
       for (var i = 0; i < 16; i++) {
-        var ang = (i * Math.PI) / 8 + now * 0.0015;
-        var rad = i % 2 === 0 ? sz * 0.42 : sz * 0.25;
+        var ang = (i * Math.PI) / 8 + now * 0.0018;
+        var rad = i % 2 === 0 ? sz * 0.43 : sz * 0.27;
         if (i === 0) ctx.moveTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
         else ctx.lineTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
       }
       ctx.closePath();
-      ctx.strokeStyle = '#FEF08A';
-      ctx.lineWidth = Math.max(1.5, sz * 0.045);
+      ctx.strokeStyle = '#FFFBEB';
+      ctx.lineWidth = Math.max(1.8, sz * 0.048);
       ctx.stroke();
     } else if (gem.special === 'prism') {
       ctx.translate(cx, cy);
-      var r = sz * 0.36;
-      var hues = ['#F43F5E', '#F59E0B', '#10B981', '#38BDF8', '#A855F7', '#EC4899'];
-      for (var p = 0; p < 6; p++) {
-        var a1 = (p * Math.PI) / 3 + now * 0.0025;
-        var a2 = a1 + Math.PI / 3;
+      var r = sz * 0.39;
+      var hues = ['#FF2E63', '#FF8A00', '#FFD600', '#10E882', '#00D8FF', '#3B82F6', '#A855F7', '#F472B6'];
+      // Outer rainbow glow
+      var pg = ctx.createRadialGradient(0, 0, r * 0.2, 0, 0, r * 1.28);
+      pg.addColorStop(0, 'rgba(255,255,255,0.9)');
+      pg.addColorStop(0.6, 'rgba(253,224,71,0.35)');
+      pg.addColorStop(1, 'rgba(168,85,247,0)');
+      ctx.fillStyle = pg;
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 1.28, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 8-facet spinning rainbow crystal sphere
+      for (var p = 0; p < 8; p++) {
+        var a1 = (p * Math.PI) / 4 + now * 0.0022;
+        var a2 = a1 + Math.PI / 4;
         ctx.beginPath();
         ctx.moveTo(0, 0);
         ctx.lineTo(Math.cos(a1) * r, Math.sin(a1) * r);
@@ -1211,15 +1358,22 @@
         ctx.fillStyle = hues[p];
         ctx.fill();
       }
-      ctx.beginPath();
-      ctx.arc(0, 0, r * 0.42, 0, Math.PI * 2);
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fill();
+      // Glossy glass dome over prism
+      var dg = ctx.createRadialGradient(-r * 0.25, -r * 0.28, r * 0.05, 0, 0, r);
+      dg.addColorStop(0, 'rgba(255,255,255,0.85)');
+      dg.addColorStop(0.45, 'rgba(255,255,255,0.18)');
+      dg.addColorStop(1, 'rgba(0,0,0,0.22)');
+      ctx.fillStyle = dg;
       ctx.beginPath();
       ctx.arc(0, 0, r, 0, Math.PI * 2);
-      ctx.strokeStyle = '#FDE047';
-      ctx.lineWidth = Math.max(2, sz * 0.055);
+      ctx.fill();
+      ctx.strokeStyle = '#FFF8DC';
+      ctx.lineWidth = Math.max(2, sz * 0.05);
       ctx.stroke();
+
+      // Bright spinning 4-point star core
+      ctx.fillStyle = '#FFFFFF';
+      draw4PtStar(ctx, 0, 0, r * 0.62, r * 0.16, -now * 0.003);
     }
     ctx.restore();
   }
@@ -1273,30 +1427,35 @@
       }
     }
 
-    // Hint glow
+    // Hint glow (rounded golden pulse)
     if (hintMove && phase === 'idle') {
-      var ha = 0.25 + 0.25 * Math.sin(now * 0.008);
-      ctx.fillStyle = 'rgba(253, 224, 71, ' + ha.toFixed(2) + ')';
+      var ha = 0.22 + 0.22 * Math.sin(now * 0.008);
       [
         [hintMove.r1, hintMove.c1],
         [hintMove.r2, hintMove.c2]
       ].forEach(function (pt) {
-        ctx.fillRect(pad + pt[1] * cellSize + 2, pad + pt[0] * cellSize + 2, cellSize - 4, cellSize - 4);
+        var hx = pad + pt[1] * cellSize + 2.5, hy = pad + pt[0] * cellSize + 2.5;
+        ctx.fillStyle = 'rgba(253, 224, 71, ' + ha.toFixed(2) + ')';
+        ctx.beginPath();
+        ctx.roundRect(hx, hy, cellSize - 5, cellSize - 5, 8);
+        ctx.fill();
       });
     }
 
-    // Selection highlight
+    // Selection highlight (rounded luminous gold ring)
     if (selected && phase === 'idle') {
       var sx0 = pad + selected.c * cellSize;
       var sy0 = pad + selected.r * cellSize;
-      ctx.fillStyle = 'rgba(245, 158, 11, 0.28)';
-      ctx.fillRect(sx0 + 2, sy0 + 2, cellSize - 4, cellSize - 4);
+      ctx.fillStyle = 'rgba(255, 214, 60, 0.24)';
+      ctx.beginPath();
+      ctx.roundRect(sx0 + 2, sy0 + 2, cellSize - 4, cellSize - 4, 9);
+      ctx.fill();
       ctx.strokeStyle = '#FFE082';
-      ctx.lineWidth = 2.5;
-      ctx.strokeRect(sx0 + 2.5, sy0 + 2.5, cellSize - 5, cellSize - 5);
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
     }
 
-    // Gems
+    // Gems (with landing squash/bounce, selection float/tilt, and ambient 4-pt star sparkles)
     for (var r2 = 0; r2 < N; r2++) {
       for (var c2 = 0; c2 < N; c2++) {
         var g = board[r2][c2];
@@ -1306,28 +1465,55 @@
         var gcx = gx + cellSize / 2;
         var gcy = gy + cellSize / 2;
 
-        var bounce = 1;
-        if (selected && selected.r === r2 && selected.c === c2) {
-          bounce = 1.07 + 0.03 * Math.sin(now * 0.01);
+        var isSel = selected && selected.r === r2 && selected.c === c2 && phase === 'idle';
+        var baseScale = (g.scale !== undefined ? g.scale : 1) * (isSel ? (1.1 + 0.035 * Math.sin(now * 0.011)) : 1);
+        var tilt = isSel ? Math.sin(now * 0.008) * 0.07 : 0;
+        var sxScale = baseScale, syScale = baseScale;
+        if (g.landT > 0) {
+          var wv = Math.sin(g.landT * Math.PI) * g.landT;
+          sxScale *= (1 + 0.14 * wv);
+          syScale *= (1 - 0.12 * wv);
         }
-        var drawSz = cellSize * bounce;
+        var drawSz = cellSize * baseScale;
+
         // Soft directional contact shadow under each faceted gem on the walnut tray
         ctx.save();
-        var shGrad = ctx.createRadialGradient(gcx + drawSz * 0.08, gcy + drawSz * 0.13, drawSz * 0.12, gcx + drawSz * 0.08, gcy + drawSz * 0.13, drawSz * 0.48);
-        shGrad.addColorStop(0, 'rgba(10, 4, 1, 0.44)');
-        shGrad.addColorStop(1, 'rgba(10, 4, 1, 0)');
+        ctx.globalAlpha = g.alpha !== undefined ? g.alpha : 1;
+        var shGrad = ctx.createRadialGradient(gcx + drawSz * 0.07, gcy + drawSz * 0.14, drawSz * 0.1, gcx + drawSz * 0.07, gcy + drawSz * 0.14, drawSz * 0.46);
+        shGrad.addColorStop(0, 'rgba(8, 3, 1, 0.5)');
+        shGrad.addColorStop(1, 'rgba(8, 3, 1, 0)');
         ctx.fillStyle = shGrad;
         ctx.beginPath();
-        ctx.arc(gcx + drawSz * 0.08, gcy + drawSz * 0.13, drawSz * 0.48, 0, Math.PI * 2);
+        ctx.arc(gcx + drawSz * 0.07, gcy + drawSz * 0.14, drawSz * 0.46, 0, Math.PI * 2);
         ctx.fill();
-        ctx.restore();
 
         if (g.special !== 'prism' && gemSprites[g.color]) {
-          ctx.drawImage(gemSprites[g.color], gcx - drawSz / 2, gcy - drawSz / 2, drawSz, drawSz);
+          ctx.save();
+          ctx.translate(gcx, gcy - (isSel ? cellSize * 0.04 : 0));
+          if (tilt) ctx.rotate(tilt);
+          ctx.scale(sxScale, syScale);
+          ctx.drawImage(gemSprites[g.color], -cellSize / 2, -cellSize / 2, cellSize, cellSize);
+          ctx.restore();
         }
-        drawSpecialOverlay(g, gcx, gcy, drawSz, now);
+        drawSpecialOverlay(g, gcx, gcy - (isSel ? cellSize * 0.04 : 0), drawSz, now);
+        ctx.restore();
       }
     }
+
+    // Live 4-point star sparkles twinkling across settled gems (Bejeweled lens-flare signature)
+    glints.forEach(function (gl) {
+      var gm = board[gl.r] && board[gl.r][gl.c];
+      if (!gm) return;
+      var p = gl.t / gl.dur;
+      var a = Math.sin(p * Math.PI);
+      var x = pad + (gm.x + 0.34) * cellSize;
+      var y = pad + (gm.y + 0.3) * cellSize;
+      ctx.save();
+      ctx.globalAlpha = a * 0.92;
+      ctx.fillStyle = '#FFFFFF';
+      draw4PtStar(ctx, x, y, cellSize * 0.19 * a, cellSize * 0.042 * a, p * 1.1);
+      ctx.restore();
+    });
 
     // Lasers
     lasers.forEach(function (l) {
@@ -1420,6 +1606,28 @@
     if (shakeTime > 0) {
       shakeTime = Math.max(0, shakeTime - dt);
       if (shakeTime === 0) shakeAmp = 0;
+    }
+
+    // Decay tactile landing bounce & spawn ambient 4-pt star glints
+    for (var br = 0; br < N; br++) {
+      for (var bc = 0; bc < N; bc++) {
+        var bgm = board[br] && board[br][bc];
+        if (bgm && bgm.landT > 0) bgm.landT = Math.max(0, bgm.landT - dt * 5.2);
+      }
+    }
+    glintClock -= dt;
+    if (glintClock <= 0 && glints.length < 5) {
+      glintClock = 0.22 + Math.random() * 0.35;
+      glints.push({
+        r: Math.floor(Math.random() * N),
+        c: Math.floor(Math.random() * N),
+        t: 0,
+        dur: 0.65 + Math.random() * 0.35
+      });
+    }
+    for (var gi = glints.length - 1; gi >= 0; gi--) {
+      glints[gi].t += dt;
+      if (glints[gi].t >= glints[gi].dur) glints.splice(gi, 1);
     }
 
     if (phase === 'swapping' || phase === 'reverting') updateSwapAnimation(dt);

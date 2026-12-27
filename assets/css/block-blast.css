@@ -68,16 +68,14 @@
   margin: 0 auto;
   padding: 6px;
   border-radius: 20px;
-  background:
-    radial-gradient(circle at 30% 18%, rgba(99, 102, 241, 0.18) 0%, rgba(26, 22, 48, 0) 55%),
-    radial-gradient(circle at 75% 82%, rgba(236, 72, 153, 0.14) 0%, rgba(14, 12, 29, 0) 55%),
-    linear-gradient(155deg, #1A1630 0%, #0E0C1D 100%);
-  border: 6px solid #2A2448;
-  outline: 1.5px solid rgba(255, 224, 130, 0.42);
+  background: linear-gradient(180deg, #F1F4F9 0%, #E7ECF3 100%);
+  border: 4px solid #CBD5E1;
+  outline: 1px solid rgba(255, 255, 255, 0.85);
   box-shadow:
-    inset 0 2px 10px rgba(255, 255, 255, 0.08),
-    inset 0 -6px 18px rgba(0, 0, 0, 0.55),
-    0 20px 42px rgba(10, 8, 24, 0.48);
+    inset 0 1px 0 #FFFFFF,
+    inset 0 -2px 6px rgba(100, 116, 139, 0.10),
+    0 14px 32px rgba(15, 23, 42, 0.10),
+    0 2px 6px rgba(15, 23, 42, 0.05);
   user-select: none;
   -webkit-user-select: none;
 }
@@ -85,7 +83,7 @@
 @media (max-width: 480px) {
   .bb-board-wrap {
     padding: 4px;
-    border-width: 4px;
+    border-width: 3px;
     border-radius: 16px;
   }
 }
@@ -112,8 +110,8 @@
 .bb-overlay {
   position: absolute;
   inset: 6px;
-  border-radius: 14px;
-  background: rgba(14, 12, 29, 0.88);
+  border-radius: 16px;
+  background: rgba(24, 33, 47, 0.80);
   backdrop-filter: blur(5px);
   display: flex;
   align-items: center;
@@ -125,13 +123,13 @@
 .bb-overlay-card {
   width: 100%;
   max-width: 330px;
-  background: linear-gradient(165deg, #221C3F 0%, #120F26 100%);
-  border: 1.8px solid rgba(255, 224, 130, 0.6);
+  background: linear-gradient(165deg, #243044 0%, #172030 100%);
+  border: 1.5px solid rgba(226, 232, 240, 0.35);
   border-radius: 16px;
   padding: 22px 20px;
   text-align: center;
   color: #FFF8E7;
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
 }
 
 .bb-overlay-card h2 {

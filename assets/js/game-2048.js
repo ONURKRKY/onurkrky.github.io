@@ -1,4 +1,4 @@
-/* Darkrock 2048 — 60-FPS Jelly-Glass 3D Sliding Engine (Stil B) */
+/* Darkrock 2048 — 60-FPS Soft-Matte Pastel Sliding Engine */
 (function () {
   var LANG = (document.documentElement.lang || 'tr').slice(0, 2).toLowerCase();
   var STORAGE_KEY = 'darkrock_2048_v1';
@@ -16,20 +16,20 @@
   };
   var TXT = TXT_MAP[LANG] || TXT_MAP.tr;
 
-  /* ---------- Vibrant Jelly-Glass Palette (Stil B) ---------- */
+  /* ---------- Soft-Matte Pastel Clay Palette ---------- */
   var TILE_STYLE = {
-    2:    { top: '#38BDF8', bot: '#0284C7', lip: '#075985', core: '#BAE6FD', rim: '#E0F2FE', text: '#FFFFFF', shadow: 'rgba(7,89,133,0.65)', glow: null },
-    4:    { top: '#34D399', bot: '#059669', lip: '#065F46', core: '#A7F3D0', rim: '#D1FAE5', text: '#FFFFFF', shadow: 'rgba(6,95,70,0.65)', glow: null },
-    8:    { top: '#FDE047', bot: '#EAB308', lip: '#A16207', core: '#FEF9C3', rim: '#FEF08A', text: '#241703', shadow: 'rgba(255,255,255,0.45)', glow: null },
-    16:   { top: '#FB923C', bot: '#EA580C', lip: '#9A3412', core: '#FED7AA', rim: '#FFEDD5', text: '#FFFFFF', shadow: 'rgba(154,52,18,0.68)', glow: null },
-    32:   { top: '#FB7185', bot: '#E11D48', lip: '#9F1239', core: '#FECDD3', rim: '#FFE4E6', text: '#FFFFFF', shadow: 'rgba(159,18,57,0.72)', glow: null },
-    64:   { top: '#F472B6', bot: '#DB2777', lip: '#831843', core: '#FBCFE8', rim: '#FCE7F3', text: '#FFFFFF', shadow: 'rgba(131,24,67,0.72)', glow: null },
-    128:  { top: '#C084FC', bot: '#9333EA', lip: '#581C87', core: '#E9D5FF', rim: '#F3E8FF', text: '#FFFFFF', shadow: 'rgba(88,28,135,0.75)', glow: 'rgba(192,132,252,0.52)' },
-    256:  { top: '#818CF8', bot: '#4F46E5', lip: '#312E81', core: '#C7D2FE', rim: '#E0E7FF', text: '#FFFFFF', shadow: 'rgba(49,46,129,0.78)', glow: 'rgba(129,140,248,0.55)' },
-    512:  { top: '#22D3EE', bot: '#0891B2', lip: '#164E63', core: '#A5F3FC', rim: '#CFFAFE', text: '#FFFFFF', shadow: 'rgba(22,78,99,0.78)', glow: 'rgba(34,211,238,0.58)' },
-    1024: { top: '#FF4D6D', bot: '#C9184A', lip: '#590D22', core: '#FFB3C1', rim: '#FFD6DF', text: '#FFFFFF', shadow: 'rgba(89,13,34,0.8)', glow: 'rgba(255,77,109,0.62)' },
-    2048: { top: '#FFE066', bot: '#F59E0B', lip: '#92400E', core: '#FFFBEB', rim: '#FFFDF0', text: '#261402', shadow: 'rgba(255,255,255,0.55)', glow: 'rgba(255,214,60,0.78)' },
-    4096: { top: '#E879F9', bot: '#6366F1', lip: '#312E81', core: '#F5D0FE', rim: '#FAE8FF', text: '#FFFFFF', shadow: 'rgba(49,46,129,0.85)', glow: 'rgba(232,121,249,0.75)' }
+    2:    { top: '#F5EFE6', bot: '#EAE1D3', lip: '#CFC3B0', core: '#FAF6F0', rim: 'rgba(255,255,255,0.55)', text: '#334155', shadow: 'rgba(255,255,255,0.55)', glow: null },
+    4:    { top: '#DCEAF7', bot: '#CBE0F3', lip: '#A7C2DC', core: '#EAF3FB', rim: 'rgba(255,255,255,0.55)', text: '#2B3A4E', shadow: 'rgba(255,255,255,0.55)', glow: null },
+    8:    { top: '#F1B284', bot: '#E6A06E', lip: '#C47F4E', core: '#F7CBA9', rim: 'rgba(255,255,255,0.28)', text: '#FFFFFF', shadow: 'rgba(120,62,20,0.25)', glow: null },
+    16:   { top: '#EA8880', bot: '#DF746C', lip: '#BC5750', core: '#F3ABA5', rim: 'rgba(255,255,255,0.28)', text: '#FFFFFF', shadow: 'rgba(124,42,36,0.25)', glow: null },
+    32:   { top: '#E17E9B', bot: '#D36A89', lip: '#AF4E6B', core: '#EEABC0', rim: 'rgba(255,255,255,0.28)', text: '#FFFFFF', shadow: 'rgba(118,36,62,0.25)', glow: null },
+    64:   { top: '#78C195', bot: '#65B183', lip: '#498E64', core: '#A4D8B8', rim: 'rgba(255,255,255,0.28)', text: '#FFFFFF', shadow: 'rgba(36,92,58,0.25)', glow: null },
+    128:  { top: '#72A0DE', bot: '#5F8FD1', lip: '#4570AE', core: '#A3C3EC', rim: 'rgba(255,255,255,0.28)', text: '#FFFFFF', shadow: 'rgba(36,70,120,0.25)', glow: null },
+    256:  { top: '#A48BD8', bot: '#9277CA', lip: '#7358AC', core: '#C5B4E8', rim: 'rgba(255,255,255,0.28)', text: '#FFFFFF', shadow: 'rgba(66,44,112,0.25)', glow: null },
+    512:  { top: '#64BAC1', bot: '#51A7AE', lip: '#3A858C', core: '#99D3D8', rim: 'rgba(255,255,255,0.28)', text: '#FFFFFF', shadow: 'rgba(28,84,90,0.25)', glow: null },
+    1024: { top: '#C47CB5', bot: '#B268A2', lip: '#8E4C80', core: '#DBA9D0', rim: 'rgba(255,255,255,0.28)', text: '#FFFFFF', shadow: 'rgba(94,38,82,0.25)', glow: null },
+    2048: { top: '#EBC364', bot: '#DFB14B', lip: '#B88C2D', core: '#F5DC9B', rim: 'rgba(255,255,255,0.38)', text: '#2D220B', shadow: 'rgba(255,255,255,0.45)', glow: null },
+    4096: { top: '#67779E', bot: '#55648B', lip: '#3D4A6D', core: '#95A2C0', rim: 'rgba(255,255,255,0.26)', text: '#FFFFFF', shadow: 'rgba(24,32,56,0.28)', glow: null }
   };
   function styleFor(val) {
     return TILE_STYLE[val] || TILE_STYLE[4096];
@@ -156,7 +156,7 @@
     b.className = 'dr-pz-bloom';
     container.appendChild(b);
     setTimeout(function () { if (b.remove) b.remove(); }, 950);
-    var cols = ['#FFE082', '#38BDF8', '#E879F9', '#34D399'];
+    var cols = ['#EBC364', '#72A0DE', '#E17E9B', '#78C195'];
     for (var i = 0; i < 24; i++) {
       var s = document.createElement('div');
       s.className = 'dr-pz-star';
@@ -264,75 +264,38 @@
     cv.height = px;
     var g = cv.getContext('2d');
 
-    var rad = px * 0.23;
-    var lip = Math.max(3, px * 0.095);
-    var padS = Math.max(1, px * 0.015);
+    var rad = px * 0.20;
+    var lip = Math.max(2.5, px * 0.075);
+    var padS = Math.max(1, px * 0.016);
     var bw = px - padS * 2;
     var bh = px - padS * 2;
-    var fh = bh - lip * 0.82;
+    var fh = bh - lip * 0.78;
 
-    // 1. Soft bottom contact shadow
-    rr(g, padS, padS + lip * 0.3, bw, bh - lip * 0.3, rad);
-    g.fillStyle = 'rgba(0, 0, 0, 0.36)';
+    // 1. Soft cool contact shadow
+    rr(g, padS, padS + lip * 0.35, bw, bh - lip * 0.3, rad);
+    g.fillStyle = 'rgba(15, 23, 42, 0.13)';
     g.fill();
 
-    // 2. 3D Extruded Jelly Lip Base
+    // 2. 3D matte bottom lip
     rr(g, padS, padS + lip * 0.2, bw, bh - lip * 0.2, rad);
     g.fillStyle = st.lip;
     g.fill();
 
-    // 3. Main Glossy Jelly Body
-    g.save();
+    // 3. Soft-matte clay tile face (single gentle vertical gradient)
     rr(g, padS, padS, bw, fh, rad * 0.96);
-    g.clip();
     var bodyG = g.createLinearGradient(0, padS, 0, padS + fh);
     bodyG.addColorStop(0, st.top);
     bodyG.addColorStop(1, st.bot);
     g.fillStyle = bodyG;
-    g.fillRect(0, 0, px, px);
-
-    // 4. Inner Translucent Caustic Jelly Glow (warm belly illumination)
-    var caustG = g.createRadialGradient(px * 0.5, padS + fh * 0.78, px * 0.04, px * 0.5, padS + fh * 0.78, px * 0.62);
-    caustG.addColorStop(0, st.core);
-    caustG.addColorStop(0.55, 'rgba(255,255,255,0.12)');
-    caustG.addColorStop(1, 'rgba(255,255,255,0)');
-    g.globalAlpha = 0.42;
-    g.fillStyle = caustG;
-    g.fillRect(0, 0, px, px);
-    g.globalAlpha = 1;
-
-    // 5. Curved Glass Cap Reflection on Upper 44%
-    var capG = g.createLinearGradient(0, padS, 0, padS + fh * 0.52);
-    capG.addColorStop(0, 'rgba(255, 255, 255, 0.58)');
-    capG.addColorStop(0.65, 'rgba(255, 255, 255, 0.14)');
-    capG.addColorStop(1, 'rgba(255, 255, 255, 0)');
-    g.fillStyle = capG;
-    g.beginPath();
-    g.ellipse(px * 0.5, padS + fh * 0.1, bw * 0.62, fh * 0.42, 0, 0, Math.PI * 2);
     g.fill();
 
-    // Soft bottom inner rim light
-    rr(g, padS + 1, padS + 1, bw - 2, fh - 2, rad * 0.9);
-    g.strokeStyle = 'rgba(255,255,255,0.16)';
-    g.lineWidth = Math.max(1, px * 0.024);
-    g.stroke();
-    g.restore();
-
-    // 6. Crisp Specular Drop Highlight (top-left)
-    g.fillStyle = 'rgba(255, 255, 255, 0.85)';
-    g.beginPath();
-    g.ellipse(padS + bw * 0.22, padS + fh * 0.18, px * 0.08, px * 0.042, -0.45, 0, Math.PI * 2);
-    g.fill();
-
-    // 7. Outer Glass Rim
-    rr(g, padS + 0.7, padS + 0.7, bw - 1.4, fh - 1.4, rad * 0.95);
+    // 4. Single delicate inner rim
+    rr(g, padS + 0.8, padS + 0.8, bw - 1.6, fh - 1.6, rad * 0.94);
     g.strokeStyle = st.rim;
-    g.globalAlpha = 0.55;
-    g.lineWidth = Math.max(1, px * 0.024);
+    g.lineWidth = Math.max(1, px * 0.018);
     g.stroke();
-    g.globalAlpha = 1;
 
-    // 8. Crisp Centered Number (auto-scaled by digit length)
+    // 5. Crisp Centered Number (auto-scaled by digit length)
     var label = String(val);
     var len = label.length;
     var fontRatio = len <= 2 ? 0.43 : (len === 3 ? 0.35 : (len === 4 ? 0.285 : 0.235));
@@ -342,7 +305,7 @@
     g.textBaseline = 'middle';
     var ty = padS + fh * 0.52;
     g.fillStyle = st.shadow;
-    g.fillText(label, px / 2, ty + Math.max(1.5, px * 0.028));
+    g.fillText(label, px / 2, ty + Math.max(1, px * 0.018));
     g.fillStyle = st.text;
     g.fillText(label, px / 2, ty);
 
@@ -460,29 +423,29 @@
       var cy = pt.y + m.cell / 2;
       var st = styleFor(info.val);
 
-      // Expanding shockwave ring
-      rings.push({ x: cx, y: cy, r: m.cell * 0.25, maxR: m.cell * 0.88, life: 0.34, max: 0.34, color: st.top });
+      // Subtle expanding ring
+      rings.push({ x: cx, y: cy, r: m.cell * 0.25, maxR: m.cell * 0.82, life: 0.32, max: 0.32, color: st.bot });
 
-      // 8 glossy jelly droplet particles
-      for (var k = 0; k < 8; k++) {
-        var ang = (Math.PI * 2 * k) / 8 + (Math.random() - 0.5) * 0.45;
-        var spd = m.cell * (1.8 + Math.random() * 1.9);
+      // 6 soft matte pastel droplet particles
+      for (var k = 0; k < 6; k++) {
+        var ang = (Math.PI * 2 * k) / 6 + (Math.random() - 0.5) * 0.45;
+        var spd = m.cell * (1.5 + Math.random() * 1.5);
         particles.push({
           x: cx, y: cy,
           vx: Math.cos(ang) * spd,
-          vy: Math.sin(ang) * spd - m.cell * 0.3,
-          r: Math.max(2.5, m.cell * (0.048 + Math.random() * 0.036)),
-          life: 0.42 + Math.random() * 0.2,
-          max: 0.62,
-          color: k % 3 === 0 ? '#FFFFFF' : (k % 2 ? st.top : st.core)
+          vy: Math.sin(ang) * spd - m.cell * 0.25,
+          r: Math.max(2.5, m.cell * (0.044 + Math.random() * 0.028)),
+          life: 0.38 + Math.random() * 0.16,
+          max: 0.54,
+          color: k % 2 ? st.top : st.bot
         });
       }
 
-      // Floating +value popup
+      // Floating +value popup (high-contrast on light board)
       popups.push({
         x: cx, y: cy - m.cell * 0.12,
         text: '+' + info.val,
-        color: info.val >= 2048 ? '#FFE066' : '#FFFFFF',
+        color: info.val >= 256 ? '#B45309' : '#1E293B',
         big: info.val >= 256,
         life: 0.68, max: 0.68
       });
@@ -494,7 +457,7 @@
         x: cssSize / 2,
         y: cssSize * 0.24,
         text: TXT.combo.replace('{n}', String(merged.length)),
-        color: '#FFE066',
+        color: '#B45309',
         big: true,
         combo: true,
         life: 0.95,
@@ -716,20 +679,8 @@
       if (spawnTimer === 0) spawnIdxLive = -1;
     }
 
-    // Ambient sheen across high-tier (128+) tiles
-    shimmerClock -= dt;
-    if (shimmerClock <= 0 && !anim && state.grid.length) {
-      shimmerClock = 1.0 + Math.random() * 1.1;
-      var high = [];
-      for (var i = 0; i < state.grid.length; i++) if (state.grid[i] >= 128) high.push(i);
-      if (high.length) {
-        shimmers.push({ idx: high[Math.floor(Math.random() * high.length)], t: 0, dur: 0.55 });
-      }
-    }
-    for (var si = shimmers.length - 1; si >= 0; si--) {
-      shimmers[si].t += dt;
-      if (shimmers[si].t >= shimmers[si].dur) shimmers.splice(si, 1);
-    }
+    // Shimmer streaks disabled for calm soft-matte aesthetic
+    shimmers = [];
 
     // Shockwave rings
     for (var ri = rings.length - 1; ri >= 0; ri--) {
@@ -779,27 +730,27 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, cssSize, cssSize);
 
-    // 1. Recessed glossy empty grid wells
-    var slotR = m.cell * 0.23;
+    // 1. Recessed soft porcelain-slate empty grid wells
+    var slotR = m.cell * 0.20;
     for (var r = 0; r < n; r++) {
       for (var c = 0; c < n; c++) {
         var pt = cellXY(r, c, m);
         rr(ctx, pt.x, pt.y, m.cell, m.cell, slotR);
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.045)';
+        ctx.fillStyle = '#DCE2EC';
         ctx.fill();
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.07)';
+        ctx.strokeStyle = 'rgba(100, 116, 139, 0.18)';
         ctx.lineWidth = 1;
         ctx.stroke();
       }
     }
 
-    // 2. Shockwave rings under popping tiles
+    // 2. Subtle shockwave rings under popping tiles
     rings.forEach(function (rg) {
       var a = Math.max(0, rg.life / rg.max);
       ctx.save();
-      ctx.globalAlpha = a * 0.85;
+      ctx.globalAlpha = a * 0.42;
       ctx.strokeStyle = rg.color;
-      ctx.lineWidth = Math.max(2, 6 * a);
+      ctx.lineWidth = Math.max(1.5, 4 * a);
       ctx.beginPath();
       ctx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2);
       ctx.stroke();
@@ -894,8 +845,8 @@
       ctx.font = '900 ' + Math.round(m.cell * (pop.combo ? 0.38 : (pop.big ? 0.31 : 0.25))) + 'px Outfit, "Noto Sans JP", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.lineWidth = 4;
-      ctx.strokeStyle = 'rgba(14, 12, 29, 0.9)';
+      ctx.lineWidth = 4.5;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.94)';
       ctx.strokeText(pop.text, 0, 0);
       ctx.fillStyle = pop.color;
       ctx.fillText(pop.text, 0, 0);

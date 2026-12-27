@@ -1,4 +1,4 @@
-/* Darkrock Block Blast 8x8 — 60 FPS HiDPI Candy Jelly & Night Velvet Canvas Engine */
+/* Darkrock Block Blast 8x8 — 60 FPS HiDPI Soft-Matte Pastel & Light Porcelain Engine */
 (function () {
   'use strict';
 
@@ -183,15 +183,15 @@
   var STORAGE_BEST = 'darkrock_bb_best_v1';
   var STORAGE_SOUND = 'darkrock_bb_sound';
 
-  // 6 Vibrant Candy Jelly Block Palettes (index 1..6; 0 = empty)
+  // 6 Soft-Matte Pastel Clay Block Palettes (index 1..6; 0 = empty)
   var BLOCK_STYLES = [
     null,
-    { name: 'Cherry', base: '#FF3B5C', mid: '#E01E44', dark: '#9E0F2E', light: '#FF9DB0', rim: '#FFE3EA', glow: 'rgba(255, 59, 92, 0.6)' },
-    { name: 'Ocean', base: '#2F8CFF', mid: '#1A64E0', dark: '#0D3E9E', light: '#9CCBFF', rim: '#E2F0FF', glow: 'rgba(47, 140, 255, 0.6)' },
-    { name: 'Lime', base: '#3DDC6B', mid: '#1FB24E', dark: '#0F7232', light: '#A6F7BE', rim: '#E3FFEC', glow: 'rgba(61, 220, 107, 0.6)' },
-    { name: 'Sun', base: '#FFC628', mid: '#F29E0B', dark: '#A86404', light: '#FFE88A', rim: '#FFF8D6', glow: 'rgba(255, 198, 40, 0.6)' },
-    { name: 'Grape', base: '#A855F7', mid: '#8131DE', dark: '#4F1599', light: '#DDB8FF', rim: '#F5EBFF', glow: 'rgba(168, 85, 247, 0.6)' },
-    { name: 'Tangerine', base: '#FF8A1F', mid: '#EA6A06', dark: '#9C4302', light: '#FFC48A', rim: '#FFF0E0', glow: 'rgba(255, 138, 31, 0.6)' }
+    { name: 'Coral', base: '#E26D66', mid: '#D9625B', dark: '#B84B45', light: '#EA8079', rim: 'rgba(255, 255, 255, 0.30)', glow: 'rgba(226, 109, 102, 0.28)' },
+    { name: 'Ocean', base: '#5B8FD9', mid: '#4E82CC', dark: '#3B68AC', light: '#6B9CE0', rim: 'rgba(255, 255, 255, 0.30)', glow: 'rgba(91, 143, 217, 0.28)' },
+    { name: 'Sage', base: '#63B482', mid: '#55A674', dark: '#3E885B', light: '#75C292', rim: 'rgba(255, 255, 255, 0.30)', glow: 'rgba(99, 180, 130, 0.28)' },
+    { name: 'Mustard', base: '#E4B24B', mid: '#D9A53E', dark: '#B58426', light: '#ECC05F', rim: 'rgba(255, 255, 255, 0.34)', glow: 'rgba(228, 178, 75, 0.28)' },
+    { name: 'Lavender', base: '#9578D0', mid: '#8769C3', dark: '#6B4EA6', light: '#A489DA', rim: 'rgba(255, 255, 255, 0.30)', glow: 'rgba(149, 120, 208, 0.28)' },
+    { name: 'Peach', base: '#E89256', mid: '#DD8448', dark: '#BA6831', light: '#F0A26B', rim: 'rgba(255, 255, 255, 0.30)', glow: 'rgba(232, 146, 86, 0.28)' }
   ];
 
   // 19 Classic Polyomino Shapes (with weight & rescue flag)
@@ -782,21 +782,20 @@
     var cy = BOARD_Y + (r + 0.5) * CELL;
     for (var i = 0; i < count; i++) {
       var ang = Math.random() * Math.PI * 2;
-      var spd = 1.6 + Math.random() * 4.4;
-      var isStar = (i % 5 >= 3); // 40% 4-point star, 60% round jelly drop
+      var spd = 1.4 + Math.random() * 3.6;
       particles.push({
-        x: cx + (Math.random() - 0.5) * (CELL * 0.45),
-        y: cy + (Math.random() - 0.5) * (CELL * 0.45),
+        x: cx + (Math.random() - 0.5) * (CELL * 0.42),
+        y: cy + (Math.random() - 0.5) * (CELL * 0.42),
         vx: Math.cos(ang) * spd,
-        vy: Math.sin(ang) * spd - 1.5,
-        size: isStar ? (4.5 + Math.random() * 4.5) : (3 + Math.random() * 4.2),
+        vy: Math.sin(ang) * spd - 1.3,
+        size: 3.2 + Math.random() * 3.6,
         rot: Math.random() * Math.PI * 2,
-        vrot: (Math.random() - 0.5) * 0.25,
-        color: i % 3 === 0 ? st.light : st.base,
-        rim: st.rim,
-        shape: isStar ? 'star' : 'drop',
+        vrot: (Math.random() - 0.5) * 0.18,
+        color: i % 2 === 0 ? st.light : st.base,
+        rim: st.dark,
+        shape: i % 3 === 0 ? 'chip' : 'dot',
         life: 1,
-        decay: 0.022 + Math.random() * 0.015
+        decay: 0.025 + Math.random() * 0.015
       });
     }
   }
@@ -911,11 +910,11 @@
         }
       }
 
-      // Mutate grid atomically and spawn candy shatter particles
+      // Mutate grid atomically and spawn soft matte particles
       for (i = 0; i < unionCells.length; i++) {
         var uc = unionCells[i];
         grid[uc[0]][uc[1]] = 0;
-        spawnCellParticles(uc[0], uc[1], uc[2], 8);
+        spawnCellParticles(uc[0], uc[1], uc[2], 6);
       }
 
       clearFlashes.push({
@@ -947,22 +946,22 @@
 
       playClearSound(linesCleared, streak, allClear);
 
-      addFloatText(centerX, centerY, '+' + (placePts + linePts), '#FFE082', 1.15);
+      addFloatText(centerX, centerY, '+' + (placePts + linePts), '#1E293B', 1.15);
       if (allClear) {
-        addFloatText(BOARD_X + BOARD_SIZE * 0.5, BOARD_Y + BOARD_SIZE * 0.46, T.allClear, '#6FF0BF', 1.28);
+        addFloatText(BOARD_X + BOARD_SIZE * 0.5, BOARD_Y + BOARD_SIZE * 0.46, T.allClear, '#B45309', 1.28);
       } else if (linesCleared >= 4) {
-        addFloatText(BOARD_X + BOARD_SIZE * 0.5, Math.max(BOARD_Y + 42, centerY - 30), T.megaClear, '#FFDF7A', 1.2);
+        addFloatText(BOARD_X + BOARD_SIZE * 0.5, Math.max(BOARD_Y + 42, centerY - 30), T.megaClear, '#B45309', 1.2);
       } else if (linesCleared === 3) {
-        addFloatText(centerX, Math.max(BOARD_Y + 42, centerY - 28), T.tripleClear, '#6FF0BF', 1.15);
+        addFloatText(centerX, Math.max(BOARD_Y + 42, centerY - 28), T.tripleClear, '#3E885B', 1.15);
       } else if (linesCleared === 2) {
-        addFloatText(centerX, Math.max(BOARD_Y + 42, centerY - 28), T.doubleClear, '#FFF6D4', 1.1);
+        addFloatText(centerX, Math.max(BOARD_Y + 42, centerY - 28), T.doubleClear, '#3B68AC', 1.1);
       }
       if (streak >= 2) {
-        addFloatText(BOARD_X + BOARD_SIZE * 0.5, Math.min(BOARD_Y + BOARD_SIZE - 28, centerY + 26), T.combo + ' ×' + (streak + 1) + '!', '#FFA94D', 1.05);
+        addFloatText(BOARD_X + BOARD_SIZE * 0.5, Math.min(BOARD_Y + BOARD_SIZE - 28, centerY + 26), T.combo + ' ×' + (streak + 1) + '!', '#B84B45', 1.05);
       }
     } else {
       streak = 0;
-      addFloatText(centerX, centerY, '+' + placePts, '#FFF6D4', 0.92);
+      addFloatText(centerX, centerY, '+' + placePts, '#334155', 0.92);
     }
 
     if (trayIsEmpty()) {
@@ -988,7 +987,7 @@
     selectedSlot = -1;
     if (boardWrap) boardWrap.classList.remove('dragging');
     playGameOverSound();
-    addFloatText(BOARD_X + BOARD_SIZE * 0.5, BOARD_Y + BOARD_SIZE * 0.5, T.noMoves, '#FF8AA7', 1.25);
+    addFloatText(BOARD_X + BOARD_SIZE * 0.5, BOARD_Y + BOARD_SIZE * 0.5, T.noMoves, '#B84B45', 1.25);
 
     if (gameOverTimer) clearTimeout(gameOverTimer);
     gameOverTimer = setTimeout(function () {
@@ -1221,91 +1220,39 @@
     var g = off.getContext('2d');
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    var pad = 1.8;
+    var pad = 2.0;
     var bw = size - pad * 2;
     var bh = size - pad * 2;
     var rx = pad;
     var ry = pad;
-    var rad = 8;
+    var rad = 7.5;
+    var lipH = 3.2;
 
-    // Soft drop shadow base
-    g.save();
-    g.fillStyle = 'rgba(0, 0, 0, 0.42)';
-    roundRectPath(g, rx + 0.5, ry + 2.4, bw, bh, rad);
-    g.fill();
-    g.restore();
-
-    // Candy jelly outer body (vertical gradient)
-    var outerGrad = g.createLinearGradient(0, ry, 0, ry + bh);
-    outerGrad.addColorStop(0, style.light);
-    outerGrad.addColorStop(0.35, style.base);
-    outerGrad.addColorStop(0.8, style.mid);
-    outerGrad.addColorStop(1, style.dark);
-    g.fillStyle = outerGrad;
-    roundRectPath(g, rx, ry, bw, bh, rad);
+    // 1. Soft cool contact shadow
+    g.fillStyle = 'rgba(15, 23, 42, 0.13)';
+    roundRectPath(g, rx, ry + 1.8, bw, bh, rad);
     g.fill();
 
-    // 3D lower bevel strip clipped inside outer block
-    g.save();
-    roundRectPath(g, rx, ry, bw, bh, rad);
-    g.clip();
-    g.globalAlpha = 0.55;
+    // 2. Subtle 3D matte bottom lip
     g.fillStyle = style.dark;
-    g.fillRect(rx, ry + bh - 3.6, bw, 4);
-    g.restore();
+    roundRectPath(g, rx, ry, bw, bh, rad);
+    g.fill();
 
-    // Crisp rim highlight around top/left edges
-    g.save();
+    // 3. Velvety soft-matte top face (gentle vertical gradient)
+    var fh = bh - lipH;
+    var faceGrad = g.createLinearGradient(0, ry, 0, ry + fh);
+    faceGrad.addColorStop(0, style.light);
+    faceGrad.addColorStop(0.55, style.base);
+    faceGrad.addColorStop(1, style.mid);
+    g.fillStyle = faceGrad;
+    roundRectPath(g, rx, ry, bw, fh, rad * 0.95);
+    g.fill();
+
+    // 4. Single delicate inner rim
     g.strokeStyle = style.rim;
-    g.globalAlpha = 0.55;
-    g.lineWidth = 1.2;
-    roundRectPath(g, rx + 0.6, ry + 0.6, bw - 1.2, bh - 1.2, rad - 0.5);
+    g.lineWidth = 1;
+    roundRectPath(g, rx + 0.6, ry + 0.6, bw - 1.2, fh - 1.2, rad * 0.9);
     g.stroke();
-    g.restore();
-
-    // Plump convex inner face
-    var inset = 4.5;
-    var iw = bw - inset * 2;
-    var ih = bh - inset * 2;
-    g.fillStyle = style.base;
-    roundRectPath(g, rx + inset, ry + inset, iw, ih, 5);
-    g.fill();
-
-    var innerGlow = g.createRadialGradient(
-      rx + inset + iw * 0.35, ry + inset + ih * 0.3, 1,
-      rx + inset + iw * 0.5, ry + inset + ih * 0.5, iw * 0.85
-    );
-    innerGlow.addColorStop(0, style.light);
-    innerGlow.addColorStop(1, 'rgba(255, 255, 255, 0)');
-    g.save();
-    g.globalAlpha = 0.55;
-    g.fillStyle = innerGlow;
-    roundRectPath(g, rx + inset, ry + inset, iw, ih, 5);
-    g.fill();
-    g.restore();
-
-    // Glossy upper glass band
-    g.save();
-    roundRectPath(g, rx + inset, ry + inset, iw, ih * 0.45, 4.5);
-    g.clip();
-    var gloss = g.createLinearGradient(0, ry + inset, 0, ry + inset + ih * 0.45);
-    gloss.addColorStop(0, 'rgba(255, 255, 255, 0.45)');
-    gloss.addColorStop(1, 'rgba(255, 255, 255, 0.02)');
-    g.fillStyle = gloss;
-    g.fillRect(rx + inset, ry + inset, iw, ih * 0.45);
-    g.restore();
-
-    // Tilted oval specular shine + tiny sparkle dot
-    g.save();
-    g.fillStyle = 'rgba(255, 255, 255, 0.75)';
-    g.beginPath();
-    g.ellipse(rx + inset + iw * 0.28, ry + inset + ih * 0.2, iw * 0.22, ih * 0.09, -0.5, 0, Math.PI * 2);
-    g.fill();
-    g.fillStyle = 'rgba(255, 255, 255, 0.9)';
-    g.beginPath();
-    g.arc(rx + inset + iw * 0.56, ry + inset + ih * 0.14, 1.6, 0, Math.PI * 2);
-    g.fill();
-    g.restore();
 
     return off;
   }
@@ -1374,32 +1321,20 @@
     ctx.save();
     ctx.translate(sx, sy);
 
-    // 1. Night Velvet Backdrop + Soft Indigo & Rose Ambient Glows
+    // 1. Soft Porcelain-Slate Light Canvas Backdrop
     var bgGrad = ctx.createLinearGradient(0, 0, 0, H);
-    bgGrad.addColorStop(0, '#1A1630');
-    bgGrad.addColorStop(1, '#0E0C1D');
+    bgGrad.addColorStop(0, '#F1F4F9');
+    bgGrad.addColorStop(1, '#E8EDF4');
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, W, H);
 
-    var glowIndigo = ctx.createRadialGradient(W * 0.3, H * 0.18, 10, W * 0.3, H * 0.18, W * 0.65);
-    glowIndigo.addColorStop(0, 'rgba(99, 102, 241, 0.18)');
-    glowIndigo.addColorStop(1, 'rgba(26, 22, 48, 0)');
-    ctx.fillStyle = glowIndigo;
-    ctx.fillRect(0, 0, W, H);
-
-    var glowRose = ctx.createRadialGradient(W * 0.75, H * 0.85, 10, W * 0.75, H * 0.85, W * 0.62);
-    glowRose.addColorStop(0, 'rgba(236, 72, 153, 0.12)');
-    glowRose.addColorStop(1, 'rgba(14, 12, 29, 0)');
-    ctx.fillStyle = glowRose;
-    ctx.fillRect(0, 0, W, H);
-
-    // 2. Recessed 8x8 Board Well
+    // 2. Recessed 8x8 Light Board Well
     ctx.save();
     roundRectPath(ctx, BOARD_X - 4, BOARD_Y - 4, BOARD_SIZE + 8, BOARD_SIZE + 8, 12);
-    ctx.fillStyle = 'rgba(8, 7, 20, 0.55)';
+    ctx.fillStyle = '#E3E8F1';
     ctx.fill();
     ctx.lineWidth = 1.4;
-    ctx.strokeStyle = 'rgba(255, 224, 130, 0.35)';
+    ctx.strokeStyle = '#CFD7E3';
     ctx.stroke();
     ctx.restore();
 
@@ -1408,16 +1343,16 @@
       for (c = 0; c < GRID; c++) {
         var cx = BOARD_X + c * CELL;
         var cy = BOARD_Y + r * CELL;
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.045)';
-        roundRectPath(ctx, cx + 1.5, cy + 1.5, CELL - 3, CELL - 3, 6);
+        ctx.fillStyle = '#D7DFEA';
+        roundRectPath(ctx, cx + 1.6, cy + 1.6, CELL - 3.2, CELL - 3.2, 6);
         ctx.fill();
 
-        // Crisp recessed cell border + subtle bottom rim light
-        ctx.strokeStyle = 'rgba(0, 0, 0, 0.45)';
+        // Subtle recessed border + delicate bottom light
+        ctx.strokeStyle = 'rgba(100, 116, 139, 0.18)';
         ctx.lineWidth = 1;
         ctx.stroke();
 
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
+        ctx.strokeStyle = '#F8FAFC';
         ctx.lineWidth = 0.8;
         ctx.beginPath();
         ctx.moveTo(cx + 6, cy + CELL - 2);
@@ -1472,7 +1407,7 @@
 
           if (clearRowSet[r] || clearColSet[c]) {
             ctx.save();
-            ctx.fillStyle = 'rgba(255, 255, 255, ' + (0.18 + pulseGlobal * 0.18) + ')';
+            ctx.fillStyle = 'rgba(255, 255, 255, ' + (0.10 + pulseGlobal * 0.10) + ')';
             roundRectPath(ctx, bx + 2, by + 2, CELL - 4, CELL - 4, 7.5);
             ctx.fill();
             ctx.restore();
@@ -1481,22 +1416,23 @@
       }
     }
 
-    // 5. Ghost Placement Footprint + Pre-Clear Luminous White Highlight
+    // 5. Ghost Placement Footprint + Calm Pastel Pre-Clear Highlight
     if (activePiece && activeSnap) {
       var shapeCells = SHAPES[activePiece.shapeId].cells;
+      var ghostStyle = BLOCK_STYLES[activePiece.color] || BLOCK_STYLES[2];
       var ghostCellsMap = {};
       var k;
       for (k = 0; k < shapeCells.length; k++) {
         var gr = activeSnap.row + shapeCells[k][0];
         var gc = activeSnap.col + shapeCells[k][1];
         ghostCellsMap[gr + ',' + gc] = true;
-        drawBlockAt(activePiece.color, BOARD_X + gc * CELL, BOARD_Y + gr * CELL, CELL, 0.44);
+        drawBlockAt(activePiece.color, BOARD_X + gc * CELL, BOARD_Y + gr * CELL, CELL, 0.42);
 
-        // Soft glowing perimeter around ghost cells
+        // Subtle perimeter around ghost cells
         ctx.save();
-        ctx.strokeStyle = '#FFFFFF';
-        ctx.lineWidth = 1.5;
-        ctx.globalAlpha = 0.55;
+        ctx.strokeStyle = ghostStyle.dark;
+        ctx.lineWidth = 1.4;
+        ctx.globalAlpha = 0.38;
         roundRectPath(ctx, BOARD_X + gc * CELL + 2.5, BOARD_Y + gr * CELL + 2.5, CELL - 5, CELL - 5, 7);
         ctx.stroke();
         ctx.restore();
@@ -1508,29 +1444,35 @@
         ctx.save();
         for (r = 0; r < GRID; r++) {
           if (clearRowSet[r]) {
-            ctx.fillStyle = 'rgba(255, 255, 255, ' + (0.10 + pulse * 0.08) + ')';
+            ctx.fillStyle = 'rgba(91, 143, 217, ' + (0.07 + pulse * 0.05) + ')';
             roundRectPath(ctx, BOARD_X + 1, BOARD_Y + r * CELL + 1, BOARD_SIZE - 2, CELL - 2, 7);
             ctx.fill();
-            ctx.strokeStyle = 'rgba(255, 255, 255, ' + (0.55 + pulse * 0.3) + ')';
+            ctx.save();
+            ctx.globalAlpha = 0.55 + pulse * 0.25;
+            ctx.strokeStyle = ghostStyle.base;
             ctx.lineWidth = 2;
             ctx.stroke();
+            ctx.restore();
           }
         }
         for (c = 0; c < GRID; c++) {
           if (clearColSet[c]) {
-            ctx.fillStyle = 'rgba(255, 255, 255, ' + (0.10 + pulse * 0.08) + ')';
+            ctx.fillStyle = 'rgba(91, 143, 217, ' + (0.07 + pulse * 0.05) + ')';
             roundRectPath(ctx, BOARD_X + c * CELL + 1, BOARD_Y + 1, CELL - 2, BOARD_SIZE - 2, 7);
             ctx.fill();
-            ctx.strokeStyle = 'rgba(255, 255, 255, ' + (0.55 + pulse * 0.3) + ')';
+            ctx.save();
+            ctx.globalAlpha = 0.55 + pulse * 0.25;
+            ctx.strokeStyle = ghostStyle.base;
             ctx.lineWidth = 2;
             ctx.stroke();
+            ctx.restore();
           }
         }
         ctx.restore();
       }
     }
 
-    // 6. Wave Clear Flash Choreography & Shockwave Beams
+    // 6. Calm Wave Clear Choreography & Subtle Shockwave Beams
     for (var fi = clearFlashes.length - 1; fi >= 0; fi--) {
       var fl = clearFlashes[fi];
       var totalLife = fl.duration + 8 * 22;
@@ -1546,13 +1488,13 @@
           if (ft0 < 0) {
             drawBlockAt(fc[2], fx, fy, CELL, 1);
           } else if (ft0 < 1) {
-            var popShrink = (1 + 0.15 * Math.sin(ft0 * Math.PI)) * (1 - ft0);
+            var popShrink = (1 + 0.10 * Math.sin(ft0 * Math.PI)) * (1 - ft0);
             var drawSz = CELL * Math.max(0.05, popShrink);
             var ox = fx + (CELL - drawSz) * 0.5;
             var oy = fy + (CELL - drawSz) * 0.5;
             drawBlockAt(fc[2], ox, oy, drawSz, Math.max(0, 1 - ft0 * 0.85));
             ctx.save();
-            ctx.fillStyle = 'rgba(255, 255, 255, ' + ((1 - ft0) * 0.8) + ')';
+            ctx.fillStyle = 'rgba(255, 255, 255, ' + ((1 - ft0) * 0.28) + ')';
             roundRectPath(ctx, ox + 1, oy + 1, Math.max(2, drawSz - 2), Math.max(2, drawSz - 2), 6);
             ctx.fill();
             ctx.restore();
@@ -1568,9 +1510,9 @@
         shockwaves.splice(si, 1);
       } else {
         ctx.save();
-        var swAlpha = (1 - sp2) * 0.75;
-        ctx.strokeStyle = 'rgba(255, 224, 130, ' + swAlpha + ')';
-        ctx.lineWidth = 3 * (1 - sp2 * 0.5);
+        var swAlpha = (1 - sp2) * 0.32;
+        ctx.strokeStyle = 'rgba(100, 116, 139, ' + swAlpha + ')';
+        ctx.lineWidth = 2 * (1 - sp2 * 0.5);
         if (sw.type === 'row') {
           var sy0 = BOARD_Y + sw.index * CELL;
           roundRectPath(ctx, BOARD_X - sp2 * 10, sy0 - sp2 * 4, BOARD_SIZE + sp2 * 20, CELL + sp2 * 8, 8);
@@ -1584,17 +1526,17 @@
       }
     }
 
-    // 7. Bottom 3-Slot Recessed Piece Tray
+    // 7. Bottom 3-Slot Recessed Light Piece Tray
     ctx.save();
     roundRectPath(ctx, TRAY_X - 4, TRAY_Y - 4, TRAY_W + 8, TRAY_H + 8, 12);
-    ctx.fillStyle = 'rgba(8, 7, 20, 0.5)';
+    ctx.fillStyle = '#E4E9F2';
     ctx.fill();
-    ctx.lineWidth = 1.4;
-    ctx.strokeStyle = 'rgba(255, 224, 130, 0.3)';
+    ctx.lineWidth = 1.3;
+    ctx.strokeStyle = '#CFD7E3';
     ctx.stroke();
 
     // Soft slot dividers
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+    ctx.strokeStyle = 'rgba(100, 116, 139, 0.18)';
     ctx.lineWidth = 1.1;
     for (var d = 1; d <= 2; d++) {
       var divX = TRAY_X + SLOT_W * d;
@@ -1626,12 +1568,12 @@
       var placeable = canPlaceAnywhere(tp);
       var pieceAlpha = placeable ? 1 : 0.36;
 
-      // Tap-selected golden border
+      // Tap-selected slate-blue highlight
       if (selectedSlot === ti) {
         ctx.save();
-        ctx.strokeStyle = '#FFD54F';
+        ctx.strokeStyle = '#5B8FD9';
         ctx.lineWidth = 2;
-        ctx.fillStyle = 'rgba(234, 179, 8, 0.12)';
+        ctx.fillStyle = 'rgba(91, 143, 217, 0.10)';
         roundRectPath(ctx, TRAY_X + ti * SLOT_W + 6, TRAY_Y + 4, SLOT_W - 12, TRAY_H - 8, 9);
         ctx.fill();
         ctx.stroke();
@@ -1663,7 +1605,7 @@
       var dCenterY = drag.curY + drag.offsetY;
       // Subtle lift shadow under floating piece
       ctx.save();
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.34)';
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.16)';
       var shCells = dsh.cells;
       var cSize = CELL * 0.96;
       var sxLeft = dCenterX - dsh.cols * cSize * 0.5;
@@ -1684,49 +1626,35 @@
       drawPieceCentered(dp, dCenterX, dCenterY, cSize, 0.98);
     }
 
-    // 10. Candy Droplet & 4-Point Star Shatter Particles
+    // 10. Soft Matte Pastel Particles (dots & rounded chips)
     for (var pi = particles.length - 1; pi >= 0; pi--) {
       var p = particles[pi];
       p.x += p.vx;
       p.y += p.vy;
-      p.vy += 0.16;
+      p.vy += 0.15;
       p.rot += p.vrot;
       p.life -= p.decay;
       if (p.life <= 0) {
         particles.splice(pi, 1);
       } else {
         ctx.save();
-        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.globalAlpha = Math.max(0, p.life * 0.88);
         ctx.translate(p.x, p.y);
-        if (p.shape === 'star') {
+        ctx.fillStyle = p.color;
+        if (p.shape === 'chip') {
           ctx.rotate(p.rot);
-          ctx.fillStyle = p.rim;
-          var outer = p.size;
-          var inner = p.size * 0.32;
-          ctx.beginPath();
-          for (var spk = 0; spk < 8; spk++) {
-            var rad2 = (spk % 2 === 0) ? outer : inner;
-            var ang2 = (spk * Math.PI) / 4;
-            if (spk === 0) ctx.moveTo(Math.cos(ang2) * rad2, Math.sin(ang2) * rad2);
-            else ctx.lineTo(Math.cos(ang2) * rad2, Math.sin(ang2) * rad2);
-          }
-          ctx.closePath();
+          roundRectPath(ctx, -p.size * 0.5, -p.size * 0.4, p.size, p.size * 0.8, 2);
           ctx.fill();
         } else {
-          ctx.fillStyle = p.color;
           ctx.beginPath();
-          ctx.arc(0, 0, p.size * 0.65, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
-          ctx.beginPath();
-          ctx.arc(-p.size * 0.18, -p.size * 0.18, p.size * 0.2, 0, Math.PI * 2);
+          ctx.arc(0, 0, p.size * 0.58, 0, Math.PI * 2);
           ctx.fill();
         }
         ctx.restore();
       }
     }
 
-    // 11. Floating Combo & Score Text
+    // 11. Floating Combo & Score Text (dark slate/ochre with clean white halo)
     for (var fti = floatTexts.length - 1; fti >= 0; fti--) {
       var ft = floatTexts[fti];
       ft.y += ft.vy;
@@ -1744,8 +1672,8 @@
         ctx.font = '900 ' + Math.round(18 * ft.scale * popFactor) + 'px Outfit, system-ui, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.lineWidth = 5;
-        ctx.strokeStyle = 'rgba(10, 8, 25, 0.9)';
+        ctx.lineWidth = 4.5;
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.94)';
         ctx.strokeText(ft.text, ft.x, ft.y);
         ctx.fillStyle = ft.color;
         ctx.fillText(ft.text, ft.x, ft.y);

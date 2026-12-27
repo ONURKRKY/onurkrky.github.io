@@ -275,6 +275,8 @@
   // Offscreen HiDPI Block Sprite Cache
   var spriteDpr = 0;
   var sprites = [];
+  var pieceGroup = createEmptyGrid();
+  var groupSeq = 1;
 
   // Toast timer
   var toastTimer = null;
@@ -581,6 +583,7 @@
     try {
       var payload = {
         grid: grid,
+        groups: pieceGroup,
         tray: [
           tray[0] ? { shapeId: tray[0].shapeId, color: tray[0].color } : null,
           tray[1] ? { shapeId: tray[1].shapeId, color: tray[1].color } : null,
@@ -644,6 +647,57 @@
       grid = newGrid;
       tray = newTray;
       placeAnims = {};
+      var newGroups = createEmptyGrid();
+      var maxGid = 1;
+      var groupsValid = Array.isArray(parsed.groups) && parsed.groups.length === GRID;
+      if (groupsValid) {
+        for (var gr0 = 0; gr0 < GRID && groupsValid; gr0++) {
+          if (!Array.isArray(parsed.groups[gr0]) || parsed.groups[gr0].length !== GRID) {
+            groupsValid = false;
+            break;
+          }
+          for (var gc0 = 0; gc0 < GRID; gc0++) {
+            var gv = parsed.groups[gr0][gc0];
+            if (typeof gv !== 'number' || isNaN(gv) || gv < 0) {
+              groupsValid = false;
+              break;
+            }
+            var gInt = Math.floor(gv);
+            newGroups[gr0][gc0] = gInt;
+            if (gInt > maxGid) maxGid = gInt;
+          }
+        }
+      }
+      if (groupsValid) {
+        pieceGroup = newGroups;
+        groupSeq = maxGid + 1;
+      } else {
+        // Fallback for older saved boards: flood-fill adjacent same-color cells
+        pieceGroup = createEmptyGrid();
+        groupSeq = 1;
+        for (var fr = 0; fr < GRID; fr++) {
+          for (var fc = 0; fc < GRID; fc++) {
+            if (grid[fr][fc] > 0 && pieceGroup[fr][fc] === 0) {
+              var fgid = ++groupSeq;
+              var fcol = grid[fr][fc];
+              var fstack = [[fr, fc]];
+              pieceGroup[fr][fc] = fgid;
+              while (fstack.length > 0) {
+                var fcur = fstack.pop();
+                var fdirs = [[0, 1], [0, -1], [1, 0], [-1, 0]];
+                for (var fd = 0; fd < 4; fd++) {
+                  var fnr = fcur[0] + fdirs[fd][0];
+                  var fnc = fcur[1] + fdirs[fd][1];
+                  if (fnr >= 0 && fnr < GRID && fnc >= 0 && fnc < GRID && grid[fnr][fnc] === fcol && pieceGroup[fnr][fnc] === 0) {
+                    pieceGroup[fnr][fnc] = fgid;
+                    fstack.push([fnr, fnc]);
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
       if (!hasAnyPiece) generateBatch();
       score = typeof parsed.score === 'number' && !isNaN(parsed.score) ? Math.max(0, Math.floor(parsed.score)) : 0;
       streak = typeof parsed.streak === 'number' && !isNaN(parsed.streak) ? Math.max(0, Math.floor(parsed.streak)) : 0;
@@ -819,11 +873,13 @@
 
     var cells = SHAPES[piece.shapeId].cells;
     var placeNow = performance.now();
+    var gid = ++groupSeq;
     var i, r, c;
     for (i = 0; i < cells.length; i++) {
       r = anchorRow + cells[i][0];
       c = anchorCol + cells[i][1];
       grid[r][c] = piece.color;
+      pieceGroup[r][c] = gid;
       placeAnims[r + ',' + c] = placeNow;
     }
 
@@ -914,6 +970,7 @@
       for (i = 0; i < unionCells.length; i++) {
         var uc = unionCells[i];
         grid[uc[0]][uc[1]] = 0;
+        pieceGroup[uc[0]][uc[1]] = 0;
         spawnCellParticles(uc[0], uc[1], uc[2], 6);
       }
 
@@ -1020,6 +1077,8 @@
     }
     gameOverPending = false;
     grid = createEmptyGrid();
+    pieceGroup = createEmptyGrid();
+    groupSeq = 1;
     score = 0;
     streak = 0;
     selectedSlot = -1;
@@ -1212,6 +1271,171 @@
     c2d.closePath();
   }
 
+  function roundRect4(c2d, x, y, w, h, rTL, rTR, rBR, rBL) {
+    var maxR = Math.min(w * 0.5, h * 0.5);
+    var tl = Math.min(rTL, maxR);
+    var tr = Math.min(rTR, maxR);
+    var br = Math.min(rBR, maxR);
+    var bl = Math.min(rBL, maxR);
+    c2d.beginPath();
+    c2d.moveTo(x + tl, y);
+    c2d.lineTo(x + w - tr, y);
+    if (tr > 0) c2d.quadraticCurveTo(x + w, y, x + w, y + tr);
+    else c2d.lineTo(x + w, y);
+    c2d.lineTo(x + w, y + h - br);
+    if (br > 0) c2d.quadraticCurveTo(x + w, y + h, x + w - br, y + h);
+    else c2d.lineTo(x + w, y + h);
+    c2d.lineTo(x + bl, y + h);
+    if (bl > 0) c2d.quadraticCurveTo(x, y + h, x, y + h - bl);
+    else c2d.lineTo(x, y + h);
+    c2d.lineTo(x, y + tl);
+    if (tl > 0) c2d.quadraticCurveTo(x, y, x + tl, y);
+    else c2d.lineTo(x, y);
+    c2d.closePath();
+  }
+
+  function drawLegoStud(c2d, style, cx, cy, cellSize) {
+    var s = cellSize / CELL;
+    var sr = cellSize * 0.215;
+
+    // 1. Soft cast shadow below stud
+    c2d.fillStyle = 'rgba(15, 23, 42, 0.17)';
+    c2d.beginPath();
+    c2d.arc(cx, cy + 2.1 * s, sr + 0.5 * s, 0, Math.PI * 2);
+    c2d.fill();
+
+    // 2. Extruded cylinder side wall
+    c2d.fillStyle = style.dark;
+    c2d.fillRect(cx - sr, cy - 0.5 * s, sr * 2, 1.8 * s);
+    c2d.beginPath();
+    c2d.arc(cx, cy + 1.3 * s, sr, 0, Math.PI * 2);
+    c2d.fill();
+
+    // 3. Flat matte stud top disc
+    var sg = c2d.createLinearGradient(0, cy - 0.6 * s - sr, 0, cy - 0.6 * s + sr);
+    sg.addColorStop(0, style.light);
+    sg.addColorStop(1, style.base);
+    c2d.fillStyle = sg;
+    c2d.beginPath();
+    c2d.arc(cx, cy - 0.6 * s, sr, 0, Math.PI * 2);
+    c2d.fill();
+
+    // 4. Delicate outer hairline + inner highlight rim
+    c2d.strokeStyle = 'rgba(0, 0, 0, 0.08)';
+    c2d.lineWidth = Math.max(0.5, 0.7 * s);
+    c2d.stroke();
+
+    c2d.strokeStyle = 'rgba(255, 255, 255, 0.34)';
+    c2d.lineWidth = Math.max(0.6, 1.0 * s);
+    c2d.beginPath();
+    c2d.arc(cx, cy - 0.6 * s, Math.max(0.5, sr - 0.8 * s), 0, Math.PI * 2);
+    c2d.stroke();
+  }
+
+  function drawMouldedCells(cellList, colorId, minY, maxY, alpha) {
+    if (!cellList || cellList.length === 0) return;
+    var st = BLOCK_STYLES[colorId];
+    if (!st) return;
+
+    var size = cellList[0].size;
+    var s = size / CELL;
+    var pad = 1.9 * s;
+    var rad = 7.5 * s;
+    var lipH = 3.2 * s;
+    var isGhost = (alpha !== undefined && alpha < 1);
+    var ov = isGhost ? 0 : 0.45 * s;
+
+    var boxes = [];
+    var i, item, x0, x1, y0, y1, rTL, rTR, rBR, rBL;
+    for (i = 0; i < cellList.length; i++) {
+      item = cellList[i];
+      x0 = item.x + (item.nL ? -ov : pad);
+      x1 = item.x + item.size + (item.nR ? ov : -pad);
+      y0 = item.y + (item.nT ? -ov : pad);
+      y1 = item.y + item.size + (item.nB ? ov : -pad);
+      rTL = (!item.nT && !item.nL) ? rad : 0;
+      rTR = (!item.nT && !item.nR) ? rad : 0;
+      rBR = (!item.nB && !item.nR) ? rad : 0;
+      rBL = (!item.nB && !item.nL) ? rad : 0;
+      boxes.push({
+        item: item,
+        x0: x0, x1: x1, y0: y0, y1: y1,
+        w: x1 - x0, h: y1 - y0,
+        fy1: item.nB ? y1 : (y1 - lipH),
+        rTL: rTL, rTR: rTR, rBR: rBR, rBL: rBL
+      });
+    }
+
+    ctx.save();
+    if (isGhost) ctx.globalAlpha = alpha;
+
+    // Pass 1: Soft drop shadow (skip for flat ghost preview)
+    if (!isGhost) {
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.13)';
+      for (i = 0; i < boxes.length; i++) {
+        var b1 = boxes[i];
+        roundRect4(ctx, b1.x0, b1.y0 + 1.8 * s, b1.w, b1.h, b1.rTL, b1.rTR, b1.rBR, b1.rBL);
+        ctx.fill();
+      }
+    }
+
+    // Pass 2: 3D matte bottom wall (only visible on true underside/overhang edges)
+    ctx.fillStyle = st.dark;
+    for (i = 0; i < boxes.length; i++) {
+      var b2 = boxes[i];
+      roundRect4(ctx, b2.x0, b2.y0, b2.w, b2.h, b2.rTL, b2.rTR, b2.rBR, b2.rBL);
+      ctx.fill();
+    }
+
+    // Pass 3: Unified piece-wide matte top face gradient
+    var topG = ctx.createLinearGradient(0, minY, 0, Math.max(minY + 1, maxY));
+    topG.addColorStop(0, st.light);
+    topG.addColorStop(0.55, st.base);
+    topG.addColorStop(1, st.mid);
+    ctx.fillStyle = topG;
+    for (i = 0; i < boxes.length; i++) {
+      var b3 = boxes[i];
+      roundRect4(ctx, b3.x0, b3.y0, b3.w, b3.fy1 - b3.y0, b3.rTL, b3.rTR, b3.rBR, b3.rBL);
+      ctx.fill();
+    }
+
+    // Pass 4: Exterior edge highlights (top/left catch-light, right soft shade)
+    ctx.lineWidth = Math.max(0.8, 1.1 * s);
+    for (i = 0; i < boxes.length; i++) {
+      var b4 = boxes[i];
+      if (!b4.item.nT) {
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.34)';
+        ctx.beginPath();
+        ctx.moveTo(b4.x0 + b4.rTL * 0.7, b4.y0 + 0.6 * s);
+        ctx.lineTo(b4.x1 - b4.rTR * 0.7, b4.y0 + 0.6 * s);
+        ctx.stroke();
+      }
+      if (!b4.item.nL) {
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
+        ctx.beginPath();
+        ctx.moveTo(b4.x0 + 0.6 * s, b4.y0 + b4.rTL * 0.7);
+        ctx.lineTo(b4.x0 + 0.6 * s, b4.fy1 - b4.rBL * 0.7);
+        ctx.stroke();
+      }
+      if (!b4.item.nR) {
+        ctx.strokeStyle = 'rgba(0, 0, 0, 0.09)';
+        ctx.beginPath();
+        ctx.moveTo(b4.x1 - 0.6 * s, b4.y0 + b4.rTR * 0.7);
+        ctx.lineTo(b4.x1 - 0.6 * s, b4.fy1 - b4.rBR * 0.7);
+        ctx.stroke();
+      }
+    }
+
+    // Pass 5: 3D cylindrical matte Lego stud on every unit cell
+    for (i = 0; i < boxes.length; i++) {
+      var it = boxes[i].item;
+      drawLegoStud(ctx, st, it.x + it.size * 0.5, it.y + it.size * 0.5 - lipH * 0.28, it.size);
+    }
+
+    ctx.restore();
+  }
+
+  // Single 1x1 moulded Lego unit sprite cache (used for fast wave-clear shrinking cells)
   function buildBlockSprite(style, dpr) {
     var size = CELL;
     var off = document.createElement('canvas');
@@ -1220,114 +1444,37 @@
     var g = off.getContext('2d');
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    var pad = 1.8;
+    var pad = 1.9;
     var bw = size - pad * 2;
     var bh = size - pad * 2;
     var rx = pad;
     var ry = pad;
-    var rad = 6.2;
-    var lipH = 2.6;
+    var rad = 7.5;
+    var lipH = 3.2;
     var fh = bh - lipH;
-    var bev = 6.8;
 
-    // Soft cool contact shadow
-    g.fillStyle = 'rgba(15, 23, 42, 0.14)';
+    g.fillStyle = 'rgba(15, 23, 42, 0.13)';
     roundRectPath(g, rx, ry + 1.8, bw, bh, rad);
     g.fill();
 
-    // Subtle 3D bottom lip
     g.fillStyle = style.dark;
     roundRectPath(g, rx, ry, bw, bh, rad);
     g.fill();
 
-    g.save();
+    var topG = g.createLinearGradient(0, ry, 0, ry + fh);
+    topG.addColorStop(0, style.light);
+    topG.addColorStop(0.55, style.base);
+    topG.addColorStop(1, style.mid);
+    g.fillStyle = topG;
     roundRectPath(g, rx, ry, bw, fh, rad);
-    g.clip();
-
-    // 1. Top bevel trapezoid (brightest overhead matte plane)
-    g.fillStyle = style.light;
-    g.beginPath();
-    g.moveTo(rx, ry);
-    g.lineTo(rx + bw, ry);
-    g.lineTo(rx + bw - bev, ry + bev);
-    g.lineTo(rx + bev, ry + bev);
-    g.closePath();
-    g.fill();
-    g.fillStyle = 'rgba(255, 255, 255, 0.24)';
     g.fill();
 
-    // 2. Left bevel trapezoid (secondary side light)
-    g.fillStyle = style.light;
-    g.beginPath();
-    g.moveTo(rx, ry);
-    g.lineTo(rx + bev, ry + bev);
-    g.lineTo(rx + bev, ry + fh - bev);
-    g.lineTo(rx, ry + fh);
-    g.closePath();
-    g.fill();
-
-    // 3. Right bevel trapezoid (core half-shadow)
-    g.fillStyle = style.mid;
-    g.beginPath();
-    g.moveTo(rx + bw, ry);
-    g.lineTo(rx + bw, ry + fh);
-    g.lineTo(rx + bw - bev, ry + fh - bev);
-    g.lineTo(rx + bw - bev, ry + bev);
-    g.closePath();
-    g.fill();
-    g.fillStyle = 'rgba(0, 0, 0, 0.08)';
-    g.fill();
-
-    // 4. Bottom bevel trapezoid (deep cast undercut)
-    g.fillStyle = style.dark;
-    g.beginPath();
-    g.moveTo(rx, ry + fh);
-    g.lineTo(rx + bev, ry + fh - bev);
-    g.lineTo(rx + bw - bev, ry + fh - bev);
-    g.lineTo(rx + bw, ry + fh);
-    g.closePath();
-    g.fill();
-
-    // 45-degree corner mitre ridges
-    g.lineWidth = 1.05;
-    g.strokeStyle = 'rgba(255, 255, 255, 0.36)';
-    g.beginPath();
-    g.moveTo(rx, ry);
-    g.lineTo(rx + bev, ry + bev);
+    g.strokeStyle = 'rgba(255, 255, 255, 0.30)';
+    g.lineWidth = 1;
+    roundRectPath(g, rx + 0.6, ry + 0.6, bw - 1.2, fh - 1.2, rad - 0.5);
     g.stroke();
 
-    g.strokeStyle = 'rgba(0, 0, 0, 0.12)';
-    g.beginPath();
-    g.moveTo(rx + bw, ry);
-    g.lineTo(rx + bw - bev, ry + bev);
-    g.moveTo(rx, ry + fh);
-    g.lineTo(rx + bev, ry + fh - bev);
-    g.stroke();
-
-    g.strokeStyle = 'rgba(0, 0, 0, 0.22)';
-    g.beginPath();
-    g.moveTo(rx + bw, ry + fh);
-    g.lineTo(rx + bw - bev, ry + fh - bev);
-    g.stroke();
-
-    // 5. Sculpted matte center plateau
-    var pGrad = g.createLinearGradient(0, ry + bev, 0, ry + fh - bev);
-    pGrad.addColorStop(0, style.base);
-    pGrad.addColorStop(1, style.mid);
-    g.fillStyle = pGrad;
-    roundRectPath(g, rx + bev, ry + bev, bw - bev * 2, fh - bev * 2, 3.0);
-    g.fill();
-
-    g.strokeStyle = 'rgba(0, 0, 0, 0.13)';
-    g.lineWidth = 0.9;
-    g.stroke();
-
-    g.strokeStyle = 'rgba(255, 255, 255, 0.26)';
-    g.lineWidth = 0.9;
-    roundRectPath(g, rx + bev + 0.9, ry + bev + 0.9, bw - bev * 2 - 1.8, fh - bev * 2 - 1.8, 2.3);
-    g.stroke();
-
-    g.restore();
+    drawLegoStud(g, style, size * 0.5, size * 0.5 - lipH * 0.28, size);
     return off;
   }
 
@@ -1372,9 +1519,26 @@
     var startX = centerX - totalW * 0.5;
     var startY = centerY - totalH * 0.5;
     var cells = shape.cells;
-    for (var i = 0; i < cells.length; i++) {
-      drawBlockAt(piece.color, startX + cells[i][1] * cellSize, startY + cells[i][0] * cellSize, cellSize, alpha);
+    var cellMap = {};
+    var i;
+    for (i = 0; i < cells.length; i++) {
+      cellMap[cells[i][0] + ',' + cells[i][1]] = true;
     }
+    var list = [];
+    for (i = 0; i < cells.length; i++) {
+      var pr = cells[i][0];
+      var pc = cells[i][1];
+      list.push({
+        x: startX + pc * cellSize,
+        y: startY + pr * cellSize,
+        size: cellSize,
+        nT: !!cellMap[(pr - 1) + ',' + pc],
+        nR: !!cellMap[pr + ',' + (pc + 1)],
+        nB: !!cellMap[(pr + 1) + ',' + pc],
+        nL: !!cellMap[pr + ',' + (pc - 1)]
+      });
+    }
+    drawMouldedCells(list, piece.color, startY, startY + totalH, alpha);
   }
 
   // Main 60 FPS Render Loop
@@ -1455,59 +1619,135 @@
       for (var ci = 0; ci < previewClear.cols.length; ci++) clearColSet[previewClear.cols[ci]] = true;
     }
 
-    // 4. Placed Board Blocks (with placement pop & pre-clear shimmer)
+    // 4. Placed Board Blocks (true single-mould connected Lego polyominoes)
     var pulseGlobal = 0.5 + 0.5 * Math.sin(now * 0.012);
+    var boardGroups = {};
+    var groupOrder = [];
     for (r = 0; r < GRID; r++) {
       for (c = 0; c < GRID; c++) {
         var val = grid[r][c];
         if (val > 0) {
-          var bx = BOARD_X + c * CELL;
-          var by = BOARD_Y + r * CELL;
-          var paKey = r + ',' + c;
-          var paStart = placeAnims[paKey];
-          if (paStart !== undefined) {
-            var paP = (now - paStart) / 160;
-            if (paP >= 1) {
-              delete placeAnims[paKey];
-              drawBlockAt(val, bx, by, CELL, 1);
-            } else {
-              var pScale = 1 + 0.12 * Math.sin(paP * Math.PI);
-              var pw = CELL * pScale;
-              drawBlockAt(val, bx + (CELL - pw) * 0.5, by + (CELL - pw) * 0.5, pw, 1);
-            }
-          } else {
-            drawBlockAt(val, bx, by, CELL, 1);
+          var bgid = pieceGroup[r][c];
+          var gKey = bgid > 0 ? ('g' + bgid) : ('s' + r + '_' + c);
+          if (!boardGroups[gKey]) {
+            boardGroups[gKey] = {
+              gid: bgid,
+              color: val,
+              coords: [],
+              minY: BOARD_Y + r * CELL,
+              maxY: BOARD_Y + (r + 1) * CELL,
+              minX: BOARD_X + c * CELL,
+              maxX: BOARD_X + (c + 1) * CELL,
+              popStart: 0
+            };
+            groupOrder.push(gKey);
           }
-
-          if (clearRowSet[r] || clearColSet[c]) {
-            ctx.save();
-            ctx.fillStyle = 'rgba(255, 255, 255, ' + (0.10 + pulseGlobal * 0.10) + ')';
-            roundRectPath(ctx, bx + 2, by + 2, CELL - 4, CELL - 4, 6.2);
-            ctx.fill();
-            ctx.restore();
+          var grp = boardGroups[gKey];
+          grp.coords.push([r, c]);
+          var gx0 = BOARD_X + c * CELL;
+          var gy0 = BOARD_Y + r * CELL;
+          if (gx0 < grp.minX) grp.minX = gx0;
+          if (gx0 + CELL > grp.maxX) grp.maxX = gx0 + CELL;
+          if (gy0 < grp.minY) grp.minY = gy0;
+          if (gy0 + CELL > grp.maxY) grp.maxY = gy0 + CELL;
+          var paKey = r + ',' + c;
+          if (placeAnims[paKey] !== undefined) {
+            var paP = (now - placeAnims[paKey]) / 160;
+            if (paP >= 1) delete placeAnims[paKey];
+            else if (placeAnims[paKey] > grp.popStart) grp.popStart = placeAnims[paKey];
           }
         }
       }
     }
 
-    // 5. Ghost Placement Footprint + Calm Pastel Pre-Clear Highlight
+    for (var gi = 0; gi < groupOrder.length; gi++) {
+      var bg = boardGroups[groupOrder[gi]];
+      var gList = [];
+      for (var ci3 = 0; ci3 < bg.coords.length; ci3++) {
+        var br = bg.coords[ci3][0];
+        var bc = bg.coords[ci3][1];
+        var matchG = function (nr, nc) {
+          if (bg.gid <= 0) return false;
+          if (nr < 0 || nr >= GRID || nc < 0 || nc >= GRID) return false;
+          return grid[nr][nc] === bg.color && pieceGroup[nr][nc] === bg.gid;
+        };
+        gList.push({
+          x: BOARD_X + bc * CELL,
+          y: BOARD_Y + br * CELL,
+          size: CELL,
+          nT: matchG(br - 1, bc),
+          nR: matchG(br, bc + 1),
+          nB: matchG(br + 1, bc),
+          nL: matchG(br, bc - 1)
+        });
+      }
+      if (bg.popStart > 0) {
+        var gpp = Math.min(1, (now - bg.popStart) / 160);
+        var gScale = 1 + 0.08 * Math.sin(gpp * Math.PI);
+        var gcx = (bg.minX + bg.maxX) * 0.5;
+        var gcy = (bg.minY + bg.maxY) * 0.5;
+        ctx.save();
+        ctx.translate(gcx, gcy);
+        ctx.scale(gScale, gScale);
+        ctx.translate(-gcx, -gcy);
+        drawMouldedCells(gList, bg.color, bg.minY, bg.maxY, 1);
+        ctx.restore();
+      } else {
+        drawMouldedCells(gList, bg.color, bg.minY, bg.maxY, 1);
+      }
+    }
+
+    // Subtle pre-clear lift over cells about to clear
+    for (r = 0; r < GRID; r++) {
+      for (c = 0; c < GRID; c++) {
+        if (grid[r][c] > 0 && (clearRowSet[r] || clearColSet[c])) {
+          ctx.save();
+          ctx.fillStyle = 'rgba(255, 255, 255, ' + (0.10 + pulseGlobal * 0.10) + ')';
+          roundRectPath(ctx, BOARD_X + c * CELL + 2, BOARD_Y + r * CELL + 2, CELL - 4, CELL - 4, 6.2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+    }
+
+    // 5. Ghost Placement Footprint (single connected moulded preview) + Calm Pre-Clear Highlight
     if (activePiece && activeSnap) {
       var shapeCells = SHAPES[activePiece.shapeId].cells;
       var ghostStyle = BLOCK_STYLES[activePiece.color] || BLOCK_STYLES[2];
       var ghostCellsMap = {};
       var k;
       for (k = 0; k < shapeCells.length; k++) {
+        ghostCellsMap[(activeSnap.row + shapeCells[k][0]) + ',' + (activeSnap.col + shapeCells[k][1])] = true;
+      }
+      var ghostList = [];
+      var gMinY = Infinity;
+      var gMaxY = -Infinity;
+      for (k = 0; k < shapeCells.length; k++) {
         var gr = activeSnap.row + shapeCells[k][0];
         var gc = activeSnap.col + shapeCells[k][1];
-        ghostCellsMap[gr + ',' + gc] = true;
-        drawBlockAt(activePiece.color, BOARD_X + gc * CELL, BOARD_Y + gr * CELL, CELL, 0.42);
+        var gxy = BOARD_Y + gr * CELL;
+        if (gxy < gMinY) gMinY = gxy;
+        if (gxy + CELL > gMaxY) gMaxY = gxy + CELL;
+        ghostList.push({
+          x: BOARD_X + gc * CELL,
+          y: gxy,
+          size: CELL,
+          nT: !!ghostCellsMap[(gr - 1) + ',' + gc],
+          nR: !!ghostCellsMap[gr + ',' + (gc + 1)],
+          nB: !!ghostCellsMap[(gr + 1) + ',' + gc],
+          nL: !!ghostCellsMap[gr + ',' + (gc - 1)]
+        });
+      }
+      drawMouldedCells(ghostList, activePiece.color, gMinY, gMaxY, 0.44);
 
-        // Subtle perimeter around ghost cells
+      for (k = 0; k < shapeCells.length; k++) {
+        var gcr = activeSnap.row + shapeCells[k][0];
+        var gcc = activeSnap.col + shapeCells[k][1];
         ctx.save();
         ctx.strokeStyle = ghostStyle.dark;
         ctx.lineWidth = 1.4;
-        ctx.globalAlpha = 0.38;
-        roundRectPath(ctx, BOARD_X + gc * CELL + 2.5, BOARD_Y + gr * CELL + 2.5, CELL - 5, CELL - 5, 7);
+        ctx.globalAlpha = 0.34;
+        roundRectPath(ctx, BOARD_X + gcc * CELL + 2.5, BOARD_Y + gcr * CELL + 2.5, CELL - 5, CELL - 5, 7);
         ctx.stroke();
         ctx.restore();
       }

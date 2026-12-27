@@ -539,53 +539,94 @@ summary.lang-dropdown-btn svg {
 }
 
 /* JS BRAIN GAMES & TOOLS LIGHT CONTROLS */
-/* Woven-linen tabletop stage for interactive JS game boards */
+/* Smooth champagne–honey–amber silk mesh stage for interactive JS game boards */
 .tool-panel:has(.sudoku-board, .g2048-board-frame, .ms-board, .mm-grid, .jm-board-wrap, .bs-board-wrap, .bb-board-wrap, .mj-board-wrap) {
-  background-color: #E3CEAA;
+  background-color: #D4A87B;
   background-image:
-    radial-gradient(circle at 50% 35%, rgba(255, 251, 240, 0.48) 0%, rgba(154, 114, 64, 0.14) 100%),
-    repeating-linear-gradient(45deg, rgba(118, 82, 42, 0.07) 0 4px, transparent 4px 10px),
-    repeating-linear-gradient(-45deg, rgba(118, 82, 42, 0.07) 0 4px, transparent 4px 10px);
-  border: 2px solid #966B3B;
+    radial-gradient(ellipse 80% 70% at 12% 14%, rgba(200, 155, 122, 0.92) 0%, rgba(200, 155, 122, 0) 68%),
+    radial-gradient(ellipse 75% 65% at 88% 16%, rgba(199, 162, 123, 0.88) 0%, rgba(199, 162, 123, 0) 66%),
+    radial-gradient(ellipse 85% 75% at 18% 90%, rgba(227, 177, 126, 0.94) 0%, rgba(227, 177, 126, 0) 70%),
+    radial-gradient(ellipse 80% 70% at 88% 88%, rgba(223, 184, 126, 0.92) 0%, rgba(223, 184, 126, 0) 68%),
+    radial-gradient(circle at 52% 42%, rgba(255, 243, 222, 0.28) 0%, rgba(212, 168, 123, 0) 62%),
+    linear-gradient(165deg, #C89E7A 0%, #D4A87B 48%, #E1B57E 100%);
+  border: 1.5px solid rgba(255, 246, 232, 0.62);
+  border-radius: 22px;
   box-shadow:
-    inset 0 1px 0 rgba(255, 250, 238, 0.7),
-    0 14px 34px rgba(45, 26, 12, 0.14);
-  color: #2B180D;
+    inset 0 1px 0 rgba(255, 252, 245, 0.68),
+    inset 0 -1px 0 rgba(132, 86, 44, 0.16),
+    0 18px 42px rgba(58, 34, 14, 0.16),
+    0 2px 8px rgba(58, 34, 14, 0.08);
+  color: #2A190E;
+}
+
+.tool-panel:has(.sudoku-board, .g2048-board-frame, .ms-board, .mm-grid, .jm-board-wrap, .bs-board-wrap, .bb-board-wrap, .mj-board-wrap) .tool-controls {
+  border-bottom-color: rgba(255, 250, 240, 0.38);
 }
 
 .tool-panel:has(.sudoku-board, .g2048-board-frame, .ms-board, .mm-grid, .jm-board-wrap, .bs-board-wrap, .bb-board-wrap, .mj-board-wrap) .pill-btn {
-  background: linear-gradient(180deg, #FFFDF8 0%, #EFE1C3 100%);
-  border: 1.5px solid #B59262;
-  color: #2B180D;
-  box-shadow: 0 3px 0 #A98453, 0 3px 8px rgba(42, 22, 9, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  background: linear-gradient(180deg, rgba(255, 254, 251, 0.84) 0%, rgba(252, 245, 235, 0.72) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  color: #2A190E;
+  box-shadow:
+    0 2px 0 rgba(138, 92, 50, 0.22),
+    0 6px 14px rgba(64, 36, 14, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94);
 }
 
 .tool-panel:has(.sudoku-board, .g2048-board-frame, .ms-board, .mm-grid, .jm-board-wrap, .bs-board-wrap, .bb-board-wrap, .mj-board-wrap) .pill-btn:hover {
-  background: linear-gradient(180deg, #FFFFFF 0%, #F4E7CB 100%);
-  border-color: #8D5B16;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(254, 249, 241, 0.86) 100%);
+  border-color: rgba(255, 255, 255, 0.96);
 }
 
-.tool-panel:has(.sudoku-board, .g2048-board-frame, .ms-board, .mm-grid, .jm-board-wrap, .bs-board-wrap, .bb-board-wrap, .mj-board-wrap) .pill-btn.active {
-  background: linear-gradient(180deg, #E89B14 0%, #B46905 100%);
-  color: #FFFDF7;
-  border-color: #8A4F04;
-  box-shadow: 0 3px 0 #7C4403, 0 4px 10px rgba(124, 68, 3, 0.28), inset 0 1px 0 rgba(255, 245, 214, 0.55);
+.tool-panel:has(.sudoku-board, .g2048-board-frame, .ms-board, .mm-grid, .jm-board-wrap, .bs-board-wrap, .bb-board-wrap, .mj-board-wrap) .pill-btn.active,
+.tool-panel:has(.sudoku-board, .g2048-board-frame, .ms-board, .mm-grid, .jm-board-wrap, .bs-board-wrap, .bb-board-wrap, .mj-board-wrap) .btn-outline.active {
+  background: linear-gradient(135deg, #B86B14 0%, #8C4A08 100%);
+  color: #FFFDF8;
+  border-color: rgba(255, 236, 198, 0.55);
+  box-shadow:
+    0 2px 0 rgba(88, 44, 4, 0.42),
+    0 6px 14px rgba(92, 48, 6, 0.24),
+    inset 0 1px 0 rgba(255, 245, 220, 0.45);
 }
 
 .tool-panel:has(.sudoku-board, .g2048-board-frame, .ms-board, .mm-grid, .jm-board-wrap, .bs-board-wrap, .bb-board-wrap, .mj-board-wrap) .btn-outline {
-  background: linear-gradient(180deg, #FFFDF8 0%, #EFE1C3 100%);
-  border: 1.5px solid #B59262;
-  color: #2B180D;
-  box-shadow: 0 3px 0 #A98453, 0 4px 10px rgba(42, 22, 9, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  background: linear-gradient(180deg, rgba(255, 254, 251, 0.84) 0%, rgba(252, 245, 235, 0.72) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  color: #2A190E;
+  box-shadow:
+    0 2px 0 rgba(138, 92, 50, 0.22),
+    0 6px 14px rgba(64, 36, 14, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94);
 }
 
 .tool-panel:has(.sudoku-board, .g2048-board-frame, .ms-board, .mm-grid, .jm-board-wrap, .bs-board-wrap, .bb-board-wrap, .mj-board-wrap) .btn-outline:hover {
-  background: linear-gradient(180deg, #FFFFFF 0%, #F4E7CB 100%);
-  border-color: #8D5B16;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(254, 249, 241, 0.86) 100%);
+  border-color: rgba(255, 255, 255, 0.96);
+}
+
+.tool-panel:has(.sudoku-board, .g2048-board-frame, .ms-board, .mm-grid, .jm-board-wrap, .bs-board-wrap, .bb-board-wrap, .mj-board-wrap) :is(.g2048-overlay, .jm-overlay, .bs-overlay, .bb-overlay, .mj-overlay, .ms-banner, .mm-banner, .sd-victory-box) .btn-outline {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFF8E7;
+  border: 1.5px solid rgba(255, 224, 130, 0.75);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.tool-panel:has(.sudoku-board, .g2048-board-frame, .ms-board, .mm-grid, .jm-board-wrap, .bs-board-wrap, .bb-board-wrap, .mj-board-wrap) :is(.g2048-overlay, .jm-overlay, .bs-overlay, .bb-overlay, .mj-overlay, .ms-banner, .mm-banner, .sd-victory-box) .btn-outline:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: #FFE082;
 }
 
 .tool-panel:has(.sudoku-board, .g2048-board-frame, .ms-board, .mm-grid, .jm-board-wrap, .bs-board-wrap, .bb-board-wrap, .mj-board-wrap) .btn-gold {
-  box-shadow: 0 3px 0 #7C4403, 0 5px 14px rgba(124, 68, 3, 0.25), inset 0 1px 0 rgba(255, 245, 214, 0.45);
+  box-shadow:
+    0 2px 0 rgba(124, 68, 3, 0.45),
+    0 6px 16px rgba(92, 48, 6, 0.22),
+    inset 0 1px 0 rgba(255, 248, 225, 0.55);
 }
 
 .tool-panel:has(.sudoku-board, .g2048-board-frame, .ms-board, .mm-grid, .jm-board-wrap, .bs-board-wrap, .bb-board-wrap, .mj-board-wrap) .pill-btn:active,
@@ -617,23 +658,33 @@ summary.lang-dropdown-btn svg {
 .ms-pill,
 .mm-pill,
 .g2048-stat-card,
-.g2048-score-box {
-  background: rgba(255, 251, 240, 0.94);
-  border: 1.5px solid rgba(122, 82, 38, 0.34);
-  color: #2B180D;
+.g2048-score-box,
+.jm-stat-card,
+.bs-stat-card,
+.bb-stat-card,
+.mj-stat-card,
+.jm-legend,
+.bs-legend,
+.bb-legend {
+  background: rgba(255, 253, 249, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow: 0 4px 12px rgba(68, 38, 14, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  color: #2A190E;
 }
 
 .g2048-stat-lbl,
 .g2048-score-box span,
 .stat-label {
-  color: #6B5742;
+  color: #634832;
 }
 
 .g2048-stat-val,
 .g2048-score-box strong,
 .stat-value,
 .score-total {
-  color: #7C5009;
+  color: #5C3409;
 }
 
 .quick-chip,

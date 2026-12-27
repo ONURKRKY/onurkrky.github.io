@@ -18,10 +18,12 @@
   min-width: 78px;
   padding: 7px 12px;
   border-radius: 12px;
-  background: rgba(255, 253, 248, 0.96);
-  border: 1.5px solid #C6A472;
+  background: rgba(255, 253, 249, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.82);
   text-align: center;
-  box-shadow: inset 0 1px 2px rgba(60, 34, 14, 0.08);
+  box-shadow: 0 4px 12px rgba(68, 38, 14, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.92);
 }
 
 .mj-stat-lbl {
@@ -29,13 +31,13 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  color: #6B5742;
+  color: #634832;
 }
 
 .mj-stat-val {
   font-size: 1.18rem;
   font-weight: 900;
-  color: #2B180D;
+  color: #5C3409;
   line-height: 1.2;
 }
 
@@ -258,9 +260,9 @@
 }
 
 .mj-toolbar .btn-outline.active {
-  background: linear-gradient(180deg, #E89B14 0%, #B46905 100%);
-  color: #FFFDF7;
-  border-color: #8A4F04;
+  background: linear-gradient(135deg, #B86B14 0%, #8C4A08 100%);
+  color: #FFFDF8;
+  border-color: rgba(255, 236, 198, 0.55);
 }
 
 .mj-toast {

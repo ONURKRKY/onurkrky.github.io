@@ -18,12 +18,10 @@
   min-width: 78px;
   padding: 7px 12px;
   border-radius: 12px;
-  background: rgba(255, 253, 249, 0.78);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.82);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+  border: 1px solid #CBD5E1;
   text-align: center;
-  box-shadow: 0 4px 12px rgba(68, 38, 14, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04), inset 0 1px 0 #FFFFFF;
 }
 
 .jm-stat-lbl {
@@ -31,13 +29,13 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  color: #634832;
+  color: #64748B;
 }
 
 .jm-stat-val {
   font-size: 1.2rem;
   font-weight: 900;
-  color: #5C3409;
+  color: #0F172A;
   line-height: 1.2;
 }
 
@@ -45,11 +43,11 @@
   position: relative;
   height: 22px;
   border-radius: 999px;
-  background: rgba(92, 52, 20, 0.18);
-  border: 1px solid rgba(255, 248, 236, 0.55);
+  background: rgba(15, 23, 42, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.78);
   overflow: hidden;
   margin-bottom: 14px;
-  box-shadow: inset 0 2px 4px rgba(48, 24, 8, 0.16);
+  box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.12);
 }
 
 .jm-progress-fill {
@@ -69,8 +67,8 @@
   justify-content: center;
   font-size: 0.76rem;
   font-weight: 800;
-  color: #241409;
-  text-shadow: 0 1px 0 rgba(255, 251, 240, 0.8);
+  color: #0F172A;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
   pointer-events: none;
 }
 
@@ -203,11 +201,9 @@
 .jm-act-btn {
   padding: 11px 10px;
   border-radius: 12px;
-  background: linear-gradient(180deg, rgba(255, 254, 251, 0.84) 0%, rgba(252, 245, 235, 0.72) 100%);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.82);
-  color: #2A190E;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F6F9 100%);
+  border: 1px solid #C5CEDB;
+  color: #1E293B;
   font-family: inherit;
   font-size: 0.86rem;
   font-weight: 800;
@@ -217,40 +213,39 @@
   justify-content: center;
   gap: 6px;
   box-shadow:
-    0 2px 0 rgba(138, 92, 50, 0.22),
-    0 6px 14px rgba(64, 36, 14, 0.10),
-    inset 0 1px 0 rgba(255, 255, 255, 0.94);
+    0 2px 0 #BCC6D4,
+    0 5px 12px rgba(15, 23, 42, 0.07),
+    inset 0 1px 0 #FFFFFF;
   transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease, border-color 0.15s ease;
 }
 
 .jm-act-btn:hover {
-  border-color: rgba(255, 255, 255, 0.96);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(254, 249, 241, 0.86) 100%);
+  border-color: #94A3B8;
+  background: #FFFFFF;
+  color: #0F172A;
 }
 
 .jm-act-btn:active {
   transform: translateY(2px);
   box-shadow:
-    0 1px 0 rgba(138, 92, 50, 0.22),
-    0 2px 6px rgba(64, 36, 14, 0.12);
+    0 1px 0 #BCC6D4,
+    0 2px 5px rgba(15, 23, 42, 0.07);
 }
 
 .jm-legend {
   padding: 13px 14px;
   border-radius: 14px;
-  background: rgba(255, 253, 249, 0.78);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.82);
-  color: #2A190E;
-  box-shadow: 0 4px 12px rgba(68, 38, 14, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+  border: 1px solid #CBD5E1;
+  color: #0F172A;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04), inset 0 1px 0 #FFFFFF;
 }
 
 .jm-legend h3 {
   margin: 0 0 9px;
   font-size: 0.92rem;
   font-weight: 800;
-  color: #5C3409;
+  color: #0F172A;
 }
 
 .jm-legend-list {
@@ -258,7 +253,7 @@
   flex-direction: column;
   gap: 8px;
   font-size: 0.82rem;
-  color: #46372B;
+  color: #334155;
   line-height: 1.38;
 }
 
@@ -273,9 +268,9 @@
   width: 24px;
   height: 24px;
   border-radius: 7px;
-  background: #4A2B14;
-  border: 1px solid #C89B4B;
-  color: #FFE082;
+  background: #1E293B;
+  border: 1px solid #334155;
+  color: #FACC15;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -289,7 +284,7 @@
   justify-content: center;
   font-size: 0.85rem;
   font-weight: 700;
-  color: #7C5009;
+  color: #0F172A;
   opacity: 0;
   transition: opacity 0.2s ease;
 }

@@ -18,12 +18,10 @@
   min-width: 82px;
   padding: 7px 14px;
   border-radius: 12px;
-  background: rgba(255, 253, 249, 0.78);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.82);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+  border: 1px solid #CBD5E1;
   text-align: center;
-  box-shadow: 0 4px 12px rgba(68, 38, 14, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04), inset 0 1px 0 #FFFFFF;
 }
 
 .bb-stat-label {
@@ -31,23 +29,23 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  color: #634832;
+  color: #64748B;
 }
 
 .bb-stat-val {
   font-size: 1.22rem;
   font-weight: 900;
-  color: #5C3409;
+  color: #0F172A;
   line-height: 1.2;
 }
 
 #bbStreakCard.hot {
-  border-color: #B46905;
-  background: linear-gradient(180deg, #FFFDF5 0%, #FBE7B7 100%);
+  border-color: #EAB308;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FEF3C7 100%);
 }
 
 #bbStreakCard.hot .bb-stat-val {
-  color: #9A5804;
+  color: #B45309;
 }
 
 .bb-stage-wrap {
@@ -223,19 +221,17 @@
 .bb-legend {
   padding: 14px 15px;
   border-radius: 14px;
-  background: rgba(255, 253, 249, 0.78);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.82);
-  color: #2A190E;
-  box-shadow: 0 4px 12px rgba(68, 38, 14, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+  border: 1px solid #CBD5E1;
+  color: #0F172A;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04), inset 0 1px 0 #FFFFFF;
 }
 
 .bb-legend h3 {
   margin: 0 0 10px;
   font-size: 0.92rem;
   font-weight: 800;
-  color: #5C3409;
+  color: #0F172A;
 }
 
 .bb-legend-list {
@@ -243,7 +239,7 @@
   flex-direction: column;
   gap: 9px;
   font-size: 0.82rem;
-  color: #46372B;
+  color: #334155;
   line-height: 1.4;
 }
 
@@ -258,9 +254,9 @@
   width: 24px;
   height: 24px;
   border-radius: 7px;
-  background: #4A2B14;
-  border: 1px solid #C89B4B;
-  color: #FFE082;
+  background: #1E293B;
+  border: 1px solid #334155;
+  color: #FACC15;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -275,7 +271,7 @@
   text-align: center;
   font-size: 0.86rem;
   font-weight: 800;
-  color: #7C5009;
+  color: #0F172A;
   opacity: 0;
   transition: opacity 0.2s ease;
 }

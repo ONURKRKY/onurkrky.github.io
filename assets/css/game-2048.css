@@ -20,24 +20,23 @@
   min-width: 82px;
   padding: 8px 13px;
   border-radius: 12px;
-  background: rgba(255, 253, 249, 0.78);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.82);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+  border: 1px solid #CBD5E1;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
   box-shadow:
-    0 4px 12px rgba(68, 38, 14, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    0 4px 12px rgba(15, 23, 42, 0.07),
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 #FFFFFF;
   transition: transform 0.14s cubic-bezier(0.2, 1.6, 0.4, 1), border-color 0.16s ease;
 }
 
 .g2048-stat-card.is-bump,
 .g2048-score-box.is-bump {
   transform: scale(1.09);
-  border-color: #D97706;
+  border-color: #EAB308;
 }
 
 .g2048-stat-lbl,
@@ -46,14 +45,14 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.6px;
-  color: #634832;
+  color: #64748B;
 }
 
 .g2048-stat-val,
 .g2048-score-box strong {
   font-size: 1.28rem;
   font-weight: 900;
-  color: #5C3409;
+  color: #0F172A;
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
 }
@@ -159,7 +158,7 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-  color: #2A190E;
+  color: #334155;
 }
 
 .g2048-dpad,
@@ -175,33 +174,31 @@
 .g2048-dir-btn,
 .g2048-arrow-btn {
   border-radius: 12px;
-  background: linear-gradient(180deg, rgba(255, 254, 251, 0.84) 0%, rgba(252, 245, 235, 0.72) 100%);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.82);
-  color: #2A190E;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F6F9 100%);
+  border: 1px solid #C5CEDB;
+  color: #0F172A;
   font-size: 1.15rem;
   font-weight: 800;
   cursor: pointer;
   box-shadow:
-    0 2px 0 rgba(138, 92, 50, 0.22),
-    0 6px 14px rgba(64, 36, 14, 0.10),
-    inset 0 1px 0 rgba(255, 255, 255, 0.94);
+    0 2px 0 #BCC6D4,
+    0 5px 12px rgba(15, 23, 42, 0.07),
+    inset 0 1px 0 #FFFFFF;
   transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease, border-color 0.15s ease;
 }
 
 .g2048-dir-btn:hover,
 .g2048-arrow-btn:hover {
-  border-color: rgba(255, 255, 255, 0.96);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(254, 249, 241, 0.86) 100%);
+  border-color: #94A3B8;
+  background: #FFFFFF;
 }
 
 .g2048-dir-btn:active,
 .g2048-arrow-btn:active {
   transform: translateY(2px);
   box-shadow:
-    0 1px 0 rgba(138, 92, 50, 0.22),
-    0 2px 6px rgba(64, 36, 14, 0.12);
+    0 1px 0 #BCC6D4,
+    0 2px 5px rgba(15, 23, 42, 0.07);
 }
 
 .g2048-share-msg {

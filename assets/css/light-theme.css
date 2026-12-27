@@ -539,73 +539,73 @@ summary.lang-dropdown-btn svg {
 }
 
 /* JS BRAIN GAMES & TOOLS LIGHT CONTROLS */
-/* Smooth champagne–honey–amber silk mesh stage for interactive JS game boards */
+/* Platinum matte stone stage for interactive JS game boards */
 .tool-panel:has(.sudoku-board, .g2048-board-frame, .ms-board, .mm-grid, .jm-board-wrap, .bs-board-wrap, .bb-board-wrap, .mj-board-wrap) {
-  background-color: #D4A87B;
+  background-color: #D6DAE1;
   background-image:
-    radial-gradient(ellipse 80% 70% at 12% 14%, rgba(200, 155, 122, 0.92) 0%, rgba(200, 155, 122, 0) 68%),
-    radial-gradient(ellipse 75% 65% at 88% 16%, rgba(199, 162, 123, 0.88) 0%, rgba(199, 162, 123, 0) 66%),
-    radial-gradient(ellipse 85% 75% at 18% 90%, rgba(227, 177, 126, 0.94) 0%, rgba(227, 177, 126, 0) 70%),
-    radial-gradient(ellipse 80% 70% at 88% 88%, rgba(223, 184, 126, 0.92) 0%, rgba(223, 184, 126, 0) 68%),
-    radial-gradient(circle at 52% 42%, rgba(255, 243, 222, 0.28) 0%, rgba(212, 168, 123, 0) 62%),
-    linear-gradient(165deg, #C89E7A 0%, #D4A87B 48%, #E1B57E 100%);
-  border: 1.5px solid rgba(255, 246, 232, 0.62);
+    radial-gradient(ellipse 85% 75% at 50% 34%, rgba(248, 250, 253, 0.36) 0%, rgba(196, 203, 214, 0.24) 100%),
+    url('/assets/images/textures/matte_stone_bg.webp');
+  background-repeat: no-repeat, repeat;
+  background-size: 100% 100%, 256px 256px;
+  border: 1.5px solid #BFC6D2;
   border-radius: 22px;
   box-shadow:
-    inset 0 1px 0 rgba(255, 252, 245, 0.68),
-    inset 0 -1px 0 rgba(132, 86, 44, 0.16),
-    0 18px 42px rgba(58, 34, 14, 0.16),
-    0 2px 8px rgba(58, 34, 14, 0.08);
-  color: #2A190E;
+    inset 0 1px 0 rgba(255, 255, 255, 0.82),
+    inset 0 -1px 0 rgba(100, 116, 139, 0.16),
+    0 18px 40px rgba(15, 23, 42, 0.10),
+    0 2px 8px rgba(15, 23, 42, 0.05);
+  color: #1E293B;
 }
 
 .tool-panel:has(.sudoku-board, .g2048-board-frame, .ms-board, .mm-grid, .jm-board-wrap, .bs-board-wrap, .bb-board-wrap, .mj-board-wrap) .tool-controls {
-  border-bottom-color: rgba(255, 250, 240, 0.38);
+  border-bottom-color: rgba(15, 23, 42, 0.10);
 }
 
 .tool-panel:has(.sudoku-board, .g2048-board-frame, .ms-board, .mm-grid, .jm-board-wrap, .bs-board-wrap, .bb-board-wrap, .mj-board-wrap) .pill-btn {
-  background: linear-gradient(180deg, rgba(255, 254, 251, 0.84) 0%, rgba(252, 245, 235, 0.72) 100%);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.82);
-  color: #2A190E;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F6F9 100%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid #C5CEDB;
+  color: #1E293B;
   box-shadow:
-    0 2px 0 rgba(138, 92, 50, 0.22),
-    0 6px 14px rgba(64, 36, 14, 0.10),
-    inset 0 1px 0 rgba(255, 255, 255, 0.94);
+    0 2px 0 #BCC6D4,
+    0 5px 12px rgba(15, 23, 42, 0.07),
+    inset 0 1px 0 #FFFFFF;
 }
 
 .tool-panel:has(.sudoku-board, .g2048-board-frame, .ms-board, .mm-grid, .jm-board-wrap, .bs-board-wrap, .bb-board-wrap, .mj-board-wrap) .pill-btn:hover {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(254, 249, 241, 0.86) 100%);
-  border-color: rgba(255, 255, 255, 0.96);
+  background: #FFFFFF;
+  border-color: #94A3B8;
+  color: #0F172A;
 }
 
 .tool-panel:has(.sudoku-board, .g2048-board-frame, .ms-board, .mm-grid, .jm-board-wrap, .bs-board-wrap, .bb-board-wrap, .mj-board-wrap) .pill-btn.active,
 .tool-panel:has(.sudoku-board, .g2048-board-frame, .ms-board, .mm-grid, .jm-board-wrap, .bs-board-wrap, .bb-board-wrap, .mj-board-wrap) .btn-outline.active {
-  background: linear-gradient(135deg, #B86B14 0%, #8C4A08 100%);
-  color: #FFFDF8;
-  border-color: rgba(255, 236, 198, 0.55);
+  background: linear-gradient(180deg, #273244 0%, #151C28 100%);
+  color: #FFFFFF;
+  border-color: #0F172A;
   box-shadow:
-    0 2px 0 rgba(88, 44, 4, 0.42),
-    0 6px 14px rgba(92, 48, 6, 0.24),
-    inset 0 1px 0 rgba(255, 245, 220, 0.45);
+    0 2px 0 #0B1019,
+    0 6px 14px rgba(15, 23, 42, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
 .tool-panel:has(.sudoku-board, .g2048-board-frame, .ms-board, .mm-grid, .jm-board-wrap, .bs-board-wrap, .bb-board-wrap, .mj-board-wrap) .btn-outline {
-  background: linear-gradient(180deg, rgba(255, 254, 251, 0.84) 0%, rgba(252, 245, 235, 0.72) 100%);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.82);
-  color: #2A190E;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F6F9 100%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid #C5CEDB;
+  color: #1E293B;
   box-shadow:
-    0 2px 0 rgba(138, 92, 50, 0.22),
-    0 6px 14px rgba(64, 36, 14, 0.10),
-    inset 0 1px 0 rgba(255, 255, 255, 0.94);
+    0 2px 0 #BCC6D4,
+    0 5px 12px rgba(15, 23, 42, 0.07),
+    inset 0 1px 0 #FFFFFF;
 }
 
 .tool-panel:has(.sudoku-board, .g2048-board-frame, .ms-board, .mm-grid, .jm-board-wrap, .bs-board-wrap, .bb-board-wrap, .mj-board-wrap) .btn-outline:hover {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(254, 249, 241, 0.86) 100%);
-  border-color: rgba(255, 255, 255, 0.96);
+  background: #FFFFFF;
+  border-color: #94A3B8;
+  color: #0F172A;
 }
 
 .tool-panel:has(.sudoku-board, .g2048-board-frame, .ms-board, .mm-grid, .jm-board-wrap, .bs-board-wrap, .bb-board-wrap, .mj-board-wrap) :is(.g2048-overlay, .jm-overlay, .bs-overlay, .bb-overlay, .mj-overlay, .ms-banner, .mm-banner, .sd-victory-box) .btn-outline {
@@ -623,10 +623,18 @@ summary.lang-dropdown-btn svg {
 }
 
 .tool-panel:has(.sudoku-board, .g2048-board-frame, .ms-board, .mm-grid, .jm-board-wrap, .bs-board-wrap, .bb-board-wrap, .mj-board-wrap) .btn-gold {
+  background: linear-gradient(135deg, #FACC15 0%, #EAB308 100%);
+  color: #141821;
+  border: 1px solid #CA8A04;
   box-shadow:
-    0 2px 0 rgba(124, 68, 3, 0.45),
-    0 6px 16px rgba(92, 48, 6, 0.22),
-    inset 0 1px 0 rgba(255, 248, 225, 0.55);
+    0 2px 0 #B47B03,
+    0 6px 14px rgba(202, 138, 4, 0.24),
+    inset 0 1px 0 rgba(255, 252, 232, 0.75);
+}
+
+.tool-panel:has(.sudoku-board, .g2048-board-frame, .ms-board, .mm-grid, .jm-board-wrap, .bs-board-wrap, .bb-board-wrap, .mj-board-wrap) .btn-gold:hover {
+  background: linear-gradient(135deg, #FDE047 0%, #F59E0B 100%);
+  color: #141821;
 }
 
 .tool-panel:has(.sudoku-board, .g2048-board-frame, .ms-board, .mm-grid, .jm-board-wrap, .bs-board-wrap, .bb-board-wrap, .mj-board-wrap) .pill-btn:active,
@@ -666,25 +674,28 @@ summary.lang-dropdown-btn svg {
 .jm-legend,
 .bs-legend,
 .bb-legend {
-  background: rgba(255, 253, 249, 0.78);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.82);
-  box-shadow: 0 4px 12px rgba(68, 38, 14, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.92);
-  color: #2A190E;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid #CBD5E1;
+  box-shadow:
+    0 4px 12px rgba(15, 23, 42, 0.07),
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 #FFFFFF;
+  color: #0F172A;
 }
 
 .g2048-stat-lbl,
 .g2048-score-box span,
 .stat-label {
-  color: #634832;
+  color: #64748B;
 }
 
 .g2048-stat-val,
 .g2048-score-box strong,
 .stat-value,
 .score-total {
-  color: #5C3409;
+  color: #0F172A;
 }
 
 .quick-chip,
@@ -703,7 +714,7 @@ summary.lang-dropdown-btn svg {
 }
 
 .sd-num-rem {
-  color: #7D5D36;
+  color: #64748B;
 }
 
 .quiz-progress-track {

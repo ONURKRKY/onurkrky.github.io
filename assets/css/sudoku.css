@@ -22,14 +22,12 @@
 .sudoku-mode-badge {
   padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(255, 253, 249, 0.78);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.82);
-  color: #2A190E;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+  border: 1px solid #CBD5E1;
+  color: #0F172A;
   font-size: 0.86rem;
   font-weight: 700;
-  box-shadow: 0 4px 12px rgba(68, 38, 14, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04), inset 0 1px 0 #FFFFFF;
 }
 
 .sudoku-layout {
@@ -210,52 +208,51 @@
 .sd-action-btn {
   padding: 10px 6px;
   border-radius: 12px;
-  background: linear-gradient(180deg, rgba(255, 254, 251, 0.84) 0%, rgba(252, 245, 235, 0.72) 100%);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.82);
-  color: #2A190E;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F6F9 100%);
+  border: 1px solid #C5CEDB;
+  color: #1E293B;
   font-family: inherit;
   font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
   text-align: center;
   box-shadow:
-    0 2px 0 rgba(138, 92, 50, 0.22),
-    0 6px 14px rgba(64, 36, 14, 0.10),
-    inset 0 1px 0 rgba(255, 255, 255, 0.94);
+    0 2px 0 #BCC6D4,
+    0 5px 12px rgba(15, 23, 42, 0.07),
+    inset 0 1px 0 #FFFFFF;
   transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease, border-color 0.15s ease;
 }
 
 .sd-act-btn:hover,
 .sd-action-btn:hover {
-  border-color: rgba(255, 255, 255, 0.96);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(254, 249, 241, 0.86) 100%);
+  border-color: #94A3B8;
+  background: #FFFFFF;
+  color: #0F172A;
 }
 
 .sd-act-btn:active,
 .sd-action-btn:active {
   transform: translateY(2px);
   box-shadow:
-    0 1px 0 rgba(138, 92, 50, 0.22),
-    0 2px 6px rgba(64, 36, 14, 0.12);
+    0 1px 0 #BCC6D4,
+    0 2px 5px rgba(15, 23, 42, 0.07);
 }
 
 .sd-act-btn.active,
 .sd-action-btn.active {
-  background: linear-gradient(135deg, #B86B14 0%, #8C4A08 100%);
-  border-color: rgba(255, 236, 198, 0.55);
-  color: #FFFDF8;
+  background: linear-gradient(180deg, #273244 0%, #151C28 100%);
+  border-color: #0F172A;
+  color: #FFFFFF;
   box-shadow:
-    0 2px 0 rgba(88, 44, 4, 0.42),
-    0 6px 14px rgba(92, 48, 6, 0.24),
-    inset 0 1px 0 rgba(255, 245, 220, 0.45);
+    0 2px 0 #0B1019,
+    0 6px 14px rgba(15, 23, 42, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
 .sd-act-btn.active:active,
 .sd-action-btn.active:active {
   transform: translateY(2px);
-  box-shadow: 0 1px 0 rgba(88, 44, 4, 0.42);
+  box-shadow: 0 1px 0 #0B1019;
 }
 
 .sd-numpad,
@@ -272,50 +269,48 @@
   justify-content: center;
   padding: 11px 6px;
   border-radius: 13px;
-  background: linear-gradient(180deg, rgba(255, 254, 251, 0.86) 0%, rgba(252, 245, 235, 0.74) 100%);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  color: #24150B;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F6F9 100%);
+  border: 1px solid #C5CEDB;
+  color: #0F172A;
   font-family: inherit;
   font-size: 1.42rem;
   font-weight: 900;
   line-height: 1.1;
   cursor: pointer;
   box-shadow:
-    0 3px 0 rgba(138, 92, 50, 0.22),
-    0 6px 14px rgba(64, 36, 14, 0.11),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    0 3px 0 #BCC6D4,
+    0 6px 14px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 #FFFFFF;
   transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.15s ease, background 0.15s ease, opacity 0.15s ease;
 }
 
 .sd-num-btn:hover:not(:disabled) {
-  border-color: rgba(255, 255, 255, 0.98);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(254, 249, 241, 0.88) 100%);
+  border-color: #94A3B8;
+  background: #FFFFFF;
   transform: translateY(-1px);
   box-shadow:
-    0 4px 0 rgba(138, 92, 50, 0.24),
-    0 8px 16px rgba(64, 36, 14, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+    0 4px 0 #BCC6D4,
+    0 8px 16px rgba(15, 23, 42, 0.11),
+    inset 0 1px 0 #FFFFFF;
 }
 
 .sd-num-btn:active:not(:disabled) {
   transform: translateY(2px);
   box-shadow:
-    0 1px 0 rgba(138, 92, 50, 0.22),
-    0 3px 6px rgba(64, 36, 14, 0.12);
+    0 1px 0 #BCC6D4,
+    0 3px 6px rgba(15, 23, 42, 0.08);
 }
 
 .sd-num-btn:disabled {
   opacity: 0.36;
   cursor: default;
-  box-shadow: 0 2px 0 rgba(138, 92, 50, 0.14);
+  box-shadow: 0 2px 0 rgba(188, 198, 212, 0.5);
 }
 
 .sd-num-rem {
   font-size: 0.72rem;
   font-weight: 700;
-  color: #7D5D36;
+  color: #64748B;
   margin-top: 2px;
 }
 

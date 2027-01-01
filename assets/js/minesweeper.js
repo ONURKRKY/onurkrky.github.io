@@ -21,33 +21,65 @@
   };
   var TXT = TXT_MAP[LANG] || TXT_MAP.tr;
 
+  // Chunky 3D Naval Mine SVG (zero duplicate <defs> IDs)
+  var SVG_MINE_BODY =
+    '<g>' +
+      '<rect x="15.9" y="2.4" width="4.2" height="31.2" rx="2.1" fill="#1E293B"/>' +
+      '<rect x="2.4" y="15.9" width="31.2" height="4.2" rx="2.1" fill="#1E293B"/>' +
+      '<rect x="15.9" y="3.4" width="4.2" height="29.2" rx="2.1" fill="#1E293B" transform="rotate(45 18 18)"/>' +
+      '<rect x="15.9" y="3.4" width="4.2" height="29.2" rx="2.1" fill="#1E293B" transform="rotate(-45 18 18)"/>' +
+    '</g>' +
+    '<g fill="#94A3B8">' +
+      '<circle cx="18" cy="3.8" r="1.25"/><circle cx="18" cy="32.2" r="1.25"/>' +
+      '<circle cx="3.8" cy="18" r="1.25"/><circle cx="32.2" cy="18" r="1.25"/>' +
+      '<circle cx="8" cy="8" r="1.1"/><circle cx="28" cy="8" r="1.1"/>' +
+      '<circle cx="8" cy="28" r="1.1"/><circle cx="28" cy="28" r="1.1"/>' +
+    '</g>' +
+    '<circle cx="18" cy="18" r="10.2" fill="#1E293B" stroke="#0F172A" stroke-width="1.2"/>' +
+    '<circle cx="16.6" cy="16.4" r="7.8" fill="#334155"/>' +
+    '<ellipse cx="14.6" cy="13.6" rx="3.8" ry="2.2" transform="rotate(-28 14.6 13.6)" fill="#64748B" fill-opacity="0.55"/>' +
+    '<g fill="#94A3B8">' +
+      '<circle cx="18" cy="10.8" r="0.9"/><circle cx="25.2" cy="18" r="0.9"/>' +
+      '<circle cx="18" cy="25.2" r="0.9"/><circle cx="10.8" cy="18" r="0.9"/>' +
+    '</g>' +
+    '<circle cx="18" cy="18" r="3.6" fill="#991B1B"/>' +
+    '<circle cx="18" cy="18" r="2.4" fill="#EF4444"/>' +
+    '<circle cx="17.3" cy="17.3" r="0.9" fill="#FECACA"/>';
+
   var SVG_MINE =
-    '<svg class="ms-ico-svg" viewBox="0 0 32 32" aria-hidden="true">' +
-      '<defs>' +
-        '<radialGradient id="msMineG" cx="38%" cy="34%" r="68%">' +
-          '<stop offset="0%" stop-color="#6B7280"/><stop offset="45%" stop-color="#1F2937"/><stop offset="100%" stop-color="#090D16"/>' +
-        '</radialGradient>' +
-      '</defs>' +
-      '<g stroke="#1F2937" stroke-width="2.4" stroke-linecap="round">' +
-        '<line x1="16" y1="2.5" x2="16" y2="29.5"/><line x1="2.5" y1="16" x2="29.5" y2="16"/>' +
-        '<line x1="6.4" y1="6.4" x2="25.6" y2="25.6"/><line x1="25.6" y1="6.4" x2="6.4" y2="25.6"/>' +
-      '</g>' +
-      '<g fill="#D4AF37">' +
-        '<circle cx="16" cy="2.6" r="1.4"/><circle cx="16" cy="29.4" r="1.4"/>' +
-        '<circle cx="2.6" cy="16" r="1.4"/><circle cx="29.4" cy="16" r="1.4"/>' +
-      '</g>' +
-      '<circle cx="16" cy="16" r="8.6" fill="url(#msMineG)" stroke="#F6C445" stroke-width="1.2"/>' +
-      '<circle cx="16" cy="16" r="2.7" fill="#EF4444" stroke="#FCA5A5" stroke-width="0.7"/>' +
-      '<ellipse cx="13" cy="12.5" rx="2.6" ry="1.3" transform="rotate(-30 13 12.5)" fill="#FFFFFF" fill-opacity="0.65"/>' +
+    '<svg class="ms-ico-svg" viewBox="0 0 36 36" aria-hidden="true">' +
+      SVG_MINE_BODY +
     '</svg>';
 
+  var SVG_MINE_BOOM =
+    '<svg class="ms-ico-svg" viewBox="0 0 36 36" aria-hidden="true">' +
+      '<polygon points="18,0.5 21.8,9.8 31.4,4.8 26.8,14.2 35.5,18 26.8,21.8 31.4,31.2 21.8,26.2 18,35.5 14.2,26.2 4.6,31.2 9.2,21.8 0.5,18 9.2,14.2 4.6,4.8 14.2,9.8" fill="#FDE047" stroke="#F97316" stroke-width="1" stroke-linejoin="round"/>' +
+      SVG_MINE_BODY +
+    '</svg>';
+
+  // Sculpted 3D 2-Fold Pennant Flag SVG
+  var SVG_FLAG_BODY =
+    '<path d="M8 29.5 C10 26.2 22 26.2 24 29.5 Z" fill="#334155" stroke="#1E293B" stroke-width="1"/>' +
+    '<rect x="10.2" y="6.5" width="2.6" height="22" rx="1.3" fill="#F8FAFC" stroke="#475569" stroke-width="0.9"/>' +
+    '<circle cx="11.5" cy="5.8" r="2.1" fill="#F59E0B" stroke="#B45309" stroke-width="0.8"/>' +
+    '<path d="M19 11.5 L28.5 14.2 L19 19.2 Z" fill="#B91C1C"/>' +
+    '<path d="M12.5 7.2 C17.5 6.2 20.5 9.2 25.5 8.8 L22.5 14.2 C18.5 15.2 16.5 17.5 12.5 17.2 Z" fill="#EF4444" stroke="#FFFFFF" stroke-width="0.9" stroke-linejoin="round"/>' +
+    '<path d="M13.5 8.6 C16.8 8.0 19.2 9.6 22.8 9.6 L21.8 11.5 C18.8 11.4 16.6 10.6 13.5 11.0 Z" fill="#FCA5A5" fill-opacity="0.55"/>';
+
   var SVG_FLAG =
-    '<svg class="ms-ico-svg" viewBox="0 0 32 32" aria-hidden="true">' +
-      '<path d="M9 5.5 L25.5 10.5 Q21.5 13 24.5 16.5 L9 18.5 Z" fill="#DC2626" stroke="#FFE082" stroke-width="1.1" stroke-linejoin="round"/>' +
-      '<path d="M9 5.5 L22 9.4 L9 11.2 Z" fill="#F87171" fill-opacity="0.55"/>' +
-      '<rect x="7.4" y="5" width="2.4" height="21" rx="1.2" fill="#FDE047" stroke="#78350F" stroke-width="0.8"/>' +
-      '<circle cx="8.6" cy="4.2" r="2" fill="#FFF8E7" stroke="#B45309" stroke-width="0.9"/>' +
-      '<path d="M5 27.5 Q16 24.5 24 27.5 Z" fill="#5A2E14" stroke="#F6C445" stroke-width="0.9"/>' +
+    '<svg class="ms-ico-svg" viewBox="0 0 36 36" aria-hidden="true">' +
+      SVG_FLAG_BODY +
+    '</svg>';
+
+  var SVG_WRONG_FLAG =
+    '<svg class="ms-ico-svg" viewBox="0 0 36 36" aria-hidden="true">' +
+      SVG_FLAG_BODY +
+      '<g stroke-linecap="round">' +
+        '<line x1="7" y1="7" x2="29" y2="29" stroke="#FFFFFF" stroke-width="4.4"/>' +
+        '<line x1="29" y1="7" x2="7" y2="29" stroke="#FFFFFF" stroke-width="4.4"/>' +
+        '<line x1="7" y1="7" x2="29" y2="29" stroke="#DC2626" stroke-width="2.6"/>' +
+        '<line x1="29" y1="7" x2="7" y2="29" stroke="#DC2626" stroke-width="2.6"/>' +
+      '</g>' +
     '</svg>';
 
   var st = {
@@ -63,6 +95,10 @@
     open: [],
     flagged: [],
     lastOpened: [],
+    openDelays: {},
+    mineDelays: {},
+    lastFlagged: -1,
+    justExploded: false,
     boomIdx: -1
   };
 
@@ -158,10 +194,10 @@
     var st = document.createElement('style');
     st.id = 'drMsFxStyle';
     st.textContent =
-      '.ms-cell.ms-just-open{animation:msCellPop .18s cubic-bezier(.2,1.35,.4,1);}' +
-      '@keyframes msCellPop{0%{transform:scale(.82);}100%{transform:scale(1);}}' +
-      '.ms-cell.ms-boom{box-shadow:0 0 18px rgba(245,158,11,.75);animation:msBoomPulse .48s ease-out;}' +
-      '@keyframes msBoomPulse{0%{transform:scale(1.18);}100%{transform:scale(1);}}' +
+      '.ms-cell.ms-just-open{animation:msWaveOpen .22s cubic-bezier(.2,1.3,.4,1) both;animation-delay:var(--ms-delay,0ms);}' +
+      '@keyframes msWaveOpen{0%{transform:scale(.76);opacity:.45;}100%{transform:scale(1);opacity:1;}}' +
+      '.ms-cell.ms-boom{box-shadow:0 0 18px rgba(225,29,72,.55);animation:msBoomPulse .44s ease-out both;}' +
+      '@keyframes msBoomPulse{0%{transform:scale(1.22);}100%{transform:scale(1);}}' +
       '.dr-pz-bloom{position:absolute;left:50%;top:50%;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(255,224,130,.52) 0%,rgba(246,196,69,.2) 48%,rgba(246,196,69,0) 75%);transform:translate(-50%,-50%) scale(.4);pointer-events:none;z-index:25;animation:drPzBloom .92s cubic-bezier(.16,.84,.3,1) forwards;}' +
       '@keyframes drPzBloom{0%{opacity:0;transform:translate(-50%,-50%) scale(.35);}25%{opacity:1;}100%{opacity:0;transform:translate(-50%,-50%) scale(3.2);}}' +
       '.dr-pz-star{position:absolute;width:6px;height:6px;border-radius:50%;pointer-events:none;z-index:26;box-shadow:0 0 9px currentColor;animation:drPzRise 1.35s cubic-bezier(.16,.72,.3,1) forwards;}' +
@@ -267,10 +303,12 @@
   }
 
   var timerId = null;
+  var loseModalTimer = null;
   var bannerDismissed = false;
 
   function start(diff) {
     bannerDismissed = false;
+    if (loseModalTimer) { clearTimeout(loseModalTimer); loseModalTimer = null; }
     var cfg = LEVELS[diff || st.diff] || LEVELS.easy;
     st.diff = diff || st.diff;
     st.size = cfg.size;
@@ -284,6 +322,10 @@
     st.open = new Array(len).fill(false);
     st.flagged = new Array(len).fill(false);
     st.lastOpened = [];
+    st.openDelays = {};
+    st.mineDelays = {};
+    st.lastFlagged = -1;
+    st.justExploded = false;
     st.boomIdx = -1;
     if (timerId) clearInterval(timerId);
     timerId = setInterval(function () {
@@ -299,15 +341,34 @@
     if (st.over || st.open[idx] || st.flagged[idx]) return;
     if (!st.placed) placeMines(idx);
 
+    st.lastFlagged = -1;
+    st.openDelays = {};
+    st.mineDelays = {};
+
+    var r0 = Math.floor(idx / st.size);
+    var c0 = idx % st.size;
+
     if (st.board[idx] === -1) {
       st.over = true;
       st.won = false;
       st.boomIdx = idx;
+      st.justExploded = true;
       st.lastOpened = [];
       for (var i = 0; i < st.board.length; i++) {
-        if (st.board[i] === -1) st.open[i] = true;
+        if (st.board[i] === -1 && !st.flagged[i]) {
+          st.open[i] = true;
+          var ri = Math.floor(i / st.size);
+          var ci = i % st.size;
+          st.mineDelays[i] = (i === idx) ? 0 : Math.min(500, 75 + Math.round(Math.hypot(ri - r0, ci - c0) * 38));
+        }
       }
+      try { if (navigator.vibrate) navigator.vibrate(35); } catch (_) {}
       playMineSound();
+      if (loseModalTimer) clearTimeout(loseModalTimer);
+      loseModalTimer = setTimeout(function () {
+        loseModalTimer = null;
+        if (st.over && !st.won && !bannerDismissed) render();
+      }, 650);
       render();
       return;
     }
@@ -319,6 +380,9 @@
       if (st.open[cur] || st.flagged[cur]) continue;
       st.open[cur] = true;
       openedNow.push(cur);
+      var rc = Math.floor(cur / st.size);
+      var cc = cur % st.size;
+      st.openDelays[cur] = Math.min(260, Math.round(Math.hypot(rc - r0, cc - c0) * 20));
       if (st.board[cur] === 0) {
         neighbors(cur, st.size).forEach(function (nb) {
           if (!st.open[nb] && !st.flagged[nb]) queue.push(nb);
@@ -347,6 +411,8 @@
     if (st.over || st.open[idx]) return;
     st.flagged[idx] = !st.flagged[idx];
     st.lastOpened = [];
+    st.openDelays = {};
+    st.lastFlagged = st.flagged[idx] ? idx : -1;
     playFlagSound(st.flagged[idx]);
     render();
   }
@@ -388,7 +454,8 @@
     fb.classList.toggle('active', st.flagMode);
 
     var boardEl = document.getElementById('msBoard');
-    boardEl.className = 'ms-board sz-' + st.size;
+    boardEl.className = 'ms-board sz-' + st.size + (st.justExploded ? ' ms-shake' : '');
+    if (st.justExploded) st.justExploded = false;
     boardEl.style.gridTemplateColumns = 'repeat(' + st.size + ', 1fr)';
 
     var html = '';
@@ -398,29 +465,50 @@
     }
     for (var i = 0; i < st.board.length; i++) {
       var cls = ['ms-cell'];
+      if ((Math.floor(i / st.size) + (i % st.size)) % 2 === 1) cls.push('alt');
       var label = '';
+      var styleAttr = '';
       if (st.open[i]) {
         cls.push('open');
-        if (openedMap[i]) cls.push('ms-just-open');
+        if (openedMap[i]) {
+          cls.push('ms-just-open');
+          if (st.openDelays && st.openDelays[i]) {
+            styleAttr = ' style="--ms-delay:' + st.openDelays[i] + 'ms"';
+          }
+        }
         if (st.board[i] === -1) {
           cls.push('mine');
-          if (i === st.boomIdx) cls.push('ms-boom');
-          label = SVG_MINE;
+          if (i === st.boomIdx) {
+            cls.push('ms-boom');
+            label = SVG_MINE_BOOM;
+          } else {
+            label = SVG_MINE;
+          }
+          if (st.mineDelays && st.mineDelays[i]) {
+            styleAttr = ' style="--ms-delay:' + st.mineDelays[i] + 'ms"';
+          }
         } else if (st.board[i] > 0) {
           cls.push('ms-n' + st.board[i]);
           label = String(st.board[i]);
         }
       } else if (st.flagged[i]) {
-        cls.push('flagged');
-        label = SVG_FLAG;
+        if (st.over && !st.won && st.board[i] !== -1) {
+          cls.push('open', 'wrong-flag');
+          label = SVG_WRONG_FLAG;
+        } else {
+          cls.push('flagged');
+          if (st.over && st.board[i] === -1) cls.push('safe-flag');
+          if (i === st.lastFlagged) cls.push('flag-pop');
+          label = SVG_FLAG;
+        }
       }
-      html += '<button type="button" class="' + cls.join(' ') + '" data-idx="' + i + '">' + label + '</button>';
+      html += '<button type="button" class="' + cls.join(' ') + '" data-idx="' + i + '"' + styleAttr + '>' + label + '</button>';
     }
     boardEl.innerHTML = html;
 
     var ban = document.getElementById('msBanner');
     if (st.over) {
-      if (!bannerDismissed) {
+      if (!bannerDismissed && (st.won || !loseModalTimer)) {
         ban.classList.add('show');
         if (!ban.querySelector('.dr-modal-close')) {
           var closeBtn = document.createElement('button');
@@ -436,6 +524,8 @@
           });
           ban.appendChild(closeBtn);
         }
+      } else if (!st.won && loseModalTimer) {
+        ban.classList.remove('show');
       }
       document.getElementById('msBanTitle').textContent = st.won ? TXT.winTitle : TXT.loseTitle;
       var openedSafe = 0;

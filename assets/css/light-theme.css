@@ -1488,3 +1488,135 @@ summary.lang-dropdown-btn svg {
     padding: 11px 12px;
   }
 }
+
+/* ============================================================
+   UNIFIED PLATINUM MATTE STONE SHELL (Arcade & Reflex Games)
+   Aligns .at/.bk/.cv/.tb/.rt/.sn/.sk/.st shells + hybrid borders
+   with the modern light porcelain-slate game standard.
+   ============================================================ */
+body :is(.at-shell, .bk-shell, .cv-shell, .tb-shell, .rt-shell, .sn-shell, .sk-shell, .st-shell) {
+  background-color: #D6DAE1;
+  background-image:
+    radial-gradient(ellipse 85% 75% at 50% 34%, rgba(248, 250, 253, 0.36) 0%, rgba(196, 203, 214, 0.24) 100%),
+    url('/assets/images/textures/matte_stone_bg.webp');
+  background-repeat: no-repeat, repeat;
+  background-size: 100% 100%, 256px 256px;
+  border: 1.5px solid #BFC6D2;
+  border-radius: 22px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.82),
+    inset 0 -1px 0 rgba(100, 116, 139, 0.16),
+    0 18px 40px rgba(15, 23, 42, 0.10),
+    0 2px 8px rgba(15, 23, 42, 0.05);
+  color: #1E293B;
+}
+
+body :is(.at-stat-card, .bk-stat-card, .cv-stat-card, .tb-stat-card, .rt-stat-card, .sn-stat-card, .sk-stat-card, .st-stat-card, .tb-panel) {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+  border: 1px solid #CBD5E1;
+  box-shadow:
+    0 4px 12px rgba(15, 23, 42, 0.07),
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 #FFFFFF;
+}
+
+body :is(.at-stat-lbl, .bk-stat-lbl, .cv-stat-lbl, .tb-stat-lbl, .rt-stat-lbl, .sn-stat-lbl, .sk-stat-lbl, .st-stat-lbl, .tb-panel-lbl) {
+  color: #64748B;
+}
+
+body :is(.at-stat-val, .bk-stat-val, .cv-stat-val, .tb-stat-val, .rt-stat-val, .sn-stat-val, .sk-stat-val, .st-stat-val) {
+  color: #0F172A;
+}
+
+body :is(.at-shell, .bk-shell, .cv-shell, .tb-shell, .rt-shell, .sn-shell, .sk-shell, .st-shell) :is(.btn-outline, .pill-btn, .sn-mode-btn) {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F6F9 100%);
+  border: 1px solid #C5CEDB;
+  color: #1E293B;
+  box-shadow:
+    0 2px 0 #BCC6D4,
+    0 5px 12px rgba(15, 23, 42, 0.07),
+    inset 0 1px 0 #FFFFFF;
+}
+
+body :is(.at-shell, .bk-shell, .cv-shell, .tb-shell, .rt-shell, .sn-shell, .sk-shell, .st-shell) :is(.btn-outline, .pill-btn, .sn-mode-btn):hover {
+  background: #FFFFFF;
+  border-color: #94A3B8;
+  color: #0F172A;
+}
+
+body :is(.at-shell, .bk-shell, .cv-shell, .tb-shell, .rt-shell, .sn-shell, .sk-shell, .st-shell) :is(.btn-outline.active, .pill-btn.active, .sn-mode-btn.active) {
+  background: linear-gradient(180deg, #273244 0%, #151C28 100%);
+  color: #FFFFFF;
+  border-color: #0F172A;
+  box-shadow:
+    0 2px 0 #0B1019,
+    0 6px 14px rgba(15, 23, 42, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+body :is(.at-shell, .bk-shell, .cv-shell, .tb-shell, .rt-shell, .sn-shell, .sk-shell, .st-shell) .btn-gold {
+  background: linear-gradient(135deg, #FACC15 0%, #EAB308 100%);
+  color: #141821;
+  border: 1px solid #CA8A04;
+  box-shadow:
+    0 2px 0 #B47B03,
+    0 6px 14px rgba(202, 138, 4, 0.24),
+    inset 0 1px 0 rgba(255, 252, 232, 0.75);
+}
+
+body :is(.at-shell, .bk-shell, .cv-shell, .tb-shell, .rt-shell, .sn-shell, .sk-shell, .st-shell) .btn-gold:hover {
+  background: linear-gradient(135deg, #FDE047 0%, #F59E0B 100%);
+  color: #141821;
+}
+
+body :is(.at-shell, .bk-shell, .cv-shell, .tb-shell, .rt-shell, .sn-shell, .sk-shell, .st-shell) :is(.bk-overlay, .sk-overlay, .at-overlay, .cv-overlay, .tb-overlay, .rt-overlay, .sn-overlay, .st-overlay) .btn-outline {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFF8E7;
+  border: 1.5px solid rgba(255, 224, 130, 0.75);
+  box-shadow: none;
+}
+
+/* Porcelain-Slate Outer Frame around Inner Game Arenas */
+body :is(.at-arena-frame, .bk-arena-frame, .cv-board-frame, .tb-board-frame, .rt-arena-wrap, .sn-arena-frame, .sk-arena-frame, .st-stage-frame) {
+  background: linear-gradient(180deg, #F1F4F9 0%, #E7ECF3 100%);
+  border: 4px solid #CBD5E1;
+  outline: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    inset 0 -2px 6px rgba(100, 116, 139, 0.10),
+    0 14px 32px rgba(15, 23, 42, 0.10),
+    0 2px 6px rgba(15, 23, 42, 0.05);
+}
+
+/* Hybrid board frames (Sudoku, Mahjong, Memory Match): replace heavy walnut rim with clean slate frame */
+body :is(.sudoku-board, .mj-board-wrap, .mm-grid) {
+  border: 6px solid #CBD5E1;
+  outline: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 14px 32px rgba(15, 23, 42, 0.10);
+}
+
+body .sudoku-board {
+  background: #CBD5E1;
+}
+
+body :is(.sn-combo-wrap, .sn-chill-badge, .bk-pwr-pill) {
+  color: #334155;
+}
+
+body .st-choice-btn {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F6F9 100%);
+  border: 1px solid #C5CEDB;
+  color: #0F172A;
+  box-shadow: 0 2px 0 #BCC6D4, 0 5px 12px rgba(15, 23, 42, 0.07), inset 0 1px 0 #FFFFFF;
+}
+
+body .st-choice-btn:hover {
+  background: #FFFFFF;
+  border-color: #94A3B8;
+}
+
+body .sn-combo-track {
+  background: #CBD5E1;
+}

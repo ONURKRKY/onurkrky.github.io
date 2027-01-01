@@ -1,0 +1,9 @@
+scripts/reels/.venv/
+scripts/reels/out/
+scripts/reels/tmp/
+scripts/reels/daily.log
+scripts/reels/daily_state.json
+scripts/reels/state.json
+__pycache__/
+*.pyc
+.DS_Store

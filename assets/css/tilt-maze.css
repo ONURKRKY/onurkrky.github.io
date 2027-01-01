@@ -1,0 +1,249 @@
+/* Darkrock Tilt Maze — soft-matte porcelain ice stage */
+.tm-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.tm-stats {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tm-stat-card {
+  min-width: 78px;
+  padding: 8px 13px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+  border: 1px solid #CBD5E1;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04), inset 0 1px 0 #FFFFFF;
+  transition: transform 0.14s cubic-bezier(0.2, 1.6, 0.4, 1), border-color 0.16s ease;
+}
+
+.tm-stat-card.is-bump {
+  transform: scale(1.09);
+  border-color: #EAB308;
+}
+
+.tm-stat-lbl {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #64748B;
+}
+
+.tm-stat-val {
+  font-size: 1.28rem;
+  font-weight: 900;
+  color: #0F172A;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 520px) {
+  .tm-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    gap: 6px;
+  }
+
+  .tm-stat-card {
+    min-width: 0;
+    padding: 6px 4px;
+  }
+
+  .tm-stat-lbl {
+    font-size: 0.62rem;
+    letter-spacing: 0.2px;
+  }
+
+  .tm-stat-val {
+    font-size: 1.1rem;
+  }
+}
+
+.tm-levelnav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tm-levelnav .pill-btn {
+  min-width: 42px;
+}
+
+.tm-levelnav .pill-btn:disabled,
+.tm-controls .btn-outline:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.tm-stage-wrap {
+  display: grid;
+  grid-template-columns: minmax(270px, 460px) minmax(220px, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+@media (max-width: 780px) {
+  .tm-stage-wrap {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tm-board-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: linear-gradient(180deg, #F1F4F9 0%, #E7ECF3 100%);
+  border: 4px solid #CBD5E1;
+  outline: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 20px;
+  padding: 10px;
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    inset 0 -2px 6px rgba(100, 116, 139, 0.10),
+    0 14px 32px rgba(15, 23, 42, 0.10),
+    0 2px 6px rgba(15, 23, 42, 0.05);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+@media (max-width: 480px) {
+  .tm-board-frame {
+    border-width: 3px;
+    border-radius: 16px;
+    padding: 7px;
+  }
+}
+
+#tmCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  touch-action: none;
+  cursor: grab;
+}
+
+.tm-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  border-radius: 16px;
+  background: rgba(24, 33, 47, 0.78);
+  backdrop-filter: blur(6px);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  gap: 12px;
+}
+
+.tm-overlay.show {
+  display: flex;
+}
+
+.tm-overlay h2 {
+  margin: 0;
+  color: #FFE082;
+}
+
+.tm-overlay p {
+  margin: 0;
+  color: #FFF5D6;
+  max-width: 300px;
+}
+
+.tm-ov-stars {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  font-size: 2.6rem;
+  line-height: 1;
+}
+
+.tm-star {
+  color: rgba(255, 255, 255, 0.28);
+  display: inline-block;
+}
+
+.tm-star.on {
+  color: #FACC15;
+  text-shadow: 0 2px 0 #B47B03, 0 0 18px rgba(250, 204, 21, 0.55);
+  animation: tmStarPop 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+
+@keyframes tmStarPop {
+  0% { transform: scale(0.2) rotate(-25deg); opacity: 0; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+.tm-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: #334155;
+}
+
+.tm-controls-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tm-controls-row > * {
+  flex: 1;
+}
+
+.tm-dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 56px);
+  grid-template-rows: repeat(2, 50px);
+  gap: 8px;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.tm-dir-btn {
+  border-radius: 12px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F6F9 100%);
+  border: 1px solid #C5CEDB;
+  color: #0F172A;
+  font-size: 1.15rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 2px 0 #BCC6D4, 0 5px 12px rgba(15, 23, 42, 0.07), inset 0 1px 0 #FFFFFF;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.tm-dir-btn:hover {
+  border-color: #94A3B8;
+  background: #FFFFFF;
+}
+
+.tm-dir-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #BCC6D4, 0 2px 5px rgba(15, 23, 42, 0.07);
+}
+
+.tm-hint-line {
+  text-align: center;
+  font-size: 0.84rem;
+  color: #64748B;
+}
